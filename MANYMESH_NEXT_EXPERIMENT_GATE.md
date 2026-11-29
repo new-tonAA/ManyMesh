@@ -306,6 +306,17 @@ experiment. That particular two-asset CUDA run remains unexecuted, but it is
 optional evidence about that comparator and is not a prerequisite for the
 negative CPU/D3D12 results or a reason to continue the closed fitting family.
 
+A post-hoc, hash-verified attribution of the 21-model Iris Xe FSR1 replication
+found that binary silhouette XOR contains only 0.66% of ManyMesh's squared
+linear-luminance error after half-resolution MSAA plus FSR1 (95% source-group
+interval 0.33%–1.18%); QEM and meshoptimizer were similarly below 0.6%. XOR
+pixel area increased while its error share fell. This contradicts contour
+dominance for this operator and closes contour concentration as the motivation
+for a new FSR-aware mechanism. It does not establish that silhouette error is
+perceptually harmless or identify a replacement objective. See the [frozen
+protocol and result](tools/mmtrain/FILAMENT_FSR1_SILHOUETTE_ATTRIBUTION_IRIS_XE_RESULT_20261129.md)
+and [per-view receipt](tools/mmtrain/filament_fsr1_silhouette_attribution_iris_xe_20261129.json).
+
 The frozen FSR1 ranking study supplied a replacement research question:
 optimize legal cluster-DAG geometry for the final half-resolution-MSAA plus
 FSR1 EASU/RCAS output, keeping group boundaries locked and hierarchy cuts

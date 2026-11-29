@@ -57,6 +57,14 @@ no tested optimization has passed its strongest-baseline gate.
   geometric diagnostic, not a perceptual metric or evidence that silhouette
   optimization will beat the controls. See the [analysis](tools/mmtrain/POLYHAVEN_SILHOUETTE_ATTRIBUTION_20261125.md)
   and [reference audit](tools/mmtrain/MONKEY_SOURCE_REFERENCE_DIAGNOSTIC_20261125.md).
+- **Silhouette attribution after FSR1:** a hash-verified, post-hoc reanalysis of
+  the same 21-model Iris Xe cohort found only 0.66% of ManyMesh's FSR1 squared
+  linear-luminance error inside binary contour XOR (95% source-group interval
+  0.33%–1.18%); QEM and meshoptimizer were similar at 0.57% and 0.56%. The
+  thresholded XOR area increased under FSR1 while its error share fell. This
+  contradicts contour dominance for this operator/setup and does not establish
+  perceptual harmlessness or an optimization gain. See the [protocol and result](tools/mmtrain/FILAMENT_FSR1_SILHOUETTE_ATTRIBUTION_IRIS_XE_RESULT_20261129.md)
+  and [per-view receipt](tools/mmtrain/filament_fsr1_silhouette_attribution_iris_xe_20261129.json).
 - **Contour-priority QEM:** a frozen 18-model validation at exact per-asset
   face budgets passed all topology and boundary checks, but failed its primary
   LDR-FLIP gate. Mean contour-minus-QEM FLIP was +0.00002790 (95% source-family

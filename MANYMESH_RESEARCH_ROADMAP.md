@@ -37,6 +37,15 @@ confirmation, but no optimizer has been validated. See the
 [next gate](MANYMESH_NEXT_EXPERIMENT_GATE.md), and
 [latest local verification record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261129.md).
 
+A separate post-hoc analysis of the already-scored 21-model Iris Xe captures
+found that binary contour XOR contains less than 0.7% of squared linear-
+luminance error for all three geometry arms under half-resolution MSAA plus
+FSR1, despite a larger thresholded XOR area. This contradicts contour dominance
+for the FSR1 operator and does not establish a replacement method. The frozen
+[protocol and result](tools/mmtrain/FILAMENT_FSR1_SILHOUETTE_ATTRIBUTION_IRIS_XE_RESULT_20261129.md)
+and hash-checked [per-view receipt](tools/mmtrain/filament_fsr1_silhouette_attribution_iris_xe_20261129.json)
+preserve the paired image analysis.
+
 A separate frozen upper-bound test scored 16 legal equal-face swaps per view
 after actual FSR1 on four reused repository fixtures (32 views). The PSNR oracle
 gain over the geometry-ranked choice was only +0.00304 dB mean (four-asset

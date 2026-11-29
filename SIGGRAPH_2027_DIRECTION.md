@@ -522,6 +522,18 @@ flat-shaded development validation, not independent confirmation. See the
 [protocol](tools/mmtrain/CONTOUR_PRIORITY_QEM_POLYHAVEN_18_VALIDATION_PROTOCOL_20261128.md),
 and [three-asset preflight](tools/mmtrain/CONTOUR_PRIORITY_QEM_POLYHAVEN_PREFLIGHT_20261128.md).
 
+A hash-verified post-hoc attribution of the 21-model Iris Xe FSR1 captures now
+finds that binary contour XOR contains only 0.66% of ManyMesh's squared linear-
+luminance error after half-resolution MSAA plus FSR1 (95% source-group interval
+0.33%–1.18%); QEM and meshoptimizer are similarly below 0.6%. The XOR pixel
+area grows under FSR1 while the error energy inside it falls. This further
+rejects contour concentration as the motivation for the retained A+B line under
+this operator. It does not prove silhouette errors are perceptually harmless,
+nor identify a replacement objective. The next method must be justified by
+post-reconstruction error outside this mask and still beat fitted controls; no
+candidate is active or validated. See the [frozen diagnostic protocol and result](tools/mmtrain/FILAMENT_FSR1_SILHOUETTE_ATTRIBUTION_IRIS_XE_RESULT_20261129.md)
+and [full per-view receipt](tools/mmtrain/filament_fsr1_silhouette_attribution_iris_xe_20261129.json).
+
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view
 sets. PSNR changed by +0.0429 dB for the candle holder and -0.0920 dB for the
