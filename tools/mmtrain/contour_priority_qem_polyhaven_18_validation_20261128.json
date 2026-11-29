@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "status": "frozen before contour-priority validation scoring",
+  "date": "2026-11-28",
+  "purpose": "development-only validation; these assets were used in an earlier baseline study",
+  "source_cohort": "tools/mmtrain/polyhaven_quality_cohort_20261124.json",
+  "source_cohort_sha256": "fde256d148ee31a43aef7ce104ad6cdcc65a42807eef7003da8056815db81dbe",
+  "prechecked_assets_excluded": [
+    {
+      "asset": "crystalline_iceplant",
+      "reason": "used in the three-asset contour-priority preflight"
+    },
+    {
+      "asset": "food_apple_01",
+      "reason": "used in the three-asset contour-priority preflight"
+    },
+    {
+      "asset": "rock_09",
+      "reason": "used in the three-asset contour-priority preflight"
+    }
+  ],
+  "asset_count": 18,
+  "uncertainty_group_count": 13,
+  "assets": [
+    {
+      "asset": "Megaphone_01",
+      "class": "tools",
+      "license": "CC0 per Poly Haven terms",
+      "uncertainty_group": "collection:Megaphone_01",
+      "source_relative_path": "out/polyhaven-matched-face-expansion-20261124/Megaphone_01/controls/reference.obj",
+      "source_sha256": "1267b752797badc5a1d719b9f8cf759280704169634654a3245fbae4f9adf4d2",
+      "source_faces": 15814,
+      "target_faces": 7906
+    },
+    {
+      "asset": "Ottoman_01",
+      "class": "furniture",
+      "license": "CC0 per Poly Haven terms",
+      "uncertainty_group": "collection:Ottoman_01",
+      "source_relative_path": "out/polyhaven-matched-face-expansion-20261124/Ottoman_01/controls/reference.obj",
+      "source_sha256": "0202a83cf4d1de06f044e72fb96098d19b59085d1e70ddeddbcb4bf54dd45277",
+      "source_faces": 4240,
+      "target_faces": 2120
+    },
+    {
+      "asset": "SchoolChair_01",
+      "class": "furniture",
+      "license": "CC0 per Poly Haven terms",
+      "uncertainty_group": "collection:SchoolChair_01",
+      "source_relative_path": "out/polyhaven-matched-face-expansion-20261124/SchoolChair_01/controls/reference.obj",
+      "source_sha256": "37ec13e3148aeb4e7a24b3fb5ff245eac8f9d2b4b72049731d43bd33b02d2701",
+      "source_faces": 5072,
+      "target_faces": 2536
+    },
+    {
+      "asset": "Sofa_01",
+      "class": "furniture",
+      "license": "CC0 per Poly Haven terms",
+      "uncertainty_group": "collection:Sofa_01",
+      "source_relative_path": "out/polyhaven-matched-face-expansion-20261124/Sofa_01/controls/reference.obj",
+      "source_sha256": "7c7ab802027fa9ffe1b378d0443e866e52da90959c95899c80e19a2cc0c1b3c0",
+      "source_faces": 4101,
+      "target_faces": 2051
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "class": "decor",
+      "license": "CC0 per Poly Haven terms",
+      "uncertainty_group": "collection:antique_ceramic_vase_01",
+      "source_relative_path": "out/polyhaven-matched-face-expansion-20261124/antique_ceramic_vase_01/controls/reference.obj",
+      "source_sha256": "e2a53b7be60ec1c7a4e404ac9699029926d68b7601b32b771d86a307a900b944",
+      "source_faces": 9408,
+      "target_faces": 4704
+    },
+    {
+      "asset": "brass_vase_01",
+      "class": "decor",
+      "license": "CC0 per Poly Haven terms",
+      "uncertainty_group": "collection:brass_vase_01",
+      "source_relative_path": "out/polyhaven-matched-face-expansion-20261124/brass_vase_01/controls/reference.obj",
+      "source_sha256": "a9428335f48af76c64b512a0df7b82de98bb3f1a93a71d78a2d26252ed52e930",
+      "source_faces": 21440,
+      "target_faces": 10720
+    },
+    {
+      "asset": "bronze_shark_statue",
+      "class": "decor",
+      "license": "CC0 per Poly Haven terms",
+      "uncertainty_group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "source_relative_path": "out/polyhaven-matched-face-expansion-20261124/bronze_shark_statue/controls/reference.obj",
+      "source_sha256": "222d94f6a2da579e2aad8cfe6c52e31982b94d9d03f6ef9b8278dd3d83d8aa78",
+      "source_faces": 7334,
+      "target_faces": 3666
+    },
+    {
+      "asset": "bronze_whale_statue",
+      "class": "decor",
+      "license": "CC0 per Poly Haven terms",
+      "uncertainty_group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "source_relative_path": "out/polyhaven-matched-face-expansion-20261124/bronze_whale_statue/controls/reference.obj",
+      "source_sha256": "28fc22e73c3d41b54db1f211181d252b301d8c80638fdbcd4fabd7add8f3dc8a",
+      "source_faces": 3816,
+      "target_faces": 1908
+    },
+    {
+      "asset": "bull_head",
+      "class": "decor",
+      "license": "CC0 per Poly Haven terms",
+      "uncertainty_group": "collection:bull_head",
+      "source_relative_path": "out/polyhaven-matched-face-expansion-20261124/bull_head/controls/reference.obj",
+      "source_sha256": "6f401a28ca37ed9f780a0b6cb918683eed0e67bb67f8c416eb353cfa805b4b13",
+      "source_faces": 17148,
+      "target_faces": 8574
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "class": "decor",
+      "license": "CC0 per Poly Haven terms",
+      "uncertainty_group": "collection:concrete_cat_statue",
+      "source_relative_path": "out/polyhaven-matched-face-expansion-20261124/concrete_cat_statue/controls/reference.obj",
+      "source_sha256": "0f936c57a3b397b47df0166bcd199c6b023f3d9b6a84eb1df47a2cd301b808d1",
+      "source_faces": 11950,
+      "target_faces": 5974
+    },
+    {
+      "asset": "drain_cleaner",
+      "class": "tools",
+      "license": "CC0 per Poly Haven terms",
+      "uncertainty_group": "collection:drain_cleaner",
+      "source_relative_path": "out/polyhaven-matched-face-expansion-20261124/drain_cleaner/controls/reference.obj",
+      "source_sha256": "fbc0f28a31964b5397dc40b49ba73ac4ba54145973ce4042c7dcd61e90f1e3f4",
+      "source_faces": 4338,
+      "target_faces": 2168
+    },
+    {
+      "asset": "dustpan",
+      "class": "tools",
+      "license": "CC0 per Poly Haven terms",
+      "uncertainty_group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "source_relative_path": "out/polyhaven-matched-face-expansion-20261124/dustpan/controls/reference.obj",
+      "source_sha256": "06827eae54d0f7530fec94b3f87e3f16c943d4bf835e8cccf6a60991fb269998",
+      "source_faces": 4332,
+      "target_faces": 2164
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "class": "food",
+      "license": "CC0 per Poly Haven terms",
+      "uncertainty_group": "collection:food_pears_asian_01",
+      "source_relative_path": "out/polyhaven-matched-face-expansion-20261124/food_pears_asian_01/controls/reference.obj",
+      "source_sha256": "acbc5591e237a9cf5d48768d9cfea303fc2398fd11dda11b41dadcc49927c50f",
+      "source_faces": 12572,
+      "target_faces": 6286
+    },
+    {
+      "asset": "lemon",
+      "class": "food",
+      "license": "CC0 per Poly Haven terms",
+      "uncertainty_group": "collection:lemon",
+      "source_relative_path": "out/polyhaven-matched-face-expansion-20261124/lemon/controls/reference.obj",
+      "source_sha256": "a672fb2473321456b9f6bdc0dcb64c4d6e73c4d7986d1270ca2d56e08c16fcdd",
+      "source_faces": 4012,
+      "target_faces": 2006
+    },
+    {
+      "asset": "moon_rock_02",
+      "class": "rock",
+      "license": "CC0 per Poly Haven terms",
+      "uncertainty_group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "source_relative_path": "out/polyhaven-matched-face-expansion-20261124/moon_rock_02/controls/reference.obj",
+      "source_sha256": "3631858a768834d2b3fd2470c040491aec2a5019a38660aad7dcddca78482f04",
+      "source_faces": 3304,
+      "target_faces": 1652
+    },
+    {
+      "asset": "moon_rock_03",
+      "class": "rock",
+      "license": "CC0 per Poly Haven terms",
+      "uncertainty_group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "source_relative_path": "out/polyhaven-matched-face-expansion-20261124/moon_rock_03/controls/reference.obj",
+      "source_sha256": "2779fd1f5acaefcdff7eb1747af94faf734687b3ccc4ff83b5c592d8e532c1fd",
+      "source_faces": 5598,
+      "target_faces": 2798
+    },
+    {
+      "asset": "moon_rock_05",
+      "class": "rock",
+      "license": "CC0 per Poly Haven terms",
+      "uncertainty_group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "source_relative_path": "out/polyhaven-matched-face-expansion-20261124/moon_rock_05/controls/reference.obj",
+      "source_sha256": "243b67d3cc61dbab9e3ab513497d82a3e91489404b980829849ee369e4bc82c6",
+      "source_faces": 9850,
+      "target_faces": 4924
+    },
+    {
+      "asset": "moon_rock_06",
+      "class": "rock",
+      "license": "CC0 per Poly Haven terms",
+      "uncertainty_group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "source_relative_path": "out/polyhaven-matched-face-expansion-20261124/moon_rock_06/controls/reference.obj",
+      "source_sha256": "21cb890804f5abaa764cec8e5e4fa9e10dfb6cfa70d23f3a81a0562d9d941f65",
+      "source_faces": 6920,
+      "target_faces": 3460
+    }
+  ]
+}

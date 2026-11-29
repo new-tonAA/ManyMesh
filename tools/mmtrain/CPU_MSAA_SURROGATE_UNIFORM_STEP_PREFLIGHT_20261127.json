@@ -1,0 +1,210 @@
+{
+  "status": "perturbation_eligibility_failed_before_msaa_scoring",
+  "backend": "CPU geometry-only prerequisite for D3D12 4x MSAA",
+  "source_sha256": "b23ac1e5f6a8b513dd87bb2d50584676a0098c9e669fb342eaff5c1e2091cc7c",
+  "geometry_sha256": "3403b80d4868eb483b6c97e0bcef4d30b97332833653be55faead9af3888ecbe",
+  "prior_receipt_sha256": "95ab6f518c57e1e7a34aa9c72ba0c16f763b0bb9716b2df6c59446ebecd8e200",
+  "direction_sha256": "d142daa0f44f6ca637970dfd1c365e5959e508b5bbe236b9707b9427367bfad4",
+  "script_sha256": "b070712a94637192c76838c255f327760509b7ef389fbfd8a9e685386b4dc115",
+  "epsilon": 0.001,
+  "normal_floor": 0.2,
+  "eligible_count": 0,
+  "direction_count": 32,
+  "rejected_direction_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "directions": [
+    {
+      "index": 0,
+      "min_normal_ratio": -1.2496029138565063,
+      "eligible": false
+    },
+    {
+      "index": 1,
+      "min_normal_ratio": -2.7264177799224854,
+      "eligible": false
+    },
+    {
+      "index": 2,
+      "min_normal_ratio": -2.438725233078003,
+      "eligible": false
+    },
+    {
+      "index": 3,
+      "min_normal_ratio": -0.807040810585022,
+      "eligible": false
+    },
+    {
+      "index": 4,
+      "min_normal_ratio": -0.599122166633606,
+      "eligible": false
+    },
+    {
+      "index": 5,
+      "min_normal_ratio": -1.0345958471298218,
+      "eligible": false
+    },
+    {
+      "index": 6,
+      "min_normal_ratio": -1.2510384321212769,
+      "eligible": false
+    },
+    {
+      "index": 7,
+      "min_normal_ratio": -1.248877763748169,
+      "eligible": false
+    },
+    {
+      "index": 8,
+      "min_normal_ratio": -0.8587076663970947,
+      "eligible": false
+    },
+    {
+      "index": 9,
+      "min_normal_ratio": -1.0801329612731934,
+      "eligible": false
+    },
+    {
+      "index": 10,
+      "min_normal_ratio": -2.5076253414154053,
+      "eligible": false
+    },
+    {
+      "index": 11,
+      "min_normal_ratio": -1.3071513175964355,
+      "eligible": false
+    },
+    {
+      "index": 12,
+      "min_normal_ratio": -2.152981758117676,
+      "eligible": false
+    },
+    {
+      "index": 13,
+      "min_normal_ratio": -2.9217264652252197,
+      "eligible": false
+    },
+    {
+      "index": 14,
+      "min_normal_ratio": -0.7662306427955627,
+      "eligible": false
+    },
+    {
+      "index": 15,
+      "min_normal_ratio": -0.7024096846580505,
+      "eligible": false
+    },
+    {
+      "index": 16,
+      "min_normal_ratio": -2.3170113563537598,
+      "eligible": false
+    },
+    {
+      "index": 17,
+      "min_normal_ratio": -0.8370299339294434,
+      "eligible": false
+    },
+    {
+      "index": 18,
+      "min_normal_ratio": -1.187667727470398,
+      "eligible": false
+    },
+    {
+      "index": 19,
+      "min_normal_ratio": -0.8487870097160339,
+      "eligible": false
+    },
+    {
+      "index": 20,
+      "min_normal_ratio": -1.1459593772888184,
+      "eligible": false
+    },
+    {
+      "index": 21,
+      "min_normal_ratio": -1.8573427200317383,
+      "eligible": false
+    },
+    {
+      "index": 22,
+      "min_normal_ratio": -1.1862825155258179,
+      "eligible": false
+    },
+    {
+      "index": 23,
+      "min_normal_ratio": -0.818794846534729,
+      "eligible": false
+    },
+    {
+      "index": 24,
+      "min_normal_ratio": -1.0357691049575806,
+      "eligible": false
+    },
+    {
+      "index": 25,
+      "min_normal_ratio": -1.104819893836975,
+      "eligible": false
+    },
+    {
+      "index": 26,
+      "min_normal_ratio": -1.8350939750671387,
+      "eligible": false
+    },
+    {
+      "index": 27,
+      "min_normal_ratio": -0.7036928534507751,
+      "eligible": false
+    },
+    {
+      "index": 28,
+      "min_normal_ratio": -0.7036928534507751,
+      "eligible": false
+    },
+    {
+      "index": 29,
+      "min_normal_ratio": -1.1176629066467285,
+      "eligible": false
+    },
+    {
+      "index": 30,
+      "min_normal_ratio": -1.156798243522644,
+      "eligible": false
+    },
+    {
+      "index": 31,
+      "min_normal_ratio": -1.6376076936721802,
+      "eligible": false
+    }
+  ],
+  "decision": "infeasible perturbation set; no finite differences or quality scores"
+}

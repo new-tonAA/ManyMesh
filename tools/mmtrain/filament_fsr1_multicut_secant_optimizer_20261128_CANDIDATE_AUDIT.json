@@ -1,0 +1,82 @@
+{
+  "status": "accepted_candidates_structurally_verified",
+  "protocol_sha256": "db46e312fb53dcbb4491b2372a56f816ec5a401a910cf929d4d1fd73cc061b88",
+  "preflight_sha256": "eb2f1e5fd64cb47f386fabc6844a23f641c13e013b6fa86f700f5da48c0d3ca3",
+  "candidate_count": 4,
+  "shared_global_position_ids": 3985,
+  "candidates": [
+    {
+      "entity": "mmlg_0.25",
+      "faces": 2286,
+      "vertices": 1143,
+      "locked_vertices": 0,
+      "locked_max_displacement": 0.0,
+      "max_displacement": 0.0005000004231672386,
+      "minimum_oriented_normal_ratio": 0.9796906029074035,
+      "topology_boundary_audit": {
+        "faces": 2286,
+        "topology_error": null,
+        "boundary_edges": 0,
+        "boundary_preserved": true
+      },
+      "candidate_obj_sha256": "fb622d61e32ddbdb3f7662dd30a6381f4340a9bc4a6557b3860f168f530d88bf",
+      "candidate_obj_bytes": 77693
+    },
+    {
+      "entity": "mmlg_0.50",
+      "faces": 5290,
+      "vertices": 2645,
+      "locked_vertices": 1109,
+      "locked_max_displacement": 0.0,
+      "max_displacement": 0.0005000004231672386,
+      "minimum_oriented_normal_ratio": 0.7829461770163423,
+      "topology_boundary_audit": {
+        "faces": 5290,
+        "topology_error": null,
+        "boundary_edges": 0,
+        "boundary_preserved": true
+      },
+      "candidate_obj_sha256": "2f7e7ffe39cfac953e6720fb354019dad53c70e22819f120f334d172b64ad53d",
+      "candidate_obj_bytes": 188553
+    },
+    {
+      "entity": "mmlg_0.75",
+      "faces": 7934,
+      "vertices": 3967,
+      "locked_vertices": 1697,
+      "locked_max_displacement": 0.0,
+      "max_displacement": 0.0005000004231672386,
+      "minimum_oriented_normal_ratio": 0.7719066869308276,
+      "topology_boundary_audit": {
+        "faces": 7934,
+        "topology_error": null,
+        "boundary_edges": 0,
+        "boundary_preserved": true
+      },
+      "candidate_obj_sha256": "ac32e4f10220058e41e372396626749ef745a46899bcaffceebbd55af804ad08",
+      "candidate_obj_bytes": 285937
+    },
+    {
+      "entity": "control_2_7934",
+      "faces": 7934,
+      "vertices": 3967,
+      "locked_vertices": 0,
+      "locked_max_displacement": 0.0,
+      "max_displacement": 0.000250000343939299,
+      "minimum_oriented_normal_ratio": 0.20909104120924762,
+      "topology_boundary_audit": {
+        "faces": 7934,
+        "topology_error": null,
+        "boundary_edges": 0,
+        "boundary_preserved": true
+      },
+      "candidate_obj_sha256": "1cde15fcd5f7ca35dd51b3856eb73dac952a2e3f8b875db5512948a5d34ea05d",
+      "candidate_obj_bytes": 286054
+    }
+  ],
+  "heldout_images_read": false,
+  "limitations": [
+    "structural audit only",
+    "no held-out quality scores"
+  ]
+}

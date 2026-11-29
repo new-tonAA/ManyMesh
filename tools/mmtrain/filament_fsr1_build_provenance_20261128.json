@@ -1,0 +1,180 @@
+{
+  "status": "complete",
+  "current_binary_sha256": "955adc3f4aebe0c2c9765725dc06d44f9ee50bf0304d5554270103809a41ce31",
+  "current_workspace_revision": "825fd6c1dfdf90ae937d0dfafe3e9f308d762d3d",
+  "wsl_build_checkout_revision": "21cef5a92739edd6d1d751417a2c20efe4ec2a2d",
+  "camera_pose_match": true,
+  "view_count": 12,
+  "byte_identical_views": 7,
+  "mean_rmse": 0.0009181562857539571,
+  "max_rmse": 0.002265675731620437,
+  "mean_pearson_rgb": 0.9977883771109627,
+  "cpu_forward_primal_against_current_binary": {
+    "mean_rmse": 0.0022138345742475124,
+    "max_rmse": 0.0025901871244039215,
+    "mean_pearson_rgb": 0.9949520488205009,
+    "views": [
+      {
+        "view": 0,
+        "rmse": 0.0015317846748443,
+        "pearson_rgb": 0.9980555205103154
+      },
+      {
+        "view": 1,
+        "rmse": 0.0019075470672727227,
+        "pearson_rgb": 0.9968206354984086
+      },
+      {
+        "view": 2,
+        "rmse": 0.0025901871244039215,
+        "pearson_rgb": 0.9943965585397402
+      },
+      {
+        "view": 3,
+        "rmse": 0.0020579858326216136,
+        "pearson_rgb": 0.9961423529920551
+      },
+      {
+        "view": 4,
+        "rmse": 0.0025293128931940874,
+        "pearson_rgb": 0.9942761100504088
+      },
+      {
+        "view": 5,
+        "rmse": 0.0021944754692933863,
+        "pearson_rgb": 0.994590735168146
+      },
+      {
+        "view": 6,
+        "rmse": 0.0021709952014246953,
+        "pearson_rgb": 0.9937551151534113
+      },
+      {
+        "view": 7,
+        "rmse": 0.0022292197274425716,
+        "pearson_rgb": 0.9928010273471517
+      },
+      {
+        "view": 8,
+        "rmse": 0.002241472354065238,
+        "pearson_rgb": 0.9932129511582377
+      },
+      {
+        "view": 9,
+        "rmse": 0.0023069567377469,
+        "pearson_rgb": 0.9945174637742884
+      },
+      {
+        "view": 10,
+        "rmse": 0.0023498470487561874,
+        "pearson_rgb": 0.995442917317969
+      },
+      {
+        "view": 11,
+        "rmse": 0.0024562307599045228,
+        "pearson_rgb": 0.9954131983358772
+      }
+    ]
+  },
+  "views": [
+    {
+      "view": 0,
+      "byte_identical": true,
+      "rmse": 0.0,
+      "pearson_rgb": 0.9999999999999999,
+      "current_sha256": "4d69d5a6b9d05c25969bb7e764a4f87b0a7fd26036036f55b80395dc92eea192",
+      "replay_sha256": "4d69d5a6b9d05c25969bb7e764a4f87b0a7fd26036036f55b80395dc92eea192"
+    },
+    {
+      "view": 1,
+      "byte_identical": true,
+      "rmse": 0.0,
+      "pearson_rgb": 0.9999999999999999,
+      "current_sha256": "3244e1727df38ad7478ab8c18211d3283957d9d5848a5b97db2252672cf18f05",
+      "replay_sha256": "3244e1727df38ad7478ab8c18211d3283957d9d5848a5b97db2252672cf18f05"
+    },
+    {
+      "view": 2,
+      "byte_identical": true,
+      "rmse": 0.0,
+      "pearson_rgb": 1.0,
+      "current_sha256": "33567f272ef50e5c37dbe4106c26020ec987c5dc5f1b58bb89936ac42beeb775",
+      "replay_sha256": "33567f272ef50e5c37dbe4106c26020ec987c5dc5f1b58bb89936ac42beeb775"
+    },
+    {
+      "view": 3,
+      "byte_identical": true,
+      "rmse": 0.0,
+      "pearson_rgb": 1.0,
+      "current_sha256": "1ed6b7325e8050cc06cf965861473cba2c55a08173f85de233729681edc9ffdf",
+      "replay_sha256": "1ed6b7325e8050cc06cf965861473cba2c55a08173f85de233729681edc9ffdf"
+    },
+    {
+      "view": 4,
+      "byte_identical": true,
+      "rmse": 0.0,
+      "pearson_rgb": 1.0,
+      "current_sha256": "9955a317d8b1679ab78e7970733d94ac1cd9f42b6a967be6759a08493387fd55",
+      "replay_sha256": "9955a317d8b1679ab78e7970733d94ac1cd9f42b6a967be6759a08493387fd55"
+    },
+    {
+      "view": 5,
+      "byte_identical": true,
+      "rmse": 0.0,
+      "pearson_rgb": 0.9999999999999999,
+      "current_sha256": "5c973bfc256350ba9964dee9a4829a3631ed263510d97c8a5609416746c4441b",
+      "replay_sha256": "5c973bfc256350ba9964dee9a4829a3631ed263510d97c8a5609416746c4441b"
+    },
+    {
+      "view": 6,
+      "byte_identical": true,
+      "rmse": 0.0,
+      "pearson_rgb": 1.0,
+      "current_sha256": "88389fa1988855a0e98b898b335c7fb43808e24b1e279aabe434d4ef4b542b65",
+      "replay_sha256": "88389fa1988855a0e98b898b335c7fb43808e24b1e279aabe434d4ef4b542b65"
+    },
+    {
+      "view": 7,
+      "byte_identical": false,
+      "rmse": 0.0022591112711861424,
+      "pearson_rgb": 0.9926065382706473,
+      "current_sha256": "022441fd0013aff94cf0da7a37a4e2860f370af9c3b0bff135c745e810183794",
+      "replay_sha256": "bba899eb5cbc5432e909d6e0ab256756762fa7c526f8cc5f4f5ecce9719e43b5"
+    },
+    {
+      "view": 8,
+      "byte_identical": false,
+      "rmse": 0.0021993114025061215,
+      "pearson_rgb": 0.9934372479402912,
+      "current_sha256": "b96b0cc6149de041e1ed4de67fc0d880921730d658f20f6c24358cfc5eacf7fe",
+      "replay_sha256": "b52014fa5c39850004717a75221f50340ec2bac2b322e8fe0c894d9760bf73cd"
+    },
+    {
+      "view": 9,
+      "byte_identical": false,
+      "rmse": 0.0021354808901392743,
+      "pearson_rgb": 0.9952607300559926,
+      "current_sha256": "a5478e281add44b8157efc793c54e9cb99c23185439f71a1f79c3c73a3b33544",
+      "replay_sha256": "192d480534628b0adbba7de47df8b64fc8fe7cd3a87bfdd3c76b1499a016cda7"
+    },
+    {
+      "view": 10,
+      "byte_identical": false,
+      "rmse": 0.0021582961335955115,
+      "pearson_rgb": 0.9961005742307659,
+      "current_sha256": "b0c1527177e8b8a073e81a51b3b2d3fd5fab534a409a97d1fa05f1a092aa7c5e",
+      "replay_sha256": "bdd121baa72ce720ea514eae40331a869ebde1d59d6ff5869ba6e9a515805f19"
+    },
+    {
+      "view": 11,
+      "byte_identical": false,
+      "rmse": 0.002265675731620437,
+      "pearson_rgb": 0.996055434833854,
+      "current_sha256": "674f47b0462d92dc03ce5f48cd3378218a2ef0a40130be11043cbdc1e242a2e5",
+      "replay_sha256": "799dca02d9049e4c0738e83273215217c415d911fb60d31c654d36217e652409"
+    }
+  ],
+  "source_identity_limit": "Relevant mm_bench.cpp, FSR shader/material, and PostProcessManager.cpp hashes match the Windows workspace. Full commit comparison was unavailable: the WSL checkout lacks the workspace commit object. Git's local http.proxy is http://127.0.0.1:7890, while the attempted GitHub fetch reported a route via 127.0.0.1:9; no URL-specific proxy or proxy environment variable was found, so the route discrepancy remains unresolved.",
+  "invalid_first_capture": "out/filament-fsr1-build-provenance-20261128/frame*.png; output directory was absent, so the camera list and several PNG streams failed. Excluded.",
+  "valid_capture_dir": "out/filament-fsr1-build-provenance-20261128/retry1"
+}

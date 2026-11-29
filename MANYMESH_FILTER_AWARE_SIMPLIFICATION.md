@@ -1,9 +1,29 @@
 # Filter-aware reversible local mesh simplification
 
 Date: 2026-11-14; literature reassessed through 2026-11-22.
-Status: hypothesis, C++ error kernel, and controlled thin-strip experiments.
-A general dynamic mesh algorithm, novelty, and real-time gains remain unverified.
-Latest controls and blockers: [experiment record](tools/mmgeo/FILTERED_BOUNDARY_EXPERIMENT.md).
+Status: hypothesis, C++ error kernel, controlled strip experiments, and a
+failed 18-asset proxy-transfer screen. No general dynamic mesh algorithm,
+novelty, or real-time gain is established. Latest results:
+[experiment record](tools/mmgeo/FILTERED_BOUNDARY_EXPERIMENT.md),
+[dynamic strip diagnostic](tools/mmgeo/FILTERED_BOUNDARY_DYNAMIC_DIAGNOSTIC_20261129.md),
+the [single-mesh screen](tools/mmgeo/FILTERED_BOUNDARY_REAL_CANDIDATE_SCREEN_RESULT_20261129.md),
+and [18-asset transfer result](tools/mmgeo/FILTERED_BOUNDARY_TRANSFER_SCREEN_RESULT_20261129.md).
+
+The synthetic cumulative-residual selector lowered filtered strip SSE by
+7.74% versus cumulative displacement and 6.86% versus local-only scoring, but
+its CPU update p95 was 24.74 ms. On one reused authored mesh, the frozen
+priority-quantile candidate sample barely changed silhouettes: the 16-frequency
+proxy and ordinary Corner priority both selected the zero-SSE sampled oracle;
+two views had no candidate variation, so the all-view rank gate did not pass.
+These results do not authorize continuation to a general dynamic simplifier.
+The fixed sampler transferred to 18 assets with enough informative views on
+only four; its 10 informative views had perfect proxy-to-exact ranking but the
+pre-registered asset-coverage gate failed. Close this proxy/sampler
+configuration. Do not treat the ranking result as final-image quality or
+continue choosing candidate-sampler variants on the same cohort.
+The [execution amendment](tools/mmgeo/FILTERED_BOUNDARY_TRANSFER_SCREEN_EXECUTION_AMENDMENT_20261129.md)
+records that NumPy/SciPy versions were checked after scoring because the
+compact receipts omitted the protocol-required fields.
 
 ## 1. Research decision
 

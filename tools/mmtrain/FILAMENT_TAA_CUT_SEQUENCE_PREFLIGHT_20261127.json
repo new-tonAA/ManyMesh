@@ -1,0 +1,92 @@
+{
+  "schema": "manymesh-filament-taa-cut-preflight-v1",
+  "status": "functional_capture_gate_passed_quality_and_performance_unmeasured",
+  "source_commit": "825fd6c1dfdf90ae937d0dfafe3e9f308d762d3d",
+  "source_file_sha256": {
+    "samples/mm_bench.cpp": "2ef0c4475641a3f57f6ce8c4b3127aa9e96b9afc602ea8e842e307250e9b294f"
+  },
+  "asset": {
+    "path": "assets/models/monkey/monkey.obj",
+    "sha256": "7b754119aa286ff618b9ac30038c8aa9a093e2820242913728c8b20d8000ca88"
+  },
+  "binary": {
+    "path": "out/cmake-release/samples/mm_bench",
+    "sha256": "9b9459ea207100d00451ddbdf899874d27184e22cf110b16041f64b34262cb05"
+  },
+  "command": "./out/cmake-release/samples/mm_bench --headless --window-size 320x180 --fixed-timestep 0.0166667 --out /root/manymesh-taabuild/out/taa-cut-falsify-20261127/frame.png --auto-frame --views 1 --frames 12 --pan 8 --camera-out /root/manymesh-taabuild/out/taa-cut-falsify-20261127/cameras.txt --warmup 0 --measure 1 --no-shadows --taa --dag --distance-lod --screen-error 1.5 assets/models/monkey/monkey.obj",
+  "backend": {
+    "api": "Vulkan",
+    "device": "llvmpipe (LLVM 21.1.8, 256 bits)",
+    "driver": "Mesa 26.0.8-1ubuntu0.3",
+    "device_type": "CPU software renderer",
+    "filament_feature_level": 3
+  },
+  "capture": {
+    "resolution": [320, 180],
+    "views": 1,
+    "frames_per_view": 12,
+    "pan_degrees": 8,
+    "warmup_frames": 0,
+    "measured_frames_per_pose": 1,
+    "taa_enabled": true,
+    "distance_lod_enabled": true,
+    "screen_error_px": 1.5,
+    "camera_records": 12,
+    "png_count": 12,
+    "png_dimensions_match": true,
+    "visual_frame_check": "Monkey visible in frame; no all-black output",
+    "cut_log": [
+      {"capture": 0, "changed": false, "drawn_triangles": 7270},
+      {"capture": 1, "changed": false, "drawn_triangles": 7270},
+      {"capture": 2, "changed": false, "drawn_triangles": 7270},
+      {"capture": 3, "changed": false, "drawn_triangles": 7270},
+      {"capture": 4, "changed": false, "drawn_triangles": 7270},
+      {"capture": 5, "changed": false, "drawn_triangles": 7270},
+      {"capture": 6, "changed": false, "drawn_triangles": 7270},
+      {"capture": 7, "changed": false, "drawn_triangles": 7270},
+      {"capture": 8, "changed": false, "drawn_triangles": 7270},
+      {"capture": 9, "changed": false, "drawn_triangles": 7270},
+      {"capture": 10, "changed": true, "drawn_triangles": 7360},
+      {"capture": 11, "changed": false, "drawn_triangles": 7360}
+    ],
+    "initial_cut": {
+      "source_triangles": 15744,
+      "selected_triangles": 7270,
+      "ratio": 0.4618,
+      "worst_screen_error_px": 1.487,
+      "nonmanifold_edges": 0,
+      "duplicate_triangles": 0,
+      "flipped_triangles": 0
+    }
+  },
+  "timing_ms": {
+    "cpu_median": 32.044,
+    "gpu_median": 9.081,
+    "claimable": false,
+    "reason": "CPU llvmpipe software Vulkan; includes setup; no hardware timing comparison"
+  },
+  "not_measured": [
+    "reference-sequence quality",
+    "no-TAA, MSAA, SMAA, or upscaler comparison",
+    "CGVQM, FLIP, LPIPS, and temporal switch-local quality",
+    "accepted-history fraction",
+    "mobile performance",
+    "human preference"
+  ],
+  "output_sha256": {
+    "frame_v00_j00.png": "fdf86881b1243a2e5c90188c2786699ec90b1457afddb237b6c82a029f6eaaa9",
+    "frame_v00_j01.png": "bdcb1e8f91d93570c98d55d179a4b0475d3b604f08b1403e47b1a826e0039de1",
+    "frame_v00_j02.png": "330a29907618f2629c322a822cb179c6dc51ebe4fa11150b172119133852dd9c",
+    "frame_v00_j03.png": "3ccaa9c5a6f49beeb0f3f762e27d4fd155da62972b86ed120e7de59bced61a89",
+    "frame_v00_j04.png": "c8ebcb7172fdbdfd95b532dfafe14b8504c3e00f1890b7466181798477e68f30",
+    "frame_v00_j05.png": "5d5dfa719a4fdd977ccfe5444138f65f6a3ae570b3e33aa47188436172157f18",
+    "frame_v00_j06.png": "46d5d66ffaab7c8c1f1646bdf56ad36f272e13c131714939732db69d19a36c87",
+    "frame_v00_j07.png": "c886bcb2aaec99af7fa1509d3465aa184264b2566361c452161c35a57ebaf952",
+    "frame_v00_j08.png": "5ea7b799c8ec01877493e9999293d8780f94e24cccc1a5502a124ed23af4938f",
+    "frame_v00_j09.png": "5d631f1733c04bc8dacea6bb2f944ffeb7d2a89dca232c7d6e337d25f7b502e4",
+    "frame_v00_j10.png": "e37192abe1ade18ae321f3be0f86175b7f0875203173bb7b0934310f1e7eb5fd",
+    "frame_v00_j11.png": "8205c677ea63013bfff5a9f8977ce3076484781fddf7abc0b48b812ffa4a6437",
+    "cameras.txt": "68f27dfdfa746e8000bf07399ccbfd19cc07e47e5c60adc14bdf309e9bbe3cbd",
+    "run.log": "3c6b0ce79b06cd8d5bc82e062014c5e21404a99a41ee84580e7e1b509f08c3f"
+  }
+}

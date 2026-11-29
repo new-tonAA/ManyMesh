@@ -183,7 +183,10 @@ void JobSystem::setThreadAffinityById(size_t id) noexcept {
 
 UTILS_NOINLINE
 JobSystem::JobSystem(uint32_t const userThreadCount, uint32_t adoptableThreadsCount) noexcept
-    : mJobPool("JobSystem Job pool", MAX_JOB_COUNT * sizeof(Job)),
+    // PoolAllocator aligns the first slot after the arena start. Reserve the
+    // alignment slack so that this still contains MAX_JOB_COUNT full slots.
+    : mJobPool("JobSystem Job pool",
+              MAX_JOB_COUNT * sizeof(Job) + alignof(Job) - 1),
       mJobStorageBase(static_cast<Job *>(mJobPool.getAllocator().getBase()))
 {
     FILAMENT_TRACING_ENABLE(FILAMENT_TRACING_CATEGORY_JOBSYSTEM);

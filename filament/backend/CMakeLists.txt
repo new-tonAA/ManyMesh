@@ -774,7 +774,6 @@ if (FILAMENT_BUILD_TESTING)
     target_link_libraries(compute_test PRIVATE
             backend
             filamat
-            getopt
             gtest
             manymesh
             SPIRV
@@ -785,6 +784,9 @@ if (FILAMENT_BUILD_TESTING)
             spirv-cross-glsl
             spirv-cross-msl
             )
+    if (NOT HAS_SYSTEM_GETOPT)
+        target_link_libraries(compute_test PRIVATE getopt)
+    endif()
 
     set_target_properties(compute_test PROPERTIES FOLDER Tests)
 

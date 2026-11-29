@@ -1,11 +1,22 @@
 # SIGGRAPH 2027 research direction
 
-Updated 2026-11-27. This is a research plan, not a paper draft or novelty claim.
-The final-AA/upscaler candidate remains untested. A single-cut CPU preflight and
-a shared-position three-cut CPU fit both failed against the strongest eligible
-fitted controls on one reused train asset. A post-hoc local Iris Xe D3D12 4x
-MSAA recheck of the three-cut fit preserved that negative ranking; it did not
-score geometry optimized through the final AA operator. A separate frozen
+Updated 2026-11-29. This is a research plan, not a paper draft or novelty claim.
+The frozen same-child parent-choice screen also failed: substituting one
+already-built legal parent left all eight final FSR1 images byte-identical at
+the same face count and boundary. This closes that specific pair and gives no
+evidence for a useful parent-selection mechanism; see the
+[protocol](tools/mmgeo/FSR1_SHARED_PARENT_ALTERNATIVE_SCREEN_PROTOCOL_20261129.md)
+and [result](tools/mmgeo/FSR1_SHARED_PARENT_ALTERNATIVE_SCREEN_RESULT_20261129.md).
+The tested hierarchy-level final-AA image-fit configurations have failed on
+one reused development asset. A single-cut CPU preflight, a shared-position
+three-cut fit, its 640×640 full-resolution follow-up, and an independent-cut
+upper-bound diagnostic all lost to the strongest eligible fitted controls.
+The independent-cut fit improved the raw DAG cuts but still lost by 1.76–7.00
+dB PSNR and broke cross-level vertex identity. These results close the tested
+position-fit family; they do not establish that every possible hierarchy
+method fails. The post-hoc local Iris Xe D3D12 4× MSAA recheck of the earlier
+three-cut fit preserved that negative ranking; it did not score geometry
+optimized through the final AA operator. A separate frozen
 Deliot-style D3D12 fit also failed: neither arm accepted an update, and
 ManyMesh lost to exact-face meshoptimizer on the reused asset. Its active-normal
 projection follow-up accepted one of four ManyMesh updates, worsened FLIP, and
@@ -16,6 +27,56 @@ views were scored. These controls close the tested local fixed-topology
 stochastic raster-fit route. They do not test every constrained hierarchy
 objective. The cited work is a bounded map for verification, and a search that
 finds no paper is not evidence that none exists.
+
+A later local D3D12 coverage probe inferred the Iris Xe 4x-MSAA sample
+positions, but the CPU capture using those positions failed parity (minimum
+correlation 0.7973, maximum NRMSE 0.20497). A corrected primary-emission path
+then passed six-view `direct_projective` primal parity (minimum correlation
+0.996081, maximum RMSE 0.012337). On fresh geometry-feasible directions, its
+32-direction comparison passed the frozen derivative-fidelity gate: Spearman
+rho 0.890029 (95% direction-bootstrap interval [0.736884, 0.953664]) and
+27/32 derivative signs agreed. This permits a separately frozen development
+optimizer study only. It does not establish image-quality improvement,
+strong-baseline wins, generalization, or a SIGGRAPH contribution. The older
+gradient results from the mismatched CPU scene remain ineligible. See the
+[matched-gradient protocol](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_GRADIENT_PROTOCOL_20261127.md),
+[report](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_GRADIENT_20261127.md),
+and [raw score](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_GRADIENT_SCORE_20261127.json).
+
+A fixed-topology pilot then used the corrected operator to optimize the
+2,286-face meshoptimizer control on four views and score two held-out views on
+the local D3D12 4x-MSAA backend. All eight constrained steps were accepted and
+training MSE improved by 15.1%, but held-out mean MSE regressed by 0.531%; one
+held-out view regressed by 6.188%. The frozen gate failed, so this configuration
+is closed. It did not fit a ManyMesh hierarchy, compare equal-face QEM, or
+measure full-color perceptual metrics. See the
+[protocol and report](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_OPTIMIZER_20261127.md),
+[score](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_OPTIMIZER_SCORE_20261127.json),
+and [per-view D3D12 receipt](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_OPTIMIZER_D3D12_20261127.json).
+
+A separate frozen follow-up applied the corrected objective to the shared DAG
+and equal-face controls at 640×640, on fresh whole-direction holdouts. Renderer
+parity and all structural checks passed, but the DAG lost to the fitted
+meshoptimizer/QEM controls by 6.60, 5.04, and 1.70 dB PSNR; LDR-FLIP worsened
+at each budget. This closes the tested shared-DAG image-fit configuration,
+including the native-scale diagnostic. It does not reject all differentiable
+mesh fitting or establish a contribution. See the [protocol](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_DAG_FULLRES_PROTOCOL_20261127.md),
+[report](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_DAG_FULLRES_20261127.md),
+and [per-view result](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_DAG_FULLRES_RESULT_20261127.json).
+
+The frozen Filament TAA/camera-path screen now covers eight repository assets,
+32 frames each, with four models showing moving cut changes and source-matched
+native, TAA, and 4x-MSAA references. TAA improved PSNR/SSIM over native but
+worsened LDR-FLIP; 4x MSAA had higher PSNR and lower FLIP than TAA across all
+frames, while switch-local PSNR was uncertain over four assets. CGVQM-5 is
+reported per AA mode but its cross-mode ordering is descriptive because the
+references differ. Captures ran on Vulkan llvmpipe CPU software, so there is no
+hardware-cost or equal-time result. These reused development models support no
+method claim or temporal-history implementation. See the [protocol](tools/mmtrain/FILAMENT_MULTI_ASSET_AA_SCREEN_PROTOCOL_20261127.md),
+[per-model report](tools/mmtrain/FILAMENT_MULTI_ASSET_AA_SCREEN_20261127.md),
+[static receipt](tools/mmtrain/FILAMENT_MULTI_ASSET_AA_SCREEN_20261127.json),
+[FFV1 validation](tools/mmtrain/FILAMENT_MULTI_ASSET_AA_VIDEO_VALIDATION_20261127.json),
+and [CGVQM receipt](tools/mmtrain/FILAMENT_MULTI_ASSET_AA_CGVQM_20261127.json).
 
 ## SIGGRAPH 2027 submission constraints
 
@@ -53,30 +114,128 @@ policy.
 
 ## Candidate and decision
 
-The only current method hypothesis is **offline optimization of a triangle-mesh
-cluster hierarchy for its final antialiased or upscaled image**. Fit geometry at
-the screen scale where each level is used, model jittered sample accumulation
-and resolve during optimization, and preserve the hierarchy's legal cuts,
-shared boundaries, and transitions. The result must beat strong alternatives
-after real reconstruction, not only its differentiable surrogate.
+The remaining testable FSR question is narrower: **does optimizing a ManyMesh
+cluster DAG for Filament's final half-resolution MSAA plus FSR1 EASU/RCAS
+output add value beyond optimizing a single simplified mesh under the same
+image objective?** The 21-model development screen showed that the operator
+changes the ranking of existing exact-face geometry. However, the CPU FSR
+transcription passed forward parity and its base-gradient 32-direction
+derivative gate failed (rho 0.059, sign agreement 46.9%). A post-hoc midpoint
+gradient reanalysis of the same directions raised rho to 0.738 and sign
+agreement to 65.6%. A fresh preregistered 32-direction confirmation passed
+(rho 0.788, bootstrap lower bound 0.548, sign agreement 78.1%). It also passed
+on a legal 5,290-face MMLG cut with all 1,109 cluster-boundary vertices fixed
+(rho 0.995, bootstrap lower bound 0.975, 32/32 signs). This validates only
+directional derivative prediction, not quality. A later frozen multi-cut
+secant-optimizer screen reported passing all three DAG, three control, and
+pooled derivative gates, but stopped before held-out scoring: the shared DAG found a
+legal 1/4 training step, while the 2,286-face meshoptimizer control had no
+training-loss-decreasing legal step and the 5,290-face control failed the normal
+floor at all four line-search scales. This closes that one-step configuration;
+it neither establishes a quality win nor rejects all hierarchy-aware methods.
+See the [multi-cut optimizer result](tools/mmtrain/FILAMENT_FSR1_MULTICUT_SECANT_OPTIMIZER_20261128_RESULT.md),
+[protocol](tools/mmtrain/FILAMENT_FSR1_MULTICUT_SECANT_OPTIMIZER_20261128_PROTOCOL.md),
+and [derivative receipt](tools/mmtrain/filament_fsr1_multicut_secant_optimizer_20261128_DERIVATIVES.json).
+Earlier evidence is in the
+[diagnostic report](tools/mmtrain/FILAMENT_FSR1_SECANT_ADJOINT_DIAGNOSTIC_20261128.md),
+[confirmation result](tools/mmtrain/FILAMENT_FSR1_SECANT_ADJOINT_CONFIRMATION_20261128_RESULT.md),
+and [confirmation protocol](tools/mmtrain/FILAMENT_FSR1_SECANT_ADJOINT_CONFIRMATION_20261128_PROTOCOL.md).
+See the [boundary-locked DAG-cut result](tools/mmtrain/FILAMENT_FSR1_DAG_INTERIOR_ADJOINT_20261128_RESULT.md)
+and [frozen protocol](tools/mmtrain/FILAMENT_FSR1_DAG_INTERIOR_ADJOINT_PROTOCOL_20261128.md).
 
-The frozen experiment is a fixed-topology placement control built on
-nvdiffmodeling, not a faithful reproduction of Hasselgren et al.'s protocol. It
-uses a 2x supersampled nvdiffrast render with edge antialiasing enabled and
-MSAA disabled, unlike Hasselgren et al.'s MSAA-assisted shape and appearance
-prefiltering setup. Their paper does not state that MSAA is used in every
-simplification experiment. The control also does not optimize through the final
-hardware 4x MSAA or an upscaler. A
-result on two reused assets can accept or reject this configuration only; it
-cannot establish asset generalization or falsify differentiable fitting more
-broadly.
+The original estimator-transfer screen on reused `crystalline_iceplant` data
+reported rho 0.805 and 31/32 sign agreement. A later serialization audit found
+that the signed probes dropped the base mesh's per-face normals, UVs, and
+material reference, invalidating that result. A corrected five-arm gate with
+fresh captures passed four arms but failed QEM, stopping before optimizer
+updates. See the
+[cross-asset result](tools/mmtrain/FILAMENT_FSR1_CROSS_ASSET_ADJOINT_20261128_RESULT.md),
+[corrected gate](tools/mmtrain/FILAMENT_FSR1_ATTRIBUTE_PRESERVING_DIRECTION_GATE_RESULT_20261129.md),
+[protocol](tools/mmtrain/FILAMENT_FSR1_CROSS_ASSET_ADJOINT_20261128_PROTOCOL.md),
+the [attribute audit](tools/mmtrain/FILAMENT_FSR1_OBJ_ATTRIBUTE_PRESERVATION_AUDIT_20261128.md),
+and [capture receipt](tools/mmtrain/filament_fsr1_cross_asset_adjoint_20261128.json).
+
+The five-arm geometry preflight was repeated with position-only edits applied
+to the full OBJ templates; UV/material records were retained and face normals
+recomputed. Fresh base parity passed for all five arms. The corrected
+directional gate then passed four arms but failed the Poly Haven QEM control:
+rho 0.295, bootstrap lower bound -0.109, sign agreement 50%. The preregistered
+all-arm rule stops before any optimizer update. This is not a quality result;
+no candidate PSNR, SSIM, FLIP, silhouette, or held-out metrics were evaluated.
+The earlier Poly Haven training-loss table used the defective writer and is
+invalid for geometry conclusions. See the [corrected result](tools/mmtrain/FILAMENT_FSR1_ATTRIBUTE_PRESERVING_DIRECTION_GATE_RESULT_20261129.md),
+[protocol](tools/mmtrain/FILAMENT_FSR1_ATTRIBUTE_PRESERVING_DIRECTION_GATE_PROTOCOL_20261129.md),
+[NumPy audit](tools/mmtrain/filament_fsr1_attribute_preserving_direction_gate_AUDIT_20261129.json),
+[fresh base parity receipt](tools/mmtrain/filament_fsr1_attribute_preserving_base_capture_20261129.json),
+and [geometry receipt](tools/mmtrain/filament_fsr1_attribute_preserving_preflight_20261128_V2.json).
+
+A post-run serialized-geometry audit found 45 of 384 signed perturbation meshes
+below the frozen 0.20 oriented-normal floor after OBJ serialization. This
+invalidates the multi-cut study's claim that all 32 directions per group were
+geometry-eligible. The derivative correlations remain exploratory, and the
+multi-cut optimizer and step-size traces above are not geometry-qualified
+comparative evidence. This correction does not affect the separate single-cut
+boundary-locked derivative study, whose feasibility check uses serialized
+coordinates. See the [audit result](tools/mmtrain/FSR1_SERIALIZED_GEOMETRY_AUDIT_20261128_RESULT.md)
+and [protocol](tools/mmtrain/FSR1_SERIALIZED_GEOMETRY_AUDIT_20261128_PROTOCOL.md).
+
+A frozen training-only feasibility diagnostic then replaced the fixed four-
+multiplier scan with a geometry-only search for each proposal's largest normal-
+safe scalar, plus its half and quarter. MMLG, the 5,290-face meshoptimizer arm,
+and QEM found a training-loss-decreasing scale. The 2,286-face meshoptimizer
+arm regressed at every geometry-safe scale. Thus the original scale schedule
+was too coarse for two controls, but the all-controls gate still fails. No
+held-out images were read or scored, and this result does not justify a quality
+claim. See the [frozen diagnostic protocol](tools/mmtrain/FILAMENT_FSR1_FEASIBLE_STEP_DIAGNOSTIC_20261128_PROTOCOL.md),
+[result](tools/mmtrain/FILAMENT_FSR1_FEASIBLE_STEP_DIAGNOSTIC_20261128_RESULT.md),
+and [raw receipt](out/fsr1-feasible-step-diagnostic-20261128/result.json).
+
+A matched-budget random feasible-direction screen then used 16
+serialized-valid direction pairs per arm and selected one shared MMLG update
+from the eight training views. All six arms had strict FSR1 training-loss
+descent. On four held-out views of the same asset, MMLG improved against its
+exact-face control at 5,290 and 7,934 faces, but the 2,286-face cut regressed
+by 0.002571 SSIM and 0.000221 LDR-FLIP. The frozen all-budget rule failed, so
+close this direct-search configuration. The first held-out scoring attempt
+opened one pair before the Windows environment's missing FLIP module stopped
+it; the pair was recomputed after installing the cached official wheel into an
+isolated WSL venv. This is one reused asset under Vulkan llvmpipe, not
+generalization, a novelty result, or hardware/mobile evidence. See the
+[v3 protocol](tools/mmtrain/FILAMENT_FSR1_RANDOM_FEASIBLE_SEARCH_20261128_PROTOCOL_V3.md),
+[held-out continuation protocol](tools/mmtrain/FILAMENT_FSR1_RANDOM_FEASIBLE_SEARCH_20261128_HELDOUT_CONTINUATION_PROTOCOL.md),
+and [result](tools/mmtrain/FILAMENT_FSR1_RANDOM_FEASIBLE_SEARCH_20261128_RESULT.md).
+A separate training-only join found seven of 32 shared direction/sign
+candidates descend on all three cuts, and the frozen equal-mean choice already
+minimizes the worst per-cut relative training loss. This does not alter the
+failed held-out gate; see the [reanalysis](tools/mmtrain/FILAMENT_FSR1_SHARED_DIRECTION_FEASIBILITY_20261128_RESULT.md).
+
+DiffSimp (Oh, arXiv:2611.31018v1, 23 Nov 2026) is now the closest direct prior
+art: it differentiates through QEM simplification, optimizes deployed simplified
+geometry, and reports held-out-view PSNR/SSIM/LPIPS, including explicit-mesh
+optimization. Its full arXiv v1 text was reviewed. Therefore, differentiable
+simplification, image-space fitting, and post-simplification image quality are
+not claimed as novel. The only testable distinction left here is the value of
+ManyMesh's shared hierarchy, locked group boundaries, and legal cuts under the
+actual FSR1 final operator. The study must include DiffSimp-style forward-only
+and single-cut post-simplification fine-tuning controls under the same loss.
+The distinction may still be too incremental for SIGGRAPH; the test can reject
+it, not establish novelty by itself. See the updated [prior-art screen](docs/manymesh/siggraph-prior-art-screen-20261123.md).
+
+The already-tested nvdiffmodeling and fixed-topology controls are closed under
+their recorded protocols. They are not the next candidate. Any new FSR-aware
+study must use a newly frozen objective and include a deployment-matched,
+single-cut fine-tuning control before claiming an advantage from hierarchy
+constraints. Development assets may select the method; the reserved confirmation
+pool stays untouched until the method, parameters, renderer parity, topology,
+boundaries, and costs are frozen and the development gate passes.
 
 A separate Mitsuba CPU projective-RGB screen passed its two-asset gate against
 meshoptimizer locally and in CI. An exact-face QEM follow-up was mixed: the fit
 lost on the candle holder and won on the shoe. The current configuration is
 not advanced to the unscored 30-model pool. These reused development assets do
 not establish generalization. This renderer and optimizer are distinct from
-the nvdiffmodeling placement control and do not clear the CUDA gate below. See
+the CUDA-specific nvdiffmodeling comparator. That optional comparator remains
+unrun; it is not a prerequisite for local CPU/D3D12 research. See
 the [local rerun report](tools/mmtrain/PROJECTIVE_RGB_CPU_LOCAL_RERUN_20261126.md),
 [QEM control report](tools/mmtrain/PROJECTIVE_RGB_CPU_QEM_CONTROL_DEV_20261126.md),
 and [protocol history](tools/mmtrain/PROJECTIVE_RGB_CPU_PROTOCOL_20261125.md).
@@ -312,9 +471,24 @@ review; it is not an exhaustive literature search.
 
 | Priority | Direction | Current disposition |
 |---|---|---|
-| 1 | **A+B: reconstruction-conditioned hierarchy optimization** | Weak, untested hypothesis. Three local Deliot-style fixed-topology controls (normal rejection, active-normal projection, and exact fraction-to-boundary) failed their feasibility gates and are closed. The frozen nvdiffmodeling control remains unrun behind CUDA; do not advance to asset-held-out scoring without a development gate pass. This is not a reproduction of Hasselgren et al.'s MSAA-assisted protocol. |
-| 2 | **C: tile-GPU cost model and selection** | Systems-analysis fallback if a physical tile-based device and profiling counters are available. A screen-tile count alone is only a proxy. |
+| 1 | **A+B: reconstruction-conditioned hierarchy optimization** | All tested local fitting configurations failed. The 640×640 shared-DAG fit lost 1.70–6.60 dB PSNR and worsened FLIP at all three budgets. The per-cut upper bound improved its raw cuts but still lost 1.76–7.00 dB to fitted controls and diverged on shared MMLG vertices. A separate four-asset FSR1 local-swap oracle improved PSNR by only +0.00304 dB mean against geometry-ranked swaps, below its frozen +0.25 dB gate; close that configuration too. Do not advance these results to asset-held-out scoring. The nvdiffmodeling control remains unrun, but CUDA is not needed to substantiate these CPU/D3D12 failures. This work is not a reproduction of Hasselgren et al.'s MSAA-assisted protocol. See the [full-resolution report](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_DAG_FULLRES_20261127.md), [independent-cut diagnostic](tools/mmtrain/CPU_MSAA_SURROGATE_DAG_INDEPENDENT_CUT_20261127.md), and [FSR1 oracle result](tools/mmtrain/FILAMENT_FSR1_DAG_SWAP_ORACLE_RESULT_20261129.md). |
+| 2 | **C: equal-cost geometry versus reconstruction** | The fixed cluster2+4x-MSAA recheck remains ineligible: it ran at 0.2485x source-4x-MSAA median GPU-pass time and produced zero pairs within the frozen 5% time tolerance. The 10% whole-instance mix passed a source-only development rule, but a post-hoc comparison found zero time matches to QEM or meshoptimizer across all nine views; it took median 2.75x and 2.72x their GPU-pass times. Equal-time quality against those stronger geometry controls is unavailable, so close this mix for the current setup and do not score confirmation data. The source-MSAA comparison also had only two time matches, neither passing the FLIP improvement threshold. These are conventional controls on reused assets and offscreen Iris Xe/D3D12 timings, not method or novelty evidence. See the [instance-mix result](tools/mmtrain/EQUAL_GPU_TIME_INSTANCE_MIX_VS_AA_RESULT_20261128.md), [geometry-control audit](tools/mmtrain/equal_gpu_time_mix_vs_simplifiers_diagnostic_20261128.json), [direct-MSAA diagnostic](tools/mmtrain/equal_gpu_time_instance_mix_msaa_diagnostic_20261128.json), and [cluster2 result](tools/mmtrain/EQUAL_GPU_TIME_CLUSTER2_VS_AA_RESULT_20261128.md). |
 | 3 | **D: rate-aware DAG construction** | Parked. Meshlet compression is crowded; reopen only with full-stream byte and decode comparisons against meshoptimizer, Draco, Kuth et al., and AMD DGF. |
+
+The expanded FSR1 oracle also tested 16 coordinated composites at each of 32
+views on the same four reused assets. All composites passed exact-face and
+geometry checks, but the composite-only oracle gained only +0.003066 dB over
+the single-swap oracle (95% asset-bootstrap interval [-0.002763, +0.011443]);
+the union oracle gained +0.004551 dB. Close both sampled cut-ranking
+configurations. This is an upper-bound screen on Vulkan llvmpipe, not hardware
+or mobile evidence; see the [protocol and result](tools/mmtrain/FILAMENT_FSR1_DAG_COMPOSITE_ORACLE_RESULT_20261129.md)
+and [independent receipt audit](tools/mmtrain/filament_fsr1_dag_composite_oracle_AUDIT_20261129.json).
+
+Scope decision: **A+B is the sole retained research line.** C is closed as a
+candidate under the measured budget and remains only a comparator question; D
+is parked. No method is currently active or validated. Any next experiment
+must stay within A+B and introduce one distinct, falsifiable mechanism before
+opening a new scoring protocol.
 
 The existing silhouette controls do not justify reopening silhouette-weighted
 geometry as the main method. A 64-view contour-priority QEM control showed
@@ -323,6 +497,20 @@ reliable gain after AA; fixed-topology contour fitting regressed on two of
 three assets. See the [CPU screen](tools/mmtrain/CONTOUR_IMPORTANCE_QEM_20261123.md),
 [AA follow-up](tools/mmtrain/CONTOUR_PRIORITY_AA_20261123.md), and
 [fixed-topology fit](tools/mmtrain/VISIBLE_CONTOUR_FIT_20261124.md).
+The corrected current-source implementation was rechecked on three matched
+Poly Haven assets on 2026-11-28. At exact half-face budgets it had a +0.003 dB
+mean PSNR delta at scale 0.55 and +0.086 dB at scale 1.0, while mean FLIP was
+worse at both scales. The apple regressed across the reported image metrics.
+The follow-up fixed-`lambda=1` validation covered the remaining 18 models and
+13 source-family groups. All assets passed face/topology/boundary checks, but
+mean FLIP worsened by 0.00002790 (95% interval [-0.00000915, +0.00007072]);
+the interval crosses zero and misses the pre-set improvement margin. PSNR
+improved by 0.079 dB with an interval crossing zero. Close this contour-weight
+configuration and do not score the confirmation pool. This remains a CPU
+flat-shaded development validation, not independent confirmation. See the
+[18-model result](tools/mmtrain/CONTOUR_PRIORITY_QEM_POLYHAVEN_18_VALIDATION_RESULT_20261128.md),
+[protocol](tools/mmtrain/CONTOUR_PRIORITY_QEM_POLYHAVEN_18_VALIDATION_PROTOCOL_20261128.md),
+and [three-asset preflight](tools/mmtrain/CONTOUR_PRIORITY_QEM_POLYHAVEN_PREFLIGHT_20261128.md).
 
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view
@@ -439,6 +627,13 @@ flicker, at the cost of additional passes. This is direct production practice
 for coupling mesh LOD and temporal reconstruction; it narrows any claim that
 LOD decisions ignore temporal reconstruction in general. It does not establish
 offline optimization of mesh geometry against the final TSR operator.
+NVIDIA's [stochastic LOD implementation for DXR](https://developer.nvidia.com/blog/implementing-stochastic-lod-with-microsoft-dxr/)
+randomly selects mesh LODs and accumulates frames when the camera is still to
+recover antialiasing. Together with Nanite's TAA-blended subpixel transitions,
+this means per-frame LOD jitter plus temporal accumulation is not a standalone
+novelty claim. It may be retained as a comparator or as one component of a
+different, measurable hierarchy-optimization method, but should not be opened
+as a new contribution direction by itself.
 Loubet and Neyret's [hybrid mesh-volume LoDs](https://doi.org/10.1111/cgf.13138)
 also simplify above-resolution surfaces and prefilter their appearance while
 representing sub-resolution details volumetrically. The publisher abstract was
@@ -476,7 +671,30 @@ silhouette and transition modeling has also been tested against observers in
 which also reports a desktop Nanite comparison. This is prior art, not a
 ManyMesh result or mobile measurement.
 
-## Cheapest falsification and pass criteria
+## Requirements for any future candidate
+
+No optimized fitting candidate has passed. The latest two-asset FSR1
+secant-sketch optimizer passed parity and derivative checks, but only two of
+five arms found a legal training-loss-decreasing step; all three Poly Haven
+arms failed, so the frozen gate stopped before quality scoring. This closes
+that proposal and schedule, not every optimizer. Earlier multi-cut derivative
+and geometry-safe rescaling traces remain exploratory because serialized
+directions violated the normal floor. Any future optimizer must first produce
+legal training updates for every preregistered strong control and pass a
+development quality gate; the reserved confirmation pool remains untouched.
+The separately frozen QEM dither diagnostic has now also failed: across 32
+directions its rho rose only from 0.295 to 0.341, with a 95% bootstrap lower
+bound of -0.032, paired-change lower bound of -0.054, and no sign-agreement
+improvement (50%). Close that estimator and do not run its proposed fresh
+five-arm gate. This is a derivative-only result, not a quality comparison; see
+the [result](tools/mmtrain/FILAMENT_FSR1_QEM_DITHERED_GRADIENT_DIAGNOSTIC_20261129_RESULT.md)
+and [audit receipt](tools/mmtrain/filament_fsr1_qem_dithered_gradient_diagnostic_AUDIT_20261129.json).
+The two-asset nvdiffmodeling control below remains a frozen CUDA-specific
+comparator; CUDA is required by that implementation only. It is not a general
+requirement for differentiable fitting, local CPU validation, or the FSR1
+pilot. Do not score the confirmation pool unless a newly frozen method clears
+the full development gate and deployment-matched single-cut controls are
+included.
 
 The latest seven-asset source-reference screen is only development evidence. It
 found two all-metric wins over meshoptimizer on a 987-face GlassBrokenWindow,
@@ -490,25 +708,22 @@ eligible wins are meshoptimizer-only; the QEM scores are not equal-face results.
 This result does not test differentiable fitting or post-upscaler quality.
 
 1. The frozen two-asset input gate uses legal matched geometry at 50%
-   retention; lower targets failed eligibility. The current host has a CPU
-   build of PyTorch. The placement control requires a CUDA workstation before
-   the candidate fit and scoring can run. The separate 30-model confirmation
-   cameras are frozen, but scoring stays disabled until a method passes this gate.
-   [Input preflight](tools/mmtrain/APPEARANCE_INPUT_PREFLIGHT_20261123.md)
-2. Compare the nvdiffmodeling-based placement control against QEM, current
-   ManyMesh placement, and meshoptimizer at identical face counts. Freeze
-   training and reserved views before scoring; include no-AA and equal 4x MSAA
-   arms. Do not describe this as a reproduction of Hasselgren et al.
-3. If this two-asset reserved-view control has a signal, test it on a fresh
-   asset-held-out cohort before asking whether cluster-DAG constraints add a
-   repeatable benefit after actual MSAA or an available upscaler, at both
-   matched faces and matched complete frame time. A pre-score candidate pool
-   now contains 30 exact-face eligible Poly Haven models across 25 family
-   groups and nine categories. Its asset inputs, camera split, renderer,
-   metrics, and project-specific pass margins are frozen; quality scoring is
-   disabled until a method configuration passes Gate 1. See the
-   [confirmation protocol](tools/mmtrain/POLYHAVEN_CONFIRMATION_PROTOCOL_20261125.md)
-   and [pool provenance](tools/mmtrain/POLYHAVEN_CONFIRMATION_POOL_20261125.md).
+   retention; lower targets failed eligibility. Its nvdiffmodeling-based
+   placement control remains unrun because that specific implementation needs
+   CUDA. Run it only if completing that comparator would change a decision;
+   it is not a prerequisite for the already observed local failures. See the
+   [input preflight](tools/mmtrain/APPEARANCE_INPUT_PREFLIGHT_20261123.md).
+2. Before selecting any replacement, verify its closest prior art, a runnable
+   local implementation, and a decision-changing comparison. Freeze the asset
+   rights, source hashes, asset-level split, region-held-out views, controls,
+   resource budget, metrics, and pass/fail margins before fitting or scoring.
+3. A pre-score pool contains 30 exact-face eligible Poly Haven models across
+   25 family groups and nine categories. A superseding camera manifest now
+   holds out one contiguous spherical cap with a 15-degree guard band and two
+   distance bands. The pool remains untouched. Re-pin the active renderer
+   source and binary before scoring, and require a method to pass its
+   development gate first. See the [pool provenance](tools/mmtrain/POLYHAVEN_CONFIRMATION_POOL_20261125.md)
+   and [region-blocked camera manifest](tools/mmtrain/POLYHAVEN_REGION_BLOCKED_VIEWS_20261128.md).
 4. Report LDR-FLIP, PSNR, SSIM, silhouette/coverage error, sampled surface and
    normal deviation, topology/boundary failures, and camera-motion transitions.
    Treat objective metrics as complementary; a “perceptual” claim needs ratings

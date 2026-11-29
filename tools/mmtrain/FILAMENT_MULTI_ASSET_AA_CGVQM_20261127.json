@@ -1,0 +1,283 @@
+{
+  "schema": "manymesh-filament-multi-asset-cgvqm-screen-v1",
+  "metric": "CGVQM-5",
+  "score_direction": "higher_is_better",
+  "comparison": "cut video against full-source video with matching AA mode",
+  "runtime": {
+    "upstreamRepository": "https://github.com/IntelLabs/cgvqm",
+    "upstreamCommit": "c4f1222c978e2c853609cf38d240920cfb92d15e",
+    "decoder": "OpenCV FFmpeg backend; RGB24 conversion; upstream PyAV reader replaced",
+    "opencvVersion": "4.10.0",
+    "torchVersion": "2.7.1+cpu",
+    "torchvisionVersion": "0.22.1+cpu",
+    "device": "cpu",
+    "cpuThreads": 4,
+    "patchPool": "mean",
+    "patchScale": 4,
+    "calibrationWeightsSha256": "851ba1fcc92beddf4dd24c5bcfc1f2aa80f0f8b926b6b42fbffb2b0db7130cfd",
+    "r3d18WeightsSha256": "b3b3357ead25631ec9c57362ff2128a92d0427e01e2cd184951a44380c3f2e9d"
+  },
+  "batch_scorer_sha256": "4c3bbf555edeef5aaf4b092e70810e41fddddd5e079b7b04e5ff2a986fbf1431",
+  "assets": {
+    "camera": {
+      "native": {
+        "score": 99.00027465820312,
+        "elapsed_seconds": 23.76678829989396,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\camera\\native.json",
+        "receipt_sha256": "045bde8c65caad5b54f3649a3e31ce3eba36439f6cdfe5ac21dcd0b14406e88f",
+        "reference_video_sha256": "aa8eb0a22f28615500e4244cd3dd240ff1c72b10f6f00825530e34d2636fec98",
+        "candidate_video_sha256": "37e4b291d1be71d0142be04a4a57f664303c383ce5e561da567a9cad83af7693"
+      },
+      "taa": {
+        "score": 99.2033462524414,
+        "elapsed_seconds": 15.620193999959156,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\camera\\taa.json",
+        "receipt_sha256": "31113a9ae98691c7cae69cdc4e1880e34c7dc6142ba8d257a3f37fe2c027af40",
+        "reference_video_sha256": "d033cbf274fd110ce901c25d99ac1730d42db4f4692bd4881696d034bcc300b0",
+        "candidate_video_sha256": "e31967118b6c2d18b4dcd723583799d972194697a65661994c971c145e18784d"
+      },
+      "msaa4": {
+        "score": 99.14640808105469,
+        "elapsed_seconds": 15.586889500031248,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\camera\\msaa4.json",
+        "receipt_sha256": "565a0db9292a424e879a6d2f94d8110eaf3bafae53b8dbee40c170b56d3b8884",
+        "reference_video_sha256": "b183d1129cf07282157b9ee8dd5f100184d8a0bb78f7526d17496fc1c84c58df",
+        "candidate_video_sha256": "affd8e1d886ee10bbe3568f7efbd3874faa24c409c963c9aa699652f6c185066"
+      }
+    },
+    "cloth": {
+      "native": {
+        "score": 97.70832061767578,
+        "elapsed_seconds": 15.103478899924085,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\cloth\\native.json",
+        "receipt_sha256": "2a719f4f9d8bcc0bf8ca287222d8d42af28ac6a97b65c77553d1c71aa3e0277c",
+        "reference_video_sha256": "4e5e0096b34782cc06bbf8eefd8f2c4bfda76298e30b24837c32777cf817f1c2",
+        "candidate_video_sha256": "ba5e33fa606e9d3b5f1961165292b9f76abf15a0ebb783e47f662ea233cc259e"
+      },
+      "taa": {
+        "score": 99.34990692138672,
+        "elapsed_seconds": 17.516157300095074,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\cloth\\taa.json",
+        "receipt_sha256": "6a73c1c57a6c27505dfa8869081ac70d6c67d96ad9f62df4971202c5dc56f151",
+        "reference_video_sha256": "af7e2b91c42c952caf6c1f5da848ba30f041e1e5fda2640ee6c178d03b4bb86f",
+        "candidate_video_sha256": "0e4c7ee8b2c1443453fe775c681892e8b2a19c25856b52d4677d6896ac31bd07"
+      },
+      "msaa4": {
+        "score": 98.6898422241211,
+        "elapsed_seconds": 15.756862300098874,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\cloth\\msaa4.json",
+        "receipt_sha256": "e95fe129769ebd7995c88dd4804a878efc988d4dd06b44fb0b0bf1af6967f1d7",
+        "reference_video_sha256": "89a95e7066005d9a448750dc3a59a7d9d5c0df9b4958f7bf32f309d2ce2816a3",
+        "candidate_video_sha256": "e083ce5387f317770f918133e0245322ba3513d1096c86004dafcc2815521423"
+      }
+    },
+    "material_sphere": {
+      "native": {
+        "score": 97.9060287475586,
+        "elapsed_seconds": 15.738225499982946,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\material_sphere\\native.json",
+        "receipt_sha256": "0bfeb265818be62e1e3f7534a06df49e6323caeedd6f4d5224373fc6f6fa7802",
+        "reference_video_sha256": "24000ad226f8ef39d9e644204dab7ca7edf12ff810ee5e3c0e52d443e7bbf7bb",
+        "candidate_video_sha256": "777aa58be6b0ce8c4775a8604b48d93a53f6a610d0e5750f51b393012ab8ec05"
+      },
+      "taa": {
+        "score": 98.75153350830078,
+        "elapsed_seconds": 18.125032599898987,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\material_sphere\\taa.json",
+        "receipt_sha256": "370b7f7a410fefe799aa8e4966b38077469494f6149721aa7b2a81c81938f70d",
+        "reference_video_sha256": "ae3404520038fae45c9ba58cee8de6ec9df0d912afc08254c190a7f4baf88342",
+        "candidate_video_sha256": "a4c5c8af455b4d59ca5347c565980bcc05f9742e9b6303179ec79a6da219877c"
+      },
+      "msaa4": {
+        "score": 97.87054443359375,
+        "elapsed_seconds": 16.830059899948537,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\material_sphere\\msaa4.json",
+        "receipt_sha256": "7ccd0b5eb62d3bf1131ac1fd5939b5bfb0542e386f3dc749f3b79a82c92155ba",
+        "reference_video_sha256": "38da269d73c0dac4d30573462b88448cebc7a6b2ed6cd92ed528cad8f099d017",
+        "candidate_video_sha256": "290dbdd927d1461c387793089117750a50d81b06c8420ffcdbc91feb5b94c49c"
+      }
+    },
+    "monkey": {
+      "native": {
+        "score": 98.49800872802734,
+        "elapsed_seconds": 15.921352899982594,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\monkey\\native.json",
+        "receipt_sha256": "d5f000a71c9acb23ae4b2d5bc90e19bdd4c883967181a5e8bda7e3c0800b6c99",
+        "reference_video_sha256": "d82c4fce58bec6b0b2d3b80dcaadea1e6498e2e734091fb49adc2e4e0827edcd",
+        "candidate_video_sha256": "8815d2a0dbdc073409a0d987c683b139d8db722bd681639e127bdf5e3e0e3ca3"
+      },
+      "taa": {
+        "score": 99.19338989257812,
+        "elapsed_seconds": 15.454717400018126,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\monkey\\taa.json",
+        "receipt_sha256": "79cc419331996e83e7407e1735668140bd61d7cd3f7471e1d574b1781a9d9089",
+        "reference_video_sha256": "7a246cb239f0ce07888b24a5fa7649860dd704f7dbb579bf02543405272ffca7",
+        "candidate_video_sha256": "c57efc30ee424b6d63001356df060660bc504b94a21794be72c6471a016f7935"
+      },
+      "msaa4": {
+        "score": 98.63409423828125,
+        "elapsed_seconds": 15.295847399975173,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\monkey\\msaa4.json",
+        "receipt_sha256": "edd93c89c31df523c6ff9a1131e3ad5524ae91f4d9c4020229e2443e13b78c92",
+        "reference_video_sha256": "891e27195389c0a73dcba858bb12497d4d08d438ab4a5e7e133b71f92bd07627",
+        "candidate_video_sha256": "d235bb395920f91c6cf8f3c897e13999eda803b765df354459739984eac16f1a"
+      }
+    },
+    "rounded_cube": {
+      "native": {
+        "score": 98.94053649902344,
+        "elapsed_seconds": 16.948610799969174,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\rounded_cube\\native.json",
+        "receipt_sha256": "d1e9a6c3205882547273eae25e6e6a742fcf3855babd44d71e632187d292a8b2",
+        "reference_video_sha256": "2b7694b240407393e8bcf2e5a4879edf2a14e334af937b9c361a59409522ae93",
+        "candidate_video_sha256": "29d4a3e21d6e8be0adec53038e20bbaaeb7e5a21ba7a44b7aa718580fc738aa9"
+      },
+      "taa": {
+        "score": 99.68528747558594,
+        "elapsed_seconds": 15.751923999981955,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\rounded_cube\\taa.json",
+        "receipt_sha256": "e651a1401125312f2774c397914a9e1686dbc13ae82eb29d6b5bb6a8f896b0a4",
+        "reference_video_sha256": "78665573d1cf411554e67aa2bfb6cc8fa4cfe97cf47b9a2d24f63cf0db1f11c2",
+        "candidate_video_sha256": "8a86745a752cbfa47a3c1995b7ceb237f72e51521666f4cbe18dbd0bdac8c22a"
+      },
+      "msaa4": {
+        "score": 99.4802474975586,
+        "elapsed_seconds": 16.050730800023302,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\rounded_cube\\msaa4.json",
+        "receipt_sha256": "96f86ae9856fbe7f9fcfd6b97738bde313f9b438189b213a261171f89e171ae3",
+        "reference_video_sha256": "600b53590e3ac09a260cded32e2fc208b3304d01f27e8e92b93d7d8cdcdd660b",
+        "candidate_video_sha256": "4a7b59efac2272bcac5fab3adbdf99968053c07da8460f6d94d73467e0277c49"
+      }
+    },
+    "shapes": {
+      "native": {
+        "score": 99.59663391113281,
+        "elapsed_seconds": 15.830027999938466,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\shapes\\native.json",
+        "receipt_sha256": "8d9bd730b6767194266355f3f933ce5a54756ac4213c6f9ea2f072ac1c35ca34",
+        "reference_video_sha256": "31436c83175f2c9837a3b83784e1102b1d918ad97c3daa4d9a89400d97dc9269",
+        "candidate_video_sha256": "57d87acb9fae4058f1827c7e457bcfe9c015b885f26942b5944e2e728dea8d2d"
+      },
+      "taa": {
+        "score": 99.91291809082031,
+        "elapsed_seconds": 15.70490700006485,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\shapes\\taa.json",
+        "receipt_sha256": "458eff706e628b2b6181c9eb5a984b9e6498ddd3012dfcb16b3dab47b31849f6",
+        "reference_video_sha256": "5b18bd6f3c40b24f97c8c7636953e35b04dc6bb50776acdb6ae0c556371b6933",
+        "candidate_video_sha256": "48c0bf6f13d2191dd68e8b134650a8eea3cc0b31cabb1779a69ca1edf9bc3b10"
+      },
+      "msaa4": {
+        "score": 99.70966339111328,
+        "elapsed_seconds": 15.334458999917842,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\shapes\\msaa4.json",
+        "receipt_sha256": "148076cd296a5b1975202259b1c10505b792815921142014d31552b73be4547c",
+        "reference_video_sha256": "127a9694be66a9bc518c3415b7334eae6f0294dcc2a7238d8a6de72b8fcb7aa7",
+        "candidate_video_sha256": "2b9affaec67d35de1fe4a1eb14b8e057016401bce5db62bc7c4709796ed63474"
+      }
+    },
+    "sphere": {
+      "native": {
+        "score": 99.83653259277344,
+        "elapsed_seconds": 15.435138700064272,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\sphere\\native.json",
+        "receipt_sha256": "102008ad0c8a548de2d8f873066e663ba8d4eb196a19be5b884511d54ccc249a",
+        "reference_video_sha256": "374e1b972159f60ff30489ecdc5df349b5c0ca7b9024989e8ed35604657b8d60",
+        "candidate_video_sha256": "5075ea780bc54747b27b79ff951c941385777ebe4fda903ab8dc6ee80ccc8c8d"
+      },
+      "taa": {
+        "score": 99.93675994873047,
+        "elapsed_seconds": 15.949003799934871,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\sphere\\taa.json",
+        "receipt_sha256": "923b0da885df2c44d6d0a0c9a44cea3bfebfd2c879fff2acace2afbedcc7ee01",
+        "reference_video_sha256": "178a0918f8d0b3a83bb6a56d2e6119a3b119b40775025df8bd58f54fc8c36499",
+        "candidate_video_sha256": "eb28caa03bbb1f467572f6fd7840f1c30ac8153162c63df4f143f5810a7e4d2b"
+      },
+      "msaa4": {
+        "score": 99.88839721679688,
+        "elapsed_seconds": 15.591175599955022,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\sphere\\msaa4.json",
+        "receipt_sha256": "da892b562e09f77556deb2272b8775256475a1bde48ce7ad94dae12521155d36",
+        "reference_video_sha256": "4b7991220e7894e4e04817142b8a57a75bbd3b5056c172ceee266cf190eff319",
+        "candidate_video_sha256": "3bce3abcbc634bb3aae82c45e0067b64c6a2bf4b37501f23c221438896374c00"
+      }
+    },
+    "torus": {
+      "native": {
+        "score": 99.34297943115234,
+        "elapsed_seconds": 16.810798999969848,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\torus\\native.json",
+        "receipt_sha256": "8dc47bc7ed057a10bb03f62efa5a4a73bb516ff88875a2084c0ed89952ed6ff4",
+        "reference_video_sha256": "de2f1c6f7eac24e777441929f811a5bdee9d72a6408bcee5c7b512151135f0d8",
+        "candidate_video_sha256": "883a14440759b1345eb47ed000ceb7d3f27a6652607200ecf9c3cd4382eb1a05"
+      },
+      "taa": {
+        "score": 99.68334197998047,
+        "elapsed_seconds": 16.202360299997963,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\torus\\taa.json",
+        "receipt_sha256": "3eda5c83b39703fc4cef6a3e3895f5e9df23b858396ddd18904f9d9e68c64ee7",
+        "reference_video_sha256": "1172477417ee1d78aa88d4c1d8ac64ebcd8a549ad8e372a5b58f0dc625d365ae",
+        "candidate_video_sha256": "71e54964a95f8652a43cb22c9400c8c323d14e726214b15036bbab7deff20e4f"
+      },
+      "msaa4": {
+        "score": 99.54244995117188,
+        "elapsed_seconds": 17.611570099950768,
+        "receipt_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\cgvqm\\torus\\msaa4.json",
+        "receipt_sha256": "0b45e8b40494a68d94f29df559c5fe1be39fa6507f1d1af3a4df0a84783e4645",
+        "reference_video_sha256": "0b32debd8ff97aeb3064239f1d877664b074777d6f908fe83766f6bca5423680",
+        "candidate_video_sha256": "23de71a73033bacb16093a72a662fa5a6c671724111ad59b380e7c80c5abbf8c"
+      }
+    }
+  },
+  "aggregate": {
+    "asset_count": 8,
+    "by_mode": {
+      "native": {
+        "mean_of_asset_scores": 98.85366439819336,
+        "median_of_asset_scores": 98.97040557861328,
+        "per_asset_scores": {
+          "camera": 99.00027465820312,
+          "cloth": 97.70832061767578,
+          "material_sphere": 97.9060287475586,
+          "monkey": 98.49800872802734,
+          "rounded_cube": 98.94053649902344,
+          "shapes": 99.59663391113281,
+          "sphere": 99.83653259277344,
+          "torus": 99.34297943115234
+        }
+      },
+      "taa": {
+        "mean_of_asset_scores": 99.46456050872803,
+        "median_of_asset_scores": 99.5166244506836,
+        "per_asset_scores": {
+          "camera": 99.2033462524414,
+          "cloth": 99.34990692138672,
+          "material_sphere": 98.75153350830078,
+          "monkey": 99.19338989257812,
+          "rounded_cube": 99.68528747558594,
+          "shapes": 99.91291809082031,
+          "sphere": 99.93675994873047,
+          "torus": 99.68334197998047
+        }
+      },
+      "msaa4": {
+        "mean_of_asset_scores": 99.12020587921143,
+        "median_of_asset_scores": 99.31332778930664,
+        "per_asset_scores": {
+          "camera": 99.14640808105469,
+          "cloth": 98.6898422241211,
+          "material_sphere": 97.87054443359375,
+          "monkey": 98.63409423828125,
+          "rounded_cube": 99.4802474975586,
+          "shapes": 99.70966339111328,
+          "sphere": 99.88839721679688,
+          "torus": 99.54244995117188
+        }
+      }
+    }
+  },
+  "limits": [
+    "The eight assets are repository development fixtures, not held-out confirmation assets.",
+    "Cross-AA score differences are descriptive because each mode has its own reference video.",
+    "CGVQM is a full-reference proxy and does not replace human preference or mobile timing."
+  ]
+}

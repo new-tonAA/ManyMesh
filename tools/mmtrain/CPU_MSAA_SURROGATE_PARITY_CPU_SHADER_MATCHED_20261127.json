@@ -1,0 +1,52 @@
+{
+  "status": "capture_complete",
+  "backend": "Mitsuba primary-ray capture with exact GPU flat-face radiance as per-face emission",
+  "source_sha256": "b23ac1e5f6a8b513dd87bb2d50584676a0098c9e669fb342eaff5c1e2091cc7c",
+  "geometry_sha256": "3403b80d4868eb483b6c97e0bcef4d30b97332833653be55faead9af3888ecbe",
+  "prior_receipt_sha256": "95ab6f518c57e1e7a34aa9c72ba0c16f763b0bb9716b2df6c59446ebecd8e200",
+  "pattern_receipt_sha256": "a4b321b08a58c166342eb6ad78da8ea9a9e8f120949422d0c7aac52fee2a9c43",
+  "protocol_sha256": "8cc70e3ee5c8ad7b8531bb63cb773d38eedee289e27528f03c70a362a43a1311",
+  "script_sha256": "56b898da1578b084e1f995c362593d129f02bc124a371fd4f3eeaa56a4221220",
+  "capture_archive_sha256": "4405e3123aa48d2936582ef6fd456cb642a1528446781a31e079b62c664519b2",
+  "capture_archive_bytes": 350195,
+  "sample_mode": "four fixed 1-spp captures at measured D3D12 offsets, averaged",
+  "lighting": "emissive per-face value 0.20 + 0.75 * max(dot(face_normal, L), 0); no BSDF or shadow rays",
+  "source_face_color_range": [
+    0.2,
+    0.8630152368434858
+  ],
+  "candidate_face_color_range": [
+    0.2,
+    0.9037761082763196
+  ],
+  "view_indices": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  "resolution": [
+    640,
+    640
+  ],
+  "source_reference_resolution": [
+    1280,
+    1280
+  ],
+  "package_versions": {
+    "mitsuba": "3.9.0",
+    "drjit": "1.4.0",
+    "numpy": "2.3.4"
+  },
+  "captures": [
+    "cpu_candidate",
+    "cpu_source"
+  ],
+  "limits": [
+    "post-hoc renderer parity diagnostic",
+    "reused views",
+    "not gradient or geometry-optimization validation"
+  ]
+}

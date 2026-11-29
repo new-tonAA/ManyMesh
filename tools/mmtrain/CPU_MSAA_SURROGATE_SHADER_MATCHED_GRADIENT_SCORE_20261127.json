@@ -1,0 +1,239 @@
+{
+  "status": "scored",
+  "decision": "advance_to_separately_frozen_optimizer_study",
+  "protocol": "/mnt/e/ManyMesh/tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_GRADIENT_PROTOCOL_20261127.md",
+  "protocol_sha256": "5ee1d8d0b329ba357d1bec8f412aeb248e3282a13d4b7a681a3635791a41b5b0",
+  "cpu_receipt_sha256": "1b10dcbf8c7c2fd5f6923ff9a9eb437c3cacf619bf2894693a04b5a4c11446f6",
+  "d3d12_receipt_sha256": "ca581a36d7ebb79befdf14ae89a4be39b0564b4af1c956273f0eb700476678ba",
+  "direction_sha256": "519093bcb6537c70bcbddfeb02c72885f7ccc3e8bf99241c268210752c321934",
+  "asset_scope": "one reused Thingi10K train asset; not generalization evidence",
+  "directions_n": 32,
+  "view_indices": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  "spearman_rho": 0.8900293255131964,
+  "spearman_bootstrap_95_percentile_interval": [
+    0.7368844675310594,
+    0.9536635332939419
+  ],
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 20261128,
+  "derivative_sign_agreement": 0.84375,
+  "pass_thresholds": {
+    "spearman_rho_min": 0.5,
+    "sign_agreement_min": 0.7,
+    "spearman_bootstrap_lower_min": 0.0
+  },
+  "eligible_directions": 32,
+  "all_per_direction": [
+    {
+      "index": 0,
+      "cpu_projection": 0.001991151748639305,
+      "d3d12_central_difference": 0.004229164762999722,
+      "sign_match": true
+    },
+    {
+      "index": 1,
+      "cpu_projection": 0.0010876982763721567,
+      "d3d12_central_difference": 0.0010638600528878426,
+      "sign_match": true
+    },
+    {
+      "index": 2,
+      "cpu_projection": 0.0008348460274126225,
+      "d3d12_central_difference": -0.0012509064945268051,
+      "sign_match": false
+    },
+    {
+      "index": 3,
+      "cpu_projection": 0.001962683139710649,
+      "d3d12_central_difference": 0.0042915637036679355,
+      "sign_match": true
+    },
+    {
+      "index": 4,
+      "cpu_projection": -0.001987069377751719,
+      "d3d12_central_difference": -0.00141909127701669,
+      "sign_match": true
+    },
+    {
+      "index": 5,
+      "cpu_projection": -0.0011377638412130749,
+      "d3d12_central_difference": -0.001835958766363801,
+      "sign_match": true
+    },
+    {
+      "index": 6,
+      "cpu_projection": -0.00115369335773009,
+      "d3d12_central_difference": -0.0007765159635756388,
+      "sign_match": true
+    },
+    {
+      "index": 7,
+      "cpu_projection": -0.0006757229969016025,
+      "d3d12_central_difference": -0.0004855860471887075,
+      "sign_match": true
+    },
+    {
+      "index": 8,
+      "cpu_projection": 0.0021688697399440933,
+      "d3d12_central_difference": 0.0013612496647395268,
+      "sign_match": true
+    },
+    {
+      "index": 9,
+      "cpu_projection": -0.002488212577359505,
+      "d3d12_central_difference": -0.00143256146931957,
+      "sign_match": true
+    },
+    {
+      "index": 10,
+      "cpu_projection": -0.0027530524736239983,
+      "d3d12_central_difference": -0.007512767109405668,
+      "sign_match": true
+    },
+    {
+      "index": 11,
+      "cpu_projection": -0.004595382533960464,
+      "d3d12_central_difference": -0.001994814213090721,
+      "sign_match": true
+    },
+    {
+      "index": 12,
+      "cpu_projection": -0.0002732935143644696,
+      "d3d12_central_difference": -0.0007392077501298723,
+      "sign_match": true
+    },
+    {
+      "index": 13,
+      "cpu_projection": -0.004405066017643755,
+      "d3d12_central_difference": -0.006472325844165559,
+      "sign_match": true
+    },
+    {
+      "index": 14,
+      "cpu_projection": 0.0022227851276229167,
+      "d3d12_central_difference": 0.00034104649757590264,
+      "sign_match": true
+    },
+    {
+      "index": 15,
+      "cpu_projection": -0.002147487040801193,
+      "d3d12_central_difference": -0.002904472756190924,
+      "sign_match": true
+    },
+    {
+      "index": 16,
+      "cpu_projection": 0.002562673978850715,
+      "d3d12_central_difference": 0.0021700027587247188,
+      "sign_match": true
+    },
+    {
+      "index": 17,
+      "cpu_projection": -0.0019770614529365437,
+      "d3d12_central_difference": 6.992085758484576e-05,
+      "sign_match": false
+    },
+    {
+      "index": 18,
+      "cpu_projection": -0.003859681996940026,
+      "d3d12_central_difference": -0.0034035336382100124,
+      "sign_match": true
+    },
+    {
+      "index": 19,
+      "cpu_projection": -0.00033106928024211925,
+      "d3d12_central_difference": 0.0002993012274798944,
+      "sign_match": false
+    },
+    {
+      "index": 20,
+      "cpu_projection": 0.0026698380492769,
+      "d3d12_central_difference": 0.006861610346164569,
+      "sign_match": true
+    },
+    {
+      "index": 21,
+      "cpu_projection": 0.002830183949473034,
+      "d3d12_central_difference": 0.005420598834068743,
+      "sign_match": true
+    },
+    {
+      "index": 22,
+      "cpu_projection": -0.002843058491001715,
+      "d3d12_central_difference": -0.0037268603437890283,
+      "sign_match": true
+    },
+    {
+      "index": 23,
+      "cpu_projection": 0.0013961086989073704,
+      "d3d12_central_difference": 0.0019513086448370634,
+      "sign_match": true
+    },
+    {
+      "index": 24,
+      "cpu_projection": -0.0023669054523417997,
+      "d3d12_central_difference": -0.0032538649402425596,
+      "sign_match": true
+    },
+    {
+      "index": 25,
+      "cpu_projection": 0.0016076158956861474,
+      "d3d12_central_difference": 0.0014816972137966199,
+      "sign_match": true
+    },
+    {
+      "index": 26,
+      "cpu_projection": -0.0019770111317066593,
+      "d3d12_central_difference": 0.002729118654376596,
+      "sign_match": false
+    },
+    {
+      "index": 27,
+      "cpu_projection": 0.0005499010573002333,
+      "d3d12_central_difference": -0.0007497748417328652,
+      "sign_match": false
+    },
+    {
+      "index": 28,
+      "cpu_projection": 0.0016789711593285387,
+      "d3d12_central_difference": 0.0016852568118970138,
+      "sign_match": true
+    },
+    {
+      "index": 29,
+      "cpu_projection": 0.00402079228134866,
+      "d3d12_central_difference": 0.004748468782462592,
+      "sign_match": true
+    },
+    {
+      "index": 30,
+      "cpu_projection": 0.002375442876778773,
+      "d3d12_central_difference": 0.0019827349979123525,
+      "sign_match": true
+    },
+    {
+      "index": 31,
+      "cpu_projection": 0.004368252276963315,
+      "d3d12_central_difference": 0.004840829498207492,
+      "sign_match": true
+    }
+  ],
+  "package_versions": {
+    "numpy": "2.3.4",
+    "scipy": "1.15.3"
+  },
+  "script_sha256": "b911f94524ceae4fee1cdcbccc770cc2249e87268457ebd3df0812b8ee24eb2e",
+  "limits": [
+    "one reused asset",
+    "six correlated views",
+    "direction bootstrap is not asset-level uncertainty",
+    "no optimization or quality gain measured",
+    "not a mobile or SIGGRAPH contribution result"
+  ]
+}

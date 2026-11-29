@@ -1,0 +1,39 @@
+{
+  "status": "smoke_complete",
+  "backend": "Mitsuba llvm_ad_rgb path integrator, max_depth=1",
+  "mitsuba_version": "3.9.0",
+  "expected_face_value": 0.56,
+  "constant_emitter": {
+    "min": 0.0,
+    "max": 0.5600000023841858,
+    "mean": 0.2958764433860779,
+    "center": 0.5600000023841858,
+    "nonzero_fraction": 0.54541015625,
+    "finite": true
+  },
+  "vertex_attribute_emitter": {
+    "min": 0.0,
+    "max": 0.5600000023841858,
+    "mean": 0.2958764433860779,
+    "center": 0.5600000023841858,
+    "nonzero_fraction": 0.54541015625,
+    "finite": true
+  },
+  "vertex_attribute_diffuse_bsdf": {
+    "min": 0.5250100493431091,
+    "max": 1.0,
+    "mean": 0.7676036357879639,
+    "center": 0.5671042203903198,
+    "nonzero_fraction": 1.0,
+    "finite": true,
+    "loaded_attribute_keys": [
+      "shape.vertex_color"
+    ]
+  },
+  "decision": "primary_emission_smoke_pass",
+  "limits": [
+    "synthetic one-triangle diagnostic",
+    "not renderer parity",
+    "not geometry quality or optimization evidence"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "manymesh-fsr1-qem-dithered-gradient-audit-v1",
+  "status": "pass_audit",
+  "result_sha256": "284316cda34051f9c9a3f385b67ff9e1ef7f811a1607bdd204a4cb7aa1a5bea8",
+  "input_receipt_hashes": {
+    "geometry": "4ea2e52aaa2606210d5874d72c8fdde55d7c03b203efb219bc76a309d291cbda",
+    "base": "c957cf45f57d73b9b867459c5dc87c26356e51441fab2269aa7eb04fa74fdfab",
+    "gate": "0f6a0232e6c15c980f2d95b7b3bb4afa28b3f9f1df9452cf1e171bda8dc05d6a"
+  },
+  "direction_count": 32,
+  "training_views": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "nontraining_views_decoded_or_scored": [],
+  "capture_files_hash_checked_for_all_ring_views": true,
+  "observed": {
+    "rhoBaseline": 0.29472140762463345,
+    "rhoDithered": 0.3405425219941349,
+    "bootstrap95Lower": -0.03247358941488974,
+    "pairedRhoDelta95Lower": -0.05367554666304086,
+    "signBaseline": 0.5,
+    "signDithered": 0.5,
+    "costRatio": 6.581666949714349
+  },
+  "claimed": {
+    "rhoBaseline": 0.29472140762463345,
+    "rhoDithered": 0.3405425219941349,
+    "bootstrap95Lower": -0.03247358941488974,
+    "pairedRhoDelta95Lower": -0.05367554666304086,
+    "signBaseline": 0.5,
+    "signDithered": 0.5,
+    "costRatio": 6.581666949714349
+  },
+  "diagnostic_status": "fail_diagnostic",
+  "decision": "do not proceed to optimizer updates",
+  "scope": "aggregate and bootstrap audit; capture hashes were verified by the original runner"
+}

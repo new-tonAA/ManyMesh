@@ -1,0 +1,121 @@
+{
+  "status": "scored",
+  "decision": "renderer_parity_failed_gradient_result_ineligible",
+  "script_sha256": "8558726bb5ab9bbc52a1a0d71db5f3275eef2679720d4916829d44490189f3a3",
+  "protocol": "/mnt/e/ManyMesh/tools/mmtrain/CPU_MSAA_SURROGATE_STRATIFIED_DIAGNOSTIC_PROTOCOL_20261127.md",
+  "protocol_sha256": "1cde0fa07199a0a825215c7441d3c15275588c91e70635f22591ace34c242e4a",
+  "cpu_receipt_sha256": "6d0a42d7aab749d2cf683b342562d03ac499c5b1580081928e52596db5c49b4e",
+  "gpu_receipt_sha256": "11c933e13f266860569246070cb72070994050480e0119a5851fd8f6d41edad2",
+  "source_sha256": "b23ac1e5f6a8b513dd87bb2d50584676a0098c9e669fb342eaff5c1e2091cc7c",
+  "geometry_sha256": "3403b80d4868eb483b6c97e0bcef4d30b97332833653be55faead9af3888ecbe",
+  "comparison_count": 12,
+  "pass_thresholds": {
+    "pearson_correlation_min": 0.99,
+    "normalized_rmse_max": 0.02
+  },
+  "all_pairs_pass": false,
+  "per_view": [
+    {
+      "arm": "source",
+      "view_index": 0,
+      "pearson_correlation": 0.9902870500433479,
+      "normalized_rmse": 0.03634802879593598,
+      "cpu_mean": 0.1823006240972859,
+      "d3d12_mean": 0.18491306330721727
+    },
+    {
+      "arm": "source",
+      "view_index": 4,
+      "pearson_correlation": 0.9772581353264517,
+      "normalized_rmse": 0.03632796973948756,
+      "cpu_mean": 0.07878646014831248,
+      "d3d12_mean": 0.0815918461047795
+    },
+    {
+      "arm": "source",
+      "view_index": 8,
+      "pearson_correlation": 0.9887389903762152,
+      "normalized_rmse": 0.028192885996091186,
+      "cpu_mean": 0.06533466191189291,
+      "d3d12_mean": 0.06722461302016881
+    },
+    {
+      "arm": "source",
+      "view_index": 12,
+      "pearson_correlation": 0.9935069287177279,
+      "normalized_rmse": 0.018779378686641767,
+      "cpu_mean": 0.054064599246100895,
+      "d3d12_mean": 0.054893351345783686
+    },
+    {
+      "arm": "source",
+      "view_index": 16,
+      "pearson_correlation": 0.9842567164082162,
+      "normalized_rmse": 0.01781537371889472,
+      "cpu_mean": 0.023183154380235466,
+      "d3d12_mean": 0.023937904911356327
+    },
+    {
+      "arm": "source",
+      "view_index": 20,
+      "pearson_correlation": 0.9899021465834832,
+      "normalized_rmse": 0.014744612481193582,
+      "cpu_mean": 0.018152694765046818,
+      "d3d12_mean": 0.018733145061337383
+    },
+    {
+      "arm": "candidate",
+      "view_index": 0,
+      "pearson_correlation": 0.9895751500484603,
+      "normalized_rmse": 0.03762057371539533,
+      "cpu_mean": 0.18219995903401467,
+      "d3d12_mean": 0.1847075279762703
+    },
+    {
+      "arm": "candidate",
+      "view_index": 4,
+      "pearson_correlation": 0.9758606555106245,
+      "normalized_rmse": 0.037350701905730234,
+      "cpu_mean": 0.07873122847368905,
+      "d3d12_mean": 0.08153147156112936
+    },
+    {
+      "arm": "candidate",
+      "view_index": 8,
+      "pearson_correlation": 0.9878180683286122,
+      "normalized_rmse": 0.029299002260353885,
+      "cpu_mean": 0.06530244293780925,
+      "d3d12_mean": 0.06721498859672465
+    },
+    {
+      "arm": "candidate",
+      "view_index": 12,
+      "pearson_correlation": 0.992375427707455,
+      "normalized_rmse": 0.020316261158329536,
+      "cpu_mean": 0.05400587043513951,
+      "d3d12_mean": 0.05483399643273515
+    },
+    {
+      "arm": "candidate",
+      "view_index": 16,
+      "pearson_correlation": 0.9823668406648994,
+      "normalized_rmse": 0.018805507899605927,
+      "cpu_mean": 0.02315373885418012,
+      "d3d12_mean": 0.023919644624356806
+    },
+    {
+      "arm": "candidate",
+      "view_index": 20,
+      "pearson_correlation": 0.9882383819684768,
+      "normalized_rmse": 0.015880188423232067,
+      "cpu_mean": 0.018149869834041966,
+      "d3d12_mean": 0.018731340336344146
+    }
+  ],
+  "limits": [
+    "renderer implementation check only",
+    "not a quality comparison",
+    "sample patterns differ",
+    "not asset-generalization evidence"
+  ]
+}

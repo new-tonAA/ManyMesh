@@ -1,0 +1,364 @@
+{
+  "status": "diagnostic_complete",
+  "interpretation": "post-hoc comparison of gradient sampling locations; diagnostic only, no pass/fail gate",
+  "score_receipt_sha256": "1b6c3ab888c015bc7c50b4b91efcbedd877ba8c3389bff4fda9ce4acd42cd61f",
+  "image_audit_sha256": "b982eeb3c166120bb2139ffc545c7de8e5a4b329eebcfc501859241efeddc0c9",
+  "module_sha256": "c268cdf75c5b72bc2a91b1b268bf3f126badda807f374591cd2f31a277bf7a7e",
+  "runner_sha256": "2a589f687f4c8e48c9e188f0c5aa224c5d12d78412108bd2c68fc2f11880d7b2",
+  "view_count": 12,
+  "direction_count": 32,
+  "summary_vs_filament": {
+    "base_gradient": {
+      "spearman_rho": 0.059384164222873896,
+      "sign_agreement": 0.46875,
+      "nonzero_count": 32,
+      "median_absolute_error": 0.05393591311490929
+    },
+    "midpoint_gradient": {
+      "spearman_rho": 0.7375366568914956,
+      "sign_agreement": 0.65625,
+      "nonzero_count": 32,
+      "median_absolute_error": 0.0022691969036474392
+    },
+    "endpoint_average_gradient": {
+      "spearman_rho": 0.3321114369501466,
+      "sign_agreement": 0.625,
+      "nonzero_count": 32,
+      "median_absolute_error": 0.05862744921351787
+    },
+    "cpu_secant": {
+      "spearman_rho": 1.0,
+      "sign_agreement": 1.0,
+      "nonzero_count": 32,
+      "median_absolute_error": 0.0
+    }
+  },
+  "directions": [
+    {
+      "direction": 0,
+      "measured_filament_derivative": 0.0010967960358039576,
+      "predictions": {
+        "base_gradient": -0.07094708506095533,
+        "midpoint_gradient": 0.004491260624490678,
+        "endpoint_average_gradient": 0.2097673740160341,
+        "cpu_secant": 0.0010967960358039576
+      }
+    },
+    {
+      "direction": 1,
+      "measured_filament_derivative": -0.004188932390074678,
+      "predictions": {
+        "base_gradient": -0.21867447959569594,
+        "midpoint_gradient": -0.0021520634569848576,
+        "endpoint_average_gradient": 0.050770840840414166,
+        "cpu_secant": -0.004188932390074678
+      }
+    },
+    {
+      "direction": 2,
+      "measured_filament_derivative": -0.0028386591875366116,
+      "predictions": {
+        "base_gradient": -0.002860377174026022,
+        "midpoint_gradient": -0.0031346663017757237,
+        "endpoint_average_gradient": -0.060518744556854166,
+        "cpu_secant": -0.0028386591875366116
+      }
+    },
+    {
+      "direction": 3,
+      "measured_filament_derivative": 0.005070430812723403,
+      "predictions": {
+        "base_gradient": 0.06851768623649453,
+        "midpoint_gradient": -0.0003250824132313331,
+        "endpoint_average_gradient": 0.08039535743106778,
+        "cpu_secant": 0.005070430812723403
+      }
+    },
+    {
+      "direction": 4,
+      "measured_filament_derivative": -0.002722732974073721,
+      "predictions": {
+        "base_gradient": 0.09026200553247084,
+        "midpoint_gradient": -0.0032258792392288647,
+        "endpoint_average_gradient": -0.02004244310470919,
+        "cpu_secant": -0.002722732974073721
+      }
+    },
+    {
+      "direction": 5,
+      "measured_filament_derivative": 0.002616399991855761,
+      "predictions": {
+        "base_gradient": -0.0287663812826698,
+        "midpoint_gradient": 0.00033358649428312975,
+        "endpoint_average_gradient": 0.019699579880883295,
+        "cpu_secant": 0.002616399991855761
+      }
+    },
+    {
+      "direction": 6,
+      "measured_filament_derivative": 0.00399634225918489,
+      "predictions": {
+        "base_gradient": -0.050300260966954134,
+        "midpoint_gradient": -0.0010231824999209493,
+        "endpoint_average_gradient": 0.06536203574796673,
+        "cpu_secant": 0.00399634225918489
+      }
+    },
+    {
+      "direction": 7,
+      "measured_filament_derivative": 0.0028336743704074144,
+      "predictions": {
+        "base_gradient": 0.004052307936944999,
+        "midpoint_gradient": 0.0034140275480846563,
+        "endpoint_average_gradient": 0.0860339187590095,
+        "cpu_secant": 0.0028336743704074144
+      }
+    },
+    {
+      "direction": 8,
+      "measured_filament_derivative": -0.001824339751447809,
+      "predictions": {
+        "base_gradient": 0.046129547719222806,
+        "midpoint_gradient": -0.003678029829946657,
+        "endpoint_average_gradient": -0.030188085705352325,
+        "cpu_secant": -0.001824339751447809
+      }
+    },
+    {
+      "direction": 9,
+      "measured_filament_derivative": -0.004856821320678506,
+      "predictions": {
+        "base_gradient": -0.251199700559179,
+        "midpoint_gradient": -0.007057042540206264,
+        "endpoint_average_gradient": -0.14957452778859684,
+        "cpu_secant": -0.004856821320678506
+      }
+    },
+    {
+      "direction": 10,
+      "measured_filament_derivative": 0.0012035199068486347,
+      "predictions": {
+        "base_gradient": -0.02164709203255673,
+        "midpoint_gradient": -0.0017728336000194151,
+        "endpoint_average_gradient": 0.031674859773678087,
+        "cpu_secant": 0.0012035199068486347
+      }
+    },
+    {
+      "direction": 11,
+      "measured_filament_derivative": 0.0032521199089646635,
+      "predictions": {
+        "base_gradient": 0.04897104230864594,
+        "midpoint_gradient": 0.0005661490431521088,
+        "endpoint_average_gradient": -0.01789897548345228,
+        "cpu_secant": 0.0032521199089646635
+      }
+    },
+    {
+      "direction": 12,
+      "measured_filament_derivative": -0.0006912087393326046,
+      "predictions": {
+        "base_gradient": 0.1418360994042208,
+        "midpoint_gradient": 0.0019215528154745698,
+        "endpoint_average_gradient": -0.11559523215206961,
+        "cpu_secant": -0.0006912087393326046
+      }
+    },
+    {
+      "direction": 13,
+      "measured_filament_derivative": 0.0016064741500842522,
+      "predictions": {
+        "base_gradient": 0.0017820283149679501,
+        "midpoint_gradient": 0.0017080177397777636,
+        "endpoint_average_gradient": 0.045479739899747074,
+        "cpu_secant": 0.0016064741500842522
+      }
+    },
+    {
+      "direction": 14,
+      "measured_filament_derivative": -0.004518684419722403,
+      "predictions": {
+        "base_gradient": -0.4252223999549945,
+        "midpoint_gradient": -0.00442113868969803,
+        "endpoint_average_gradient": -0.005333165172487497,
+        "cpu_secant": -0.004518684419722403
+      }
+    },
+    {
+      "direction": 15,
+      "measured_filament_derivative": 0.0066859264337992596,
+      "predictions": {
+        "base_gradient": -0.3057202472894763,
+        "midpoint_gradient": 0.006875873844061668,
+        "endpoint_average_gradient": 0.08817873984420051,
+        "cpu_secant": 0.0066859264337992596
+      }
+    },
+    {
+      "direction": 16,
+      "measured_filament_derivative": -0.00019506436782546052,
+      "predictions": {
+        "base_gradient": 0.0007885826053097844,
+        "midpoint_gradient": 0.0020605159418967864,
+        "endpoint_average_gradient": 0.001987976119077454,
+        "cpu_secant": -0.00019506436782546052
+      }
+    },
+    {
+      "direction": 17,
+      "measured_filament_derivative": 0.003873730974467419,
+      "predictions": {
+        "base_gradient": -0.04457751630494992,
+        "midpoint_gradient": 0.003750701464014128,
+        "endpoint_average_gradient": -0.08921423384648126,
+        "cpu_secant": 0.003873730974467419
+      }
+    },
+    {
+      "direction": 18,
+      "measured_filament_derivative": -0.003713575620990544,
+      "predictions": {
+        "base_gradient": 0.04986164738268902,
+        "midpoint_gradient": -0.0074219688928375644,
+        "endpoint_average_gradient": 0.01869196429227789,
+        "cpu_secant": -0.003713575620990544
+      }
+    },
+    {
+      "direction": 19,
+      "measured_filament_derivative": -0.0054041904115702975,
+      "predictions": {
+        "base_gradient": 0.25372993961597484,
+        "midpoint_gradient": -0.005643146578222513,
+        "endpoint_average_gradient": -0.19575788034126163,
+        "cpu_secant": -0.0054041904115702975
+      }
+    },
+    {
+      "direction": 20,
+      "measured_filament_derivative": -0.010330460065880696,
+      "predictions": {
+        "base_gradient": -0.07426308964689572,
+        "midpoint_gradient": -0.007828736367324987,
+        "endpoint_average_gradient": 0.057023057054417826,
+        "cpu_secant": -0.010330460065880696
+      }
+    },
+    {
+      "direction": 21,
+      "measured_filament_derivative": -0.0008953436837292853,
+      "predictions": {
+        "base_gradient": 0.1827660572816967,
+        "midpoint_gradient": 0.002201336125532786,
+        "endpoint_average_gradient": -0.17739906592760235,
+        "cpu_secant": -0.0008953436837292853
+      }
+    },
+    {
+      "direction": 22,
+      "measured_filament_derivative": -0.0036908330471082406,
+      "predictions": {
+        "base_gradient": -0.01062646727465714,
+        "midpoint_gradient": -0.005837409058585763,
+        "endpoint_average_gradient": 0.054014180233934894,
+        "cpu_secant": -0.0036908330471082406
+      }
+    },
+    {
+      "direction": 23,
+      "measured_filament_derivative": -0.003363497999148257,
+      "predictions": {
+        "base_gradient": 0.30666730283216265,
+        "midpoint_gradient": 0.0025298287315915027,
+        "endpoint_average_gradient": -0.030000467008600634,
+        "cpu_secant": -0.003363497999148257
+      }
+    },
+    {
+      "direction": 24,
+      "measured_filament_derivative": -0.00024802311319243616,
+      "predictions": {
+        "base_gradient": 0.007488960759170975,
+        "midpoint_gradient": 0.0020575140952132642,
+        "endpoint_average_gradient": 0.00802674520915995,
+        "cpu_secant": -0.00024802311319243616
+      }
+    },
+    {
+      "direction": 25,
+      "measured_filament_derivative": -0.005238189449902506,
+      "predictions": {
+        "base_gradient": -0.0026348860701546073,
+        "midpoint_gradient": -0.002937705983640626,
+        "endpoint_average_gradient": 0.008348672728364667,
+        "cpu_secant": -0.005238189449902506
+      }
+    },
+    {
+      "direction": 26,
+      "measured_filament_derivative": 0.0014482326119096614,
+      "predictions": {
+        "base_gradient": 0.011929693825853368,
+        "midpoint_gradient": -0.001348283956758678,
+        "endpoint_average_gradient": -0.04111577065971991,
+        "cpu_secant": 0.0014482326119096614
+      }
+    },
+    {
+      "direction": 27,
+      "measured_filament_derivative": -0.0010085204838543368,
+      "predictions": {
+        "base_gradient": 0.012014233390800655,
+        "midpoint_gradient": 0.0008066334024382135,
+        "endpoint_average_gradient": 0.06673917104490101,
+        "cpu_secant": -0.0010085204838543368
+      }
+    },
+    {
+      "direction": 28,
+      "measured_filament_derivative": 0.00364224234440602,
+      "predictions": {
+        "base_gradient": -0.16766413536000377,
+        "midpoint_gradient": -0.0006544703695302209,
+        "endpoint_average_gradient": 0.22532906066044234,
+        "cpu_secant": 0.00364224234440602
+      }
+    },
+    {
+      "direction": 29,
+      "measured_filament_derivative": -0.0019436217419350529,
+      "predictions": {
+        "base_gradient": -0.006261056754738092,
+        "midpoint_gradient": -0.002160740861048301,
+        "endpoint_average_gradient": -0.06149350688792765,
+        "cpu_secant": -0.0019436217419350529
+      }
+    },
+    {
+      "direction": 30,
+      "measured_filament_derivative": 0.0058154405854339425,
+      "predictions": {
+        "base_gradient": 0.2222588115837425,
+        "midpoint_gradient": 0.0047323770316628115,
+        "endpoint_average_gradient": -0.06207827213317311,
+        "cpu_secant": 0.0058154405854339425
+      }
+    },
+    {
+      "direction": 31,
+      "measured_filament_derivative": -0.004966643485878564,
+      "predictions": {
+        "base_gradient": -0.07954904693178833,
+        "midpoint_gradient": -0.00941772301060458,
+        "endpoint_average_gradient": -0.0704756675210471,
+        "cpu_secant": -0.004966643485878564
+      }
+    }
+  ],
+  "limitations": [
+    "same asset, views, and perturbation directions as the failed screen",
+    "post-hoc diagnostic; it does not qualify a method",
+    "input and output captures are 8-bit PNGs",
+    "actual renderer is Vulkan llvmpipe"
+  ]
+}

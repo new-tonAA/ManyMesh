@@ -1,0 +1,36 @@
+{
+  "status": "smoke_complete",
+  "rows": [
+    {
+      "integrator_sppp": 1,
+      "integrator_sppc": 1,
+      "sampler_count": 1,
+      "mean": 0.559999942779541,
+      "stddev": 0.0,
+      "min": 0.559999942779541,
+      "max": 0.559999942779541,
+      "expected_mean": 0.56
+    },
+    {
+      "integrator_sppp": 4,
+      "integrator_sppc": 4,
+      "sampler_count": 1,
+      "mean": 0.559999942779541,
+      "stddev": 0.0,
+      "min": 0.559999942779541,
+      "max": 0.559999942779541,
+      "expected_mean": 0.56
+    },
+    {
+      "integrator_sppp": 4,
+      "integrator_sppc": 4,
+      "sampler_count": 4,
+      "mean": 0.559999942779541,
+      "stddev": 0.0,
+      "min": 0.559999942779541,
+      "max": 0.559999942779541,
+      "expected_mean": 0.56
+    }
+  ],
+  "script_sha256": "36e239bf9e7f9496c1f9b35673a337b3a2a49967b0d4c87ec4be5e209f7ff505"
+}

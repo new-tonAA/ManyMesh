@@ -1,0 +1,232 @@
+{
+  "status": "posthoc_time_eligibility_audit",
+  "capture_sha256": "4a1ba34dce4a3a54cb9a730e64770f00c2feda3bdb4d7a397057e65cd2a4aba1",
+  "compact_receipt_sha256": "5dba9ac7f5ec918c2dd0fd94db79a7982d1a984c22e49bb99e3666eedc7a4fbb",
+  "candidate": "10% whole-instance LOD mix with 4x MSAA",
+  "controls": [
+    "qem-msaa4",
+    "meshopt-msaa4"
+  ],
+  "time_tolerance": 1.05,
+  "hardware": {
+    "vendor": "31.0.101.4502",
+    "architecture": "",
+    "device": "Intel(R) Iris(R) Xe Graphics",
+    "description": "",
+    "stackgroup_min_size": 4,
+    "stackgroup_max_size": 128,
+    "vendor_id": 32902,
+    "device_id": 42912,
+    "adapter_type": "IntegratedGPU",
+    "backend_type": "D3D12"
+  },
+  "summaries": {
+    "qem-msaa4": {
+      "matched_rows": [],
+      "views": 9,
+      "within_frozen_5pct_band": 0,
+      "median_candidate_over_control_time": 2.751788491446345,
+      "min_candidate_over_control_time": 2.3247311076966057,
+      "max_candidate_over_control_time": 2.8387985756309027,
+      "decision": "budget_mismatch_quality_unavailable"
+    },
+    "meshopt-msaa4": {
+      "matched_rows": [],
+      "views": 9,
+      "within_frozen_5pct_band": 0,
+      "median_candidate_over_control_time": 2.724415121525803,
+      "min_candidate_over_control_time": 2.336642902467246,
+      "max_candidate_over_control_time": 2.846113249720601,
+      "decision": "budget_mismatch_quality_unavailable"
+    }
+  },
+  "per_view": [
+    {
+      "scene": "display-wall",
+      "view_index": 0,
+      "candidate": "mix10-msaa4",
+      "control": "qem-msaa4",
+      "candidate_p50_ms": 1.855234329706192,
+      "control_p50_ms": 0.6734635252246857,
+      "candidate_over_control_time": 2.7547658636556975,
+      "within_frozen_5pct_band": false
+    },
+    {
+      "scene": "display-wall",
+      "view_index": 0,
+      "candidate": "mix10-msaa4",
+      "control": "meshopt-msaa4",
+      "candidate_p50_ms": 1.855234329706192,
+      "control_p50_ms": 0.7547135232410431,
+      "candidate_over_control_time": 2.4581967495945616,
+      "within_frozen_5pct_band": false
+    },
+    {
+      "scene": "display-wall",
+      "view_index": 1,
+      "candidate": "mix10-msaa4",
+      "control": "qem-msaa4",
+      "candidate_p50_ms": 1.843124955001831,
+      "control_p50_ms": 0.6697916503143311,
+      "candidate_over_control_time": 2.751788491446345,
+      "within_frozen_5pct_band": false
+    },
+    {
+      "scene": "display-wall",
+      "view_index": 1,
+      "candidate": "mix10-msaa4",
+      "control": "meshopt-msaa4",
+      "candidate_p50_ms": 1.843124955001831,
+      "control_p50_ms": 0.6706510252933502,
+      "candidate_over_control_time": 2.7482623383683453,
+      "within_frozen_5pct_band": false
+    },
+    {
+      "scene": "display-wall",
+      "view_index": 2,
+      "candidate": "mix10-msaa4",
+      "control": "qem-msaa4",
+      "candidate_p50_ms": 1.871119745985031,
+      "control_p50_ms": 0.681458316696167,
+      "candidate_over_control_time": 2.7457581779272395,
+      "within_frozen_5pct_band": false
+    },
+    {
+      "scene": "display-wall",
+      "view_index": 2,
+      "candidate": "mix10-msaa4",
+      "control": "meshopt-msaa4",
+      "candidate_p50_ms": 1.871119745985031,
+      "control_p50_ms": 0.6867968582324981,
+      "candidate_over_control_time": 2.724415121525803,
+      "within_frozen_5pct_band": false
+    },
+    {
+      "scene": "layered-aisles",
+      "view_index": 0,
+      "candidate": "mix10-msaa4",
+      "control": "qem-msaa4",
+      "candidate_p50_ms": 1.630234335199356,
+      "control_p50_ms": 0.6963020663337708,
+      "candidate_over_control_time": 2.341274590470491,
+      "within_frozen_5pct_band": false
+    },
+    {
+      "scene": "layered-aisles",
+      "view_index": 0,
+      "candidate": "mix10-msaa4",
+      "control": "meshopt-msaa4",
+      "candidate_p50_ms": 1.630234335199356,
+      "control_p50_ms": 0.6976822746334076,
+      "candidate_over_control_time": 2.336642902467246,
+      "within_frozen_5pct_band": false
+    },
+    {
+      "scene": "layered-aisles",
+      "view_index": 1,
+      "candidate": "mix10-msaa4",
+      "control": "qem-msaa4",
+      "candidate_p50_ms": 1.7618749569854737,
+      "control_p50_ms": 0.6978124829635619,
+      "candidate_over_control_time": 2.524854455888939,
+      "within_frozen_5pct_band": false
+    },
+    {
+      "scene": "layered-aisles",
+      "view_index": 1,
+      "candidate": "mix10-msaa4",
+      "control": "meshopt-msaa4",
+      "candidate_p50_ms": 1.7618749569854737,
+      "control_p50_ms": 0.6907291498031616,
+      "candidate_over_control_time": 2.550746493741517,
+      "within_frozen_5pct_band": false
+    },
+    {
+      "scene": "layered-aisles",
+      "view_index": 2,
+      "candidate": "mix10-msaa4",
+      "control": "qem-msaa4",
+      "candidate_p50_ms": 1.7336197493419647,
+      "control_p50_ms": 0.7457291484603882,
+      "candidate_over_control_time": 2.3247311076966057,
+      "within_frozen_5pct_band": false
+    },
+    {
+      "scene": "layered-aisles",
+      "view_index": 2,
+      "candidate": "mix10-msaa4",
+      "control": "meshopt-msaa4",
+      "candidate_p50_ms": 1.7336197493419647,
+      "control_p50_ms": 0.7406770652503967,
+      "candidate_over_control_time": 2.3405878630194783,
+      "within_frozen_5pct_band": false
+    },
+    {
+      "scene": "mixed-scale",
+      "view_index": 0,
+      "candidate": "mix10-msaa4",
+      "control": "qem-msaa4",
+      "candidate_p50_ms": 2.389166608337402,
+      "control_p50_ms": 0.8466666459960938,
+      "candidate_over_control_time": 2.821850393700787,
+      "within_frozen_5pct_band": false
+    },
+    {
+      "scene": "mixed-scale",
+      "view_index": 0,
+      "candidate": "mix10-msaa4",
+      "control": "meshopt-msaa4",
+      "candidate_p50_ms": 2.389166608337402,
+      "control_p50_ms": 0.8489583126068115,
+      "candidate_over_control_time": 2.8142331288343554,
+      "within_frozen_5pct_band": false
+    },
+    {
+      "scene": "mixed-scale",
+      "view_index": 1,
+      "candidate": "mix10-msaa4",
+      "control": "qem-msaa4",
+      "candidate_p50_ms": 2.387473900045395,
+      "control_p50_ms": 0.841015604467392,
+      "candidate_over_control_time": 2.8387985756309027,
+      "within_frozen_5pct_band": false
+    },
+    {
+      "scene": "mixed-scale",
+      "view_index": 1,
+      "candidate": "mix10-msaa4",
+      "control": "meshopt-msaa4",
+      "candidate_p50_ms": 2.387473900045395,
+      "control_p50_ms": 0.8388541461868286,
+      "candidate_over_control_time": 2.846113249720601,
+      "within_frozen_5pct_band": false
+    },
+    {
+      "scene": "mixed-scale",
+      "view_index": 2,
+      "candidate": "mix10-msaa4",
+      "control": "qem-msaa4",
+      "candidate_p50_ms": 2.645468685413361,
+      "control_p50_ms": 0.9396874770584107,
+      "candidate_over_control_time": 2.815264383106086,
+      "within_frozen_5pct_band": false
+    },
+    {
+      "scene": "mixed-scale",
+      "view_index": 2,
+      "candidate": "mix10-msaa4",
+      "control": "meshopt-msaa4",
+      "candidate_p50_ms": 2.645468685413361,
+      "control_p50_ms": 0.935572893825531,
+      "candidate_over_control_time": 2.8276457161943997,
+      "within_frozen_5pct_band": false
+    }
+  ],
+  "limitations": [
+    "Post-hoc analysis of an existing development capture; not an independent experiment.",
+    "Nine scene views reuse assets and overlap; they are not independent samples.",
+    "Timing is offscreen GPU-pass time and excludes CPU selection, loading, submission, and presentation.",
+    "Quality is intentionally not ranked where the frozen time-matching rule fails.",
+    "This does not test mobile performance, perceptual preference, or novelty."
+  ]
+}

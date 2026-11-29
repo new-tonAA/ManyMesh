@@ -1,0 +1,137 @@
+{
+  "status": "d3d12_optimizer_score_complete",
+  "backend": "local D3D12 4x MSAA",
+  "source_sha256": "b23ac1e5f6a8b513dd87bb2d50584676a0098c9e669fb342eaff5c1e2091cc7c",
+  "geometry_sha256": "3403b80d4868eb483b6c97e0bcef4d30b97332833653be55faead9af3888ecbe",
+  "prior_receipt_sha256": "95ab6f518c57e1e7a34aa9c72ba0c16f763b0bb9716b2df6c59446ebecd8e200",
+  "protocol": "tools\\mmtrain\\CPU_MSAA_SURROGATE_SHADER_MATCHED_OPTIMIZER_PROTOCOL_20261127.md",
+  "protocol_sha256": "1dff0b510d9f46de25c4942dfaf98265b977b957e85469288690be0da607151a",
+  "cpu_receipt_sha256": "db5f3dc8dd3c81e5fbdf18f879562ff6bb0368606c9b4bca050c7b26c7ff0a84",
+  "gpu_reference_receipt_sha256": "11c933e13f266860569246070cb72070994050480e0119a5851fd8f6d41edad2",
+  "capture_archive_sha256": "4109087f981e7db679d774b2b88bb0cb38faa3a15c4c38c3d09ceed2fe295799",
+  "capture_archive_bytes": 87256,
+  "adapter": {
+    "vendor": "31.0.101.4502",
+    "architecture": "",
+    "device": "Intel(R) Iris(R) Xe Graphics",
+    "description": "",
+    "stackgroup_min_size": 4,
+    "stackgroup_max_size": 128,
+    "vendor_id": 32902,
+    "device_id": 42912,
+    "adapter_type": "IntegratedGPU",
+    "backend_type": "D3D12"
+  },
+  "wgpu_version": "0.33.0",
+  "resolution": [
+    640,
+    640
+  ],
+  "source_reference": "2x MSAA render resolved by 2x2 linear box",
+  "reference_pixel_encoding": "float32-already-in-[0,1]",
+  "runner_sha256": "b9b5d17ba72dd703a68fca4080cb141861f4769ef2d380a62e4d928315c1d6b2",
+  "per_view": [
+    {
+      "view_index": 0,
+      "training": true,
+      "arms": {
+        "meshoptimizer_initial": {
+          "linear_gray_mse": 6.09176822763402e-05,
+          "psnr_db": 42.15256628542566,
+          "silhouette_xor_fraction": 0.0006787109375
+        },
+        "shader_matched_fit": {
+          "linear_gray_mse": 4.4740903831552714e-05,
+          "psnr_db": 43.49295246768422,
+          "silhouette_xor_fraction": 0.00057861328125
+        }
+      }
+    },
+    {
+      "view_index": 4,
+      "training": true,
+      "arms": {
+        "meshoptimizer_initial": {
+          "linear_gray_mse": 6.524715718114749e-05,
+          "psnr_db": 41.85438405789475,
+          "silhouette_xor_fraction": 0.0005517578125
+        },
+        "shader_matched_fit": {
+          "linear_gray_mse": 5.770778443547897e-05,
+          "psnr_db": 42.38765599160693,
+          "silhouette_xor_fraction": 0.0005029296875
+        }
+      }
+    },
+    {
+      "view_index": 8,
+      "training": true,
+      "arms": {
+        "meshoptimizer_initial": {
+          "linear_gray_mse": 3.066103090532124e-05,
+          "psnr_db": 45.134132471018134,
+          "silhouette_xor_fraction": 0.00038330078125
+        },
+        "shader_matched_fit": {
+          "linear_gray_mse": 3.099319656030275e-05,
+          "psnr_db": 45.087336294106734,
+          "silhouette_xor_fraction": 0.0003564453125
+        }
+      }
+    },
+    {
+      "view_index": 12,
+      "training": true,
+      "arms": {
+        "meshoptimizer_initial": {
+          "linear_gray_mse": 1.7768072211765684e-05,
+          "psnr_db": 47.5035968942651,
+          "silhouette_xor_fraction": 0.00034423828125
+        },
+        "shader_matched_fit": {
+          "linear_gray_mse": 1.4813321286055725e-05,
+          "psnr_db": 48.29347557650764,
+          "silhouette_xor_fraction": 0.0003369140625
+        }
+      }
+    },
+    {
+      "view_index": 16,
+      "training": false,
+      "arms": {
+        "meshoptimizer_initial": {
+          "linear_gray_mse": 2.239143941551447e-05,
+          "psnr_db": 46.49917987255196,
+          "silhouette_xor_fraction": 0.00025146484375
+        },
+        "shader_matched_fit": {
+          "linear_gray_mse": 2.1815789295942523e-05,
+          "psnr_db": 46.612290696049016,
+          "silhouette_xor_fraction": 0.0002392578125
+        }
+      }
+    },
+    {
+      "view_index": 20,
+      "training": false,
+      "arms": {
+        "meshoptimizer_initial": {
+          "linear_gray_mse": 1.2280743248993531e-05,
+          "psnr_db": 49.107753482462726,
+          "silhouette_xor_fraction": 0.00019775390625
+        },
+        "shader_matched_fit": {
+          "linear_gray_mse": 1.3040666999586392e-05,
+          "psnr_db": 48.84700194890019,
+          "silhouette_xor_fraction": 0.000185546875
+        }
+      }
+    }
+  ],
+  "limits": [
+    "one reused asset",
+    "two correlated held-out views",
+    "flat grayscale shader",
+    "no full-color perceptual metrics"
+  ]
+}

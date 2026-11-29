@@ -10,9 +10,19 @@ Status: controlled synthetic experiment, NOT a validated general mesh simplifier
 - Explicit, non-default CMake target `mm_boundary_bench`: orthographic strip meshes, 41 cross-sections / 80 triangles. Removing an internal cross-section produces a 78-triangle mesh. This paired boundary deletion is NOT the general Corner edge-collapse operator.
 - Controlled renderer: continuous Gaussian filtering horizontally, sampled rows with normalized discrete Gaussian convolution vertically. This is not Filament, PBR, hardware rasterization, visibility-event handling or a production antialiasing pipeline.
 - Predictors: squared boundary displacement, independent boundary loss, within-row coupled loss, cross-row coupled loss and Fourier quadrature (4/8/16/32 frequencies).
-- Latest source adds `--dynamic`: successive section removal/insertion at 60/40/24/40/60/24 triangles, moving procedural geometry, cumulative residual vector vs local-only residual ablation. Residual rebuild and undo checks are included. **This dynamic version has compiled but has NOT executed successfully.**
+- Latest source adds `--dynamic`: successive section removal/insertion at 60/40/24/40/60/24 triangles, moving procedural geometry, cumulative residual vector vs local-only residual ablation. Residual rebuild and undo checks are included. It has now run in the authorized D-drive WSL environment; the four-strip result is exploratory and is not a real-mesh quality test. See the [dynamic diagnostic](FILTERED_BOUNDARY_DYNAMIC_DIAGNOSTIC_20261129.md) and [72-frame receipt](filtered_boundary_dynamic_diagnostic_20261129.json).
 
-The runtime selector and simplification scoring are unchanged. A later follow-up adds `CornerCandidateCapture` to the production Corner entry point, null by default: it observes only initial-state candidates and does not intentionally alter selection. It captures the existing best placement per directed edge, so it is not an exhaustive placement oracle. Two tests verify output isolation, candidate applicability, caps and reset, but these tests have only passed syntax checking, NOT execution. Earlier full-suite results do not cover this interface change. The frontier-lock audit remains pending; the isolated strip experiment does not use DAG locks and cannot establish their correctness.
+The runtime selector and simplification scoring are unchanged. A later follow-up adds `CornerCandidateCapture` to the production Corner entry point, null by default: it observes only initial-state candidates and does not intentionally alter selection. It captures the existing best placement per directed edge, so it is not an exhaustive placement oracle. Its two output-isolation, candidate-applicability, cap and reset tests passed in the latest WSL `test_manymesh` run (94 passed; one HTTP test skipped because its URL was unset). The frontier-lock audit remains pending; the isolated strip experiment does not use DAG locks and cannot establish their correctness.
+
+A frozen one-asset screen generated 21,314 initial legal candidates on the
+reused Poly Haven `crystalline_iceplant` mesh. All 16 priority-quantile sample
+collapses passed the two-face and topology/boundary preflight. The spectral
+proxy and geometric-priority baseline selected the exact sampled silhouette
+oracle with zero SSE in all three views, but two views had zero error variation
+across the sample, leaving their rank correlation undefined. The proxy gate
+did not pass; this does not test sequential regenerated collapses or full-color
+rendering. See the [frozen protocol](FILTERED_BOUNDARY_REAL_CANDIDATE_SCREEN_PROTOCOL_20261129.md)
+and [result](FILTERED_BOUNDARY_REAL_CANDIDATE_SCREEN_RESULT_20261129.md).
 
 ## Measurements already obtained
 
@@ -67,14 +77,12 @@ Read the 4x nearest-neighbor enlarged reference/displacement/coupled images for 
 - Includes formatted using repository tool.
 - Header standalone C++17 syntax check passed with GCC.
 - New kernel tests: 7 passed.
-- Full ManyMesh suite before the dynamic tool extension: 89 passed, 1 HTTP environment-dependent skip.
+- Earlier full ManyMesh suite before the dynamic tool extension: 89 passed, 1 HTTP environment-dependent skip. The latest WSL `test_manymesh` run after the candidate-capture changes ran 95 tests: 94 passed, 1 HTTP integration test skipped because `MANYMESH_HTTP_RANGE_TEST_URL` was unset. Both `CornerCapture` tests passed.
 - Required desktop Debug command attempted: `CC=clang-18 CXX=clang++-18 ./build.sh -ip desktop debug`; failed in split host-tools configuration because existing cache selected unsupported GNU. No build cache was deleted or modified to conceal this.
 - Release utils suite: 333 passed, 1 failed: `JobSystem.JobPoolExhaustionNullJobRun`, expected 16384 held jobs, observed 16383. Not investigated or fixed by this experiment.
-- WSL later stopped and repeated startup failed with `HCS_E_CONNECTION_TIMEOUT`.
-- Native standalone experiment compiled and ran for the spectral measurements above. After adding the dynamic experiment, native compilation succeeded but execution returned `Permission denied` (exit 126). Do not bypass this restriction by renaming/copying binaries or changing security policy. The exact cause is not established.
-- Latest source including output-file validation passed GCC C++17 `-Wall -Wextra -pedantic -fsyntax-only`; runtime remains unverified. The dynamic output JSON created by redirection is empty, not a result.
+- A routine WSL startup still returns `Wsl/Service/E_ACCESSDENIED`; the repository-authorized WSL2 invocation succeeds. The original native standalone dynamic attempt compiled but execution returned `Permission denied` (exit 126). Do not bypass this restriction by renaming/copying binaries or changing security policy. The subsequent authorized WSL2 run succeeded; see the dated diagnostic for source/build hashes and results.
 
-## Reproduction once execution is available
+## Reproduction
 
 From a functioning, authorized Linux/WSL environment:
 
@@ -86,10 +94,13 @@ out/regroup-linux-clang/tools/mmgeo/mm_boundary_bench > out/filter-boundary-repr
 out/regroup-linux-clang/tools/mmgeo/mm_boundary_bench --dynamic out/filter-boundary-reproduction > out/filter-boundary-reproduction/dynamic.json
 ```
 
-Existing executables and data may be from earlier source versions. Final experiments must archive binary/input/source hashes, compiler, flags and timing methodology; current pilot is exploratory and lacks a complete reproducibility manifest.
+The dynamic strip run and the one-mesh silhouette proxy screen each have dated
+source/input/binary receipts. Existing earlier executables and data may still
+be from older source versions; do not combine their timings with the newer WSL
+run.
 
 ## Novelty gate
 
 Lindstrom–Turk 2000 already used image-error edge-collapse ranking, local redraw, dirty marking and lazy updates. DiffVG discusses prefiltering and conflation of nearby boundaries. Gaussian filtering and the Gram expansion are not inventions here. No evidence currently establishes novelty or a publishable advantage.
 
-Required next evidence: regenerated legal candidate sequences at a meaningful reduction, compared against a fair local-render baseline, with visible quality and bounded total update cost on general meshes. The 2026-11-16 frozen-pool follow-up exhaustively compared independent versus pairwise-interaction selection at 2/4 collapses and extended both to greedy 8/12-collapse schedules across six Torus views. All selectors chose identical sets, with 0% actual SSE change; 12 collapses removed only 2.08% of faces. The result closes interaction-aware ranking for this initial candidate pool, not regenerated sequences or other assets. Dynamic execution, real-mesh production validation and prior-art full-text comparison remain open. Do not enable the method by default or claim SIGGRAPH readiness. Details: [multi-collapse interaction audit](MULTI_COLLAPSE_INTERACTION_AUDIT_20261116.md) and [machine records](../../out/multi-collapse-interactions-20261116/torus.json).
+Required next evidence: regenerated legal candidate sequences at a meaningful reduction, compared against a fair local-render baseline, with visible quality and bounded total update cost on general meshes. The 2026-11-16 frozen-pool follow-up exhaustively compared independent versus pairwise-interaction selection at 2/4 collapses and extended both to greedy 8/12-collapse schedules across six Torus views. All selectors chose identical sets, with 0% actual SSE change; 12 collapses removed only 2.08% of faces. The result closes interaction-aware ranking for this initial candidate pool, not regenerated sequences or other assets. The 2026-11-29 real-mesh screen likewise did not pass its proxy-fidelity gate and is not full-color or sequential validation. The frozen 18-asset transfer screen found only four assets with informative views; although the proxy matched all ten informative views, its asset-coverage gate failed. It closes the tested proxy/sampler configuration and does not establish final-image quality. The synthetic dynamic path now executes, but real-mesh production validation and prior-art full-text comparison remain open. Do not enable the method by default or claim SIGGRAPH readiness. Details: [multi-collapse interaction audit](MULTI_COLLAPSE_INTERACTION_AUDIT_20261116.md), [dynamic strip diagnostic](FILTERED_BOUNDARY_DYNAMIC_DIAGNOSTIC_20261129.md), [real-mesh result](FILTERED_BOUNDARY_REAL_CANDIDATE_SCREEN_RESULT_20261129.md), [18-asset transfer result](FILTERED_BOUNDARY_TRANSFER_SCREEN_RESULT_20261129.md), and [machine records](../../out/multi-collapse-interactions-20261116/torus.json).

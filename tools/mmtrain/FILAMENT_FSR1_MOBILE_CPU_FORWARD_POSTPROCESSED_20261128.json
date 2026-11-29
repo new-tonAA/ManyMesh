@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "status": "scored",
+  "decision": "cpu_mobile_fsr_forward_preflight_pass",
+  "cohort_role": "single reused development asset; feasibility only",
+  "source_revision": "825fd6c1dfdf90ae937d0dfafe3e9f308d762d3d",
+  "bench_path": "/root/ManyMesh-build/samples/mm_bench",
+  "bench_sha256": "955adc3f4aebe0c2c9765725dc06d44f9ee50bf0304d5554270103809a41ce31",
+  "runner_sha256": "990432cde4ceb60eb8cb8c29d9336d031fc43f6e65fa969369d2c67b1ac708c2",
+  "module_sha256": "c268cdf75c5b72bc2a91b1b268bf3f126badda807f374591cd2f31a277bf7a7e",
+  "shader_sha256": {
+    "filament/src/materials/fsr/ffx_fsr1_mobile.fs": "1d5bcc39b7dc3f61d88266d9b7aacbc1b3da5f5ebf1f0fd5a54c49d06c0435cf",
+    "filament/src/materials/fsr/fsr_easu_mobile.mat": "445462d8c6b2b25f343b8e20df977fc5c8bd5f99db3167303f61665ddc68c824",
+    "filament/src/materials/fsr/fsr_rcas.mat": "2161d8eea98d779a7ab73c8e113808fd56d0e476a38dfe00c99cc68b7d1decc7",
+    "filament/src/PostProcessManager.cpp": "8f526eb510b4c17d808cf397d292f86c0ead52f46fafad8d1cc7e7a0acacdff3",
+    "samples/mm_bench.cpp": "6089a1857b26e58fa331c73fc90166675e6da3fcb70a4964d60b8e572f980362"
+  },
+  "camera_sha256": "3890369ef83d571feaa8aa4195f167730a68f6338e18d061fdd245ae74041d5a",
+  "camera_pose_sha256": "8cac15759fca911e8b4a315c5b8e97d450545bab604367940d29afde22f466dc",
+  "torch": "2.4.1+cpu",
+  "python": "3.12.3",
+  "device": "CPU; Vulkan llvmpipe targets from local Filament replay",
+  "budget": {
+    "input": [
+      320,
+      180
+    ],
+    "output": [
+      640,
+      360
+    ],
+    "msaa_samples": 4,
+    "quality": "Filament DynamicResolutionOptions::HIGH",
+    "sharpness": 0.9,
+    "views": 12,
+    "input_capture": "mm_bench --postprocess-only; post-processing enabled, no TAA or FSR"
+  },
+  "gate": {
+    "mean_rmse_max": 0.015,
+    "mean_pearson_min": 0.99,
+    "per_view_rmse_max": 0.03
+  },
+  "aggregate": {
+    "mean_rmse": 0.0021946777351354355,
+    "max_rmse": 0.002590187231107182,
+    "mean_pearson_rgb": 0.995009459667398,
+    "mean_psnr_db": 53.24422775613498,
+    "mean_ssim": 0.9950816581646601
+  },
+  "total_forward_seconds": 1.760394272000001,
+  "inputs": {
+    "native_camera_sha256": "3890369ef83d571feaa8aa4195f167730a68f6338e18d061fdd245ae74041d5a",
+    "filament_camera_sha256": "bd4a77ea2ffe71537b3326a63a6c17fe833c78db4b3e8e5343b9298106b3feea",
+    "native_camera_pose_sha256": "8cac15759fca911e8b4a315c5b8e97d450545bab604367940d29afde22f466dc",
+    "filament_camera_pose_sha256": "8cac15759fca911e8b4a315c5b8e97d450545bab604367940d29afde22f466dc"
+  },
+  "views": [
+    {
+      "view": 0,
+      "input_sha256": "534ba51d7c48c9f6f1230d4889ab2e1fdca1e5879fde1d9d45f181a29e65be3e",
+      "target_sha256": "4d69d5a6b9d05c25969bb7e764a4f87b0a7fd26036036f55b80395dc92eea192",
+      "output_sha256": "ebdf52ebe7b9086fc18f8953c7607441cedb7cbc5fa090e987520b84d548c3a6",
+      "output_path": "/mnt/e/ManyMesh/out/fsr1-mobile-forward-preflight-20261128/cpu_forward_postprocessed/frame_v00.png",
+      "forward_seconds": 0.20641294399999932,
+      "rmse": 0.0015317847557479978,
+      "pearson_rgb": 0.9980555204157368,
+      "psnr_db": 56.296045137389385,
+      "ssim": 0.9998462796211243
+    },
+    {
+      "view": 1,
+      "input_sha256": "3dee535951cef9d82f7df4429ea98dfb7cb9536c2d57550f250c31e4ce221187",
+      "target_sha256": "3244e1727df38ad7478ab8c18211d3283957d9d5848a5b97db2252672cf18f05",
+      "output_sha256": "479944c154c21fb051ee649965c741c524804802432d42623354400aa52b5768",
+      "output_path": "/mnt/e/ManyMesh/out/fsr1-mobile-forward-preflight-20261128/cpu_forward_postprocessed/frame_v01.png",
+      "forward_seconds": 0.14223364999999966,
+      "rmse": 0.0019075471505202294,
+      "pearson_rgb": 0.9968206354120815,
+      "psnr_db": 54.390494368036464,
+      "ssim": 0.9999014139175415
+    },
+    {
+      "view": 2,
+      "input_sha256": "326316b21624ec11a839af269469732ef9c65bed408bec587f64f1e5af3bfee6",
+      "target_sha256": "33567f272ef50e5c37dbe4106c26020ec987c5dc5f1b58bb89936ac42beeb775",
+      "output_sha256": "085336357cad807e26417abd813a90bdcf4f8da7659ea5cbb7a150535bb2ccbc",
+      "output_path": "/mnt/e/ManyMesh/out/fsr1-mobile-forward-preflight-20261128/cpu_forward_postprocessed/frame_v02.png",
+      "forward_seconds": 0.13617905200000013,
+      "rmse": 0.002590187231107182,
+      "pearson_rgb": 0.9943965584055432,
+      "psnr_db": 51.73337683808341,
+      "ssim": 0.994072437286377
+    },
+    {
+      "view": 3,
+      "input_sha256": "d68a774e773f3a2da059c2a3ab76dd13e5e77df1f27d46f823543d008b4b6aeb",
+      "target_sha256": "1ed6b7325e8050cc06cf965861473cba2c55a08173f85de233729681edc9ffdf",
+      "output_sha256": "439ad889cecbb06c2512b5665ebcf00b2045af9b1680c46677b9e512db54ad7c",
+      "output_path": "/mnt/e/ManyMesh/out/fsr1-mobile-forward-preflight-20261128/cpu_forward_postprocessed/frame_v03.png",
+      "forward_seconds": 0.14718451099999985,
+      "rmse": 0.002057985930979789,
+      "pearson_rgb": 0.9961423528511876,
+      "psnr_db": 53.731151970662474,
+      "ssim": 0.9942198991775513
+    },
+    {
+      "view": 4,
+      "input_sha256": "9b530d008d30c5b31016ac2dec493fd7c1867023818ee93b649cb4cd9e0d4309",
+      "target_sha256": "9955a317d8b1679ab78e7970733d94ac1cd9f42b6a967be6759a08493387fd55",
+      "output_sha256": "a67866f7e3f9901c213ab8942c7bfff743af71ed98bdcaa551b78784b811870f",
+      "output_path": "/mnt/e/ManyMesh/out/fsr1-mobile-forward-preflight-20261128/cpu_forward_postprocessed/frame_v04.png",
+      "forward_seconds": 0.14463670100000048,
+      "rmse": 0.002529313017099344,
+      "pearson_rgb": 0.9942761098007428,
+      "psnr_db": 51.93994841756536,
+      "ssim": 0.9941393733024597
+    },
+    {
+      "view": 5,
+      "input_sha256": "16000bd538c40295b5ec4ad5b18c5a06cc9735440095572bb93ce421f22f6240",
+      "target_sha256": "5c973bfc256350ba9964dee9a4829a3631ed263510d97c8a5609416746c4441b",
+      "output_sha256": "2fbc669f5c78a4ac3ffdced532b3c96d65d033546b35564d892361a250cc41c3",
+      "output_path": "/mnt/e/ManyMesh/out/fsr1-mobile-forward-preflight-20261128/cpu_forward_postprocessed/frame_v05.png",
+      "forward_seconds": 0.14234614200000006,
+      "rmse": 0.0021944755885261636,
+      "pearson_rgb": 0.9945907348546349,
+      "psnr_db": 53.173384918183295,
+      "ssim": 0.9942076206207275
+    },
+    {
+      "view": 6,
+      "input_sha256": "47f45cd17327533dd4b8a4fc4f09f731354427af588063fb03ed1a170400aa4a",
+      "target_sha256": "88389fa1988855a0e98b898b335c7fb43808e24b1e279aabe434d4ef4b542b65",
+      "output_sha256": "a8daaa66242fcaf7c4c2346fa3f8ab25460252d395af8f26ffd87f50a49b0432",
+      "output_path": "/mnt/e/ManyMesh/out/fsr1-mobile-forward-preflight-20261128/cpu_forward_postprocessed/frame_v06.png",
+      "forward_seconds": 0.1393655709999999,
+      "rmse": 0.002170995311249597,
+      "pearson_rgb": 0.9937551148182943,
+      "psnr_db": 53.26682229001456,
+      "ssim": 0.9941694736480713
+    },
+    {
+      "view": 7,
+      "input_sha256": "4ca68f1c87c68e2d7c8d6ad452024a174614d08da1612a1172f119c088bb4232",
+      "target_sha256": "bba899eb5cbc5432e909d6e0ab256756762fa7c526f8cc5f4f5ecce9719e43b5",
+      "output_sha256": "96ac3307f8288d97c7a0a4e74c455773f41e4112d5bb30a502978bf7389bc5ce",
+      "output_path": "/mnt/e/ManyMesh/out/fsr1-mobile-forward-preflight-20261128/cpu_forward_postprocessed/frame_v07.png",
+      "forward_seconds": 0.14068756900000068,
+      "rmse": 0.0022683208280122715,
+      "pearson_rgb": 0.992550966958974,
+      "psnr_db": 52.885910389045435,
+      "ssim": 0.9940518140792847
+    },
+    {
+      "view": 8,
+      "input_sha256": "84246321e619b8d11c92f296e1223e6f95292f5af82ac68e2ee8988e795eeaeb",
+      "target_sha256": "b52014fa5c39850004717a75221f50340ec2bac2b322e8fe0c894d9760bf73cd",
+      "output_sha256": "c829d1d0bd21d5a345c9fd905b56ec2c91e72e1aafcba6c0c64b1ec18a5c287e",
+      "output_path": "/mnt/e/ManyMesh/out/fsr1-mobile-forward-preflight-20261128/cpu_forward_postprocessed/frame_v08.png",
+      "forward_seconds": 0.14324657599999924,
+      "rmse": 0.002286895999542433,
+      "pearson_rgb": 0.9929234515229778,
+      "psnr_db": 52.815071704383094,
+      "ssim": 0.9939664602279663
+    },
+    {
+      "view": 9,
+      "input_sha256": "97c36789cbef94f1e09a34e78de3a7c87cf01fedf963ea9ad8144aefba29552b",
+      "target_sha256": "192d480534628b0adbba7de47df8b64fc8fe7cd3a87bfdd3c76b1499a016cda7",
+      "output_sha256": "dc9d5c3762afbe1512703ea1e4d4319a27f840c0375d02f8cbcc9862c97b8f27",
+      "output_path": "/mnt/e/ManyMesh/out/fsr1-mobile-forward-preflight-20261128/cpu_forward_postprocessed/frame_v09.png",
+      "forward_seconds": 0.1397641640000007,
+      "rmse": 0.0021809595247879745,
+      "pearson_rgb": 0.9950980393496093,
+      "psnr_db": 53.227047883514004,
+      "ssim": 0.9941897988319397
+    },
+    {
+      "view": 10,
+      "input_sha256": "6171252c45e294babefb4aa6a645b18340bacfbe7e07b560e6fba855ccbc155b",
+      "target_sha256": "bdd121baa72ce720ea514eae40331a869ebde1d59d6ff5869ba6e9a515805f19",
+      "output_sha256": "e9a2f116a1fbb79d42dac7c73c0963246f2d373f9f1b2778f035423929fb84b8",
+      "output_path": "/mnt/e/ManyMesh/out/fsr1-mobile-forward-preflight-20261128/cpu_forward_postprocessed/frame_v10.png",
+      "forward_seconds": 0.1424046170000004,
+      "rmse": 0.002375227425957767,
+      "pearson_rgb": 0.9953292146010487,
+      "psnr_db": 52.48589601459463,
+      "ssim": 0.9940785765647888
+    },
+    {
+      "view": 11,
+      "input_sha256": "8ec4d2199c3a0b29155c915875a383d58ba457a20c8348a3c2c1c4452f5cbd52",
+      "target_sha256": "799dca02d9049e4c0738e83273215217c415d911fb60d31c654d36217e652409",
+      "output_sha256": "0c872bba86b1de9220d82169fe44336c51687a8e520d80cd32b0641085f29620",
+      "output_path": "/mnt/e/ManyMesh/out/fsr1-mobile-forward-preflight-20261128/cpu_forward_postprocessed/frame_v11.png",
+      "forward_seconds": 0.13593277500000056,
+      "rmse": 0.002242440058094477,
+      "pearson_rgb": 0.996174817017946,
+      "psnr_db": 52.9855831421477,
+      "ssim": 0.9941367506980896
+    }
+  ],
+  "limitations": [
+    "input PNGs quantize the internal render target to 8 bits",
+    "the 320x180 capture uses a standalone 1.0x-resolution viewport; it matches the FSR half-resolution target size and camera poses, but the exact pre-FSR GPU texture is not exported",
+    "single reused asset and reused view set",
+    "no hardware GPU or mobile evidence",
+    "no geometry-gradient parity against actual Filament",
+    "autograd finite differences on this CPU implementation are not an actual-renderer gradient test"
+  ]
+}

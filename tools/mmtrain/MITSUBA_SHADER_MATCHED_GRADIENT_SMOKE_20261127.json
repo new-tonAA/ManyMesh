@@ -1,0 +1,79 @@
+{
+  "status": "smoke_complete",
+  "decision": "projective_emission_gradient_smoke_pass",
+  "backend": "Mitsuba llvm_ad_rgb direct_projective, 64x64 synthetic triangle",
+  "mitsuba_version": "3.9.0",
+  "drjit_version": "1.4.0",
+  "epsilon": 0.002,
+  "target_direction_scale": 0.02,
+  "direction": [
+    [
+      -0.20000000298023224,
+      0.10000000149011612,
+      0.0
+    ],
+    [
+      0.30000001192092896,
+      -0.10000000149011612,
+      0.0
+    ],
+    [
+      -0.10000000149011612,
+      -0.20000000298023224,
+      0.0
+    ]
+  ],
+  "shading": {
+    "ambient": 0.2,
+    "diffuse_scale": 0.75,
+    "light_direction": [
+      0.36000001430511475,
+      0.800000011920929,
+      0.47999998927116394
+    ],
+    "flat_face_normals": true
+  },
+  "seed_count": 3,
+  "sign_agreement_count": 3,
+  "per_seed": [
+    {
+      "seed": 2711,
+      "autodiff_directional_derivative": -0.006126185413450003,
+      "central_difference_directional_derivative": -0.004785157216247171,
+      "autodiff_sign": -1,
+      "finite_difference_sign": -1,
+      "sign_agrees": true,
+      "base_loss": 0.00026796877500601113,
+      "plus_loss": 0.00026796874590218067,
+      "minus_loss": 0.00028710937476716936
+    },
+    {
+      "seed": 2712,
+      "autodiff_directional_derivative": -0.003706231713294983,
+      "central_difference_directional_derivative": -0.005981451977277175,
+      "autodiff_sign": -1,
+      "finite_difference_sign": -1,
+      "sign_agrees": true,
+      "base_loss": 0.0001626953308004886,
+      "plus_loss": 0.00014355467283166945,
+      "minus_loss": 0.00016748048074077815
+    },
+    {
+      "seed": 2713,
+      "autodiff_directional_derivative": -0.004528218414634466,
+      "central_difference_directional_derivative": -0.010766598279587924,
+      "autodiff_sign": -1,
+      "finite_difference_sign": -1,
+      "sign_agrees": true,
+      "base_loss": 0.00017705080972518772,
+      "plus_loss": 0.00016748048074077815,
+      "minus_loss": 0.00021054687385912985
+    }
+  ],
+  "limits": [
+    "one synthetic triangle",
+    "same-renderer derivative smoke only",
+    "not D3D12 gradient fidelity",
+    "not geometry-quality evidence"
+  ]
+}

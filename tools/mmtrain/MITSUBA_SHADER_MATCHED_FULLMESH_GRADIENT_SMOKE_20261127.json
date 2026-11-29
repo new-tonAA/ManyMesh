@@ -1,0 +1,42 @@
+{
+  "status": "smoke_complete",
+  "decision": "fullmesh_gradient_plumbing_smoke_pass",
+  "source_sha256": "b23ac1e5f6a8b513dd87bb2d50584676a0098c9e669fb342eaff5c1e2091cc7c",
+  "geometry_sha256": "3403b80d4868eb483b6c97e0bcef4d30b97332833653be55faead9af3888ecbe",
+  "prior_receipt_sha256": "95ab6f518c57e1e7a34aa9c72ba0c16f763b0bb9716b2df6c59446ebecd8e200",
+  "pattern_receipt_sha256": "a4b321b08a58c166342eb6ad78da8ea9a9e8f120949422d0c7aac52fee2a9c43",
+  "protocol_sha256": "e82326c17dabb09305b4afa96cfd53cb73da2d65c0225f85595ccefc8c1998c1",
+  "runner_sha256": "95e3297cc0b9c4bc7f75bd8ad476c02b778d89c000e9759027ecaa7b1b753acb",
+  "direction_sha256": "f29810e34e3efd59285edabb07759407d164ef00ca067134423db9e486c928ea",
+  "direction_seed": 20261128,
+  "direction_index": 0,
+  "view_index": 0,
+  "face_count": 2286,
+  "vertex_count": 1143,
+  "step_cap": 0.001,
+  "epsilon": 0.0004901495121875999,
+  "minimum_signed_normal_ratio": 0.20006625354290009,
+  "normal_floor": 0.2,
+  "geometry_eligible": true,
+  "autodiff_directional_derivative": 0.007456187158823013,
+  "centered_finite_difference": 0.0006805101639667595,
+  "autodiff_sign": 1,
+  "finite_difference_sign": 1,
+  "sign_agrees": true,
+  "finite": true,
+  "base_loss": 0.0004679362173192203,
+  "plus_loss": 0.0005183477769605815,
+  "minus_loss": 0.0005176806735107675,
+  "backend": "Mitsuba llvm_ad_rgb direct_projective primary-ray emission",
+  "versions": {
+    "mitsuba": "3.9.0",
+    "drjit": "1.4.0",
+    "numpy": "2.3.4"
+  },
+  "limits": [
+    "one reused asset and view",
+    "one feasible direction",
+    "same CPU renderer finite difference only",
+    "not D3D12 gradient fidelity or quality evidence"
+  ]
+}

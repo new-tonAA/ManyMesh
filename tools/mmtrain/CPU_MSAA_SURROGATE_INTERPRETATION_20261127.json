@@ -1,0 +1,24 @@
+{
+  "status": "posthoc_interpretation_audit",
+  "decision": "ineligible_for_surrogate_conclusion_renderer_parity_failed",
+  "interpretation": "The directional statistic is retained as exploratory data, but the CPU and D3D12 images did not meet the parity protocol. Do not conclude that CPU differentiable rendering generally fails or succeeds as a surrogate.",
+  "posthoc_parity_audit": true,
+  "parity_protocol_was_frozen_before_parity_captures": true,
+  "parity_protocol_was_added_after_directional_score_was_seen": true,
+  "gradient_score_sha256": "c65e0f1ae53bbd0911afd7cfeafdd7d48f566da0ddcbf1e653b69c5819f5a6a6",
+  "parity_score_sha256": "b0bb16c01f5f34017bc3cc329c8d64f1570e30fb404a0c828b783e09e34ace05",
+  "gradient_decision_before_audit": "close_cpu_surrogate_route_under_tested_operator",
+  "gradient_metrics": {
+    "spearman_rho": 0.12829912023460407,
+    "spearman_bootstrap_95_percentile_interval": [
+      -0.2740389380890478,
+      0.4903519282333931
+    ],
+    "derivative_sign_agreement": 0.625,
+    "directions_n": 32
+  },
+  "parity_decision": "renderer_parity_failed_gradient_result_ineligible",
+  "parity_all_pairs_pass": false,
+  "parity_pairs": 12,
+  "script_sha256": "41baf27f710e5c7df13be954b3049eb46d1236ec8a19e4f371a651b5cd28d573"
+}

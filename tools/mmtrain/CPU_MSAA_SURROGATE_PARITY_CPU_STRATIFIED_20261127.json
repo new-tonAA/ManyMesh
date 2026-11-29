@@ -1,0 +1,38 @@
+{
+  "status": "capture_complete",
+  "backend": "Mitsuba llvm_ad_rgb CPU",
+  "source_sha256": "b23ac1e5f6a8b513dd87bb2d50584676a0098c9e669fb342eaff5c1e2091cc7c",
+  "geometry_sha256": "3403b80d4868eb483b6c97e0bcef4d30b97332833653be55faead9af3888ecbe",
+  "prior_receipt_sha256": "95ab6f518c57e1e7a34aa9c72ba0c16f763b0bb9716b2df6c59446ebecd8e200",
+  "capture_archive_sha256": "c837970b60195cdb9e442e36d6cd3dd7658d43e2f09b1bad40dd9af39418f969",
+  "capture_archive_bytes": 259236,
+  "script_sha256": "d2616032e1dcaaa6e3ccfaaaa82534593a91fa123d97f72b831ead716eb62186",
+  "protocol_sha256": "1cde0fa07199a0a825215c7441d3c15275588c91e70635f22591ace34c242e4a",
+  "base_runner_sha256": "6536088f6956e2115165b863d3ba708ccd34295e5f37444707c84f5c18405c2a",
+  "view_indices": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  "resolution": [
+    640,
+    640
+  ],
+  "source_reference_resolution": [
+    1280,
+    1280
+  ],
+  "sample_mode": "4 spp; stratified 2x2; jitter=false; emitter sampling_weight=0",
+  "package_versions": {
+    "mitsuba": "3.9.0",
+    "drjit": "1.4.0",
+    "numpy": "2.3.4"
+  },
+  "captures": [
+    "cpu_candidate",
+    "cpu_source"
+  ]
+}

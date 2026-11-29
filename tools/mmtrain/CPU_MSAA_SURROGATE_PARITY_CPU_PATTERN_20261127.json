@@ -1,0 +1,70 @@
+{
+  "status": "capture_complete",
+  "backend": "Mitsuba llvm_ad_rgb CPU with measured D3D12 sample offsets",
+  "source_sha256": "b23ac1e5f6a8b513dd87bb2d50584676a0098c9e669fb342eaff5c1e2091cc7c",
+  "geometry_sha256": "3403b80d4868eb483b6c97e0bcef4d30b97332833653be55faead9af3888ecbe",
+  "prior_receipt_sha256": "95ab6f518c57e1e7a34aa9c72ba0c16f763b0bb9716b2df6c59446ebecd8e200",
+  "protocol_sha256": "07d99fb59ed3a89aa1a09ce0813764ce7782126e7ad4fc8f0bfb58e3d8fa50a4",
+  "pattern_receipt_sha256": "a4b321b08a58c166342eb6ad78da8ea9a9e8f120949422d0c7aac52fee2a9c43",
+  "pattern_script_sha256": "13c8c6081bc383c12288f61080a87e6d85a365090a9fd5b3afc12148cd300660",
+  "capture_archive_sha256": "d7c0a4a1a087b687751b31db314281376b1f853e6fbfbd6f0275cf423cb4547a",
+  "capture_archive_bytes": 90328,
+  "script_sha256": "1f89295e0ee4eb06009e08256d0f9e0c713edf4899ba3e8627b5cef8505a5705",
+  "base_runner_sha256": "6536088f6956e2115165b863d3ba708ccd34295e5f37444707c84f5c18405c2a",
+  "view_indices": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  "resolution": [
+    640,
+    640
+  ],
+  "source_reference_resolution": [
+    1280,
+    1280
+  ],
+  "sample_mode": "four fixed 1-spp captures averaged at the measured D3D12 4x pattern",
+  "sample_positions_px": [
+    {
+      "sample_index": 0,
+      "x": 0.3770751953125,
+      "y": 0.1270751953125
+    },
+    {
+      "sample_index": 1,
+      "x": 0.8770751953125,
+      "y": 0.3770751953125
+    },
+    {
+      "sample_index": 2,
+      "x": 0.1270751953125,
+      "y": 0.6270751953125
+    },
+    {
+      "sample_index": 3,
+      "x": 0.6270751953125,
+      "y": 0.8770751953125
+    }
+  ],
+  "ambient_emitter_sampling_weight": 0.0,
+  "direct_projective_sppp_sppc_per_camera_sample": 1,
+  "package_versions": {
+    "mitsuba": "3.9.0",
+    "drjit": "1.4.0",
+    "numpy": "2.3.4"
+  },
+  "captures": [
+    "cpu_candidate",
+    "cpu_source"
+  ],
+  "limits": [
+    "post-hoc renderer parity diagnostic",
+    "reuses six development views",
+    "not gradient validation",
+    "not quality, generalization, or performance evidence"
+  ]
+}

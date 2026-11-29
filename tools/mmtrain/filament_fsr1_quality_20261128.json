@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "running",
+  "cohort_role": "reused development; not independent confirmation",
+  "manifest": "/mnt/e/ManyMesh/tools/mmtrain/polyhaven_quality_cohort_20261124.json",
+  "manifest_sha256": "fde256d148ee31a43aef7ce104ad6cdcc65a42807eef7003da8056815db81dbe",
+  "runner_sha256": "1ad55e6b7ccb578ed690a8aba393a5f5c0dc58ff31f65dd94bcf3513601c6179",
+  "bench": "/root/ManyMesh-build/samples/mm_bench",
+  "bench_sha256": "8da947ff6c409da3021324602738d8454e03476b2621cbb2694916f1a3391396",
+  "python": "3.14.4",
+  "packages": {
+    "numpy": "2.5.5",
+    "Pillow": "13.0.0",
+    "scikit-image": "0.26.0",
+    "flip-evaluator": "1.7"
+  },
+  "protocol": {
+    "output": [
+      320,
+      180
+    ],
+    "views_per_distance": 12,
+    "distance_scales_of_source_half_diagonal": [
+      3.3,
+      5.2
+    ],
+    "msaa_samples": 4,
+    "fsr_scale": 0.5,
+    "arms": [
+      "reference_msaa4",
+      "manymesh_msaa4",
+      "qem_msaa4",
+      "meshoptimizer_msaa4",
+      "manymesh_fsr1",
+      "qem_fsr1",
+      "meshoptimizer_fsr1"
+    ],
+    "metrics": [
+      "psnr_db",
+      "ssim",
+      "ldr_flip",
+      "silhouette_xor_fraction"
+    ],
+    "silhouette_threshold": 0.03137254901960784,
+    "metric_reference": "full-source output-resolution 4x-MSAA render"
+  },
+  "assets": []
+}

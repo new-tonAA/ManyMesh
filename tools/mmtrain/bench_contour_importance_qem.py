@@ -8,8 +8,10 @@ import time
 
 import numpy as np
 
-from preflight_appearance_meshes import audit, boundary, compact, digest, load_obj
-from preflight_appearance_meshes import normalize, source_frame
+from preflight_appearance_meshes import audit, boundary, digest
+from audit_cut_boundary_geometry import normalize, source_frame
+from audit_target_budget_visibility import load_obj
+from bench_upstream_clusterlod import compact
 from cluster_decoder_quality import render
 from compare_qem_meshopt_validation_70pct import image_metrics, view_basis
 
@@ -47,15 +49,11 @@ class ContourPriorityQEM(ProgressiveQEM):
         self.importance = importance.copy()
         super().__init__(points, faces)
 
-    def placement_costs(self, u, v):
-        factor = 1 + max(self.importance[u], self.importance[v])
-        for cost, index, point in super().placement_costs(u, v):
-            yield cost * factor, index, point
+    def edge_priority(self, u, v):
+        return 1 + max(self.importance[u], self.importance[v])
 
-    def accept(self, entry):
-        _, keep, remove, _, _, _, _ = entry
+    def accept(self, keep, remove):
         self.importance[keep] = max(self.importance[keep], self.importance[remove])
-        super().accept(entry)
 
 
 def compare_images(source, variants):

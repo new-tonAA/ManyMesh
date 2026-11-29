@@ -116,6 +116,8 @@ def main():
     parser.add_argument('--size', type=int, default=128)
     parser.add_argument('--scale', type=int, default=3)
     parser.add_argument('--candidates', type=int, default=16)
+    parser.add_argument('--candidate-ids-json', type=Path,
+                        help='Use an explicit geometry-only frozen candidate sample.')
     args = parser.parse_args()
     if min(args.size, args.scale, args.candidates) < 1:
         parser.error('positive size, scale, candidates required')
@@ -134,14 +136,26 @@ def main():
         vertex_offset += len(u['positions'])
         face_offset += len(tri)
     triangles = np.asarray(triangles, dtype=np.int64)
-    # Deterministic spread plus best original-priority candidate, not a cherry-picked oracle pool.
-    order = sorted(range(len(candidates)), key=lambda i: (candidates[i]['priority'], i))
-    selected = [order[i] for i in np.unique(np.linspace(0, len(order)-1,
-                 min(args.candidates, len(order))).astype(int))] if order else []
+    if args.candidate_ids_json:
+        sample = json.loads(args.candidate_ids_json.read_text())
+        capture_hash = hashlib.sha256(args.capture.read_bytes()).hexdigest()
+        if sample['captureSha256'] != capture_hash:
+            raise SystemExit('candidate sample capture hash mismatch')
+        selected = [int(i) for i in sample['selectedCandidateIds']]
+        if len(set(selected)) != len(selected) or any(
+                i < 0 or i >= len(candidates) for i in selected):
+            raise SystemExit('candidate sample IDs are duplicate or out of range')
+        candidate_sampling = 'explicit geometry-only frozen candidate IDs'
+    else:
+        # Deterministic spread over original-priority quantiles.
+        order = sorted(range(len(candidates)), key=lambda i: (candidates[i]['priority'], i))
+        selected = [order[i] for i in np.unique(np.linspace(0, len(order)-1,
+                     min(args.candidates, len(order))).astype(int))] if order else []
+        candidate_sampling = 'uniform priority quantiles'
     report = dict(scope='opaque silhouette only; orthographic; development assets',
                   captureSha256=hashlib.sha256(args.capture.read_bytes()).hexdigest(),
                   size=args.size, scale=args.scale, sigma=.9, sourceTriangles=len(triangles),
-                  legalCandidates=len(candidates), candidateSampling='uniform priority quantiles',
+                  legalCandidates=len(candidates), candidateSampling=candidate_sampling,
                   frames=[])
     sigma = .9
     for angle in (0.2, 1.7, 3.4):

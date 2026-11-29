@@ -34,7 +34,7 @@ def read_labeled_cut(candidate_dir, source_obj_positions, source_obj_faces):
     sys.path.insert(0, str(ROOT / "tools/mmgeo"))
     sys.path.insert(0, str(ROOT / "tools/mmtrain"))
     from audit_mixed_group_cut_geometry import read_mmb
-    from bench_stream_rate_distortion_pilot import load_binary_xyz_ply
+    from ply_io import load_binary_xyz_ply
     from cluster_decoder import Mesh, topology
 
     graph_path = candidate_dir / "lod_graph.mmb"

@@ -1,0 +1,462 @@
+{
+  "schema": "manymesh-fsr1-qem-quantization-diagnostic-v1",
+  "status": "posthoc_training_view_diagnostic",
+  "asset": "crystalline_iceplant",
+  "arm": "crystalline_iceplant_qem_6546",
+  "views_opened": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "views_8_to_11_opened": false,
+  "direction_count": 32,
+  "verified_candidate_images": 512,
+  "verified_reference_images": 8,
+  "direction_receipt_sha256": "0f6a0232e6c15c980f2d95b7b3bb4afa28b3f9f1df9452cf1e171bda8dc05d6a",
+  "base_receipt_sha256": "c957cf45f57d73b9b867459c5dc87c26356e51441fab2269aa7eb04fa74fdfab",
+  "script_sha256": "0204d3b74928ab2d90e17ab68ab6b50c5a56c400778a81ed773a028ba6a7f5f2",
+  "python_version": "3.12.3",
+  "numpy_version": "2.5.4",
+  "pillow_version": "12.1.1",
+  "summary": {
+    "median_fraction_changed_rgb_channels": 0.03311948423032407,
+    "p10_fraction_changed_rgb_channels": 0.005910246672453704,
+    "p90_fraction_changed_rgb_channels": 0.11280206524884258,
+    "directions_below_1pct_changed_rgb_channels": 15,
+    "median_mean_abs_plus_minus_difference_lsb": 0.05447573061342592,
+    "minimum_mean_abs_plus_minus_difference_lsb": 0.02218207465277778,
+    "maximum_mean_abs_plus_minus_difference_lsb": 0.18697518807870372,
+    "median_abs_observed_loss_derivative": 0.0002696092338822331,
+    "directions_sign_ambiguous_under_conservative_one_lsb_bound": 32
+  },
+  "interpretation": "Captured plus/minus FSR images often differ by much less than one 8-bit code value on average. A conservative one-LSB uncertainty bound makes every QEM direction sign ambiguous, so this audit cannot attribute the failed derivative gate to quantization.",
+  "limitations": [
+    "Post-hoc diagnostic; it does not change the frozen derivative gate.",
+    "Only reused-asset training views 0-7 were opened.",
+    "The one-LSB interval is conservative and is not an estimate of actual renderer noise.",
+    "No geometry quality or held-out metric was scored."
+  ],
+  "directions": [
+    {
+      "direction": 0,
+      "epsilon": 0.0010523041201832835,
+      "predicted_derivative": 0.000534044369487674,
+      "recomputed_actual_derivative": -5.957282528186608e-05,
+      "fraction_changed_rgb_channels_plus_minus": 0.03306351273148148,
+      "mean_absolute_plus_minus_difference_lsb": 0.05405942563657408,
+      "one_lsb_derivative_interval": [
+        -0.017253690158397273,
+        0.017136602024059096
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 1,
+      "epsilon": 0.0010523041201832835,
+      "predicted_derivative": 2.3974593204911798e-05,
+      "recomputed_actual_derivative": 0.0008171682714103612,
+      "fraction_changed_rgb_channels_plus_minus": 0.060273437500000006,
+      "mean_absolute_plus_minus_difference_lsb": 0.08220341435185187,
+      "one_lsb_derivative_interval": [
+        -0.016373921592422618,
+        0.018010610337479367
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 2,
+      "epsilon": 0.0010523041201832835,
+      "predicted_derivative": -0.00047767088835826144,
+      "recomputed_actual_derivative": -0.000190285232121911,
+      "fraction_changed_rgb_channels_plus_minus": 0.006161566840277778,
+      "mean_absolute_plus_minus_difference_lsb": 0.026669198495370368,
+      "one_lsb_derivative_interval": [
+        -0.017396371045940436,
+        0.01701604108776793
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 3,
+      "epsilon": 0.001004203049832906,
+      "predicted_derivative": 0.00021151571854716167,
+      "recomputed_actual_derivative": -0.0001361814153368492,
+      "fraction_changed_rgb_channels_plus_minus": 0.086748046875,
+      "mean_absolute_plus_minus_difference_lsb": 0.1061355251736111,
+      "one_lsb_derivative_interval": [
+        -0.01818506768327848,
+        0.01790638342493821
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 4,
+      "epsilon": 0.000798254305559843,
+      "predicted_derivative": -9.194242738885805e-05,
+      "recomputed_actual_derivative": -0.0002889289647368048,
+      "fraction_changed_rgb_channels_plus_minus": 0.0059483506944444445,
+      "mean_absolute_plus_minus_difference_lsb": 0.024944661458333333,
+      "one_lsb_derivative_interval": [
+        -0.02295330344863447,
+        0.022375260864394363
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 5,
+      "epsilon": 0.0007630073590058524,
+      "predicted_derivative": -0.0010947917771773064,
+      "recomputed_actual_derivative": -0.0009613096849007924,
+      "fraction_changed_rgb_channels_plus_minus": 0.005906756365740741,
+      "mean_absolute_plus_minus_difference_lsb": 0.023723958333333333,
+      "one_lsb_derivative_interval": [
+        -0.02468749661002773,
+        0.02276500481512726
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 6,
+      "epsilon": 0.0008567175522899199,
+      "predicted_derivative": 0.00018662582442630082,
+      "recomputed_actual_derivative": -0.00025028950302766136,
+      "fraction_changed_rgb_channels_plus_minus": 0.005998083043981481,
+      "mean_absolute_plus_minus_difference_lsb": 0.02542064525462963,
+      "one_lsb_derivative_interval": [
+        -0.021375437743913824,
+        0.020875347305565454
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 7,
+      "epsilon": 0.0008185143913110879,
+      "predicted_derivative": 0.00018688479758566245,
+      "recomputed_actual_derivative": 0.0001001335789377363,
+      "fraction_changed_rgb_channels_plus_minus": 0.00594165943287037,
+      "mean_absolute_plus_minus_difference_lsb": 0.024529079861111112,
+      "one_lsb_derivative_interval": [
+        -0.022016399222238584,
+        0.022216527069739544
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 8,
+      "epsilon": 0.0008892216436362022,
+      "predicted_derivative": 0.00095977582532214,
+      "recomputed_actual_derivative": 0.001211431091033021,
+      "fraction_changed_rgb_channels_plus_minus": 0.06000651041666666,
+      "mean_absolute_plus_minus_difference_lsb": 0.07958423755787036,
+      "one_lsb_derivative_interval": [
+        -0.01914768375663253,
+        0.021567923417757612
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 9,
+      "epsilon": 0.0009540201383697208,
+      "predicted_derivative": 4.11100045312196e-05,
+      "recomputed_actual_derivative": 0.00019073571661133915,
+      "fraction_changed_rgb_channels_plus_minus": 0.16642903645833335,
+      "mean_absolute_plus_minus_difference_lsb": 0.18697518807870372,
+      "one_lsb_derivative_interval": [
+        -0.018786946265385476,
+        0.01916334087751503
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 10,
+      "epsilon": 0.0006746647352223415,
+      "predicted_derivative": -0.00010276673856424168,
+      "recomputed_actual_derivative": 0.00032130524579169453,
+      "fraction_changed_rgb_channels_plus_minus": 0.005724283854166666,
+      "mean_absolute_plus_minus_difference_lsb": 0.02299244068287037,
+      "one_lsb_derivative_interval": [
+        -0.026514304196549463,
+        0.02715668177908481
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 11,
+      "epsilon": 0.0008139462719744424,
+      "predicted_derivative": 0.001804143474146258,
+      "recomputed_actual_derivative": 0.0006542819561326847,
+      "fraction_changed_rgb_channels_plus_minus": 0.05997395833333333,
+      "mean_absolute_plus_minus_difference_lsb": 0.0790769675925926,
+      "one_lsb_derivative_interval": [
+        -0.02159235524408536,
+        0.022903956765871075
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 12,
+      "epsilon": 0.0010523041201832835,
+      "predicted_derivative": -0.0006741970901202876,
+      "recomputed_actual_derivative": 3.0809884905981664e-05,
+      "fraction_changed_rgb_channels_plus_minus": 0.060132197627314816,
+      "mean_absolute_plus_minus_difference_lsb": 0.08088957609953704,
+      "one_lsb_derivative_interval": [
+        -0.017173753604768804,
+        0.01723784847277629
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 13,
+      "epsilon": 0.0010523041201832835,
+      "predicted_derivative": 4.817061562789604e-05,
+      "recomputed_actual_derivative": -0.0006708322201678605,
+      "fraction_changed_rgb_channels_plus_minus": 0.006268627025462963,
+      "mean_absolute_plus_minus_difference_lsb": 0.027615379050925926,
+      "one_lsb_derivative_interval": [
+        -0.017867987594261128,
+        0.016526072076158648
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 14,
+      "epsilon": 0.0010523041201832835,
+      "predicted_derivative": -0.00155399320556171,
+      "recomputed_actual_derivative": -0.0012971985678415562,
+      "fraction_changed_rgb_channels_plus_minus": 0.033175455729166664,
+      "mean_absolute_plus_minus_difference_lsb": 0.05489203559027777,
+      "one_lsb_derivative_interval": [
+        -0.018497931139380263,
+        0.01590121880239519
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 15,
+      "epsilon": 0.0007325284279379243,
+      "predicted_derivative": 0.00027414806027081795,
+      "recomputed_actual_derivative": 0.00010085061745288438,
+      "fraction_changed_rgb_channels_plus_minus": 0.00568359375,
+      "mean_absolute_plus_minus_difference_lsb": 0.02218207465277778,
+      "one_lsb_derivative_interval": [
+        -0.02458465681280714,
+        0.0247864624557986
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 16,
+      "epsilon": 0.0009734632530733055,
+      "predicted_derivative": -4.5907290768809617e-05,
+      "recomputed_actual_derivative": 0.00024926245215951435,
+      "fraction_changed_rgb_channels_plus_minus": 0.08652633101851853,
+      "mean_absolute_plus_minus_difference_lsb": 0.10538990162037037,
+      "one_lsb_derivative_interval": [
+        -0.018343527465096786,
+        0.018847344914633725
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 17,
+      "epsilon": 0.0007632335193802945,
+      "predicted_derivative": 0.000606267130933702,
+      "recomputed_actual_derivative": 0.00011546297899697779,
+      "fraction_changed_rgb_channels_plus_minus": 0.11262677228009259,
+      "mean_absolute_plus_minus_difference_lsb": 0.13047833478009258,
+      "one_lsb_derivative_interval": [
+        -0.02362635495335499,
+        0.023852423569862717
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 18,
+      "epsilon": 0.0009382539829802384,
+      "predicted_derivative": -0.0007536636876466218,
+      "recomputed_actual_derivative": 0.0006835443411048728,
+      "fraction_changed_rgb_channels_plus_minus": 0.006156322337962963,
+      "mean_absolute_plus_minus_difference_lsb": 0.02639793113425926,
+      "one_lsb_derivative_interval": [
+        -0.01861569213333774,
+        0.01998272894228599
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 19,
+      "epsilon": 0.0006406097359036402,
+      "predicted_derivative": 4.646280285669491e-05,
+      "recomputed_actual_derivative": -0.000621525036985758,
+      "fraction_changed_rgb_channels_plus_minus": 0.05960051359953704,
+      "mean_absolute_plus_minus_difference_lsb": 0.07598253038194444,
+      "one_lsb_derivative_interval": [
+        -0.028867008769295818,
+        0.027619680220148077
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 20,
+      "epsilon": 0.0008350910335523277,
+      "predicted_derivative": 0.00017517198284622282,
+      "recomputed_actual_derivative": -0.00016565245742681083,
+      "fraction_changed_rgb_channels_plus_minus": 0.11208080150462962,
+      "mean_absolute_plus_minus_difference_lsb": 0.1310376880787037,
+      "one_lsb_derivative_interval": [
+        -0.02184311653952381,
+        0.021514417636892484
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 21,
+      "epsilon": 0.0010523041201832835,
+      "predicted_derivative": 0.00063744637191121,
+      "recomputed_actual_derivative": 0.0003156272176770185,
+      "fraction_changed_rgb_channels_plus_minus": 0.006230649594907408,
+      "mean_absolute_plus_minus_difference_lsb": 0.0273023365162037,
+      "one_lsb_derivative_interval": [
+        -0.01688944767776481,
+        0.017520970369890712
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 22,
+      "epsilon": 0.0010523041201832835,
+      "predicted_derivative": -0.00071993465826381,
+      "recomputed_actual_derivative": 9.531176318803497e-05,
+      "fraction_changed_rgb_channels_plus_minus": 0.006263382523148148,
+      "mean_absolute_plus_minus_difference_lsb": 0.026758174189814816,
+      "one_lsb_derivative_interval": [
+        -0.01710008210215209,
+        0.017290667306132195
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 23,
+      "epsilon": 0.0010523041201832835,
+      "predicted_derivative": -0.00010941478831227869,
+      "recomputed_actual_derivative": 0.00023217953969962223,
+      "fraction_changed_rgb_channels_plus_minus": 0.006174225983796296,
+      "mean_absolute_plus_minus_difference_lsb": 0.028642397280092595,
+      "one_lsb_derivative_interval": [
+        -0.01697133603066439,
+        0.017435852364033357
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 24,
+      "epsilon": 0.0009369593618582133,
+      "predicted_derivative": 0.0006818358451710083,
+      "recomputed_actual_derivative": 0.0001737899465297235,
+      "fraction_changed_rgb_channels_plus_minus": 0.11282154224537036,
+      "mean_absolute_plus_minus_difference_lsb": 0.13315791377314815,
+      "one_lsb_derivative_interval": [
+        -0.019147347208099477,
+        0.01949957839915228
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 25,
+      "epsilon": 0.0010523041201832835,
+      "predicted_derivative": -0.00038008775300113484,
+      "recomputed_actual_derivative": 0.00031973828574233086,
+      "fraction_changed_rgb_channels_plus_minus": 0.08694986979166666,
+      "mean_absolute_plus_minus_difference_lsb": 0.10822337962962962,
+      "one_lsb_derivative_interval": [
+        -0.016887631989072515,
+        0.01752130998560681
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 26,
+      "epsilon": 0.0010523041201832835,
+      "predicted_derivative": 0.00044213089859113097,
+      "recomputed_actual_derivative": 0.00029181579515413504,
+      "fraction_changed_rgb_channels_plus_minus": 0.11288483796296296,
+      "mean_absolute_plus_minus_difference_lsb": 0.1327904369212963,
+      "one_lsb_derivative_interval": [
+        -0.016917956897450046,
+        0.017503907653446095
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 27,
+      "epsilon": 0.0010523041201832835,
+      "predicted_derivative": 0.0007036599490675144,
+      "recomputed_actual_derivative": -0.0003018298336622784,
+      "fraction_changed_rgb_channels_plus_minus": 0.11285228587962963,
+      "mean_absolute_plus_minus_difference_lsb": 0.13430772569444446,
+      "one_lsb_derivative_interval": [
+        -0.017498066791713986,
+        0.0168985750153177
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 28,
+      "epsilon": 0.0008086451187318002,
+      "predicted_derivative": -0.0006776363516109996,
+      "recomputed_actual_derivative": -0.0011059015512598102,
+      "fraction_changed_rgb_channels_plus_minus": 0.059855143229166664,
+      "mean_absolute_plus_minus_difference_lsb": 0.07878219039351853,
+      "one_lsb_derivative_interval": [
+        -0.023488160676371675,
+        0.021273167638573558
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 29,
+      "epsilon": 0.0008952397339287777,
+      "predicted_derivative": -0.0002808313720379374,
+      "recomputed_actual_derivative": -0.001435214449710609,
+      "fraction_changed_rgb_channels_plus_minus": 0.006097186053240741,
+      "mean_absolute_plus_minus_difference_lsb": 0.025517397280092592,
+      "one_lsb_derivative_interval": [
+        -0.02165096662729903,
+        0.018780269006213487
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 30,
+      "epsilon": 0.0008003750807780228,
+      "predicted_derivative": -0.0008068581955740228,
+      "recomputed_actual_derivative": 1.1623274278098589e-05,
+      "fraction_changed_rgb_channels_plus_minus": 0.005798068576388889,
+      "mean_absolute_plus_minus_difference_lsb": 0.022876157407407408,
+      "one_lsb_derivative_interval": [
+        -0.022630217922314927,
+        0.02265323860754436
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    },
+    {
+      "direction": 31,
+      "epsilon": 0.0008957878564672222,
+      "predicted_derivative": 0.0005158140274943435,
+      "recomputed_actual_derivative": -0.0001731092004490463,
+      "fraction_changed_rgb_channels_plus_minus": 0.006031177662037037,
+      "mean_absolute_plus_minus_difference_lsb": 0.025264033564814815,
+      "one_lsb_derivative_interval": [
+        -0.020356475534034482,
+        0.020010081717137952
+      ],
+      "one_lsb_bound_sign_ambiguous": true
+    }
+  ]
+}

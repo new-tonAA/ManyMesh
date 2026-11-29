@@ -1,0 +1,249 @@
+{
+  "protocol": "FILAMENT_FSR1_DAG_COMPOSITE_ORACLE_PROTOCOL_20261129",
+  "created_at_utc": "2026-11-29T08:41:21.885381+00:00",
+  "result_sha256": "0013df3c58039e80eee92163d961e3980ec9d168bdd0f6f97b8219934cc130cf",
+  "capture_manifest_sha256": "f62cc77e89ad2166b1e9e4fe0c879d56cd0ffe890cf281b09021ab4252ff627f",
+  "preflight_sha256": "29691c5abf4658a90f4bb9139708cbb1ca445de5dbe6cd9858f49cd6dbb9132c",
+  "views_audited": 32,
+  "rendered_png_hashes_checked": 1088,
+  "candidate_mse_recomputed": 1056,
+  "selected_metric_triplets_recomputed": 96,
+  "equal_asset_mean_composite_minus_single": {
+    "psnr_db": 0.0030655750684720484,
+    "ssim": 1.853245176749313e-05,
+    "ldr_flip": -1.6433827113360167e-05,
+    "silhouette_xor_fraction": -1.4105902777777814e-05
+  },
+  "psnr_asset_bootstrap_95_interval": [
+    -0.002762802002171272,
+    0.011442568532779696
+  ],
+  "gate": "fail",
+  "status": "pass_independent_receipt_audit",
+  "views": [
+    {
+      "directory": "00_monkey_v00",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "00_monkey_v01",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "00_monkey_v02",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "00_monkey_v03",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "00_monkey_v04",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "00_monkey_v05",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "00_monkey_v06",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "00_monkey_v07",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "01_cloth_v00",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "01_cloth_v01",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "01_cloth_v02",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "01_cloth_v03",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "01_cloth_v04",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "01_cloth_v05",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "01_cloth_v06",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "01_cloth_v07",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "02_shapes_v00",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "02_shapes_v01",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "02_shapes_v02",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "02_shapes_v03",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "02_shapes_v04",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "02_shapes_v05",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "02_shapes_v06",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "02_shapes_v07",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "03_material_sphere_v00",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "03_material_sphere_v01",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "03_material_sphere_v02",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "03_material_sphere_v03",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "03_material_sphere_v04",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "03_material_sphere_v05",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "03_material_sphere_v06",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    },
+    {
+      "directory": "03_material_sphere_v07",
+      "candidate_count": 32,
+      "png_hashes_checked": 34,
+      "mse_values_recomputed": 33,
+      "selected_metrics_recomputed": 3
+    }
+  ]
+}

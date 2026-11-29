@@ -13,15 +13,10 @@ import tempfile
 import fast_simplification
 import numpy as np
 import scipy
-from PIL import Image, ImageDraw
-from skimage.metrics import structural_similarity
 
 from cluster_decoder import Mesh, topology
 from cluster_decoder_meshopt_baseline import HELPER
 from cluster_decoder_pilot import read_stl
-from cluster_decoder_quality import render
-from cluster_decoder_surface_quality import surface_metrics
-from make_refinement_pairs import view_basis
 
 
 IMAGE_KEYS = ("mse", "psnr_db", "ssim", "flip", "silhouette_xor_fraction", "coverage_mae")
@@ -33,6 +28,7 @@ PREFER_HIGHER = {"psnr_db", "ssim", "normal_consistency_absdot"}
 
 def image_metrics(reference, candidate, ref_coverage, candidate_coverage, ppd):
     import flip_evaluator
+    from skimage.metrics import structural_similarity
 
     ref = reference.astype(np.float64) / 255.
     image = candidate.astype(np.float64) / 255.
@@ -60,6 +56,9 @@ def image_metrics(reference, candidate, ref_coverage, candidate_coverage, ppd):
 
 
 def render_metrics(reference, candidate, views, size, samples, ppd):
+    from cluster_decoder_quality import render
+    from make_refinement_pairs import view_basis
+
     rows = []
     for view in range(views):
         basis = view_basis(view, views)
@@ -192,6 +191,11 @@ def bootstrap_method_metric(records, method, key, count=10000, seed=20261122):
 
 
 def main():
+    from PIL import Image, ImageDraw
+    from cluster_decoder_quality import render
+    from cluster_decoder_surface_quality import surface_metrics
+    from make_refinement_pairs import view_basis
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True,
                         help="Hash-pinned Thingi10K mesh manifest")

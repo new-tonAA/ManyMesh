@@ -306,6 +306,8 @@ bool g_autoFrame = false;
 bool g_compactVertices = false;
 int g_msaaSamples = 0;
 bool g_taa = false;
+bool g_fsrUpscale = false;
+bool g_postprocessOnly = false;
 //! Distance-aware selection keeps the hierarchy's finest clusters near the camera and promotes
 //! a cluster only when its accumulated geometric error is small enough on screen.
 bool g_distanceLod = false;
@@ -1416,6 +1418,28 @@ void applyMultiSampleAntiAliasing(View* view) {
     options.enabled = g_msaaSamples > 1;
     options.sampleCount = uint8_t(std::clamp(g_msaaSamples, 0, 8));
     view->setMultiSampleAntiAliasingOptions(options);
+}
+
+void applyAntiAliasingAndScaling(View* view) {
+    if (view == nullptr) {
+        return;
+    }
+    view->setPostProcessingEnabled(g_taa || g_fsrUpscale || g_postprocessOnly);
+    if (g_taa) {
+        View::TemporalAntiAliasingOptions options;
+        options.enabled = true;
+        options.feedback = 0.1f;
+        view->setTemporalAntiAliasingOptions(options);
+    }
+    if (g_fsrUpscale) {
+        View::DynamicResolutionOptions options;
+        options.enabled = true;
+        options.minScale = { 0.5f, 0.5f };
+        options.maxScale = options.minScale;
+        options.quality = View::QualityLevel::HIGH;
+        view->setDynamicResolutionOptions(options);
+    }
+    applyMultiSampleAntiAliasing(view);
 }
 
 // GTAO is view-level visibility, not a material term. It is complementary to the baked AO:
@@ -2861,15 +2885,7 @@ void setupLodViewer(Engine* engine, View* view, Scene* scene) {
             .build(*engine, g_lightEntity);
     scene->addEntity(g_lightEntity);
 
-    view->setPostProcessingEnabled(false);
-    if (g_taa) {
-        view->setPostProcessingEnabled(true);
-        View::TemporalAntiAliasingOptions options;
-        options.enabled = true;
-        options.feedback = 0.1f;
-        view->setTemporalAntiAliasingOptions(options);
-    }
-    applyMultiSampleAntiAliasing(view);
+    applyAntiAliasingAndScaling(view);
     applyScreenSpaceAmbientOcclusion(view);
 }
 
@@ -3541,7 +3557,7 @@ void setup(Engine* engine, View* view, Scene* scene) {
     writeCameraList(int(vp.width), int(vp.height));
 
     view->setCamera(g_camera);
-    view->setPostProcessingEnabled(false);
+    applyAntiAliasingAndScaling(view);
     applyScreenSpaceAmbientOcclusion(view);
 }
 
@@ -3932,6 +3948,11 @@ samples::SampleParameters createAppParameters() {
                 "MSAA sample count for edge A/B (0 disables, 4 is typical)", 0, 0, 8, 1),
         samples::Parameter::makeBool("taa", '\0',
                 "Enable Filament temporal anti-aliasing (implies post-processing)", false),
+        samples::Parameter::makeBool("postprocess-only", '\0',
+                "Enable Filament post-processing without TAA or dynamic-resolution upscaling", false),
+        samples::Parameter::makeBool("fsr-upscale", '\0',
+                "Render at fixed half resolution, resolve MSAA, then use Filament FSR1 EASU+RCAS",
+                false),
         samples::Parameter::makeBool("ssao", '\0',
                 "Enable GTAO screen-space ambient occlusion on the current cut", false),
         samples::Parameter::makeFloat("ssao-radius", '\0',
@@ -4030,6 +4051,8 @@ std::unique_ptr<FilamentApp2> createSampleApp(SampleConfig config, DisplayManage
     g_compactVertices = config.getBool("compact-vertices");
     g_msaaSamples = std::max(0, config.getInt("msaa", 0));
     g_taa = config.getBool("taa");
+    g_fsrUpscale = config.getBool("fsr-upscale");
+    g_postprocessOnly = config.getBool("postprocess-only");
     g_ssao = config.getBool("ssao");
     g_ssaoRadius = std::max(0.0f, config.getFloat("ssao-radius", 0.0f));
     g_ssaoIntensity = std::max(0.0f, config.getFloat("ssao-intensity", 1.0f));

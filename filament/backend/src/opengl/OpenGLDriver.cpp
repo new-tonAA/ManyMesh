@@ -5060,19 +5060,21 @@ void OpenGLDriver::bindDescriptorSet(
     }
 }
 
-void OpenGLDriver::updateDescriptors(bitset8 const invalidDescriptorSets) noexcept {
+void OpenGLDriver::updateDescriptors(bitset8 const invalidDescriptorSets,
+        bool const validatePipelineLayout) noexcept {
     assert_invariant(mBoundProgram);
     auto const offsetOnly = mInvalidDescriptorSetBindingOffsets & ~mInvalidDescriptorSetBindings;
-    invalidDescriptorSets.forEachSetBit([this, offsetOnly,
+    invalidDescriptorSets.forEachSetBit([this, offsetOnly, validatePipelineLayout,
             &boundDescriptorSets = mBoundDescriptorSets,
             &state = getBackendState(),
             &boundProgram = *mBoundProgram](size_t const set) {
+        (void) validatePipelineLayout; // used only by debug layout validation below
         assert_invariant(set < MAX_DESCRIPTOR_SET_COUNT);
         auto const& entry = boundDescriptorSets[set];
         if (entry.dsh) {
             GLDescriptorSet const* const ds = handle_cast<GLDescriptorSet*>(entry.dsh);
 #ifndef NDEBUG
-            if (UTILS_UNLIKELY(!offsetOnly[set])) {
+            if (UTILS_UNLIKELY(validatePipelineLayout && !offsetOnly[set])) {
                 // validate that this descriptor-set layout matches the layout set in the pipeline
                 // we don't need to do the check if only the offset is changing
                 ds->validate(mHandleAllocator, mCurrentSetLayout[set]);
@@ -5290,7 +5292,10 @@ void OpenGLDriver::dispatchCompute(Handle<HwProgram> program, uint3 const workGr
     auto const invalidDescriptorSets =
             mInvalidDescriptorSetBindings | mInvalidDescriptorSetBindingOffsets;
     if (UTILS_UNLIKELY(invalidDescriptorSets.any())) {
-        updateDescriptors(invalidDescriptorSets);
+        // Compute programs are dispatched without a graphics PipelineState, so there is no
+        // pipeline layout to validate against. The descriptor bindings are still resolved
+        // through the compute program when the descriptor set is bound.
+        updateDescriptors(invalidDescriptorSets, false);
     }
 
 #if defined(__ANDROID__)

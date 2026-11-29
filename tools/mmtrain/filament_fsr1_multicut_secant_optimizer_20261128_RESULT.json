@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "status": "stopped_before_heldout_quality",
+  "decision": "close_this_one_step_shared_dag_secant_configuration",
+  "reason": "Two required independently updated exact-face controls had no legal training-loss-decreasing step within the frozen line search.",
+  "protocol_sha256": "db46e312fb53dcbb4491b2372a56f816ec5a401a910cf929d4d1fd73cc061b88",
+  "preflight_sha256": "eb2f1e5fd64cb47f386fabc6844a23f641c13e013b6fa86f700f5da48c0d3ca3",
+  "derivative_receipt_sha256": "1377d6563e4504e6f9086037ba37ca8852337272145d894b89a12384d3fea71c",
+  "line_search_receipt_sha256": "8d107a1ae8f2b0d0d8607d20117663a477ea95df37ed9f058b833f95a8a53549",
+  "optimizer_runner_sha256": "dede35274e85ca5766b7ed8cc9a18072b5aadbd1d0ea79e92d7ac599bca07581",
+  "directional_runner_sha256": "7a1b76a2293ddca060bb551f29c04ce372017d8211d56eb3a4e22dc20a24c871",
+  "shared_mmlg": {
+    "accepted_multiplier": 0.25,
+    "pooled_baseline_training_loss": 0.00476941600209102,
+    "pooled_training_loss_at_quarter_step": 0.004764111232361756,
+    "strict_training_loss_reduction": true,
+    "all_three_cuts_share_one_position_field": true
+  },
+  "controls": {
+    "control_0_2286": {
+      "baseline_training_loss": 0.004690164147177711,
+      "legal_losses": {
+        "0.25": 0.004707397238234989,
+        "0.125": 0.0046966620575403795
+      },
+      "rejection": "legal candidates did not lower training loss"
+    },
+    "control_1_5290": {
+      "baseline_training_loss": 0.00453297421336174,
+      "legal_losses": {},
+      "rejection": "all four steps violated the oriented face-normal floor"
+    },
+    "control_2_7934": {
+      "baseline_training_loss": 0.004793197877006605,
+      "legal_losses": {
+        "0.125": 0.004751982560264878
+      },
+      "accepted_multiplier": 0.125
+    }
+  },
+  "line_search": [
+    {
+      "multiplier": 1.0,
+      "mmlg_geometry_eligible": false,
+      "mmlg_rejections": {
+        "mmlg_0.50": "candidate oriented normal ratio -0.9999860762440592 below 0.20",
+        "mmlg_0.75": "candidate oriented normal ratio -0.9999860762440592 below 0.20"
+      },
+      "mmlg_pooled_training_loss": null,
+      "control_training_losses": {},
+      "control_rejections": {
+        "control_0_2286": "candidate oriented normal ratio -0.8456842037041352 below 0.20",
+        "control_1_5290": "candidate oriented normal ratio -0.9991395741104588 below 0.20",
+        "control_2_7934": "candidate oriented normal ratio -0.9947243358407358 below 0.20"
+      }
+    },
+    {
+      "multiplier": 0.5,
+      "mmlg_geometry_eligible": false,
+      "mmlg_rejections": {
+        "mmlg_0.50": "candidate oriented normal ratio -0.112321428676476 below 0.20",
+        "mmlg_0.75": "candidate oriented normal ratio -0.9573402025451019 below 0.20"
+      },
+      "mmlg_pooled_training_loss": null,
+      "control_training_losses": {},
+      "control_rejections": {
+        "control_0_2286": "candidate oriented normal ratio -0.19740147644208336 below 0.20",
+        "control_1_5290": "candidate oriented normal ratio -0.9987876653498878 below 0.20",
+        "control_2_7934": "candidate oriented normal ratio -0.8870348818472958 below 0.20"
+      }
+    },
+    {
+      "multiplier": 0.25,
+      "mmlg_geometry_eligible": true,
+      "mmlg_rejections": {},
+      "mmlg_pooled_training_loss": 0.004764111232361756,
+      "control_training_losses": {
+        "control_0_2286": 0.004707397238234989
+      },
+      "control_rejections": {
+        "control_1_5290": "candidate oriented normal ratio -0.9965017601621006 below 0.20",
+        "control_2_7934": "candidate oriented normal ratio -0.5793375582389616 below 0.20"
+      }
+    },
+    {
+      "multiplier": 0.125,
+      "mmlg_geometry_eligible": true,
+      "mmlg_rejections": {},
+      "mmlg_pooled_training_loss": null,
+      "control_training_losses": {
+        "control_0_2286": 0.0046966620575403795,
+        "control_2_7934": 0.004751982560264878
+      },
+      "control_rejections": {
+        "control_1_5290": "candidate oriented normal ratio -0.02705087753823593 below 0.20"
+      }
+    }
+  ],
+  "heldout_images_read": false,
+  "heldout_quality_metrics": null,
+  "hardware_gpu_or_mobile_claim": null,
+  "limitations": [
+    "single reused Thingi10K train asset 84736",
+    "WSL2 Vulkan software-rendering environment",
+    "training loss is not held-out image quality",
+    "no SIGGRAPH novelty or mobile-performance evidence"
+  ],
+  "candidate_audit_receipt_sha256": "909dfb938c551995bc6ad37b528f64a57077f4acb33ab76c4f41e1f6bbab3c90",
+  "candidate_structural_audit": {
+    "status": "accepted_candidates_structurally_verified",
+    "candidate_count": 4,
+    "shared_global_position_ids": 3985,
+    "union_locked_vertices": 1697,
+    "union_locked_max_displacement": 0.0
+  }
+}

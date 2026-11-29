@@ -1,0 +1,2242 @@
+{
+  "schema": "manymesh-fsr1-qem-dithered-gradient-diagnostic-v1",
+  "status": "fail_diagnostic",
+  "protocol_sha256": "55faa7f272b3d3dcefe4da36f82bf8c7fb3df9aac8b2407529719588c59311dd",
+  "runner_sha256": "bab2e1d103bb31a32280862ef97c7c9170c19365b232cb894bf415b499671ea5",
+  "input_receipt_hashes": {
+    "geometry": "4ea2e52aaa2606210d5874d72c8fdde55d7c03b203efb219bc76a309d291cbda",
+    "base": "c957cf45f57d73b9b867459c5dc87c26356e51441fab2269aa7eb04fa74fdfab",
+    "gate": "0f6a0232e6c15c980f2d95b7b3bb4afa28b3f9f1df9452cf1e171bda8dc05d6a"
+  },
+  "fsr_module_sha256": "c268cdf75c5b72bc2a91b1b268bf3f126badda807f374591cd2f31a277bf7a7e",
+  "renderer_binary_sha256": "955adc3f4aebe0c2c9765725dc06d44f9ee50bf0304d5554270103809a41ce31",
+  "arm": "crystalline_iceplant_qem_6546",
+  "direction_count": 32,
+  "training_views": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "nontraining_views_read": [],
+  "dither": {
+    "replicates": 8,
+    "antitheticPairs": 4,
+    "rangeLsb": [
+      -0.5,
+      0.5
+    ],
+    "baseSeed": 20261129,
+    "inputLsb": 0.00392156862745098
+  },
+  "baseline": {
+    "rho": 0.29472140762463345,
+    "signAgreement": 0.5,
+    "gradientSeconds": 871.4464308998431
+  },
+  "dithered": {
+    "rho": 0.3405425219941349,
+    "bootstrap95Lower": -0.03247358941488974,
+    "signAgreement": 0.5,
+    "gradientSeconds": 5735.570172700027,
+    "eightGradientCostRatio": 6.581666949714349,
+    "pairedRhoDelta95Lower": -0.05367554666304086
+  },
+  "thresholds": {
+    "rhoAtLeast": 0.5,
+    "rhoBootstrap95LowerGreaterThan": 0.0,
+    "signAgreementAtLeast": 0.7,
+    "pairedRhoDelta95LowerGreaterThan": 0.0,
+    "signAgreementStrictlyAboveBaseline": 0.5,
+    "computeCostRatioAtMost": 10.0
+  },
+  "decision": "do not proceed to optimizer updates",
+  "limitations": [
+    "one failed arm and reused development asset",
+    "training views only; no held-out or image-quality metrics",
+    "CPU differentiable FSR transcription; no hardware GPU evidence",
+    "passing this diagnostic does not establish a geometry-quality gain or novelty"
+  ],
+  "directions": [
+    {
+      "direction": 0,
+      "epsilon": 0.0010523041201832835,
+      "baselinePredicted": 0.000534044369487674,
+      "ditheredPredicted": 0.0004558838636512519,
+      "actual": -5.9577157952866284e-05,
+      "baselineSignAgreement": false,
+      "ditheredSignAgreement": false,
+      "meanWithinViewDitherStd": 0.000240870255627568,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": -0.0008825957193039358,
+          "ditheredPredicted": -0.0010469949556863867,
+          "actual": 0.00010708884377345713,
+          "ditherStd": 0.0001112513025202118
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -0.00031343335285782814,
+          "ditheredPredicted": -3.998529246018734e-05,
+          "actual": -0.0009884491115264792,
+          "ditherStd": 0.00015456886361443512
+        },
+        {
+          "view": 2,
+          "baselinePredicted": -0.00029312988044694066,
+          "ditheredPredicted": -0.0003215395136066945,
+          "actual": -0.0004496929378446607,
+          "ditherStd": 5.620278594420598e-05
+        },
+        {
+          "view": 3,
+          "baselinePredicted": 0.0016740382416173816,
+          "ditheredPredicted": 0.0013899240220780484,
+          "actual": 0.0007358209423018665,
+          "ditherStd": 0.0003154745351787139
+        },
+        {
+          "view": 4,
+          "baselinePredicted": 0.002275098580867052,
+          "ditheredPredicted": 0.0023765359073877335,
+          "actual": 0.0003826241242726996,
+          "ditherStd": 0.0001171915561477597
+        },
+        {
+          "view": 5,
+          "baselinePredicted": -7.100873335730284e-05,
+          "ditheredPredicted": -0.000753678978071548,
+          "actual": -0.0023248194220351764,
+          "ditherStd": 0.0006305769513456517
+        },
+        {
+          "view": 6,
+          "baselinePredicted": -0.0015270620351657271,
+          "ditheredPredicted": -0.001325594072113745,
+          "actual": -0.00012488627945739816,
+          "ditherStd": 0.0004170163624095208
+        },
+        {
+          "view": 7,
+          "baselinePredicted": 0.0034104478545486927,
+          "ditheredPredicted": 0.0033684037916827947,
+          "actual": 0.002185696576892761,
+          "ditherStd": 0.00012467968786004544
+        }
+      ]
+    },
+    {
+      "direction": 1,
+      "epsilon": 0.0010523041201832835,
+      "baselinePredicted": 2.3974593204911798e-05,
+      "ditheredPredicted": -3.741534203527408e-05,
+      "actual": 0.0008171695360005794,
+      "baselineSignAgreement": true,
+      "ditheredSignAgreement": false,
+      "meanWithinViewDitherStd": 0.0003087625926364477,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": 0.0007497149053961039,
+          "ditheredPredicted": 0.0006275219966482837,
+          "actual": 0.0003352472675103204,
+          "ditherStd": 8.998792466421109e-05
+        },
+        {
+          "view": 1,
+          "baselinePredicted": 0.0005296784802339971,
+          "ditheredPredicted": 0.0003924713209926267,
+          "actual": 0.0008150935142196535,
+          "ditherStd": 0.00021835353807195796
+        },
+        {
+          "view": 2,
+          "baselinePredicted": 0.0013557286001741886,
+          "ditheredPredicted": 0.001350598453427665,
+          "actual": 0.001929673481125485,
+          "ditherStd": 0.00016894590412332998
+        },
+        {
+          "view": 3,
+          "baselinePredicted": 0.0013601324753835797,
+          "ditheredPredicted": 0.0008638961917313281,
+          "actual": 0.0006679846402447004,
+          "ditherStd": 0.00031472924891946856
+        },
+        {
+          "view": 4,
+          "baselinePredicted": -0.002085427986457944,
+          "ditheredPredicted": -0.0014766090280318167,
+          "actual": -0.0007301996077210413,
+          "ditherStd": 0.0007864334361836142
+        },
+        {
+          "view": 5,
+          "baselinePredicted": -0.0005542747676372528,
+          "ditheredPredicted": -0.0010363581604906358,
+          "actual": 0.0025862356801309196,
+          "ditherStd": 0.0004116249695485111
+        },
+        {
+          "view": 6,
+          "baselinePredicted": 0.00037268991582095623,
+          "ditheredPredicted": 0.0002872104105335893,
+          "actual": 0.0005461130002427018,
+          "ditherStd": 8.57062195274675e-05
+        },
+        {
+          "view": 7,
+          "baselinePredicted": -0.0015364448772743344,
+          "ditheredPredicted": -0.001308053921093233,
+          "actual": 0.0003872083122518965,
+          "ditherStd": 0.000394319500053021
+        }
+      ]
+    },
+    {
+      "direction": 2,
+      "epsilon": 0.0010523041201832835,
+      "baselinePredicted": -0.00047767088835826144,
+      "ditheredPredicted": -0.00015481018428431526,
+      "actual": -0.00019028615128957252,
+      "baselineSignAgreement": true,
+      "ditheredSignAgreement": true,
+      "meanWithinViewDitherStd": 0.0010674154683748584,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": -0.00036735745379701257,
+          "ditheredPredicted": -0.0006362649837683421,
+          "actual": 0.0004141395523408438,
+          "ditherStd": 0.00023195425523112043
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -6.780051626265049e-05,
+          "ditheredPredicted": -9.189824208988284e-05,
+          "actual": -0.0005760450511656935,
+          "ditherStd": 8.717833401086802e-05
+        },
+        {
+          "view": 2,
+          "baselinePredicted": 0.001940097426995635,
+          "ditheredPredicted": 0.00194756337441504,
+          "actual": 0.0008268132708180529,
+          "ditherStd": 7.217963884237669e-05
+        },
+        {
+          "view": 3,
+          "baselinePredicted": -0.002071418333798647,
+          "ditheredPredicted": -0.0026610754139255732,
+          "actual": -0.0028395414518019293,
+          "ditherStd": 0.000623767180248014
+        },
+        {
+          "view": 4,
+          "baselinePredicted": 0.004230021499097347,
+          "ditheredPredicted": 0.007152785954531282,
+          "actual": 0.003913264756914284,
+          "ditherStd": 0.0058877734968521426
+        },
+        {
+          "view": 5,
+          "baselinePredicted": -0.0018285551341250539,
+          "ditheredPredicted": -0.0014428551075980067,
+          "actual": -0.00066862767113771,
+          "ditherStd": 0.0013156951972284126
+        },
+        {
+          "view": 6,
+          "baselinePredicted": -0.0038273141253739595,
+          "ditheredPredicted": -0.0036080407444387674,
+          "actual": -0.0015976828539442773,
+          "ditherStd": 0.00020648175477201697
+        },
+        {
+          "view": 7,
+          "baselinePredicted": -0.0018290404696017504,
+          "ditheredPredicted": -0.001898696311400272,
+          "actual": -0.000994609762340151,
+          "ditherStd": 0.00011429388981391512
+        }
+      ]
+    },
+    {
+      "direction": 3,
+      "epsilon": 0.001004203049832906,
+      "baselinePredicted": 0.00021151571854716167,
+      "ditheredPredicted": 9.760584021023533e-05,
+      "actual": -0.0001361846892912183,
+      "baselineSignAgreement": false,
+      "ditheredSignAgreement": false,
+      "meanWithinViewDitherStd": 0.0003111421995705267,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": -0.000701732118614018,
+          "ditheredPredicted": -0.0008223098193411715,
+          "actual": -0.0011115763027440538,
+          "ditherStd": 0.00011348667528598822
+        },
+        {
+          "view": 1,
+          "baselinePredicted": 0.001386784017086029,
+          "ditheredPredicted": 0.0007845642212487292,
+          "actual": 0.0004628500664571681,
+          "ditherStd": 0.0010286953489708995
+        },
+        {
+          "view": 2,
+          "baselinePredicted": -0.0010868937242776155,
+          "ditheredPredicted": -0.00110126339859562,
+          "actual": -0.0018361991976013883,
+          "ditherStd": 0.00019037315314998984
+        },
+        {
+          "view": 3,
+          "baselinePredicted": 0.0018808564636856318,
+          "ditheredPredicted": 0.0018348988960497081,
+          "actual": 0.002376177658376688,
+          "ditherStd": 5.557832862152357e-05
+        },
+        {
+          "view": 4,
+          "baselinePredicted": -0.00038392876740545034,
+          "ditheredPredicted": -0.00023755623260512948,
+          "actual": -0.00037266527321360007,
+          "ditherStd": 0.00046350604048599377
+        },
+        {
+          "view": 5,
+          "baselinePredicted": 0.0014269943349063396,
+          "ditheredPredicted": 0.001328757469309494,
+          "actual": 0.0006891996238548596,
+          "ditherStd": 0.00044279230100848974
+        },
+        {
+          "view": 6,
+          "baselinePredicted": -0.00023593654623255134,
+          "ditheredPredicted": -0.00042679161742853466,
+          "actual": -0.00020033819660839213,
+          "ditherStd": 0.00013897926498692356
+        },
+        {
+          "view": 7,
+          "baselinePredicted": -0.0005940179107710719,
+          "ditheredPredicted": -0.0005794527969555929,
+          "actual": -0.0010969258928510278,
+          "ditherStd": 5.5726484054405155e-05
+        }
+      ]
+    },
+    {
+      "direction": 4,
+      "epsilon": 0.000798254305559843,
+      "baselinePredicted": -9.194242738885805e-05,
+      "ditheredPredicted": -4.837992037209915e-05,
+      "actual": -0.0002889277894544408,
+      "baselineSignAgreement": true,
+      "ditheredSignAgreement": true,
+      "meanWithinViewDitherStd": 0.00024780527692812467,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": -0.0023863259702920914,
+          "ditheredPredicted": -0.0021904408931732178,
+          "actual": -0.0010706287149464244,
+          "ditherStd": 0.00020329939032693356
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -0.0009246838162653148,
+          "ditheredPredicted": -0.0009757853476912715,
+          "actual": -0.0016611698677870843,
+          "ditherStd": 0.00012591907158228128
+        },
+        {
+          "view": 2,
+          "baselinePredicted": 0.0010560060618445277,
+          "ditheredPredicted": 0.0009599855911801569,
+          "actual": -0.00025323750712886523,
+          "ditherStd": 0.0001243093315603953
+        },
+        {
+          "view": 3,
+          "baselinePredicted": 0.002430672524496913,
+          "ditheredPredicted": 0.0023956727964105085,
+          "actual": -0.0009498571291040941,
+          "ditherStd": 0.00044582980454694216
+        },
+        {
+          "view": 4,
+          "baselinePredicted": -0.004587981384247541,
+          "ditheredPredicted": -0.004624552093446255,
+          "actual": -0.004405847714731553,
+          "ditherStd": 0.0002847259667661666
+        },
+        {
+          "view": 5,
+          "baselinePredicted": 0.000673057627864182,
+          "ditheredPredicted": 0.0009536501383990981,
+          "actual": 0.0035009540749074745,
+          "ditherStd": 0.00031429866187428164
+        },
+        {
+          "view": 6,
+          "baselinePredicted": 0.005396908149123192,
+          "ditheredPredicted": 0.005402390437666327,
+          "actual": 0.004093564295671622,
+          "ditherStd": 0.00018194239000813892
+        },
+        {
+          "view": 7,
+          "baselinePredicted": -0.0023931926116347313,
+          "ditheredPredicted": -0.0023079599923221394,
+          "actual": -0.0015651997525166015,
+          "ditherStd": 0.00030211759875985807
+        }
+      ]
+    },
+    {
+      "direction": 5,
+      "epsilon": 0.0007630073590058524,
+      "baselinePredicted": -0.0010947917771773064,
+      "ditheredPredicted": -0.0011070082131539039,
+      "actual": -0.0009613111321129492,
+      "baselineSignAgreement": true,
+      "ditheredSignAgreement": true,
+      "meanWithinViewDitherStd": 0.0003940345454042334,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": 0.001966610085219145,
+          "ditheredPredicted": 0.002009592470130883,
+          "actual": 0.0015618269310457304,
+          "ditherStd": 7.405327058979425e-05
+        },
+        {
+          "view": 1,
+          "baselinePredicted": 0.0019257536623626947,
+          "ditheredPredicted": 0.001708484036498703,
+          "actual": 0.0008671179510443655,
+          "ditherStd": 0.000180181739276431
+        },
+        {
+          "view": 2,
+          "baselinePredicted": -0.001978115178644657,
+          "ditheredPredicted": -0.0013623261838802136,
+          "actual": -0.0015835115549479306,
+          "ditherStd": 0.001127953439471053
+        },
+        {
+          "view": 3,
+          "baselinePredicted": -0.00010126730921911076,
+          "ditheredPredicted": 0.00035572876799960795,
+          "actual": 0.0005378244450677673,
+          "ditherStd": 0.0004038972297800868
+        },
+        {
+          "view": 4,
+          "baselinePredicted": -0.0023402897641062737,
+          "ditheredPredicted": -0.002929151727585122,
+          "actual": -0.0030283235256137572,
+          "ditherStd": 0.00025665519434877026
+        },
+        {
+          "view": 5,
+          "baselinePredicted": -0.003983702510595322,
+          "ditheredPredicted": -0.004369171831058338,
+          "actual": -0.0025309217369758174,
+          "ditherStd": 0.0007400129613071519
+        },
+        {
+          "view": 6,
+          "baselinePredicted": -0.0003666470875032246,
+          "ditheredPredicted": -0.00041516008059261367,
+          "actual": 0.0014252633871128316,
+          "ditherStd": 0.0002160058641275377
+        },
+        {
+          "view": 7,
+          "baselinePredicted": -0.0038806761149317026,
+          "ditheredPredicted": -0.0038540611567441374,
+          "actual": -0.004939764953636784,
+          "ditherStd": 0.00015351666433304224
+        }
+      ]
+    },
+    {
+      "direction": 6,
+      "epsilon": 0.0008567175522899199,
+      "baselinePredicted": 0.00018662582442630082,
+      "ditheredPredicted": 8.645524644634861e-05,
+      "actual": -0.0002502964766547014,
+      "baselineSignAgreement": false,
+      "ditheredSignAgreement": false,
+      "meanWithinViewDitherStd": 0.00041232660851303236,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": 0.002347867703065276,
+          "ditheredPredicted": 0.0023657545098103583,
+          "actual": -4.8273252915709165e-05,
+          "ditherStd": 0.00012169931552442038
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -0.001872989465482533,
+          "ditheredPredicted": -0.0021624914807034656,
+          "actual": -0.0014203071295938667,
+          "ditherStd": 0.00025937683447447863
+        },
+        {
+          "view": 2,
+          "baselinePredicted": 0.0026326149236410856,
+          "ditheredPredicted": 0.0023866311530582607,
+          "actual": -0.00028290470230034977,
+          "ditherStd": 0.0001313650757210531
+        },
+        {
+          "view": 3,
+          "baselinePredicted": 0.001915577333420515,
+          "ditheredPredicted": 0.0017785586242098361,
+          "actual": 0.0020820855274998992,
+          "ditherStd": 0.00015904323795629363
+        },
+        {
+          "view": 4,
+          "baselinePredicted": -0.0033201402984559536,
+          "ditheredPredicted": -0.003466421549092047,
+          "actual": -0.0026192061480841905,
+          "ditherStd": 0.0017649091775899085
+        },
+        {
+          "view": 5,
+          "baselinePredicted": 0.0022443521302193403,
+          "ditheredPredicted": 0.002281529363244772,
+          "actual": 0.0009905443890425593,
+          "ditherStd": 0.00031968059813312986
+        },
+        {
+          "view": 6,
+          "baselinePredicted": -0.003332603257149458,
+          "ditheredPredicted": -0.003104822098976001,
+          "actual": -0.0010746404042380822,
+          "ditherStd": 0.00021018517638623499
+        },
+        {
+          "view": 7,
+          "baselinePredicted": 0.0008783275261521339,
+          "ditheredPredicted": 0.0006129034500190755,
+          "actual": 0.00037032990735212846,
+          "ditherStd": 0.00033235345231873994
+        }
+      ]
+    },
+    {
+      "direction": 7,
+      "epsilon": 0.0008185143913110879,
+      "baselinePredicted": 0.00018688479758566245,
+      "ditheredPredicted": 0.00025011286777498754,
+      "actual": 0.00010013599504070717,
+      "baselineSignAgreement": true,
+      "ditheredSignAgreement": true,
+      "meanWithinViewDitherStd": 0.00047052643481021954,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": -0.002105048857629299,
+          "ditheredPredicted": -0.001963258517207578,
+          "actual": -0.002343723859913031,
+          "ditherStd": 0.00022216288397238371
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -0.0022965529933571815,
+          "ditheredPredicted": -0.0019630378956208006,
+          "actual": -0.001647493183622943,
+          "ditherStd": 0.00011539650706140125
+        },
+        {
+          "view": 2,
+          "baselinePredicted": -0.0017501681577414274,
+          "ditheredPredicted": -0.0016291073989123106,
+          "actual": -0.0014915139734693202,
+          "ditherStd": 0.0001539619982909569
+        },
+        {
+          "view": 3,
+          "baselinePredicted": 0.0007435926236212254,
+          "ditheredPredicted": 0.0006069027294870466,
+          "actual": -0.00040116178121746336,
+          "ditherStd": 0.00017966617982658994
+        },
+        {
+          "view": 4,
+          "baselinePredicted": 0.004869394935667515,
+          "ditheredPredicted": 0.004759155068313703,
+          "actual": 0.007063492797503871,
+          "ditherStd": 0.000567928616759894
+        },
+        {
+          "view": 5,
+          "baselinePredicted": -0.0022383613977581263,
+          "ditheredPredicted": -0.001974849627004005,
+          "actual": -0.001576077159551922,
+          "ditherStd": 0.002087396728493104
+        },
+        {
+          "view": 6,
+          "baselinePredicted": 0.0034067921806126833,
+          "ditheredPredicted": 0.00353269960032776,
+          "actual": 0.0008121461547424295,
+          "ditherStd": 0.00010474350637438383
+        },
+        {
+          "view": 7,
+          "baselinePredicted": 0.0008654300472699106,
+          "ditheredPredicted": 0.0006323989828160848,
+          "actual": 0.00038541896585403564,
+          "ditherStd": 0.0003329550577030425
+        }
+      ]
+    },
+    {
+      "direction": 8,
+      "epsilon": 0.0008892216436362022,
+      "baselinePredicted": 0.00095977582532214,
+      "ditheredPredicted": 0.001146776047505682,
+      "actual": 0.0012114293206327057,
+      "baselineSignAgreement": true,
+      "ditheredSignAgreement": true,
+      "meanWithinViewDitherStd": 0.0003615611042849388,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": 0.002016892656683922,
+          "ditheredPredicted": 0.002073969561024569,
+          "actual": 0.002949833147069022,
+          "ditherStd": 0.00025242795700696933
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -0.00021568743977695704,
+          "ditheredPredicted": -0.00010866151615118724,
+          "actual": -0.000800474957545187,
+          "ditherStd": 0.0002618662389791458
+        },
+        {
+          "view": 2,
+          "baselinePredicted": 0.0018312472384423018,
+          "ditheredPredicted": 0.0019223571434849873,
+          "actual": 0.0032687335855419303,
+          "ditherStd": 0.000205426059347138
+        },
+        {
+          "view": 3,
+          "baselinePredicted": -0.0025619976222515106,
+          "ditheredPredicted": -0.0015583997155772522,
+          "actual": 0.0017707344919445035,
+          "ditherStd": 0.0011812004445689928
+        },
+        {
+          "view": 4,
+          "baselinePredicted": -0.002229380887001753,
+          "ditheredPredicted": -0.0022707841562805697,
+          "actual": -0.001656851998418924,
+          "ditherStd": 0.00039305088870704804
+        },
+        {
+          "view": 5,
+          "baselinePredicted": 0.00612215418368578,
+          "ditheredPredicted": 0.006534109415952116,
+          "actual": 0.002998011054949365,
+          "ditherStd": 0.00025564025578514655
+        },
+        {
+          "view": 6,
+          "baselinePredicted": 0.00231457338668406,
+          "ditheredPredicted": 0.0022269253968261182,
+          "actual": 0.0027646411312647083,
+          "ditherStd": 0.00020230540113522918
+        },
+        {
+          "view": 7,
+          "baselinePredicted": 0.00040040508611127734,
+          "ditheredPredicted": 0.000354692250766675,
+          "actual": -0.0016031918897437731,
+          "ditherStd": 0.00014057158874984058
+        }
+      ]
+    },
+    {
+      "direction": 9,
+      "epsilon": 0.0009540201383697208,
+      "baselinePredicted": 4.11100045312196e-05,
+      "ditheredPredicted": 5.3312594900489785e-05,
+      "actual": 0.00019073817693500352,
+      "baselineSignAgreement": true,
+      "ditheredSignAgreement": true,
+      "meanWithinViewDitherStd": 0.00032845826134122254,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": 0.0015189843252301216,
+          "ditheredPredicted": 0.001476466393796727,
+          "actual": 0.0017802992510162839,
+          "ditherStd": 0.00010141209622130809
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -0.0014618076384067535,
+          "ditheredPredicted": -0.001340962728136219,
+          "actual": -0.00038505324285149483,
+          "ditherStd": 0.00010079935845228643
+        },
+        {
+          "view": 2,
+          "baselinePredicted": -0.002899396000429988,
+          "ditheredPredicted": -0.0031560544739477336,
+          "actual": -0.0008391427310343898,
+          "ditherStd": 0.000251950713341102
+        },
+        {
+          "view": 3,
+          "baselinePredicted": 0.0030976273119449615,
+          "ditheredPredicted": 0.0027590051613515243,
+          "actual": 0.0023596789997277073,
+          "ditherStd": 0.0006675841103565815
+        },
+        {
+          "view": 4,
+          "baselinePredicted": -0.003092922270298004,
+          "ditheredPredicted": -0.0028282510611461475,
+          "actual": -0.0029119003227182833,
+          "ditherStd": 0.0009554297644141915
+        },
+        {
+          "view": 5,
+          "baselinePredicted": 0.0020410874858498573,
+          "ditheredPredicted": 0.002381897924351506,
+          "actual": 0.00025613270693876963,
+          "ditherStd": 0.0003927563368417277
+        },
+        {
+          "view": 6,
+          "baselinePredicted": 0.0021761213429272175,
+          "ditheredPredicted": 0.0022684876748826355,
+          "actual": 0.0036108656134973553,
+          "ditherStd": 8.354308018628353e-05
+        },
+        {
+          "view": 7,
+          "baselinePredicted": -0.0010508145205676556,
+          "ditheredPredicted": -0.0011340881319483742,
+          "actual": -0.00234497485909592,
+          "ditherStd": 7.419063091630002e-05
+        }
+      ]
+    },
+    {
+      "direction": 10,
+      "epsilon": 0.0006746647352223415,
+      "baselinePredicted": -0.00010276673856424168,
+      "ditheredPredicted": -0.00017195751843246398,
+      "actual": 0.0003213014922716014,
+      "baselineSignAgreement": false,
+      "ditheredSignAgreement": false,
+      "meanWithinViewDitherStd": 0.00027758981327723415,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": 0.0036581200547516346,
+          "ditheredPredicted": 0.0037748044705949724,
+          "actual": 0.0023884333903519163,
+          "ditherStd": 0.00020388074699749173
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -0.0013768263161182404,
+          "ditheredPredicted": -0.0013789694203296676,
+          "actual": 0.0009395286908297282,
+          "ditherStd": 0.00019960913228969662
+        },
+        {
+          "view": 2,
+          "baselinePredicted": 0.0019007844384759665,
+          "ditheredPredicted": 0.0019497297034831718,
+          "actual": 0.0025085301728891628,
+          "ditherStd": 0.00015711682523198372
+        },
+        {
+          "view": 3,
+          "baselinePredicted": 0.0040511018596589565,
+          "ditheredPredicted": 0.003860501223243773,
+          "actual": 0.0025335503359177557,
+          "ditherStd": 0.0004406987197711926
+        },
+        {
+          "view": 4,
+          "baselinePredicted": -0.002950142603367567,
+          "ditheredPredicted": -0.002741462376434356,
+          "actual": -0.0021696255939350523,
+          "ditherStd": 0.00018629459026960876
+        },
+        {
+          "view": 5,
+          "baselinePredicted": -0.004424306098371744,
+          "ditheredPredicted": -0.005139272165251896,
+          "actual": -0.003546532617431858,
+          "ditherStd": 0.0007040057392668932
+        },
+        {
+          "view": 6,
+          "baselinePredicted": -0.0024323472753167152,
+          "ditheredPredicted": -0.0022439207532443106,
+          "actual": -0.00011373389624980272,
+          "ditherStd": 0.0001736460555391337
+        },
+        {
+          "view": 7,
+          "baselinePredicted": 0.0007514820317737758,
+          "ditheredPredicted": 0.000542929170478601,
+          "actual": 3.0261455800962112e-05,
+          "ditherStd": 0.00015546669685187275
+        }
+      ]
+    },
+    {
+      "direction": 11,
+      "epsilon": 0.0008139462719744424,
+      "baselinePredicted": 0.001804143474146258,
+      "ditheredPredicted": 0.0017619578253942336,
+      "actual": 0.0006542849595488492,
+      "baselineSignAgreement": true,
+      "ditheredSignAgreement": true,
+      "meanWithinViewDitherStd": 0.0002554431172503189,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": 4.49037179350853e-05,
+          "ditheredPredicted": -0.00020186707570246654,
+          "actual": -0.0007045093653393252,
+          "ditherStd": 0.0002954697985553641
+        },
+        {
+          "view": 1,
+          "baselinePredicted": 0.0012308163568377495,
+          "ditheredPredicted": 0.0014857060741633177,
+          "actual": 0.0008783661719992822,
+          "ditherStd": 0.00046727986123251973
+        },
+        {
+          "view": 2,
+          "baselinePredicted": 0.004429199732840061,
+          "ditheredPredicted": 0.004340433399192989,
+          "actual": 0.004130504833676437,
+          "ditherStd": 0.00020633825601960832
+        },
+        {
+          "view": 3,
+          "baselinePredicted": -0.001619359478354454,
+          "ditheredPredicted": -0.0016784017789177597,
+          "actual": -0.0031211091448885456,
+          "ditherStd": 0.0002435075349359077
+        },
+        {
+          "view": 4,
+          "baselinePredicted": 0.0030589557718485594,
+          "ditheredPredicted": 0.002983840386150405,
+          "actual": 0.002877214388710322,
+          "ditherStd": 0.00016148832259122893
+        },
+        {
+          "view": 5,
+          "baselinePredicted": 0.006122431717813015,
+          "ditheredPredicted": 0.006064045475795865,
+          "actual": 0.0036739128253172773,
+          "ditherStd": 0.0003065712133586368
+        },
+        {
+          "view": 6,
+          "baselinePredicted": 0.0011574235977604985,
+          "ditheredPredicted": 0.0010353461402701214,
+          "actual": -0.001514929340237351,
+          "ditherStd": 0.00013275894522221118
+        },
+        {
+          "view": 7,
+          "baselinePredicted": 8.776376489549875e-06,
+          "ditheredPredicted": 6.655998220139736e-05,
+          "actual": -0.0009851706928473035,
+          "ditherStd": 0.0002301310060870743
+        }
+      ]
+    },
+    {
+      "direction": 12,
+      "epsilon": 0.0010523041201832835,
+      "baselinePredicted": -0.0006741970901202876,
+      "ditheredPredicted": -0.0006625383947209684,
+      "actual": 3.081535411204514e-05,
+      "baselineSignAgreement": false,
+      "ditheredSignAgreement": false,
+      "meanWithinViewDitherStd": 0.00022637253984931732,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": -0.00202346034348011,
+          "ditheredPredicted": -0.002055273173027672,
+          "actual": -9.104764300160663e-05,
+          "ditherStd": 0.0001388922989825793
+        },
+        {
+          "view": 1,
+          "baselinePredicted": 0.0005078783724457026,
+          "ditheredPredicted": 0.000526879348399234,
+          "actual": 0.002015175846963719,
+          "ditherStd": 0.0002288535009928002
+        },
+        {
+          "view": 2,
+          "baselinePredicted": -0.0008803008240647614,
+          "ditheredPredicted": -0.0005788485393622977,
+          "actual": 0.000917867828130337,
+          "ditherStd": 0.00037785454464319367
+        },
+        {
+          "view": 3,
+          "baselinePredicted": 0.0018776190700009465,
+          "ditheredPredicted": 0.0014332630671560764,
+          "actual": -0.00021078276100425109,
+          "ditherStd": 0.00027843243999657466
+        },
+        {
+          "view": 4,
+          "baselinePredicted": -0.001418115571141243,
+          "ditheredPredicted": -0.0013811339158564806,
+          "actual": -0.0018878903017012208,
+          "ditherStd": 0.00011664976358673631
+        },
+        {
+          "view": 5,
+          "baselinePredicted": -0.0037258800584822893,
+          "ditheredPredicted": -0.003467057569650933,
+          "actual": -0.00226953950816839,
+          "ditherStd": 0.00027251044158318793
+        },
+        {
+          "view": 6,
+          "baselinePredicted": 0.00031717726960778236,
+          "ditheredPredicted": 0.00030280292776296847,
+          "actual": 0.000787111298907723,
+          "ditherStd": 0.00015987259900131578
+        },
+        {
+          "view": 7,
+          "baselinePredicted": -4.849463584832847e-05,
+          "ditheredPredicted": -8.093930318864295e-05,
+          "actual": 0.0009856280727700503,
+          "ditherStd": 0.00023791473000815076
+        }
+      ]
+    },
+    {
+      "direction": 13,
+      "epsilon": 0.0010523041201832835,
+      "baselinePredicted": 4.817061562789604e-05,
+      "ditheredPredicted": -1.235733225257718e-05,
+      "actual": -0.0006708307433773352,
+      "baselineSignAgreement": false,
+      "ditheredSignAgreement": true,
+      "meanWithinViewDitherStd": 0.00023411238814999215,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": -0.0019124523969367146,
+          "ditheredPredicted": -0.0017556658276589587,
+          "actual": -0.0009070745891627256,
+          "ditherStd": 0.0002800095235394302
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -0.0010616349754855037,
+          "ditheredPredicted": -0.0012153557181591168,
+          "actual": -0.002511982897765013,
+          "ditherStd": 0.0002452541167916414
+        },
+        {
+          "view": 2,
+          "baselinePredicted": 0.0005868219304829836,
+          "ditheredPredicted": 0.0006279138287936803,
+          "actual": -0.0004004768744420608,
+          "ditherStd": 0.0001508628067789974
+        },
+        {
+          "view": 3,
+          "baselinePredicted": 0.004376537166535854,
+          "ditheredPredicted": 0.004345024179201573,
+          "actual": 0.0023239620475111636,
+          "ditherStd": 9.657621181860387e-05
+        },
+        {
+          "view": 4,
+          "baselinePredicted": 0.0021089548245072365,
+          "ditheredPredicted": 0.0016750045761000365,
+          "actual": 9.165610234122854e-05,
+          "ditherStd": 0.0004231346263249462
+        },
+        {
+          "view": 5,
+          "baselinePredicted": -0.0005328241386450827,
+          "ditheredPredicted": -0.0005336133326636627,
+          "actual": -0.002436699883108156,
+          "ditherStd": 0.0002046059409223506
+        },
+        {
+          "view": 6,
+          "baselinePredicted": -0.0015252366429194808,
+          "ditheredPredicted": -0.001450879077310674,
+          "actual": -0.0012414022533529356,
+          "ditherStd": 0.00021653072421022005
+        },
+        {
+          "view": 7,
+          "baselinePredicted": -0.0016548008425161242,
+          "ditheredPredicted": -0.0017912872863234952,
+          "actual": -0.00028462759904018353,
+          "ditherStd": 0.00025592515481374754
+        }
+      ]
+    },
+    {
+      "direction": 14,
+      "epsilon": 0.0010523041201832835,
+      "baselinePredicted": -0.00155399320556171,
+      "ditheredPredicted": -0.0016219429300008414,
+      "actual": -0.001297199011942867,
+      "baselineSignAgreement": true,
+      "ditheredSignAgreement": true,
+      "meanWithinViewDitherStd": 0.00028386950045088447,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": -0.001718269195407629,
+          "ditheredPredicted": -0.0016795570554677397,
+          "actual": -0.002667900603543129,
+          "ditherStd": 0.00014097190513670432
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -0.0012591469567269087,
+          "ditheredPredicted": -0.0012127049631089903,
+          "actual": 0.00044472846277820007,
+          "ditherStd": 0.00024502612572381907
+        },
+        {
+          "view": 2,
+          "baselinePredicted": 6.220764043973759e-05,
+          "ditheredPredicted": 0.00012975883328181226,
+          "actual": -0.0005084230927395306,
+          "ditherStd": 6.552515393157312e-05
+        },
+        {
+          "view": 3,
+          "baselinePredicted": -0.0005565719329752028,
+          "ditheredPredicted": -0.0005363363707147073,
+          "actual": 0.00018266225947877006,
+          "ditherStd": 0.00015821630984690318
+        },
+        {
+          "view": 4,
+          "baselinePredicted": 0.0010146270506083965,
+          "ditheredPredicted": 0.00038333073553076247,
+          "actual": -0.0009532690987992485,
+          "ditherStd": 0.001000382491252291
+        },
+        {
+          "view": 5,
+          "baselinePredicted": -0.006041967310011387,
+          "ditheredPredicted": -0.006241347407922149,
+          "actual": -0.004136631563351625,
+          "ditherStd": 0.00020447912215246388
+        },
+        {
+          "view": 6,
+          "baselinePredicted": -0.0024819697719067335,
+          "ditheredPredicted": -0.002344296721275896,
+          "actual": -0.0022341244088781233,
+          "ditherStd": 0.00016988070771824321
+        },
+        {
+          "view": 7,
+          "baselinePredicted": -0.0014508551685139537,
+          "ditheredPredicted": -0.0014743904903298244,
+          "actual": -0.0005046340504882487,
+          "ditherStd": 0.0002864741878450777
+        }
+      ]
+    },
+    {
+      "direction": 15,
+      "epsilon": 0.0007325284279379243,
+      "baselinePredicted": 0.00027414806027081795,
+      "ditheredPredicted": 0.000368022961865222,
+      "actual": 0.00010085501299613369,
+      "baselineSignAgreement": true,
+      "ditheredSignAgreement": true,
+      "meanWithinViewDitherStd": 0.00023188581516329728,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": 0.001316434470936656,
+          "ditheredPredicted": 0.001233328046509996,
+          "actual": 0.0004691991090998622,
+          "ditherStd": 6.247397580847888e-05
+        },
+        {
+          "view": 1,
+          "baselinePredicted": 0.000281245302176103,
+          "ditheredPredicted": 0.0002042301285882786,
+          "actual": 0.0009086896247936172,
+          "ditherStd": 0.00014326436516201867
+        },
+        {
+          "view": 2,
+          "baselinePredicted": -0.00016624736599624157,
+          "ditheredPredicted": -0.00013339287511371367,
+          "actual": -0.00020546705556627606,
+          "ditherStd": 0.00010283282853757247
+        },
+        {
+          "view": 3,
+          "baselinePredicted": 0.003309989348053932,
+          "ditheredPredicted": 0.0030637815361842513,
+          "actual": 0.0018669432352430267,
+          "ditherStd": 0.0005204087859776279
+        },
+        {
+          "view": 4,
+          "baselinePredicted": 0.0007912857108749449,
+          "ditheredPredicted": 0.0007445706860380596,
+          "actual": -0.002234690130016584,
+          "ditherStd": 0.0003388787119532936
+        },
+        {
+          "view": 5,
+          "baselinePredicted": 0.002022866392508149,
+          "ditheredPredicted": 0.0033442482817918062,
+          "actual": 0.0020066362000252034,
+          "ditherStd": 0.0005175391443515605
+        },
+        {
+          "view": 6,
+          "baselinePredicted": -0.002351767849177122,
+          "ditheredPredicted": -0.0022903348435647786,
+          "actual": -0.0007567695525280176,
+          "ditherStd": 5.533720089195305e-05
+        },
+        {
+          "view": 7,
+          "baselinePredicted": -0.003010621527209878,
+          "ditheredPredicted": -0.0032222472655121237,
+          "actual": -0.0012477013270817622,
+          "ditherStd": 0.00011435150862387318
+        }
+      ]
+    },
+    {
+      "direction": 16,
+      "epsilon": 0.0009734632530733055,
+      "baselinePredicted": -4.5907290768809617e-05,
+      "ditheredPredicted": -3.371115485606424e-05,
+      "actual": 0.000249266078280349,
+      "baselineSignAgreement": false,
+      "ditheredSignAgreement": false,
+      "meanWithinViewDitherStd": 0.00017366816987914182,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": -0.00223768618889153,
+          "ditheredPredicted": -0.0022498788312077522,
+          "actual": 0.00015648197107556684,
+          "ditherStd": 0.00024418757060482986
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -0.0016518475022166967,
+          "ditheredPredicted": -0.001631046601687558,
+          "actual": -0.0013995031155966415,
+          "ditherStd": 6.389759461027336e-05
+        },
+        {
+          "view": 2,
+          "baselinePredicted": 0.0012098957085981965,
+          "ditheredPredicted": 0.0009785387082956731,
+          "actual": -0.0004685415227748404,
+          "ditherStd": 0.0002713765537270095
+        },
+        {
+          "view": 3,
+          "baselinePredicted": -0.0002372878952883184,
+          "ditheredPredicted": -1.6592048268648796e-05,
+          "actual": -0.0016823829951962297,
+          "ditherStd": 0.0003241780583950034
+        },
+        {
+          "view": 4,
+          "baselinePredicted": 0.0007359099108725786,
+          "ditheredPredicted": 0.0007360379386227578,
+          "actual": 0.0010478596644506637,
+          "ditherStd": 7.770414788025156e-05
+        },
+        {
+          "view": 5,
+          "baselinePredicted": 0.0019320478895679116,
+          "ditheredPredicted": 0.0019951333961216733,
+          "actual": 0.003405246805989769,
+          "ditherStd": 0.00024899044104969767
+        },
+        {
+          "view": 6,
+          "baselinePredicted": 0.0006564006325788796,
+          "ditheredPredicted": 0.0006393661315087229,
+          "actual": 0.001594178766085475,
+          "ditherStd": 7.362121151585306e-05
+        },
+        {
+          "view": 7,
+          "baselinePredicted": -0.0007746908813714981,
+          "ditheredPredicted": -0.000721247932233382,
+          "actual": -0.0006592109477909711,
+          "ditherStd": 8.538978125021599e-05
+        }
+      ]
+    },
+    {
+      "direction": 17,
+      "epsilon": 0.0007632335193802945,
+      "baselinePredicted": 0.000606267130933702,
+      "ditheredPredicted": 0.0005844032748427708,
+      "actual": 0.0001154669119930014,
+      "baselineSignAgreement": true,
+      "ditheredSignAgreement": true,
+      "meanWithinViewDitherStd": 0.0003265912556440955,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": 0.0027933765668421984,
+          "ditheredPredicted": 0.002419472817564383,
+          "actual": -5.838051303805161e-05,
+          "ditherStd": 0.00054770439034402
+        },
+        {
+          "view": 1,
+          "baselinePredicted": 0.0023723829071968794,
+          "ditheredPredicted": 0.002291964861797169,
+          "actual": -0.00013696159876186927,
+          "ditherStd": 0.00026972970633772065
+        },
+        {
+          "view": 2,
+          "baselinePredicted": 0.0008826520061120391,
+          "ditheredPredicted": 0.0007311900262720883,
+          "actual": 0.0009167761557549555,
+          "ditherStd": 0.0001594195022924819
+        },
+        {
+          "view": 3,
+          "baselinePredicted": -0.0016542818630114198,
+          "ditheredPredicted": -0.001371918620861834,
+          "actual": -0.001719794202090729,
+          "ditherStd": 0.0007501029968869644
+        },
+        {
+          "view": 4,
+          "baselinePredicted": -0.0019892463460564613,
+          "ditheredPredicted": -0.0018605594814289361,
+          "actual": -0.00213073619678885,
+          "ditherStd": 0.0003371131678030093
+        },
+        {
+          "view": 5,
+          "baselinePredicted": 0.0006471839733421803,
+          "ditheredPredicted": 0.0008048063791648019,
+          "actual": 0.004185941889854564,
+          "ditherStd": 0.0003189263635126079
+        },
+        {
+          "view": 6,
+          "baselinePredicted": -0.0005002913530915976,
+          "ditheredPredicted": -0.0005129932178533636,
+          "actual": -0.0008632956400554993,
+          "ditherStd": 0.0001036442250491831
+        },
+        {
+          "view": 7,
+          "baselinePredicted": 0.0022983611561357975,
+          "ditheredPredicted": 0.0021732634340878576,
+          "actual": 0.000730185401069491,
+          "ditherStd": 0.00012608969292677669
+        }
+      ]
+    },
+    {
+      "direction": 18,
+      "epsilon": 0.0009382539829802384,
+      "baselinePredicted": -0.0007536636876466218,
+      "ditheredPredicted": -0.0004786864294086257,
+      "actual": 0.0006835522811509541,
+      "baselineSignAgreement": false,
+      "ditheredSignAgreement": false,
+      "meanWithinViewDitherStd": 0.00034653037468946755,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": 0.0008140973513945937,
+          "ditheredPredicted": 0.000858130311826244,
+          "actual": 0.0034405808290269525,
+          "ditherStd": 0.00011469105424416789
+        },
+        {
+          "view": 1,
+          "baselinePredicted": 9.003045852296054e-05,
+          "ditheredPredicted": 0.00034131432262540784,
+          "actual": 0.00220743047860996,
+          "ditherStd": 0.0003905775330738131
+        },
+        {
+          "view": 2,
+          "baselinePredicted": -0.004419548436999321,
+          "ditheredPredicted": -0.0046510372194461524,
+          "actual": -0.003581609343237189,
+          "ditherStd": 0.0001880430182376873
+        },
+        {
+          "view": 3,
+          "baselinePredicted": 0.0008543666917830706,
+          "ditheredPredicted": 0.0006605491507798433,
+          "actual": -0.0004849687243857795,
+          "ditherStd": 0.0005307438602075184
+        },
+        {
+          "view": 4,
+          "baselinePredicted": 0.0011902545811608434,
+          "ditheredPredicted": 0.0032522507244721055,
+          "actual": 0.003525325116021864,
+          "ditherStd": 0.0007179353895157347
+        },
+        {
+          "view": 5,
+          "baselinePredicted": -0.004277794621884823,
+          "ditheredPredicted": -0.00405231726472266,
+          "actual": -0.000413547157472974,
+          "ditherStd": 0.0003179535869119831
+        },
+        {
+          "view": 6,
+          "baselinePredicted": 0.0006082648178562522,
+          "ditheredPredicted": 0.0007263765401148703,
+          "actual": 0.00036366838240422644,
+          "ditherStd": 0.0002942610837498061
+        },
+        {
+          "view": 7,
+          "baselinePredicted": -0.0008889803430065513,
+          "ditheredPredicted": -0.000964758000918664,
+          "actual": 0.0004115386682405726,
+          "ditherStd": 0.00021803747157503016
+        }
+      ]
+    },
+    {
+      "direction": 19,
+      "epsilon": 0.0006406097359036402,
+      "baselinePredicted": 4.646280285669491e-05,
+      "ditheredPredicted": 4.962766166727306e-05,
+      "actual": -0.0006215235591245112,
+      "baselineSignAgreement": false,
+      "ditheredSignAgreement": false,
+      "meanWithinViewDitherStd": 0.0004215908814485862,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": 0.0020557516254484653,
+          "ditheredPredicted": 0.002103896578773856,
+          "actual": 0.0015400126436035404,
+          "ditherStd": 0.00023829779653971355
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -0.003409329801797867,
+          "ditheredPredicted": -0.0034213574836030602,
+          "actual": -0.004800071417157399,
+          "ditherStd": 0.00018832294953731668
+        },
+        {
+          "view": 2,
+          "baselinePredicted": 0.00016743928426876664,
+          "ditheredPredicted": 0.00037488810312424903,
+          "actual": -0.0013779472965161524,
+          "ditherStd": 0.0003535570724403266
+        },
+        {
+          "view": 3,
+          "baselinePredicted": 0.002616331446915865,
+          "ditheredPredicted": 0.0031442793551832438,
+          "actual": 0.0003253800591043161,
+          "ditherStd": 0.0007348094532215664
+        },
+        {
+          "view": 4,
+          "baselinePredicted": 0.0004566354909911752,
+          "ditheredPredicted": -0.00031383339592139237,
+          "actual": 0.00046025468217970547,
+          "ditherStd": 0.0010136611253516307
+        },
+        {
+          "view": 5,
+          "baselinePredicted": -0.0036497549153864384,
+          "ditheredPredicted": -0.0037973957660142332,
+          "actual": -0.002705283955522921,
+          "ditherStd": 0.0003970742075497571
+        },
+        {
+          "view": 6,
+          "baselinePredicted": -0.0025446501094847918,
+          "ditheredPredicted": -0.002510338934371248,
+          "actual": -0.002007229695799685,
+          "ditherStd": 0.0002246101322108329
+        },
+        {
+          "view": 7,
+          "baselinePredicted": 0.004679279401898384,
+          "ditheredPredicted": 0.004816882836166769,
+          "actual": 0.003592696507112506,
+          "ditherStd": 0.00022239431473754622
+        }
+      ]
+    },
+    {
+      "direction": 20,
+      "epsilon": 0.0008350910335523277,
+      "baselinePredicted": 0.00017517198284622282,
+      "ditheredPredicted": 0.0001906818133647903,
+      "actual": -0.00016565048490164693,
+      "baselineSignAgreement": false,
+      "ditheredSignAgreement": false,
+      "meanWithinViewDitherStd": 0.00019661106563052095,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": 0.0014539477415382862,
+          "ditheredPredicted": 0.0013755268882960081,
+          "actual": 0.0014127759486546028,
+          "ditherStd": 6.104648862415874e-05
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -0.0017144905868917704,
+          "ditheredPredicted": -0.0016090316348709166,
+          "actual": -0.0011087002125581141,
+          "ditherStd": 0.00018900600099369043
+        },
+        {
+          "view": 2,
+          "baselinePredicted": 0.0006464225007221103,
+          "ditheredPredicted": 0.0006562908602063544,
+          "actual": -0.0003002769675882345,
+          "ditherStd": 0.00010800833176932283
+        },
+        {
+          "view": 3,
+          "baselinePredicted": -0.0007821685867384076,
+          "ditheredPredicted": -0.0006861723231850192,
+          "actual": 0.0008580860442750367,
+          "ditherStd": 0.0001113738695319533
+        },
+        {
+          "view": 4,
+          "baselinePredicted": -0.005110788159072399,
+          "ditheredPredicted": -0.00438615441089496,
+          "actual": -0.005859225774794251,
+          "ditherStd": 0.00019776933607113114
+        },
+        {
+          "view": 5,
+          "baselinePredicted": 0.006315725855529308,
+          "ditheredPredicted": 0.005952397710643709,
+          "actual": 0.0031217077238322928,
+          "ditherStd": 0.0004806107390234786
+        },
+        {
+          "view": 6,
+          "baselinePredicted": 0.0008214327972382307,
+          "ditheredPredicted": 0.0005660064380208496,
+          "actual": 0.0016062517594213257,
+          "ditherStd": 0.00019766103430318452
+        },
+        {
+          "view": 7,
+          "baselinePredicted": -0.00022870569955557585,
+          "ditheredPredicted": -0.00034340902129770257,
+          "actual": -0.0010558224004558335,
+          "ditherStd": 0.00022741272472724826
+        }
+      ]
+    },
+    {
+      "direction": 21,
+      "epsilon": 0.0010523041201832835,
+      "baselinePredicted": 0.00063744637191121,
+      "ditheredPredicted": 0.000691720562969067,
+      "actual": 0.0003156296395405218,
+      "baselineSignAgreement": true,
+      "ditheredSignAgreement": true,
+      "meanWithinViewDitherStd": 0.00028412939541551174,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": 0.00010056358587462455,
+          "ditheredPredicted": 2.5451927285757847e-06,
+          "actual": -0.001220403491825302,
+          "ditherStd": 4.74790454871566e-05
+        },
+        {
+          "view": 1,
+          "baselinePredicted": 0.0007893453002907336,
+          "ditheredPredicted": 0.0007052007022139151,
+          "actual": 0.0021337217035298298,
+          "ditherStd": 0.0001291626646395658
+        },
+        {
+          "view": 2,
+          "baselinePredicted": 0.003110152203589678,
+          "ditheredPredicted": 0.0030413189670071006,
+          "actual": 0.0005334321544601268,
+          "ditherStd": 0.0002043624353631076
+        },
+        {
+          "view": 3,
+          "baselinePredicted": 5.7601253502070904e-05,
+          "ditheredPredicted": -1.933307771651016e-05,
+          "actual": 0.001441046059855699,
+          "ditherStd": 0.00017400646517800185
+        },
+        {
+          "view": 4,
+          "baselinePredicted": 0.0010213637724518776,
+          "ditheredPredicted": 0.0014621793234255165,
+          "actual": 0.00022210148758335422,
+          "ditherStd": 0.000900876106725692
+        },
+        {
+          "view": 5,
+          "baselinePredicted": 0.0004172896733507514,
+          "ditheredPredicted": 0.0007830970644135959,
+          "actual": 0.001094894924406927,
+          "ditherStd": 0.000599028062918554
+        },
+        {
+          "view": 6,
+          "baselinePredicted": 0.0012247601989656687,
+          "ditheredPredicted": 0.0011738472094293684,
+          "actual": 0.000699638354526395,
+          "ditherStd": 0.00012655348515012394
+        },
+        {
+          "view": 7,
+          "baselinePredicted": -0.0016215050127357244,
+          "ditheredPredicted": -0.0016150908777490258,
+          "actual": -0.002379394076212856,
+          "ditherStd": 9.156689786189205e-05
+        }
+      ]
+    },
+    {
+      "direction": 22,
+      "epsilon": 0.0010523041201832835,
+      "baselinePredicted": -0.00071993465826381,
+      "ditheredPredicted": -0.0005678882937161234,
+      "actual": 9.531117982313348e-05,
+      "baselineSignAgreement": false,
+      "ditheredSignAgreement": false,
+      "meanWithinViewDitherStd": 0.00039993717675993986,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": -0.003215052653104067,
+          "ditheredPredicted": -0.002899765968322754,
+          "actual": -0.0014244862857830346,
+          "ditherStd": 0.0003861118021546882
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -0.00020252796821296215,
+          "ditheredPredicted": -0.0001124111843182618,
+          "actual": 0.0018174680474506617,
+          "ditherStd": 0.0002067866114316304
+        },
+        {
+          "view": 2,
+          "baselinePredicted": 0.0006036398699507117,
+          "ditheredPredicted": 0.0010621025066939183,
+          "actual": 0.000558759274471889,
+          "ditherStd": 0.001099918720607112
+        },
+        {
+          "view": 3,
+          "baselinePredicted": -0.0004481968062464148,
+          "ditheredPredicted": -0.00021032039785495726,
+          "actual": -0.000372612202411648,
+          "ditherStd": 9.581087249638583e-05
+        },
+        {
+          "view": 4,
+          "baselinePredicted": -0.0004059018974658102,
+          "ditheredPredicted": -0.000713045347310981,
+          "actual": 0.00011515093002344752,
+          "ditherStd": 0.000819838927394464
+        },
+        {
+          "view": 5,
+          "baselinePredicted": -0.00184810278005898,
+          "ditheredPredicted": -0.0014121435669949278,
+          "actual": -0.0017290340138851582,
+          "ditherStd": 0.00027924393214612785
+        },
+        {
+          "view": 6,
+          "baselinePredicted": -0.0025234606582671404,
+          "ditheredPredicted": -0.002560818160418421,
+          "actual": -0.002059448178231891,
+          "ditherStd": 0.0001322032189917191
+        },
+        {
+          "view": 7,
+          "baselinePredicted": 0.0022801256272941828,
+          "ditheredPredicted": 0.0023032957687973976,
+          "actual": 0.0038566918669508013,
+          "ditherStd": 0.00017958332885739144
+        }
+      ]
+    },
+    {
+      "direction": 23,
+      "epsilon": 0.0010523041201832835,
+      "baselinePredicted": -0.00010941478831227869,
+      "ditheredPredicted": -0.00015625911237293622,
+      "actual": 0.00023217909539584227,
+      "baselineSignAgreement": false,
+      "ditheredSignAgreement": false,
+      "meanWithinViewDitherStd": 0.00017018307944752592,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": 0.002404707483947277,
+          "ditheredPredicted": 0.0023598024854436517,
+          "actual": 0.0027553251477497142,
+          "ditherStd": 8.288383297191974e-05
+        },
+        {
+          "view": 1,
+          "baselinePredicted": 0.002098197117447853,
+          "ditheredPredicted": 0.0019027461967198178,
+          "actual": -0.00033770184780084064,
+          "ditherStd": 0.00034085734275967076
+        },
+        {
+          "view": 2,
+          "baselinePredicted": 0.000570397824048996,
+          "ditheredPredicted": 0.0004849094038945623,
+          "actual": -0.0009173285118974903,
+          "ditherStd": 0.00010252811838889127
+        },
+        {
+          "view": 3,
+          "baselinePredicted": -0.0019576912745833397,
+          "ditheredPredicted": -0.0018647553370101377,
+          "actual": -0.002201523434033608,
+          "ditherStd": 0.00020123737730419177
+        },
+        {
+          "view": 4,
+          "baselinePredicted": -0.0006126777152530849,
+          "ditheredPredicted": -0.0005991389625705779,
+          "actual": 0.00024058344002436988,
+          "ditherStd": 0.00010968894106787816
+        },
+        {
+          "view": 5,
+          "baselinePredicted": -0.0015821356792002916,
+          "ditheredPredicted": -0.001676101004704833,
+          "actual": 0.0019852437960407275,
+          "ditherStd": 0.0003029310013173468
+        },
+        {
+          "view": 6,
+          "baselinePredicted": 0.0008729906403459609,
+          "ditheredPredicted": 0.0008159996650647372,
+          "actual": 0.0019937483981740793,
+          "ditherStd": 0.000116111493461608
+        },
+        {
+          "view": 7,
+          "baselinePredicted": -0.0026691067032516003,
+          "ditheredPredicted": -0.00267353534582071,
+          "actual": -0.0016609142250902137,
+          "ditherStd": 0.00010522652830870071
+        }
+      ]
+    },
+    {
+      "direction": 24,
+      "epsilon": 0.0009369593618582133,
+      "baselinePredicted": 0.0006818358451710083,
+      "ditheredPredicted": 0.0006216337029627539,
+      "actual": 0.00017379091190015185,
+      "baselineSignAgreement": true,
+      "ditheredSignAgreement": true,
+      "meanWithinViewDitherStd": 0.00021067664289032336,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": -0.0032378581818193197,
+          "ditheredPredicted": -0.003162374021485448,
+          "actual": -0.002892151634646975,
+          "ditherStd": 0.0002563090464003839
+        },
+        {
+          "view": 1,
+          "baselinePredicted": 0.0010375863639637828,
+          "ditheredPredicted": 0.0010550272345426492,
+          "actual": 0.00020671760118329722,
+          "ditherStd": 0.00019633796260672958
+        },
+        {
+          "view": 2,
+          "baselinePredicted": 0.0012097394792363048,
+          "ditheredPredicted": 0.0011899367236765102,
+          "actual": 0.001692863396797762,
+          "ditherStd": 0.00021615950546464188
+        },
+        {
+          "view": 3,
+          "baselinePredicted": 0.0004945201217196882,
+          "ditheredPredicted": 0.00012845479523093672,
+          "actual": -6.311021580828912e-05,
+          "ditherStd": 0.00047921804907281396
+        },
+        {
+          "view": 4,
+          "baselinePredicted": 0.003074742155149579,
+          "ditheredPredicted": 0.003129881399217993,
+          "actual": 0.0013531460827870294,
+          "ditherStd": 9.506961661413308e-05
+        },
+        {
+          "view": 5,
+          "baselinePredicted": 0.0031685507856309414,
+          "ditheredPredicted": 0.0030413955391850322,
+          "actual": 0.001998629946256527,
+          "ditherStd": 0.00024694489391132677
+        },
+        {
+          "view": 6,
+          "baselinePredicted": 0.00040187418926507235,
+          "ditheredPredicted": 0.00043827007175423205,
+          "actual": 0.0002603539073956576,
+          "ditherStd": 7.149870073022637e-05
+        },
+        {
+          "view": 7,
+          "baselinePredicted": -0.0006944681517779827,
+          "ditheredPredicted": -0.0008475221184198745,
+          "actual": -0.0011661217887637939,
+          "ditherStd": 0.00012387536832233134
+        }
+      ]
+    },
+    {
+      "direction": 25,
+      "epsilon": 0.0010523041201832835,
+      "baselinePredicted": -0.00038008775300113484,
+      "ditheredPredicted": -0.0006144651175645777,
+      "actual": 0.0003197376043718045,
+      "baselineSignAgreement": false,
+      "ditheredSignAgreement": false,
+      "meanWithinViewDitherStd": 0.0005076572376507546,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": 0.002541554858908057,
+          "ditheredPredicted": 0.0020342759889899753,
+          "actual": 0.002797834329795118,
+          "ditherStd": 0.0006212845875697985
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -0.001488828333094716,
+          "ditheredPredicted": -0.0015011873038019985,
+          "actual": -0.0009368683538721669,
+          "ditherStd": 0.00012355740193930196
+        },
+        {
+          "view": 2,
+          "baselinePredicted": -0.0036464822478592396,
+          "ditheredPredicted": -0.0036052515788469464,
+          "actual": -0.002597008176166498,
+          "ditherStd": 3.4365853453279735e-05
+        },
+        {
+          "view": 3,
+          "baselinePredicted": -0.0008961694547906518,
+          "ditheredPredicted": -0.0011162958180648275,
+          "actual": -0.00034612347820606214,
+          "ditherStd": 0.0003463635504833228
+        },
+        {
+          "view": 4,
+          "baselinePredicted": -0.0018048015190288424,
+          "ditheredPredicted": -0.00189986897748895,
+          "actual": -0.0010432726808885494,
+          "ditherStd": 0.0001433689592943652
+        },
+        {
+          "view": 5,
+          "baselinePredicted": 0.0027204565703868866,
+          "ditheredPredicted": 0.002748855418758467,
+          "actual": 0.004169668139768825,
+          "ditherStd": 0.00015049922811852793
+        },
+        {
+          "view": 6,
+          "baselinePredicted": -0.00027064833557233214,
+          "ditheredPredicted": -0.0012360402397462167,
+          "actual": -8.64634550224097e-05,
+          "ditherStd": 0.002435409511468604
+        },
+        {
+          "view": 7,
+          "baselinePredicted": -0.0001957835629582405,
+          "ditheredPredicted": -0.0003402084303161246,
+          "actual": 0.0006001345095661793,
+          "ditherStd": 0.00020640880887883608
+        }
+      ]
+    },
+    {
+      "direction": 26,
+      "epsilon": 0.0010523041201832835,
+      "baselinePredicted": 0.00044213089859113097,
+      "ditheredPredicted": 0.0008224704952226602,
+      "actual": 0.0002918158892783021,
+      "baselineSignAgreement": true,
+      "ditheredSignAgreement": true,
+      "meanWithinViewDitherStd": 0.0008950597222482129,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": -5.1609124056994915e-05,
+          "ditheredPredicted": -9.053277244674973e-05,
+          "actual": 0.0011307663682019098,
+          "ditherStd": 0.0009989539394472354
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -0.0011653832625597715,
+          "ditheredPredicted": -0.0011503473779157503,
+          "actual": -0.0028925189002131013,
+          "ditherStd": 0.0004317717465333735
+        },
+        {
+          "view": 2,
+          "baselinePredicted": -0.0006781985284760594,
+          "ditheredPredicted": 0.0019291643984615803,
+          "actual": -0.0002885203559516283,
+          "ditherStd": 0.004607893436328444
+        },
+        {
+          "view": 3,
+          "baselinePredicted": 0.0002559140557423234,
+          "ditheredPredicted": 0.0003653800868050894,
+          "actual": -0.001620299564170451,
+          "ditherStd": 0.0005319204961621266
+        },
+        {
+          "view": 4,
+          "baselinePredicted": -0.0007076446199789643,
+          "ditheredPredicted": -0.0006910078409418929,
+          "actual": 7.469529824926765e-05,
+          "ditherStd": 0.0002239480613529169
+        },
+        {
+          "view": 5,
+          "baselinePredicted": 0.001740446430630982,
+          "ditheredPredicted": 0.0017088931781472638,
+          "actual": 0.002763338833824962,
+          "ditherStd": 0.00012329497283072085
+        },
+        {
+          "view": 6,
+          "baselinePredicted": 0.002626730129122734,
+          "ditheredPredicted": 0.002609273506095633,
+          "actual": 0.001640178207368326,
+          "ditherStd": 9.023698968375106e-05
+        },
+        {
+          "view": 7,
+          "baselinePredicted": 0.0015167921083047986,
+          "ditheredPredicted": 0.0018989407835761085,
+          "actual": 0.0015268872269171318,
+          "ditherStd": 0.00015245813564713397
+        }
+      ]
+    },
+    {
+      "direction": 27,
+      "epsilon": 0.0010523041201832835,
+      "baselinePredicted": 0.0007036599490675144,
+      "ditheredPredicted": 0.0005916364168285781,
+      "actual": -0.0003018286754281883,
+      "baselineSignAgreement": false,
+      "ditheredSignAgreement": false,
+      "meanWithinViewDitherStd": 0.00019916790255329213,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": -0.0008247952209785581,
+          "ditheredPredicted": -0.0010862265844480135,
+          "actual": -0.0007309532675848911,
+          "ditherStd": 0.00039433162088941355
+        },
+        {
+          "view": 1,
+          "baselinePredicted": 0.0012941674795001745,
+          "ditheredPredicted": 0.0013696356618311256,
+          "actual": -0.00013882552978328205,
+          "ditherStd": 0.00014555493390446157
+        },
+        {
+          "view": 2,
+          "baselinePredicted": -0.0010092114098370075,
+          "ditheredPredicted": -0.00113985419011442,
+          "actual": -0.0031140672429422534,
+          "ditherStd": 0.00010739864499134299
+        },
+        {
+          "view": 3,
+          "baselinePredicted": -0.00013932905858382583,
+          "ditheredPredicted": -0.00011562304484868946,
+          "actual": 0.0017635709957193795,
+          "ditherStd": 7.687888310278795e-05
+        },
+        {
+          "view": 4,
+          "baselinePredicted": -0.0014395718462765217,
+          "ditheredPredicted": -0.0016480136691825464,
+          "actual": -0.0006758392971743651,
+          "ditherStd": 0.00039091225934277695
+        },
+        {
+          "view": 5,
+          "baselinePredicted": 0.002535687293857336,
+          "ditheredPredicted": 0.0022723306610714644,
+          "actual": -0.0008432624159198772,
+          "ditherStd": 0.0001790964980565647
+        },
+        {
+          "view": 6,
+          "baselinePredicted": 0.002609983552247286,
+          "ditheredPredicted": 0.002543207519920543,
+          "actual": 0.0007262169647707888,
+          "ditherStd": 0.00018394103015195482
+        },
+        {
+          "view": 7,
+          "baselinePredicted": 0.002602348802611232,
+          "ditheredPredicted": 0.0025376349803991616,
+          "actual": 0.0005985303894889942,
+          "ditherStd": 0.00011522934998703446
+        }
+      ]
+    },
+    {
+      "direction": 28,
+      "epsilon": 0.0008086451187318002,
+      "baselinePredicted": -0.0006776363516109996,
+      "ditheredPredicted": -0.0006257654385990463,
+      "actual": -0.0011059079194926636,
+      "baselineSignAgreement": true,
+      "ditheredSignAgreement": true,
+      "meanWithinViewDitherStd": 0.00021266984672861042,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": -0.002399902557954192,
+          "ditheredPredicted": -0.0023919896339066327,
+          "actual": -0.0006766820891597624,
+          "ditherStd": 0.00021111659734210798
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -0.0006711033056490123,
+          "ditheredPredicted": -0.0007044916565064341,
+          "actual": -0.0007102435628794911,
+          "ditherStd": 8.364671347245586e-05
+        },
+        {
+          "view": 2,
+          "baselinePredicted": -0.0024634439032524824,
+          "ditheredPredicted": -0.0019905584340449423,
+          "actual": -0.00406132522179493,
+          "ditherStd": 0.000667188989145409
+        },
+        {
+          "view": 3,
+          "baselinePredicted": -0.00022897124290466309,
+          "ditheredPredicted": -0.0003542573540471494,
+          "actual": -0.0010623511100843548,
+          "ditherStd": 0.00018454861634737934
+        },
+        {
+          "view": 4,
+          "baselinePredicted": -0.001913015148602426,
+          "ditheredPredicted": -0.001870323801995255,
+          "actual": -0.0028289353100067055,
+          "ditherStd": 3.175191434447892e-05
+        },
+        {
+          "view": 5,
+          "baselinePredicted": 0.0024664881639182568,
+          "ditheredPredicted": 0.0023831006401451305,
+          "actual": 0.00202027474992979,
+          "ditherStd": 0.00033288517956669587
+        },
+        {
+          "view": 6,
+          "baselinePredicted": -0.001330046565271914,
+          "ditheredPredicted": -0.0011060933247790672,
+          "actual": -0.0009198363159163167,
+          "ditherStd": 0.000103983822509787
+        },
+        {
+          "view": 7,
+          "baselinePredicted": 0.0011189037468284369,
+          "ditheredPredicted": 0.0010284900563419797,
+          "actual": -0.000608164496029539,
+          "ditherStd": 8.62369411005695e-05
+        }
+      ]
+    },
+    {
+      "direction": 29,
+      "epsilon": 0.0008952397339287777,
+      "baselinePredicted": -0.0002808313720379374,
+      "ditheredPredicted": -0.0004559331932085797,
+      "actual": -0.0014352138280941946,
+      "baselineSignAgreement": true,
+      "ditheredSignAgreement": true,
+      "meanWithinViewDitherStd": 0.0005023306658190371,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": 0.0003295188071206212,
+          "ditheredPredicted": 0.0003759811806958169,
+          "actual": -0.00135909375998609,
+          "ditherStd": 0.00010591827902165035
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -7.701932190684602e-05,
+          "ditheredPredicted": -0.00011286935784937668,
+          "actual": 0.00027595721622833863,
+          "ditherStd": 5.3425710212009155e-05
+        },
+        {
+          "view": 2,
+          "baselinePredicted": -0.0019534046296030283,
+          "ditheredPredicted": -0.0018573115958133712,
+          "actual": -0.0025559974331767293,
+          "ditherStd": 0.00020091876564409895
+        },
+        {
+          "view": 3,
+          "baselinePredicted": -0.0017934469506144524,
+          "ditheredPredicted": -0.002018816478084773,
+          "actual": -0.0032417942719163016,
+          "ditherStd": 0.00024154623503832946
+        },
+        {
+          "view": 4,
+          "baselinePredicted": 0.001363586401566863,
+          "ditheredPredicted": 0.001412006327882409,
+          "actual": -0.0007390068256232071,
+          "ditherStd": 0.00025218462959035893
+        },
+        {
+          "view": 5,
+          "baselinePredicted": 0.0011183916358277202,
+          "ditheredPredicted": -0.0003732105760718696,
+          "actual": -0.0013302090351679384,
+          "ditherStd": 0.002776975801914647
+        },
+        {
+          "view": 6,
+          "baselinePredicted": -0.00391017273068428,
+          "ditheredPredicted": -0.0037361146532930434,
+          "actual": -0.004042528583469126,
+          "ditherStd": 0.00023153968883786176
+        },
+        {
+          "view": 7,
+          "baselinePredicted": 0.0026758958119899035,
+          "ditheredPredicted": 0.00266286960686557,
+          "actual": 0.0015109620683574963,
+          "ditherStd": 0.00015613621629334136
+        }
+      ]
+    },
+    {
+      "direction": 30,
+      "epsilon": 0.0008003750807780228,
+      "baselinePredicted": -0.0008068581955740228,
+      "ditheredPredicted": -0.0008314878595285791,
+      "actual": 1.1625849576418125e-05,
+      "baselineSignAgreement": false,
+      "ditheredSignAgreement": false,
+      "meanWithinViewDitherStd": 0.00020952535420852843,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": -0.0016503381775692105,
+          "ditheredPredicted": -0.0016130823350977153,
+          "actual": -0.002588717959517775,
+          "ditherStd": 9.299877787987565e-05
+        },
+        {
+          "view": 1,
+          "baselinePredicted": 0.0007722885929979384,
+          "ditheredPredicted": 0.0005180552673209604,
+          "actual": 0.00264138938748827,
+          "ditherStd": 0.00032746537915755386
+        },
+        {
+          "view": 2,
+          "baselinePredicted": -0.0003160298219881952,
+          "ditheredPredicted": -9.616595116312965e-05,
+          "actual": 0.0019517882167968974,
+          "ditherStd": 0.00032465496323299723
+        },
+        {
+          "view": 3,
+          "baselinePredicted": -0.003963268827646971,
+          "ditheredPredicted": -0.003983819769928232,
+          "actual": -0.002553482465072894,
+          "ditherStd": 0.0002622671105220076
+        },
+        {
+          "view": 4,
+          "baselinePredicted": 0.00141352997161448,
+          "ditheredPredicted": 0.0013952499575680122,
+          "actual": 0.0004688066172658662,
+          "ditherStd": 0.0002797809791462393
+        },
+        {
+          "view": 5,
+          "baselinePredicted": -0.003307867096737027,
+          "ditheredPredicted": -0.0032662506273481995,
+          "actual": -0.0002954108946029007,
+          "ditherStd": 0.00010529756880455385
+        },
+        {
+          "view": 6,
+          "baselinePredicted": -0.0016088514821603894,
+          "ditheredPredicted": -0.0017911775939865038,
+          "actual": -0.0005728585959593916,
+          "ditherStd": 0.000167560715167875
+        },
+        {
+          "view": 7,
+          "baselinePredicted": 0.002205671276897192,
+          "ditheredPredicted": 0.002185288176406175,
+          "actual": 0.001041492490213273,
+          "ditherStd": 0.00011617733975712511
+        }
+      ]
+    },
+    {
+      "direction": 31,
+      "epsilon": 0.0008957878564672222,
+      "baselinePredicted": 0.0005158140274943435,
+      "ditheredPredicted": 0.0005346244360566743,
+      "actual": -0.00017311092634505034,
+      "baselineSignAgreement": false,
+      "ditheredSignAgreement": false,
+      "meanWithinViewDitherStd": 0.000350585150650346,
+      "views": [
+        {
+          "view": 0,
+          "baselinePredicted": -0.0011133732041344047,
+          "ditheredPredicted": -0.0011211426826776005,
+          "actual": -0.0021381111216227685,
+          "ditherStd": 0.00033333636216113604
+        },
+        {
+          "view": 1,
+          "baselinePredicted": -0.0007564687402918935,
+          "ditheredPredicted": -0.0006999869001447223,
+          "actual": -0.002888483866037956,
+          "ditherStd": 0.00010072719493705062
+        },
+        {
+          "view": 2,
+          "baselinePredicted": -0.0023315444122999907,
+          "ditheredPredicted": -0.0023311720869969577,
+          "actual": -0.0028412033085193564,
+          "ditherStd": 4.203771283531106e-05
+        },
+        {
+          "view": 3,
+          "baselinePredicted": 0.003096050815656781,
+          "ditheredPredicted": 0.002845489958417602,
+          "actual": 0.004485455564269267,
+          "ditherStd": 0.00047865340791447997
+        },
+        {
+          "view": 4,
+          "baselinePredicted": 0.0029249514918774366,
+          "ditheredPredicted": 0.0039023031131364405,
+          "actual": 0.003074284029796412,
+          "ditherStd": 0.0005602890856469863
+        },
+        {
+          "view": 5,
+          "baselinePredicted": 0.00024112904793582857,
+          "ditheredPredicted": -0.0003005435901286546,
+          "actual": -0.0012931935069934427,
+          "ditherStd": 0.00107172369446233
+        },
+        {
+          "view": 6,
+          "baselinePredicted": 0.002175235189497471,
+          "ditheredPredicted": 0.002170006715459749,
+          "actual": 0.002302979830867321,
+          "ditherStd": 8.943077895741259e-05
+        },
+        {
+          "view": 7,
+          "baselinePredicted": -0.00010946796828648075,
+          "ditheredPredicted": -0.00018795903861246188,
+          "actual": -0.0020866150325198787,
+          "ditherStd": 0.0001284829682880614
+        }
+      ]
+    }
+  ]
+}

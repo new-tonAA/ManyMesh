@@ -1,0 +1,2165 @@
+{
+  "status": "diagnostic_complete",
+  "interpretation": "autograd vs centered finite differences of the same CPU FSR implementation; diagnostic only, no pass/fail gate",
+  "gradient_screen_receipt_sha256": "1b6c3ab888c015bc7c50b4b91efcbedd877ba8c3389bff4fda9ce4acd42cd61f",
+  "image_audit_sha256": "b982eeb3c166120bb2139ffc545c7de8e5a4b329eebcfc501859241efeddc0c9",
+  "module_sha256": "c268cdf75c5b72bc2a91b1b268bf3f126badda807f374591cd2f31a277bf7a7e",
+  "runner_sha256": "2fe6f3b118d377da102024f1213512c992b60bb037836e78e56861482f49cdbb",
+  "summary": {
+    "direction_count": 32,
+    "spearman_rho": 0.12939882697947214,
+    "sign_agreement": 0.59375,
+    "nonzero_count": 32
+  },
+  "directions": [
+    {
+      "direction": 0,
+      "autograd_mean_over_views": -0.07094708506095533,
+      "cpu_finite_difference_mean_over_views": 0.0034020648304574443,
+      "views": [
+        {
+          "view": 0,
+          "autograd": 0.005845845211297274,
+          "cpu_finite_difference": -0.010815531410669032
+        },
+        {
+          "view": 1,
+          "autograd": 0.0076585146598517895,
+          "cpu_finite_difference": 0.00656330082751879
+        },
+        {
+          "view": 2,
+          "autograd": -0.007474219426512718,
+          "cpu_finite_difference": -0.007892680534307485
+        },
+        {
+          "view": 3,
+          "autograd": 0.01457814872264862,
+          "cpu_finite_difference": 0.019085282497068812
+        },
+        {
+          "view": 4,
+          "autograd": -0.005466443952172995,
+          "cpu_finite_difference": 0.0021796212335185874
+        },
+        {
+          "view": 5,
+          "autograd": -0.0007059313356876373,
+          "cpu_finite_difference": -0.003167676790214391
+        },
+        {
+          "view": 6,
+          "autograd": 0.013989073224365711,
+          "cpu_finite_difference": 0.008729794209110728
+        },
+        {
+          "view": 7,
+          "autograd": -0.014872511848807335,
+          "cpu_finite_difference": -0.013295842966888499
+        },
+        {
+          "view": 8,
+          "autograd": 0.000975912669673562,
+          "cpu_finite_difference": -0.0030774867425624733
+        },
+        {
+          "view": 9,
+          "autograd": 0.019662752747535706,
+          "cpu_finite_difference": 0.03207918486964437
+        },
+        {
+          "view": 10,
+          "autograd": -0.3227800726890564,
+          "cpu_finite_difference": -0.0033019673274554003
+        },
+        {
+          "view": 11,
+          "autograd": -0.5627760887145996,
+          "cpu_finite_difference": 0.013738780100725328
+        }
+      ]
+    },
+    {
+      "direction": 1,
+      "autograd_mean_over_views": -0.21867447959569594,
+      "cpu_finite_difference_mean_over_views": -0.002167573038525873,
+      "views": [
+        {
+          "view": 0,
+          "autograd": -0.003518626093864441,
+          "cpu_finite_difference": 0.005673654926049282
+        },
+        {
+          "view": 1,
+          "autograd": -0.016159607097506523,
+          "cpu_finite_difference": -0.015821074300002864
+        },
+        {
+          "view": 2,
+          "autograd": -0.010123446583747864,
+          "cpu_finite_difference": -0.011078223054064586
+        },
+        {
+          "view": 3,
+          "autograd": -0.5875282883644104,
+          "cpu_finite_difference": 0.014159271513449848
+        },
+        {
+          "view": 4,
+          "autograd": -0.017976034432649612,
+          "cpu_finite_difference": -0.014385883085205359
+        },
+        {
+          "view": 5,
+          "autograd": -0.17154943943023682,
+          "cpu_finite_difference": -0.00809737730476824
+        },
+        {
+          "view": 6,
+          "autograd": -0.07841354608535767,
+          "cpu_finite_difference": 0.002419562672119325
+        },
+        {
+          "view": 7,
+          "autograd": -1.3347561359405518,
+          "cpu_finite_difference": 0.009280767613401346
+        },
+        {
+          "view": 8,
+          "autograd": -0.017209740355610847,
+          "cpu_finite_difference": -0.009590296003376192
+        },
+        {
+          "view": 9,
+          "autograd": -0.005363921634852886,
+          "cpu_finite_difference": 0.0033706564766440906
+        },
+        {
+          "view": 10,
+          "autograd": -0.20859113335609436,
+          "cpu_finite_difference": -0.005793546914043122
+        },
+        {
+          "view": 11,
+          "autograd": -0.17290383577346802,
+          "cpu_finite_difference": 0.003851610997485995
+        }
+      ]
+    },
+    {
+      "direction": 2,
+      "autograd_mean_over_views": -0.002860377174026022,
+      "cpu_finite_difference_mean_over_views": -0.002285936977969296,
+      "views": [
+        {
+          "view": 0,
+          "autograd": 0.013864743523299694,
+          "cpu_finite_difference": 0.017448088663345074
+        },
+        {
+          "view": 1,
+          "autograd": 0.019054528325796127,
+          "cpu_finite_difference": 0.015121185655821797
+        },
+        {
+          "view": 2,
+          "autograd": 0.009985088370740414,
+          "cpu_finite_difference": -0.0029295000874140775
+        },
+        {
+          "view": 3,
+          "autograd": -0.07652577757835388,
+          "cpu_finite_difference": -0.01898263750241922
+        },
+        {
+          "view": 4,
+          "autograd": -0.011330136097967625,
+          "cpu_finite_difference": -0.010332417412194034
+        },
+        {
+          "view": 5,
+          "autograd": -0.002136003691703081,
+          "cpu_finite_difference": 0.00010939454681094558
+        },
+        {
+          "view": 6,
+          "autograd": 0.01385869923979044,
+          "cpu_finite_difference": 0.012771252217390954
+        },
+        {
+          "view": 7,
+          "autograd": 0.001862935023382306,
+          "cpu_finite_difference": 0.0015245462154808184
+        },
+        {
+          "view": 8,
+          "autograd": -0.017485126852989197,
+          "cpu_finite_difference": -0.009708400079827761
+        },
+        {
+          "view": 9,
+          "autograd": -0.01400086097419262,
+          "cpu_finite_difference": -0.018641913987530356
+        },
+        {
+          "view": 10,
+          "autograd": 0.04698103666305542,
+          "cpu_finite_difference": -0.003931567798322369
+        },
+        {
+          "view": 11,
+          "autograd": -0.018453652039170265,
+          "cpu_finite_difference": -0.009879274166773316
+        }
+      ]
+    },
+    {
+      "direction": 3,
+      "autograd_mean_over_views": 0.06851768623649453,
+      "cpu_finite_difference_mean_over_views": -0.00039377901301617643,
+      "views": [
+        {
+          "view": 0,
+          "autograd": 0.0033623487688601017,
+          "cpu_finite_difference": 0.0013823204275417809
+        },
+        {
+          "view": 1,
+          "autograd": 0.15653538703918457,
+          "cpu_finite_difference": 0.01596385415941643
+        },
+        {
+          "view": 2,
+          "autograd": 0.011938365176320076,
+          "cpu_finite_difference": 0.003984227793139604
+        },
+        {
+          "view": 3,
+          "autograd": 0.07227388769388199,
+          "cpu_finite_difference": 0.005034090047515213
+        },
+        {
+          "view": 4,
+          "autograd": 0.006731616333127022,
+          "cpu_finite_difference": -0.0017278467560103439
+        },
+        {
+          "view": 5,
+          "autograd": -0.02124803699553013,
+          "cpu_finite_difference": -0.019861391144541822
+        },
+        {
+          "view": 6,
+          "autograd": -0.021852359175682068,
+          "cpu_finite_difference": -0.022499383827867647
+        },
+        {
+          "view": 7,
+          "autograd": 0.6739361882209778,
+          "cpu_finite_difference": -0.009939165672929868
+        },
+        {
+          "view": 8,
+          "autograd": -0.017695190384984016,
+          "cpu_finite_difference": -0.011696967007143635
+        },
+        {
+          "view": 9,
+          "autograd": -0.00785469263792038,
+          "cpu_finite_difference": -0.004693565111816701
+        },
+        {
+          "view": 10,
+          "autograd": -0.03677245229482651,
+          "cpu_finite_difference": 0.02938743101898212
+        },
+        {
+          "view": 11,
+          "autograd": 0.0028571730945259333,
+          "cpu_finite_difference": 0.009941047917520748
+        }
+      ]
+    },
+    {
+      "direction": 4,
+      "autograd_mean_over_views": 0.09026200553247084,
+      "cpu_finite_difference_mean_over_views": -0.0022095727551617174,
+      "views": [
+        {
+          "view": 0,
+          "autograd": -0.013699083589017391,
+          "cpu_finite_difference": -0.009391161454642942
+        },
+        {
+          "view": 1,
+          "autograd": 0.010483798570930958,
+          "cpu_finite_difference": 0.007916392687311018
+        },
+        {
+          "view": 2,
+          "autograd": -0.005019321106374264,
+          "cpu_finite_difference": -0.004672843656182922
+        },
+        {
+          "view": 3,
+          "autograd": 0.44204166531562805,
+          "cpu_finite_difference": -4.8956396415435434e-05
+        },
+        {
+          "view": 4,
+          "autograd": 0.018306363373994827,
+          "cpu_finite_difference": 0.012275594492818483
+        },
+        {
+          "view": 5,
+          "autograd": 0.18178223073482513,
+          "cpu_finite_difference": -0.009047988723284535
+        },
+        {
+          "view": 6,
+          "autograd": -0.012759087607264519,
+          "cpu_finite_difference": -0.0170142254404188
+        },
+        {
+          "view": 7,
+          "autograd": 0.1104251816868782,
+          "cpu_finite_difference": -0.007663724423802903
+        },
+        {
+          "view": 8,
+          "autograd": 0.0047274366952478886,
+          "cpu_finite_difference": 0.00268782223834535
+        },
+        {
+          "view": 9,
+          "autograd": 0.011949806474149227,
+          "cpu_finite_difference": 0.006564288028989316
+        },
+        {
+          "view": 10,
+          "autograd": 0.3364015817642212,
+          "cpu_finite_difference": -0.0046567979753494105
+        },
+        {
+          "view": 11,
+          "autograd": -0.0014965059235692024,
+          "cpu_finite_difference": -0.003463272439307833
+        }
+      ]
+    },
+    {
+      "direction": 5,
+      "autograd_mean_over_views": -0.0287663812826698,
+      "cpu_finite_difference_mean_over_views": 0.0013320558975856176,
+      "views": [
+        {
+          "view": 0,
+          "autograd": 0.013736614026129246,
+          "cpu_finite_difference": 0.016013376467992734
+        },
+        {
+          "view": 1,
+          "autograd": 0.1054360643029213,
+          "cpu_finite_difference": -0.004828262291292784
+        },
+        {
+          "view": 2,
+          "autograd": -0.015196895226836205,
+          "cpu_finite_difference": -0.010255975005598538
+        },
+        {
+          "view": 3,
+          "autograd": -0.00547679141163826,
+          "cpu_finite_difference": -0.008187862061635104
+        },
+        {
+          "view": 4,
+          "autograd": -0.018376730382442474,
+          "cpu_finite_difference": -0.01879490908880486
+        },
+        {
+          "view": 5,
+          "autograd": 0.0007403944618999958,
+          "cpu_finite_difference": 0.00481438113266636
+        },
+        {
+          "view": 6,
+          "autograd": 0.009899400174617767,
+          "cpu_finite_difference": 0.012748563897332471
+        },
+        {
+          "view": 7,
+          "autograd": -0.5758130550384521,
+          "cpu_finite_difference": -0.0015059934038584215
+        },
+        {
+          "view": 8,
+          "autograd": -0.002175256609916687,
+          "cpu_finite_difference": -0.0039034806360061397
+        },
+        {
+          "view": 9,
+          "autograd": 0.007520543411374092,
+          "cpu_finite_difference": 0.011384167296032269
+        },
+        {
+          "view": 10,
+          "autograd": 0.007313838228583336,
+          "cpu_finite_difference": 0.0069735526803054
+        },
+        {
+          "view": 11,
+          "autograd": 0.1271952986717224,
+          "cpu_finite_difference": 0.011527111783894024
+        }
+      ]
+    },
+    {
+      "direction": 6,
+      "autograd_mean_over_views": -0.050300260966954134,
+      "cpu_finite_difference_mean_over_views": -0.0015891586298647468,
+      "views": [
+        {
+          "view": 0,
+          "autograd": 0.01994563266634941,
+          "cpu_finite_difference": 0.009757763433734764
+        },
+        {
+          "view": 1,
+          "autograd": -0.016805369406938553,
+          "cpu_finite_difference": -0.008892485539855733
+        },
+        {
+          "view": 2,
+          "autograd": 0.01486305519938469,
+          "cpu_finite_difference": 0.0045426325642640136
+        },
+        {
+          "view": 3,
+          "autograd": -0.02020619437098503,
+          "cpu_finite_difference": -0.013715335915102675
+        },
+        {
+          "view": 4,
+          "autograd": -0.04420987144112587,
+          "cpu_finite_difference": -0.038089947166086234
+        },
+        {
+          "view": 5,
+          "autograd": 0.01270398311316967,
+          "cpu_finite_difference": 0.006495236220559354
+        },
+        {
+          "view": 6,
+          "autograd": -0.007266497239470482,
+          "cpu_finite_difference": -0.012262614925979451
+        },
+        {
+          "view": 7,
+          "autograd": -0.7702937722206116,
+          "cpu_finite_difference": 0.0062841868705517155
+        },
+        {
+          "view": 8,
+          "autograd": 0.011217407882213593,
+          "cpu_finite_difference": 0.009471863054844857
+        },
+        {
+          "view": 9,
+          "autograd": 0.003680503461509943,
+          "cpu_finite_difference": 0.0003908140250865252
+        },
+        {
+          "view": 10,
+          "autograd": 0.18455207347869873,
+          "cpu_finite_difference": 0.014337424343715231
+        },
+        {
+          "view": 11,
+          "autograd": 0.008215917274355888,
+          "cpu_finite_difference": 0.0026105594758906664
+        }
+      ]
+    },
+    {
+      "direction": 7,
+      "autograd_mean_over_views": 0.004052307936944999,
+      "cpu_finite_difference_mean_over_views": 0.004546418263825309,
+      "views": [
+        {
+          "view": 0,
+          "autograd": 0.0023601725697517395,
+          "cpu_finite_difference": 0.004806737193615928
+        },
+        {
+          "view": 1,
+          "autograd": 0.023860223591327667,
+          "cpu_finite_difference": 0.014926815243851145
+        },
+        {
+          "view": 2,
+          "autograd": 0.016168035566806793,
+          "cpu_finite_difference": 0.015445831860312474
+        },
+        {
+          "view": 3,
+          "autograd": -0.011052271351218224,
+          "cpu_finite_difference": -0.005240116366749442
+        },
+        {
+          "view": 4,
+          "autograd": 0.0024270405992865562,
+          "cpu_finite_difference": 0.0005471844723851816
+        },
+        {
+          "view": 5,
+          "autograd": -0.005748927593231201,
+          "cpu_finite_difference": -0.011473388365458116
+        },
+        {
+          "view": 6,
+          "autograd": 0.024765023961663246,
+          "cpu_finite_difference": 0.02517281315849172
+        },
+        {
+          "view": 7,
+          "autograd": 0.009531788527965546,
+          "cpu_finite_difference": 0.010045122908200558
+        },
+        {
+          "view": 8,
+          "autograd": 0.012001876719295979,
+          "cpu_finite_difference": 0.01590910954153465
+        },
+        {
+          "view": 9,
+          "autograd": 0.0007256271201185882,
+          "cpu_finite_difference": 0.0011080351291063001
+        },
+        {
+          "view": 10,
+          "autograd": -0.018443766981363297,
+          "cpu_finite_difference": -0.010779217814385542
+        },
+        {
+          "view": 11,
+          "autograd": -0.007967127487063408,
+          "cpu_finite_difference": -0.005911907795001159
+        }
+      ]
+    },
+    {
+      "direction": 8,
+      "autograd_mean_over_views": 0.046129547719222806,
+      "cpu_finite_difference_mean_over_views": -0.0032718078637941107,
+      "views": [
+        {
+          "view": 0,
+          "autograd": -0.028208378702402115,
+          "cpu_finite_difference": -0.02225456977700965
+        },
+        {
+          "view": 1,
+          "autograd": 0.0001863210927695036,
+          "cpu_finite_difference": 0.003036860770870069
+        },
+        {
+          "view": 2,
+          "autograd": -0.003231924260035157,
+          "cpu_finite_difference": -0.014312974829545423
+        },
+        {
+          "view": 3,
+          "autograd": -0.008607987314462662,
+          "cpu_finite_difference": -0.0008676005278486653
+        },
+        {
+          "view": 4,
+          "autograd": 0.007598902098834515,
+          "cpu_finite_difference": -0.005712212691023203
+        },
+        {
+          "view": 5,
+          "autograd": -0.007406214252114296,
+          "cpu_finite_difference": -0.001986874600244574
+        },
+        {
+          "view": 6,
+          "autograd": -0.002185467630624771,
+          "cpu_finite_difference": -0.003507117449477788
+        },
+        {
+          "view": 7,
+          "autograd": 0.6459388136863708,
+          "cpu_finite_difference": -0.015828453488223423
+        },
+        {
+          "view": 8,
+          "autograd": -0.014226304367184639,
+          "cpu_finite_difference": -0.006175840930597578
+        },
+        {
+          "view": 9,
+          "autograd": 0.016998477280139923,
+          "cpu_finite_difference": 0.01192057440062812
+        },
+        {
+          "view": 10,
+          "autograd": -0.06770244240760803,
+          "cpu_finite_difference": 0.0013539622419202104
+        },
+        {
+          "view": 11,
+          "autograd": 0.014400777406990528,
+          "cpu_finite_difference": 0.015072552515022576
+        }
+      ]
+    },
+    {
+      "direction": 9,
+      "autograd_mean_over_views": -0.251199700559179,
+      "cpu_finite_difference_mean_over_views": -0.005786210033488968,
+      "views": [
+        {
+          "view": 0,
+          "autograd": -0.03516247496008873,
+          "cpu_finite_difference": -0.03310496005656073
+        },
+        {
+          "view": 1,
+          "autograd": -0.11571180075407028,
+          "cpu_finite_difference": -0.005817149420466759
+        },
+        {
+          "view": 2,
+          "autograd": -0.0043977065943181515,
+          "cpu_finite_difference": -0.003191611033974072
+        },
+        {
+          "view": 3,
+          "autograd": -0.00537023413926363,
+          "cpu_finite_difference": -0.00824899186126953
+        },
+        {
+          "view": 4,
+          "autograd": -0.013735203072428703,
+          "cpu_finite_difference": -0.008941324588260142
+        },
+        {
+          "view": 5,
+          "autograd": 0.0037952414713799953,
+          "cpu_finite_difference": 0.006885435997356656
+        },
+        {
+          "view": 6,
+          "autograd": 0.004003128036856651,
+          "cpu_finite_difference": 0.00860436606896829
+        },
+        {
+          "view": 7,
+          "autograd": -2.8876922130584717,
+          "cpu_finite_difference": 0.000913497637162774
+        },
+        {
+          "view": 8,
+          "autograd": -0.019230525940656662,
+          "cpu_finite_difference": -0.016707180643362848
+        },
+        {
+          "view": 9,
+          "autograd": 0.011195478029549122,
+          "cpu_finite_difference": 0.005121460356979924
+        },
+        {
+          "view": 10,
+          "autograd": 0.03885862976312637,
+          "cpu_finite_difference": -0.01784829088975632
+        },
+        {
+          "view": 11,
+          "autograd": 0.009051274508237839,
+          "cpu_finite_difference": 0.0029002280313151414
+        }
+      ]
+    },
+    {
+      "direction": 10,
+      "autograd_mean_over_views": -0.02164709203255673,
+      "cpu_finite_difference_mean_over_views": -0.0024802033871019953,
+      "views": [
+        {
+          "view": 0,
+          "autograd": -0.02092294581234455,
+          "cpu_finite_difference": -0.01752774210597861
+        },
+        {
+          "view": 1,
+          "autograd": 0.017321519553661346,
+          "cpu_finite_difference": 0.017184142225380703
+        },
+        {
+          "view": 2,
+          "autograd": -0.002450890839099884,
+          "cpu_finite_difference": -0.004429895669753085
+        },
+        {
+          "view": 3,
+          "autograd": -0.07282017171382904,
+          "cpu_finite_difference": -0.0029777578865112313
+        },
+        {
+          "view": 4,
+          "autograd": -0.022682474926114082,
+          "cpu_finite_difference": -0.015760503083850404
+        },
+        {
+          "view": 5,
+          "autograd": -0.1388472616672516,
+          "cpu_finite_difference": 0.003781969083997204
+        },
+        {
+          "view": 6,
+          "autograd": 0.016672564670443535,
+          "cpu_finite_difference": 0.013999674909290582
+        },
+        {
+          "view": 7,
+          "autograd": 0.012661831453442574,
+          "cpu_finite_difference": 0.012429717599728938
+        },
+        {
+          "view": 8,
+          "autograd": -0.007951618172228336,
+          "cpu_finite_difference": -0.0034092779623326836
+        },
+        {
+          "view": 9,
+          "autograd": 0.007656112313270569,
+          "cpu_finite_difference": 0.006144985948635951
+        },
+        {
+          "view": 10,
+          "autograd": -0.03174809366464615,
+          "cpu_finite_difference": -0.030283981950345977
+        },
+        {
+          "view": 11,
+          "autograd": -0.016653675585985184,
+          "cpu_finite_difference": -0.008913771753485334
+        }
+      ]
+    },
+    {
+      "direction": 11,
+      "autograd_mean_over_views": 0.04897104230864594,
+      "cpu_finite_difference_mean_over_views": 0.0003905983165565681,
+      "views": [
+        {
+          "view": 0,
+          "autograd": -0.012054762803018093,
+          "cpu_finite_difference": -0.014217972633591374
+        },
+        {
+          "view": 1,
+          "autograd": -0.0021275090985000134,
+          "cpu_finite_difference": -0.004265476405756956
+        },
+        {
+          "view": 2,
+          "autograd": 0.01622665673494339,
+          "cpu_finite_difference": 0.024057242505237466
+        },
+        {
+          "view": 3,
+          "autograd": -0.053818363696336746,
+          "cpu_finite_difference": 0.013203324866272726
+        },
+        {
+          "view": 4,
+          "autograd": -0.014529523439705372,
+          "cpu_finite_difference": -0.010130242039674197
+        },
+        {
+          "view": 5,
+          "autograd": 0.03179136663675308,
+          "cpu_finite_difference": 0.032297117379123844
+        },
+        {
+          "view": 6,
+          "autograd": -0.020157495513558388,
+          "cpu_finite_difference": -0.011982796573666289
+        },
+        {
+          "view": 7,
+          "autograd": 0.5936877727508545,
+          "cpu_finite_difference": -0.010527459770328339
+        },
+        {
+          "view": 8,
+          "autograd": -0.014759635552763939,
+          "cpu_finite_difference": -0.014261972786953675
+        },
+        {
+          "view": 9,
+          "autograd": 0.0061744628474116325,
+          "cpu_finite_difference": 0.007554276330390132
+        },
+        {
+          "view": 10,
+          "autograd": 0.06716221570968628,
+          "cpu_finite_difference": 0.0007640795862722734
+        },
+        {
+          "view": 11,
+          "autograd": -0.009942676872015,
+          "cpu_finite_difference": -0.007802940658646793
+        }
+      ]
+    },
+    {
+      "direction": 12,
+      "autograd_mean_over_views": 0.1418360994042208,
+      "cpu_finite_difference_mean_over_views": 0.001519847444856115,
+      "views": [
+        {
+          "view": 0,
+          "autograd": 0.006114330142736435,
+          "cpu_finite_difference": 0.0037082821559670416
+        },
+        {
+          "view": 1,
+          "autograd": -0.0024575097486376762,
+          "cpu_finite_difference": -0.008841862549034307
+        },
+        {
+          "view": 2,
+          "autograd": 0.04548971727490425,
+          "cpu_finite_difference": 0.04139451928037767
+        },
+        {
+          "view": 3,
+          "autograd": 0.6780568957328796,
+          "cpu_finite_difference": -0.008716472688911691
+        },
+        {
+          "view": 4,
+          "autograd": 0.024814777076244354,
+          "cpu_finite_difference": 0.014515396747184623
+        },
+        {
+          "view": 5,
+          "autograd": 0.28033682703971863,
+          "cpu_finite_difference": -0.011207240985856012
+        },
+        {
+          "view": 6,
+          "autograd": 0.014149241149425507,
+          "cpu_finite_difference": 0.01058436381482093
+        },
+        {
+          "view": 7,
+          "autograd": 0.16952653229236603,
+          "cpu_finite_difference": -0.01536255835380807
+        },
+        {
+          "view": 8,
+          "autograd": 0.021346205845475197,
+          "cpu_finite_difference": 0.013788336520712364
+        },
+        {
+          "view": 9,
+          "autograd": 0.023501792922616005,
+          "cpu_finite_difference": 0.015863747600700535
+        },
+        {
+          "view": 10,
+          "autograd": 0.05709751695394516,
+          "cpu_finite_difference": -0.03332408730477593
+        },
+        {
+          "view": 11,
+          "autograd": 0.38405686616897583,
+          "cpu_finite_difference": -0.004164254899103776
+        }
+      ]
+    },
+    {
+      "direction": 13,
+      "autograd_mean_over_views": 0.0017820283149679501,
+      "cpu_finite_difference_mean_over_views": 0.002473716699806137,
+      "views": [
+        {
+          "view": 0,
+          "autograd": 0.0014264833880588412,
+          "cpu_finite_difference": 0.006869773934597358
+        },
+        {
+          "view": 1,
+          "autograd": 0.0016987606650218368,
+          "cpu_finite_difference": -0.0009867507667206676
+        },
+        {
+          "view": 2,
+          "autograd": 0.017146620899438858,
+          "cpu_finite_difference": 0.020978019366720013
+        },
+        {
+          "view": 3,
+          "autograd": -0.027079526335000992,
+          "cpu_finite_difference": -0.028813113711985985
+        },
+        {
+          "view": 4,
+          "autograd": -0.016131553798913956,
+          "cpu_finite_difference": -0.0056340145773123435
+        },
+        {
+          "view": 5,
+          "autograd": -0.003113277954980731,
+          "cpu_finite_difference": -0.006157756861961012
+        },
+        {
+          "view": 6,
+          "autograd": 0.0015700864605605602,
+          "cpu_finite_difference": 0.0012882073339387245
+        },
+        {
+          "view": 7,
+          "autograd": 0.004876479506492615,
+          "cpu_finite_difference": 0.0026043088357751622
+        },
+        {
+          "view": 8,
+          "autograd": -0.0036379825323820114,
+          "cpu_finite_difference": -0.0021814714259788754
+        },
+        {
+          "view": 9,
+          "autograd": 0.018757905811071396,
+          "cpu_finite_difference": 0.018044576702266855
+        },
+        {
+          "view": 10,
+          "autograd": 0.012535822577774525,
+          "cpu_finite_difference": 0.018718244716704788
+        },
+        {
+          "view": 11,
+          "autograd": 0.01333452109247446,
+          "cpu_finite_difference": 0.004954576851629625
+        }
+      ]
+    },
+    {
+      "direction": 14,
+      "autograd_mean_over_views": -0.4252223999549945,
+      "cpu_finite_difference_mean_over_views": -0.0038353687367471585,
+      "views": [
+        {
+          "view": 0,
+          "autograd": 0.007488769479095936,
+          "cpu_finite_difference": 0.006506839987248615
+        },
+        {
+          "view": 1,
+          "autograd": -0.024896280840039253,
+          "cpu_finite_difference": -0.029236462480458178
+        },
+        {
+          "view": 2,
+          "autograd": -0.0032388586550951004,
+          "cpu_finite_difference": -0.005029503107229515
+        },
+        {
+          "view": 3,
+          "autograd": -2.4040825366973877,
+          "cpu_finite_difference": -0.015094908382453974
+        },
+        {
+          "view": 4,
+          "autograd": -0.021348481997847557,
+          "cpu_finite_difference": -0.011952810892228279
+        },
+        {
+          "view": 5,
+          "autograd": 0.11895617842674255,
+          "cpu_finite_difference": -0.000386429231512424
+        },
+        {
+          "view": 6,
+          "autograd": -0.007506906054913998,
+          "cpu_finite_difference": -0.006759999523480991
+        },
+        {
+          "view": 7,
+          "autograd": -1.3668047189712524,
+          "cpu_finite_difference": -0.008172552523850067
+        },
+        {
+          "view": 8,
+          "autograd": 0.022510778158903122,
+          "cpu_finite_difference": 0.01774142241455692
+        },
+        {
+          "view": 9,
+          "autograd": 0.016396455466747284,
+          "cpu_finite_difference": 0.02037899891550815
+        },
+        {
+          "view": 10,
+          "autograd": -1.0073189735412598,
+          "cpu_finite_difference": -0.00867088599155796
+        },
+        {
+          "view": 11,
+          "autograd": -0.4328242242336273,
+          "cpu_finite_difference": -0.0053481340255082
+        }
+      ]
+    },
+    {
+      "direction": 15,
+      "autograd_mean_over_views": -0.3057202472894763,
+      "cpu_finite_difference_mean_over_views": 0.00895281975019447,
+      "views": [
+        {
+          "view": 0,
+          "autograd": 0.005924825090914965,
+          "cpu_finite_difference": 0.0015320617079109366
+        },
+        {
+          "view": 1,
+          "autograd": 0.02365735173225403,
+          "cpu_finite_difference": 0.021641035045882242
+        },
+        {
+          "view": 2,
+          "autograd": 0.01796216517686844,
+          "cpu_finite_difference": 0.023255692748005753
+        },
+        {
+          "view": 3,
+          "autograd": -1.7811286449432373,
+          "cpu_finite_difference": -0.0069084306805914635
+        },
+        {
+          "view": 4,
+          "autograd": -0.009697403758764267,
+          "cpu_finite_difference": -0.010135755819917706
+        },
+        {
+          "view": 5,
+          "autograd": 0.2883894741535187,
+          "cpu_finite_difference": -0.0119135599604089
+        },
+        {
+          "view": 6,
+          "autograd": 0.0020744362846016884,
+          "cpu_finite_difference": 0.0008752189989152005
+        },
+        {
+          "view": 7,
+          "autograd": -1.2096449136734009,
+          "cpu_finite_difference": 0.008585671157446328
+        },
+        {
+          "view": 8,
+          "autograd": -0.00561326090246439,
+          "cpu_finite_difference": 0.003655121527021639
+        },
+        {
+          "view": 9,
+          "autograd": 0.016452394425868988,
+          "cpu_finite_difference": 0.011924782843156661
+        },
+        {
+          "view": 10,
+          "autograd": -0.5981248021125793,
+          "cpu_finite_difference": 0.035633260860641
+        },
+        {
+          "view": 11,
+          "autograd": -0.41889458894729614,
+          "cpu_finite_difference": 0.02928873857427195
+        }
+      ]
+    },
+    {
+      "direction": 16,
+      "autograd_mean_over_views": 0.0007885826053097844,
+      "cpu_finite_difference_mean_over_views": -0.00038753026680988487,
+      "views": [
+        {
+          "view": 0,
+          "autograd": 0.011456217616796494,
+          "cpu_finite_difference": 0.005008034795131995
+        },
+        {
+          "view": 1,
+          "autograd": 0.004785236436873674,
+          "cpu_finite_difference": 0.004269163079083347
+        },
+        {
+          "view": 2,
+          "autograd": -0.019275609403848648,
+          "cpu_finite_difference": -0.010090007360856428
+        },
+        {
+          "view": 3,
+          "autograd": -0.019782420247793198,
+          "cpu_finite_difference": -0.024700654769038752
+        },
+        {
+          "view": 4,
+          "autograd": -0.006583624519407749,
+          "cpu_finite_difference": -0.006121908257838102
+        },
+        {
+          "view": 5,
+          "autograd": -0.009354020468890667,
+          "cpu_finite_difference": -0.016616454524348286
+        },
+        {
+          "view": 6,
+          "autograd": 0.0035896580666303635,
+          "cpu_finite_difference": -0.000156540617806917
+        },
+        {
+          "view": 7,
+          "autograd": 0.023612266406416893,
+          "cpu_finite_difference": 0.020773477597220858
+        },
+        {
+          "view": 8,
+          "autograd": 0.018657324835658073,
+          "cpu_finite_difference": 0.01334687444478838
+        },
+        {
+          "view": 9,
+          "autograd": 0.013601534068584442,
+          "cpu_finite_difference": 0.015293354248023881
+        },
+        {
+          "view": 10,
+          "autograd": -0.010652842000126839,
+          "cpu_finite_difference": -0.0047488414812844205
+        },
+        {
+          "view": 11,
+          "autograd": -0.0005907295271754265,
+          "cpu_finite_difference": -0.000906860354794172
+        }
+      ]
+    },
+    {
+      "direction": 17,
+      "autograd_mean_over_views": -0.04457751630494992,
+      "cpu_finite_difference_mean_over_views": 0.003753458112607856,
+      "views": [
+        {
+          "view": 0,
+          "autograd": -0.016677645966410637,
+          "cpu_finite_difference": -0.011135654979840015
+        },
+        {
+          "view": 1,
+          "autograd": -0.012518291361629963,
+          "cpu_finite_difference": -0.008152717734071085
+        },
+        {
+          "view": 2,
+          "autograd": 0.03192511200904846,
+          "cpu_finite_difference": 0.029007626659956806
+        },
+        {
+          "view": 3,
+          "autograd": 0.020809583365917206,
+          "cpu_finite_difference": 0.01180598856200382
+        },
+        {
+          "view": 4,
+          "autograd": -0.014143885113298893,
+          "cpu_finite_difference": -0.011372850793888204
+        },
+        {
+          "view": 5,
+          "autograd": 0.03266509622335434,
+          "cpu_finite_difference": 0.037660110199797495
+        },
+        {
+          "view": 6,
+          "autograd": 0.00984489731490612,
+          "cpu_finite_difference": 0.013692006214529302
+        },
+        {
+          "view": 7,
+          "autograd": -0.710625946521759,
+          "cpu_finite_difference": 0.00023719581404818828
+        },
+        {
+          "view": 8,
+          "autograd": -0.018703797832131386,
+          "cpu_finite_difference": -0.022341324922581427
+        },
+        {
+          "view": 9,
+          "autograd": 0.007064878940582275,
+          "cpu_finite_difference": -0.0004124830764428817
+        },
+        {
+          "view": 10,
+          "autograd": 0.15395784378051758,
+          "cpu_finite_difference": 0.014274168693531
+        },
+        {
+          "view": 11,
+          "autograd": -0.018528040498495102,
+          "cpu_finite_difference": -0.008220567285748727
+        }
+      ]
+    },
+    {
+      "direction": 18,
+      "autograd_mean_over_views": 0.04986164738268902,
+      "cpu_finite_difference_mean_over_views": -0.007501625095461318,
+      "views": [
+        {
+          "view": 0,
+          "autograd": -0.02283604070544243,
+          "cpu_finite_difference": -0.026913000924249003
+        },
+        {
+          "view": 1,
+          "autograd": 0.0005557509139180183,
+          "cpu_finite_difference": 0.000843801896670891
+        },
+        {
+          "view": 2,
+          "autograd": -0.031858280301094055,
+          "cpu_finite_difference": -0.02701583779260385
+        },
+        {
+          "view": 3,
+          "autograd": 0.02433444745838642,
+          "cpu_finite_difference": 0.03954352666286907
+        },
+        {
+          "view": 4,
+          "autograd": 0.008855610154569149,
+          "cpu_finite_difference": -0.010555749599862054
+        },
+        {
+          "view": 5,
+          "autograd": -0.0028774230740964413,
+          "cpu_finite_difference": -0.01299114247296935
+        },
+        {
+          "view": 6,
+          "autograd": -0.03386731445789337,
+          "cpu_finite_difference": -0.027582604360275594
+        },
+        {
+          "view": 7,
+          "autograd": 0.6503469944000244,
+          "cpu_finite_difference": -0.0211920653265268
+        },
+        {
+          "view": 8,
+          "autograd": 0.017617974430322647,
+          "cpu_finite_difference": 0.008698285115014396
+        },
+        {
+          "view": 9,
+          "autograd": -0.015967104583978653,
+          "cpu_finite_difference": -0.013099322203311772
+        },
+        {
+          "view": 10,
+          "autograd": 0.010176213458180428,
+          "cpu_finite_difference": 0.012349099740858849
+        },
+        {
+          "view": 11,
+          "autograd": -0.006141059100627899,
+          "cpu_finite_difference": -0.012104491881150604
+        }
+      ]
+    },
+    {
+      "direction": 19,
+      "autograd_mean_over_views": 0.25372993961597484,
+      "cpu_finite_difference_mean_over_views": -0.00422434388000144,
+      "views": [
+        {
+          "view": 0,
+          "autograd": 0.01860213279724121,
+          "cpu_finite_difference": 0.01024478380473711
+        },
+        {
+          "view": 1,
+          "autograd": -0.011620487086474895,
+          "cpu_finite_difference": -0.016520761721915536
+        },
+        {
+          "view": 2,
+          "autograd": 0.01952885091304779,
+          "cpu_finite_difference": 0.01766164586067523
+        },
+        {
+          "view": 3,
+          "autograd": 0.760822594165802,
+          "cpu_finite_difference": -0.0011584002162250335
+        },
+        {
+          "view": 4,
+          "autograd": 0.023703835904598236,
+          "cpu_finite_difference": 0.008017304487809069
+        },
+        {
+          "view": 5,
+          "autograd": 0.17797639966011047,
+          "cpu_finite_difference": -0.009244789854285607
+        },
+        {
+          "view": 6,
+          "autograd": 0.05117788165807724,
+          "cpu_finite_difference": -0.04752106376571711
+        },
+        {
+          "view": 7,
+          "autograd": 1.598947286605835,
+          "cpu_finite_difference": 0.026145900686877145
+        },
+        {
+          "view": 8,
+          "autograd": -0.02093879133462906,
+          "cpu_finite_difference": -0.015080798720098544
+        },
+        {
+          "view": 9,
+          "autograd": -0.0033559007570147514,
+          "cpu_finite_difference": -0.008386121274191118
+        },
+        {
+          "view": 10,
+          "autograd": 0.220465749502182,
+          "cpu_finite_difference": -0.015387710860034756
+        },
+        {
+          "view": 11,
+          "autograd": 0.20944972336292267,
+          "cpu_finite_difference": 0.0005378850123518728
+        }
+      ]
+    },
+    {
+      "direction": 20,
+      "autograd_mean_over_views": -0.07426308964689572,
+      "cpu_finite_difference_mean_over_views": -0.0067784850481094295,
+      "views": [
+        {
+          "view": 0,
+          "autograd": -0.02492896467447281,
+          "cpu_finite_difference": -0.01750394336780839
+        },
+        {
+          "view": 1,
+          "autograd": 0.009312614798545837,
+          "cpu_finite_difference": 0.01615553582630616
+        },
+        {
+          "view": 2,
+          "autograd": -0.04878274351358414,
+          "cpu_finite_difference": -0.05095392638548442
+        },
+        {
+          "view": 3,
+          "autograd": 0.006471604574471712,
+          "cpu_finite_difference": 0.006070523068609169
+        },
+        {
+          "view": 4,
+          "autograd": -0.005698099732398987,
+          "cpu_finite_difference": -0.01068686607631622
+        },
+        {
+          "view": 5,
+          "autograd": 0.010320345871150494,
+          "cpu_finite_difference": -0.000998500266368814
+        },
+        {
+          "view": 6,
+          "autograd": 0.011996477842330933,
+          "cpu_finite_difference": 0.0123443316996243
+        },
+        {
+          "view": 7,
+          "autograd": -0.8253093957901001,
+          "cpu_finite_difference": -0.012395425204758144
+        },
+        {
+          "view": 8,
+          "autograd": -0.007645137142390013,
+          "cpu_finite_difference": -0.0049424962848396425
+        },
+        {
+          "view": 9,
+          "autograd": -0.01314651221036911,
+          "cpu_finite_difference": -0.010120867849018991
+        },
+        {
+          "view": 10,
+          "autograd": -0.034729357808828354,
+          "cpu_finite_difference": -0.03350158873840019
+        },
+        {
+          "view": 11,
+          "autograd": 0.030982092022895813,
+          "cpu_finite_difference": 0.02519140300114202
+        }
+      ]
+    },
+    {
+      "direction": 21,
+      "autograd_mean_over_views": 0.1827660572816967,
+      "cpu_finite_difference_mean_over_views": 0.0015528982227055882,
+      "views": [
+        {
+          "view": 0,
+          "autograd": 0.020589537918567657,
+          "cpu_finite_difference": 0.013724919220204954
+        },
+        {
+          "view": 1,
+          "autograd": -0.00024103859323076904,
+          "cpu_finite_difference": -0.004888242257284558
+        },
+        {
+          "view": 2,
+          "autograd": 0.00035752286203205585,
+          "cpu_finite_difference": -0.0005451856573336571
+        },
+        {
+          "view": 3,
+          "autograd": 0.5926065444946289,
+          "cpu_finite_difference": -0.032679470249377326
+        },
+        {
+          "view": 4,
+          "autograd": 0.023875216022133827,
+          "cpu_finite_difference": 0.02228440970052579
+        },
+        {
+          "view": 5,
+          "autograd": 0.18573415279388428,
+          "cpu_finite_difference": 0.007110652029938403
+        },
+        {
+          "view": 6,
+          "autograd": -0.0027069896459579468,
+          "cpu_finite_difference": -0.011358647014975553
+        },
+        {
+          "view": 7,
+          "autograd": 0.8890438675880432,
+          "cpu_finite_difference": 0.006803849990219611
+        },
+        {
+          "view": 8,
+          "autograd": 0.016395455226302147,
+          "cpu_finite_difference": 0.014268915931814846
+        },
+        {
+          "view": 9,
+          "autograd": 0.010915732011198997,
+          "cpu_finite_difference": 0.00846810378855327
+        },
+        {
+          "view": 10,
+          "autograd": 0.4557381570339203,
+          "cpu_finite_difference": -0.0023126075186976464
+        },
+        {
+          "view": 11,
+          "autograd": 0.0008845296688377857,
+          "cpu_finite_difference": -0.0022419192911210775
+        }
+      ]
+    },
+    {
+      "direction": 22,
+      "autograd_mean_over_views": -0.01062646727465714,
+      "cpu_finite_difference_mean_over_views": -0.005379632128560952,
+      "views": [
+        {
+          "view": 0,
+          "autograd": -0.0036350879818201065,
+          "cpu_finite_difference": -0.0022887497233673765
+        },
+        {
+          "view": 1,
+          "autograd": -0.0037144937086850405,
+          "cpu_finite_difference": -0.00621222658728089
+        },
+        {
+          "view": 2,
+          "autograd": -0.02402440831065178,
+          "cpu_finite_difference": -0.02766280612892209
+        },
+        {
+          "view": 3,
+          "autograd": -0.012383283115923405,
+          "cpu_finite_difference": -0.018049508429934177
+        },
+        {
+          "view": 4,
+          "autograd": 0.02289283089339733,
+          "cpu_finite_difference": 0.01939174762621593
+        },
+        {
+          "view": 5,
+          "autograd": -0.021852608770132065,
+          "cpu_finite_difference": -0.019910311352507898
+        },
+        {
+          "view": 6,
+          "autograd": -0.029235389083623886,
+          "cpu_finite_difference": -0.026545984081653998
+        },
+        {
+          "view": 7,
+          "autograd": 0.00216669961810112,
+          "cpu_finite_difference": 0.00423034496231512
+        },
+        {
+          "view": 8,
+          "autograd": 0.010569088160991669,
+          "cpu_finite_difference": 0.013548355526729497
+        },
+        {
+          "view": 9,
+          "autograd": 0.013111366890370846,
+          "cpu_finite_difference": 0.011577012029986426
+        },
+        {
+          "view": 10,
+          "autograd": -0.06832216680049896,
+          "cpu_finite_difference": -0.0028499050512260826
+        },
+        {
+          "view": 11,
+          "autograd": -0.013090155087411404,
+          "cpu_finite_difference": -0.009783554333085889
+        }
+      ]
+    },
+    {
+      "direction": 23,
+      "autograd_mean_over_views": 0.30666730283216265,
+      "cpu_finite_difference_mean_over_views": -0.00022915941407159507,
+      "views": [
+        {
+          "view": 0,
+          "autograd": -0.021886412054300308,
+          "cpu_finite_difference": -0.014004397861332809
+        },
+        {
+          "view": 1,
+          "autograd": -0.00837259367108345,
+          "cpu_finite_difference": 0.0007155498117527787
+        },
+        {
+          "view": 2,
+          "autograd": 0.01930103451013565,
+          "cpu_finite_difference": 0.013083117878301126
+        },
+        {
+          "view": 3,
+          "autograd": 0.6542057394981384,
+          "cpu_finite_difference": 0.011165853999869442
+        },
+        {
+          "view": 4,
+          "autograd": -0.0036619380116462708,
+          "cpu_finite_difference": -0.003862484121601618
+        },
+        {
+          "view": 5,
+          "autograd": 0.1818060278892517,
+          "cpu_finite_difference": 0.0029611729705258283
+        },
+        {
+          "view": 6,
+          "autograd": 0.09643268585205078,
+          "cpu_finite_difference": -0.0017216205273971686
+        },
+        {
+          "view": 7,
+          "autograd": 2.142258882522583,
+          "cpu_finite_difference": 0.00482088565121797
+        },
+        {
+          "view": 8,
+          "autograd": 0.021761059761047363,
+          "cpu_finite_difference": 0.0059254692711780904
+        },
+        {
+          "view": 9,
+          "autograd": -0.0002474586945027113,
+          "cpu_finite_difference": -0.00847451627141425
+        },
+        {
+          "view": 10,
+          "autograd": 0.41885292530059814,
+          "cpu_finite_difference": 0.00039169631913479473
+        },
+        {
+          "view": 11,
+          "autograd": 0.1795576810836792,
+          "cpu_finite_difference": -0.013750640089093326
+        }
+      ]
+    },
+    {
+      "direction": 24,
+      "autograd_mean_over_views": 0.007488960759170975,
+      "cpu_finite_difference_mean_over_views": 0.0005119697452801992,
+      "views": [
+        {
+          "view": 0,
+          "autograd": -0.014457622542977333,
+          "cpu_finite_difference": -0.008834879612287657
+        },
+        {
+          "view": 1,
+          "autograd": 0.012505943886935711,
+          "cpu_finite_difference": 0.011557075347086332
+        },
+        {
+          "view": 2,
+          "autograd": 0.0035933642648160458,
+          "cpu_finite_difference": -0.000669727318230129
+        },
+        {
+          "view": 3,
+          "autograd": 0.005805463530123234,
+          "cpu_finite_difference": 0.0015797337890956966
+        },
+        {
+          "view": 4,
+          "autograd": -0.012051497586071491,
+          "cpu_finite_difference": -0.012720753467080029
+        },
+        {
+          "view": 5,
+          "autograd": 0.002910381415858865,
+          "cpu_finite_difference": 0.004353586296080464
+        },
+        {
+          "view": 6,
+          "autograd": -0.010025911964476109,
+          "cpu_finite_difference": -0.011861071351657659
+        },
+        {
+          "view": 7,
+          "autograd": 0.010339568369090557,
+          "cpu_finite_difference": 0.0133383457096779
+        },
+        {
+          "view": 8,
+          "autograd": -0.0007762099849060178,
+          "cpu_finite_difference": 0.0029968785710263067
+        },
+        {
+          "view": 9,
+          "autograd": -0.004224058240652084,
+          "cpu_finite_difference": -0.004768036232184617
+        },
+        {
+          "view": 10,
+          "autograd": 0.10679395496845245,
+          "cpu_finite_difference": 0.019339994858592276
+        },
+        {
+          "view": 11,
+          "autograd": -0.01054584700614214,
+          "cpu_finite_difference": -0.008167509646756495
+        }
+      ]
+    },
+    {
+      "direction": 25,
+      "autograd_mean_over_views": -0.0026348860701546073,
+      "cpu_finite_difference_mean_over_views": -0.00271679661423292,
+      "views": [
+        {
+          "view": 0,
+          "autograd": -0.00823768600821495,
+          "cpu_finite_difference": -0.012139311589557878
+        },
+        {
+          "view": 1,
+          "autograd": -0.016161087900400162,
+          "cpu_finite_difference": -0.013262813713892714
+        },
+        {
+          "view": 2,
+          "autograd": 0.0063906144350767136,
+          "cpu_finite_difference": 0.0005259555399392477
+        },
+        {
+          "view": 3,
+          "autograd": -0.0030053574591875076,
+          "cpu_finite_difference": -0.013763235114642534
+        },
+        {
+          "view": 4,
+          "autograd": -0.03219952806830406,
+          "cpu_finite_difference": -0.02651169103779793
+        },
+        {
+          "view": 5,
+          "autograd": 0.01742319017648697,
+          "cpu_finite_difference": 0.024306448231727788
+        },
+        {
+          "view": 6,
+          "autograd": -0.004083337727934122,
+          "cpu_finite_difference": 0.0003407733716121804
+        },
+        {
+          "view": 7,
+          "autograd": -0.007359541952610016,
+          "cpu_finite_difference": -0.0008252538331297215
+        },
+        {
+          "view": 8,
+          "autograd": 0.014079347252845764,
+          "cpu_finite_difference": 0.013903267197599135
+        },
+        {
+          "view": 9,
+          "autograd": -0.01268038060516119,
+          "cpu_finite_difference": -0.008793050716942585
+        },
+        {
+          "view": 10,
+          "autograd": 0.00982552021741867,
+          "cpu_finite_difference": 0.005937379408305108
+        },
+        {
+          "view": 11,
+          "autograd": 0.004389614798128605,
+          "cpu_finite_difference": -0.0023200271140151386
+        }
+      ]
+    },
+    {
+      "direction": 26,
+      "autograd_mean_over_views": 0.011929693825853368,
+      "cpu_finite_difference_mean_over_views": -0.00022544349411543789,
+      "views": [
+        {
+          "view": 0,
+          "autograd": -0.02239983156323433,
+          "cpu_finite_difference": -0.02522282349094074
+        },
+        {
+          "view": 1,
+          "autograd": 0.021968407556414604,
+          "cpu_finite_difference": 0.018855229181339892
+        },
+        {
+          "view": 2,
+          "autograd": 0.003514532931149006,
+          "cpu_finite_difference": 0.009553533298789704
+        },
+        {
+          "view": 3,
+          "autograd": 0.04041042923927307,
+          "cpu_finite_difference": -0.020599369875917657
+        },
+        {
+          "view": 4,
+          "autograd": 0.0011163391172885895,
+          "cpu_finite_difference": -0.00742856916146923
+        },
+        {
+          "view": 5,
+          "autograd": 0.1301230788230896,
+          "cpu_finite_difference": 0.0002570730114112349
+        },
+        {
+          "view": 6,
+          "autograd": -0.009570330381393433,
+          "cpu_finite_difference": -0.007098885320050255
+        },
+        {
+          "view": 7,
+          "autograd": 0.004024986643344164,
+          "cpu_finite_difference": -5.4154034907447955e-05
+        },
+        {
+          "view": 8,
+          "autograd": -1.207459717988968e-06,
+          "cpu_finite_difference": 0.000887248284806889
+        },
+        {
+          "view": 9,
+          "autograd": 0.00586739694699645,
+          "cpu_finite_difference": 0.016184123717369794
+        },
+        {
+          "view": 10,
+          "autograd": -0.05276104435324669,
+          "cpu_finite_difference": 0.0017699484768383478
+        },
+        {
+          "view": 11,
+          "autograd": 0.020863568410277367,
+          "cpu_finite_difference": 0.010191323983344219
+        }
+      ]
+    },
+    {
+      "direction": 27,
+      "autograd_mean_over_views": 0.012014233390800655,
+      "cpu_finite_difference_mean_over_views": 0.0021464767802652674,
+      "views": [
+        {
+          "view": 0,
+          "autograd": -0.02944985404610634,
+          "cpu_finite_difference": -0.023433543122132354
+        },
+        {
+          "view": 1,
+          "autograd": -0.030226321890950203,
+          "cpu_finite_difference": -0.022295015918761384
+        },
+        {
+          "view": 2,
+          "autograd": 0.01344427838921547,
+          "cpu_finite_difference": 0.03449791208851017
+        },
+        {
+          "view": 3,
+          "autograd": 0.18680116534233093,
+          "cpu_finite_difference": 0.027477869369355982
+        },
+        {
+          "view": 4,
+          "autograd": -0.016631636768579483,
+          "cpu_finite_difference": -0.01625452148913439
+        },
+        {
+          "view": 5,
+          "autograd": 0.019581297412514687,
+          "cpu_finite_difference": 0.023526830386518333
+        },
+        {
+          "view": 6,
+          "autograd": -0.012130411341786385,
+          "cpu_finite_difference": -0.012849760433366872
+        },
+        {
+          "view": 7,
+          "autograd": -0.01669355481863022,
+          "cpu_finite_difference": -0.012971603716912871
+        },
+        {
+          "view": 8,
+          "autograd": 0.03586193546652794,
+          "cpu_finite_difference": 0.03259522325133915
+        },
+        {
+          "view": 9,
+          "autograd": -0.001973771955817938,
+          "cpu_finite_difference": 0.0002731389635350664
+        },
+        {
+          "view": 10,
+          "autograd": -0.02709975466132164,
+          "cpu_finite_difference": -0.023104636686201826
+        },
+        {
+          "view": 11,
+          "autograd": 0.022687429562211037,
+          "cpu_finite_difference": 0.018295828670434198
+        }
+      ]
+    },
+    {
+      "direction": 28,
+      "autograd_mean_over_views": -0.16766413536000377,
+      "cpu_finite_difference_mean_over_views": 0.0026339192769771168,
+      "views": [
+        {
+          "view": 0,
+          "autograd": 0.023431509733200073,
+          "cpu_finite_difference": 0.02213738157084218
+        },
+        {
+          "view": 1,
+          "autograd": 0.01507045328617096,
+          "cpu_finite_difference": 0.01791685316055045
+        },
+        {
+          "view": 2,
+          "autograd": 0.026537980884313583,
+          "cpu_finite_difference": 0.022313903868654224
+        },
+        {
+          "view": 3,
+          "autograd": -0.8189752101898193,
+          "cpu_finite_difference": 0.0009038044091094695
+        },
+        {
+          "view": 4,
+          "autograd": -0.008134139701724052,
+          "cpu_finite_difference": -0.008589215180081846
+        },
+        {
+          "view": 5,
+          "autograd": -0.41214731335639954,
+          "cpu_finite_difference": -0.04239896562300484
+        },
+        {
+          "view": 6,
+          "autograd": 0.012896507978439331,
+          "cpu_finite_difference": 0.024349640705409365
+        },
+        {
+          "view": 7,
+          "autograd": -0.22723208367824554,
+          "cpu_finite_difference": -0.003872862078365939
+        },
+        {
+          "view": 8,
+          "autograd": -0.03573699668049812,
+          "cpu_finite_difference": -0.017493763082950895
+        },
+        {
+          "view": 9,
+          "autograd": 0.008521773852407932,
+          "cpu_finite_difference": 0.012138677140113133
+        },
+        {
+          "view": 10,
+          "autograd": -0.5956577658653259,
+          "cpu_finite_difference": 0.005781377367876783
+        },
+        {
+          "view": 11,
+          "autograd": -0.0005443405825644732,
+          "cpu_finite_difference": -0.0015798009344266826
+        }
+      ]
+    },
+    {
+      "direction": 29,
+      "autograd_mean_over_views": -0.006261056754738092,
+      "cpu_finite_difference_mean_over_views": -0.001123792120608584,
+      "views": [
+        {
+          "view": 0,
+          "autograd": -0.005535017233341932,
+          "cpu_finite_difference": -0.004215915914302989
+        },
+        {
+          "view": 1,
+          "autograd": 0.0101317148655653,
+          "cpu_finite_difference": 0.009462468156614848
+        },
+        {
+          "view": 2,
+          "autograd": 0.003281957469880581,
+          "cpu_finite_difference": -0.00012962229096558423
+        },
+        {
+          "view": 3,
+          "autograd": -0.009594259783625603,
+          "cpu_finite_difference": -0.005494176644118587
+        },
+        {
+          "view": 4,
+          "autograd": 0.003191533964127302,
+          "cpu_finite_difference": -0.0019435569580669877
+        },
+        {
+          "view": 5,
+          "autograd": 0.0040181297808885574,
+          "cpu_finite_difference": 0.012361048439627449
+        },
+        {
+          "view": 6,
+          "autograd": 0.008847979828715324,
+          "cpu_finite_difference": 0.012389976141556952
+        },
+        {
+          "view": 7,
+          "autograd": 0.0088339326903224,
+          "cpu_finite_difference": 0.00901893733778059
+        },
+        {
+          "view": 8,
+          "autograd": -0.015961917117238045,
+          "cpu_finite_difference": -0.020618372985730833
+        },
+        {
+          "view": 9,
+          "autograd": -0.004653839394450188,
+          "cpu_finite_difference": -0.008348526593629358
+        },
+        {
+          "view": 10,
+          "autograd": -0.06534416228532791,
+          "cpu_finite_difference": -0.0074689116911110095
+        },
+        {
+          "view": 11,
+          "autograd": -0.012348733842372894,
+          "cpu_finite_difference": -0.0084988524449575
+        }
+      ]
+    },
+    {
+      "direction": 30,
+      "autograd_mean_over_views": 0.2222588115837425,
+      "cpu_finite_difference_mean_over_views": 0.005295030683047712,
+      "views": [
+        {
+          "view": 0,
+          "autograd": -0.023173030465841293,
+          "cpu_finite_difference": -0.013779534711415008
+        },
+        {
+          "view": 1,
+          "autograd": -0.08683959394693375,
+          "cpu_finite_difference": 0.02571611988213563
+        },
+        {
+          "view": 2,
+          "autograd": 0.03327680379152298,
+          "cpu_finite_difference": 0.023245950065881316
+        },
+        {
+          "view": 3,
+          "autograd": 0.5707027316093445,
+          "cpu_finite_difference": -0.0029065354793301177
+        },
+        {
+          "view": 4,
+          "autograd": 0.02870531752705574,
+          "cpu_finite_difference": 0.01394292822857768
+        },
+        {
+          "view": 5,
+          "autograd": 0.7164968252182007,
+          "cpu_finite_difference": 0.012605572886422707
+        },
+        {
+          "view": 6,
+          "autograd": 0.07425129413604736,
+          "cpu_finite_difference": -0.002164864445204629
+        },
+        {
+          "view": 7,
+          "autograd": 1.0763434171676636,
+          "cpu_finite_difference": 0.0013592799263229098
+        },
+        {
+          "view": 8,
+          "autograd": 0.004083253443241119,
+          "cpu_finite_difference": -0.0015636436260216262
+        },
+        {
+          "view": 9,
+          "autograd": 0.005676020868122578,
+          "cpu_finite_difference": -0.0031993504812174636
+        },
+        {
+          "view": 10,
+          "autograd": 0.14913389086723328,
+          "cpu_finite_difference": 0.016044986491256782
+        },
+        {
+          "view": 11,
+          "autograd": 0.11844880878925323,
+          "cpu_finite_difference": -0.005760540540835642
+        }
+      ]
+    },
+    {
+      "direction": 31,
+      "autograd_mean_over_views": -0.07954904693178833,
+      "cpu_finite_difference_mean_over_views": -0.010548474138687286,
+      "views": [
+        {
+          "view": 0,
+          "autograd": -0.036573655903339386,
+          "cpu_finite_difference": -0.03334531074670377
+        },
+        {
+          "view": 1,
+          "autograd": -0.014621471054852009,
+          "cpu_finite_difference": -0.012935252345777387
+        },
+        {
+          "view": 2,
+          "autograd": -0.056017883121967316,
+          "cpu_finite_difference": -0.04829647447618401
+        },
+        {
+          "view": 3,
+          "autograd": 0.015494605526328087,
+          "cpu_finite_difference": 0.00014817963190450492
+        },
+        {
+          "view": 4,
+          "autograd": -0.012713062576949596,
+          "cpu_finite_difference": -0.014303362720892481
+        },
+        {
+          "view": 5,
+          "autograd": 0.009879324585199356,
+          "cpu_finite_difference": -0.0019088496601278675
+        },
+        {
+          "view": 6,
+          "autograd": -0.015295732766389847,
+          "cpu_finite_difference": -0.016520208788696204
+        },
+        {
+          "view": 7,
+          "autograd": -0.6816344857215881,
+          "cpu_finite_difference": 0.0016840439116847462
+        },
+        {
+          "view": 8,
+          "autograd": -0.008916636928915977,
+          "cpu_finite_difference": 7.82970910425737e-05
+        },
+        {
+          "view": 9,
+          "autograd": 0.014452873729169369,
+          "cpu_finite_difference": 0.009906312669050385
+        },
+        {
+          "view": 10,
+          "autograd": -0.16528202593326569,
+          "cpu_finite_difference": -0.013156537112230027
+        },
+        {
+          "view": 11,
+          "autograd": -0.0033604130148887634,
+          "cpu_finite_difference": 0.002067472882682106
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "input endpoints are quantized 8-bit PNGs",
+    "finite perturbations can cross FSR gather and edge-classification branches",
+    "does not compare to actual Filament output derivatives"
+  ]
+}

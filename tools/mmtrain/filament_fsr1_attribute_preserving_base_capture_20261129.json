@@ -1,0 +1,765 @@
+{
+  "schema": 1,
+  "status": "fresh_base_parity_pass",
+  "protocol_sha256": "89423cdb54c0a25d7668e3dff71e62d184a23037ccbb319fe0eccdaf4695ea5c",
+  "runner_sha256": "a23c7af7af2cf93ecf02f64bd2ecf5302bf701b73f1b51cb06d205cde026e62f",
+  "legacy_preflight_sha256": "eb3e4c562538de4ee30ee77b69199e2738e2a7f030746eca67ef415598d5aa2e",
+  "geometry_receipt_sha256": "4ea2e52aaa2606210d5874d72c8fdde55d7c03b203efb219bc76a309d291cbda",
+  "renderer_binary_sha256": "955adc3f4aebe0c2c9765725dc06d44f9ee50bf0304d5554270103809a41ce31",
+  "training_views": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "nontraining_views_opened": [],
+  "assets": {
+    "thingi84736": {
+      "camera_file": "out/fsr1-dag-interior-adjoint-20261128/render_v2/source_reference/cameras.txt",
+      "camera_sha256": "bd4a77ea2ffe71537b3326a63a6c17fe833c78db4b3e8e5343b9298106b3feea",
+      "source_reference": "out/fsr1-multicut-secant-optimizer-20261128-frozen-preflight-v3/source_normalized.obj",
+      "source_reference_sha256": "16907f75faf6ce2bbe3b3f2fe6bcf3cc83ff66bf49d1708ab6a30ad9de2af26c",
+      "camera_file_sha256_verified": true
+    },
+    "crystalline_iceplant": {
+      "camera_file": "out/filament-fsr1-quality-640x360-20261128/crystalline_iceplant/distance_3.3r/reference_msaa4/cameras.txt",
+      "camera_sha256": "bd4a77ea2ffe71537b3326a63a6c17fe833c78db4b3e8e5343b9298106b3feea",
+      "source_reference": "out/polyhaven-matched-face-20261124/crystalline_iceplant/exports/reference.obj",
+      "source_reference_sha256": "c9dbd3d248ae5a4f0b62c056f05f4cccfc0c792f344f1f00cb8b9a0d2efdcd49",
+      "camera_file_sha256_verified": true
+    }
+  },
+  "captures": {
+    "thingi84736_source_reference": {
+      "key": "thingi84736_source_reference",
+      "mode": "reference",
+      "mesh": "out/fsr1-multicut-secant-optimizer-20261128-frozen-preflight-v3/source_normalized.obj",
+      "mesh_sha256": "16907f75faf6ce2bbe3b3f2fe6bcf3cc83ff66bf49d1708ab6a30ad9de2af26c",
+      "command_sha256": "290aea38aecb00a63c06a1548a1cf1b708f3abce9d9fcf6111289dd4d24ccce0",
+      "return_code": 0,
+      "elapsed_seconds": 2.2306887000013376,
+      "camera_file": "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_source_reference\\cameras.txt",
+      "camera_sha256": "bd4a77ea2ffe71537b3326a63a6c17fe833c78db4b3e8e5343b9298106b3feea",
+      "frame_count": 12,
+      "frames": [
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_source_reference\\frame_v00.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_source_reference\\frame_v01.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_source_reference\\frame_v02.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_source_reference\\frame_v03.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_source_reference\\frame_v04.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_source_reference\\frame_v05.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_source_reference\\frame_v06.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_source_reference\\frame_v07.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_source_reference\\frame_v08.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_source_reference\\frame_v09.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_source_reference\\frame_v10.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_source_reference\\frame_v11.png"
+      ],
+      "frame_sha256": [
+        "94d8b24f2e2d7fe8e9b23337a8f3a1f37149e338eef139b98fef7467b1078a5a",
+        "42fa192a0da3a78dc7cb1031f3e7356576678744de3c68cc0a3bcf451b9418b9",
+        "00fcd5390d7f1c8d656de685daf415fa18db3d0a377d641792e71444b8f575ab",
+        "d70f46f5035b4ebcbc37b2ce607198ce45d96eaf9e093968787671bd6ea169e5",
+        "03c323356caa1fbd00f80d91a09ddb610ba002983302a0b407888daaee32df8e",
+        "10c763aac37f937fba875f4f81128e81708a76f762d54c3df472b523f1d12351",
+        "f327fe50464122cdbac0cf2a7674167f5c91d3efbc4451152267991ba2399f36",
+        "9111207e314dce8c5e20d0bf22ce2639275cc33cf553ab2830a172bdf39ac962",
+        "f166a83af89e4fef5b4af9ffc199dc354b733e07972c0cb683a56bb42a1cdef5",
+        "fe711869275330b87222e7430a86a4833293b0c29db7557cef19bd19cb498b6f",
+        "23bca2bb10d7b1f86e18c2aed2cca1c0b4540a5ff6a604b72f1fc66a8af510b0",
+        "57c264292a4c5ad964b1d84faf9b6f0b7077916d609dc74cd6aef9c6c8cde54a"
+      ]
+    },
+    "crystalline_iceplant_source_reference": {
+      "key": "crystalline_iceplant_source_reference",
+      "mode": "reference",
+      "mesh": "out/polyhaven-matched-face-20261124/crystalline_iceplant/exports/reference.obj",
+      "mesh_sha256": "c9dbd3d248ae5a4f0b62c056f05f4cccfc0c792f344f1f00cb8b9a0d2efdcd49",
+      "command_sha256": "758c4e762c0f4025453f5ce41e178bf7d80889d5c979d73005b3682c641e58a6",
+      "return_code": 0,
+      "elapsed_seconds": 2.3596570000081556,
+      "camera_file": "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_source_reference\\cameras.txt",
+      "camera_sha256": "bd4a77ea2ffe71537b3326a63a6c17fe833c78db4b3e8e5343b9298106b3feea",
+      "frame_count": 12,
+      "frames": [
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_source_reference\\frame_v00.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_source_reference\\frame_v01.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_source_reference\\frame_v02.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_source_reference\\frame_v03.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_source_reference\\frame_v04.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_source_reference\\frame_v05.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_source_reference\\frame_v06.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_source_reference\\frame_v07.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_source_reference\\frame_v08.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_source_reference\\frame_v09.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_source_reference\\frame_v10.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_source_reference\\frame_v11.png"
+      ],
+      "frame_sha256": [
+        "e2a46e355648f4c83ac62fd1df026d754db51b3b9e86f1e7fa8127c29b635670",
+        "b407e54fd73f2f8a7175416025ad7d5f0f47e7ab99568295a4ce93e495fc820b",
+        "885e8601e8d08accfaf20e4fcc797520d2c5bf565d8a6e23fcd74a1b734aded5",
+        "83c755a3aa5ac1440999e0c9160a9e270a58230d5df155d617a00f38f819be70",
+        "e0c3c0ddf0d97535f8e1fed96a74a0590f9a6b55e615fdb68656769ac3339cc4",
+        "dc238d3cf990db02ceb4ba17f1632f2d571666441faa4302b6d3d791d918d06e",
+        "a8c87b6a9764f4b44510bc8fa974a95e03e95056373292c12f09cba8725801b0",
+        "47018a9fc23e0cec60b0b1a3eadcf662df097958f2de450ee3ad1bef385d0799",
+        "a025af4379b7a10e260c887430248b8f528fa94b1e15cde79ca6e7ef75c63703",
+        "41ddff62a890063ad3580ccfee34cddd25d68cca5e4049789fba2399bcd8e8e9",
+        "3db744d1638fb9d2c49284f0ab671f6edf8eb72b8b13ddc8dcba588d71cf9541",
+        "0d1929b7c768264567ed2cc8e3303c56c682dfe43bff222193aef979b511f6a5"
+      ]
+    },
+    "thingi84736_mmlg_5290_input": {
+      "key": "thingi84736_mmlg_5290_input",
+      "mode": "input",
+      "mesh": "out/fsr1-multicut-secant-optimizer-20261128-image-probes/geometry/mmlg_0.50.obj",
+      "mesh_sha256": "1082093ca544368edd53d05e91b9808dbb83174f91a541d743bf650f28aa10f6",
+      "command_sha256": "5d94ac0a76dc66db119d2408f98908d39c2cca8e950cf42aca609db4e813334d",
+      "return_code": 0,
+      "elapsed_seconds": 2.168545799999265,
+      "camera_file": "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_input\\cameras.txt",
+      "camera_sha256": "3890369ef83d571feaa8aa4195f167730a68f6338e18d061fdd245ae74041d5a",
+      "frame_count": 12,
+      "frames": [
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_input\\frame_v00.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_input\\frame_v01.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_input\\frame_v02.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_input\\frame_v03.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_input\\frame_v04.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_input\\frame_v05.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_input\\frame_v06.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_input\\frame_v07.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_input\\frame_v08.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_input\\frame_v09.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_input\\frame_v10.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_input\\frame_v11.png"
+      ],
+      "frame_sha256": [
+        "7c77b7d54d453d6b47147da6b9a99402a28222f93b2413deaad866a1fdac9e0f",
+        "8a46b3629a56717ce4c01152fc707ff0af4c2d448a5d6f3ebd761576bf6f7ec9",
+        "08d5f72f987cfa34cb557fe98bd5e0c0519e942c65e48236bd37049fb25fa4a8",
+        "2b026d3e812ebbd5bf0c6448a5409a36e5eca600b889ef88ae23c408067ee0ae",
+        "6ca8806084806b2e6199ee7eadd0d5957307c3b228256a14fc819cedfd65bb1e",
+        "80c154ad55d4c69fa19bb80ba0a1eab3f68ccfba93163e63c3158753e3bcb5cc",
+        "814a37a010930bbc8799e40729a2879673680e74658806adb992ca9887b3574e",
+        "52b02da284328a36c860d964fbaa931ef1f7871e97678e45719e17cdadd663a0",
+        "ad719b59f461eb0a80e44be5461102e29555baebe175dd12ed6ac61b0eb9b36f",
+        "e38b1185e0f5cbf5857d349e623618abd0477edd6c16fcdbe3d71905f6206b2e",
+        "6381ab548750b0b36213ed09db289cf06a0fef5e2ec4ead262fcadd5fcd07c6a",
+        "c5665b8efb740805d6749a7b179abbff7dd25b677724526c2e198c0927dae0bb"
+      ]
+    },
+    "thingi84736_mmlg_5290_fsr": {
+      "key": "thingi84736_mmlg_5290_fsr",
+      "mode": "fsr",
+      "mesh": "out/fsr1-multicut-secant-optimizer-20261128-image-probes/geometry/mmlg_0.50.obj",
+      "mesh_sha256": "1082093ca544368edd53d05e91b9808dbb83174f91a541d743bf650f28aa10f6",
+      "command_sha256": "1e4819ca0e2507608d205f46e5ab00a711517e4874e4632b8fd449995fe4c344",
+      "return_code": 0,
+      "elapsed_seconds": 2.247044600007939,
+      "camera_file": "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_fsr\\cameras.txt",
+      "camera_sha256": "bd4a77ea2ffe71537b3326a63a6c17fe833c78db4b3e8e5343b9298106b3feea",
+      "frame_count": 12,
+      "frames": [
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_fsr\\frame_v00.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_fsr\\frame_v01.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_fsr\\frame_v02.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_fsr\\frame_v03.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_fsr\\frame_v04.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_fsr\\frame_v05.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_fsr\\frame_v06.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_fsr\\frame_v07.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_fsr\\frame_v08.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_fsr\\frame_v09.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_fsr\\frame_v10.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_mmlg_5290_fsr\\frame_v11.png"
+      ],
+      "frame_sha256": [
+        "49c4fcf4aa64e94e4211421340f6c9a1bb5d1ff0e5c3ead1be2f5501c7685b89",
+        "24c6fc202ff7e33bcbcb87f854b2dd4fe6bf4bdcb8db277dd8239e19dd12e96b",
+        "b78c333a8c37037ad81bec3763bd512ff0545e26c04f1afd4e8398fba253d4b8",
+        "dd5443803ef4333b6d283b8465a1c6b16d37477afbdf8c379b331a84c1cd538b",
+        "07af954bdcbb6f5938ed322a44193d23404326b89fd32a62f398cd496d43087d",
+        "21307d6d4f308c0729e9ccd5cfd8f10c8d97a16a1b2df920b0c76a4febe4d475",
+        "b6b5a492e2a36e9914b061f5ad0e7953305e70b69960d64e944a585f5da55d6e",
+        "84d759bfd4bc4007c1b78afa92d95e1a5efc648d563b6200e6c534909fb0871d",
+        "c97d4649b33420d0dc9972b00c2e311aa64790073a82691641f0e333542aacf3",
+        "bfb1c23f41d409a25dd4c4158d7d4a7fd4ddbc6c8ecbdfaf106a1ff4a52fc43f",
+        "dfa9d11795542cb8e1c438fa5d14cedf6712aafa6c77cd7f34e31bed739499af",
+        "974a695fbb7236d8a2cbfeab88a578b001ef3b255ee6d8623c86e3836d30db66"
+      ]
+    },
+    "thingi84736_meshoptimizer_5290_input": {
+      "key": "thingi84736_meshoptimizer_5290_input",
+      "mode": "input",
+      "mesh": "out/fsr1-multicut-secant-optimizer-20261128-image-probes/geometry/control_1_5290.obj",
+      "mesh_sha256": "c13c1e55bd0c80e6fad157c27a6496117d23ae78b516e62951af8fc4f878ea41",
+      "command_sha256": "2f8417730a0b8604e81ebb7225a146f5c1bf913850ec261d30b229d0c72e9dc5",
+      "return_code": 0,
+      "elapsed_seconds": 1.692849600003683,
+      "camera_file": "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_input\\cameras.txt",
+      "camera_sha256": "3890369ef83d571feaa8aa4195f167730a68f6338e18d061fdd245ae74041d5a",
+      "frame_count": 12,
+      "frames": [
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_input\\frame_v00.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_input\\frame_v01.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_input\\frame_v02.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_input\\frame_v03.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_input\\frame_v04.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_input\\frame_v05.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_input\\frame_v06.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_input\\frame_v07.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_input\\frame_v08.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_input\\frame_v09.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_input\\frame_v10.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_input\\frame_v11.png"
+      ],
+      "frame_sha256": [
+        "1dbacaf3f4995fe4cd09930b2d3b9098108479f425c7bca14fcaf3c230882492",
+        "fb80df69b08cd5e4873ccf77e70f36c89947b042a0339903d3ff3b398a755c8a",
+        "53607224a13bd0156c911892bad204b9101f07be0390b8aeaa7b404abc463f0f",
+        "84568be85117a7983c9b38671c60a5d3164d6c0a41112069efe533770461aa3d",
+        "0dcd9dd44fe91993b0667e5da6e9c2145fc1c95bdf9c65994325245f33033930",
+        "df6dcb9c4f587bcab1719e62501e6bafe705552c4da13367d912895c0a05625b",
+        "0f538136b13867e98d4ea005537f01f1708ac07a1e51b2ff22dd1c03eb10ded3",
+        "aa720d758899aabac0167fe212909ebd39d0bb91bc26ff6d7e1ed50831716676",
+        "43245cace975d4207a21eec0ea029cfe1525188d62f5075c59872751fdde8fa4",
+        "66074877dd85a7e4d2d2ac6fffb6875b433dfb28706f0ea70c6624d34e8e625d",
+        "b8196619e9cfbd0ebe074f00fb2bf3d2c70c62bd0507ed95cf64b69c0a25bd7b",
+        "be55b0a38de4d86dbc3d3c26a843829784f56e439362944e108ae8f7278eaac0"
+      ]
+    },
+    "thingi84736_meshoptimizer_5290_fsr": {
+      "key": "thingi84736_meshoptimizer_5290_fsr",
+      "mode": "fsr",
+      "mesh": "out/fsr1-multicut-secant-optimizer-20261128-image-probes/geometry/control_1_5290.obj",
+      "mesh_sha256": "c13c1e55bd0c80e6fad157c27a6496117d23ae78b516e62951af8fc4f878ea41",
+      "command_sha256": "1aeb4b638e4feb1caf8013b9a25258f326de7449847df0a048eb60f9b51171d5",
+      "return_code": 0,
+      "elapsed_seconds": 2.3000446000078227,
+      "camera_file": "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_fsr\\cameras.txt",
+      "camera_sha256": "bd4a77ea2ffe71537b3326a63a6c17fe833c78db4b3e8e5343b9298106b3feea",
+      "frame_count": 12,
+      "frames": [
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_fsr\\frame_v00.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_fsr\\frame_v01.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_fsr\\frame_v02.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_fsr\\frame_v03.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_fsr\\frame_v04.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_fsr\\frame_v05.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_fsr\\frame_v06.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_fsr\\frame_v07.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_fsr\\frame_v08.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_fsr\\frame_v09.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_fsr\\frame_v10.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\thingi84736_meshoptimizer_5290_fsr\\frame_v11.png"
+      ],
+      "frame_sha256": [
+        "312e6e89ab5852af7062351294eaefcd84041b2bb31469d46543574114d96b7f",
+        "a6f95ac7c6b2af8ad874e66c422f694eaee49939e408cf96dc27bfc06a7561d4",
+        "a9c0d7cc65fec0bf3282e0b8568536928dfd02dc78f3844148c307ab229e2192",
+        "87a812ff0826e6d2ef9acf126a52b46c362136f5a54233e1d9ac0832206efbcb",
+        "e569448d784dbe9d95f61cfb4f98cc79879b5f9263f0d5cc3586635520877c8d",
+        "d08a10c4c55cde2df2403ce22c35d674200f561b8eaee901036b924779d05a72",
+        "46da564ee1fb5a91727353177a9c6ac45ce2c7658a376528e2338cec39c815f2",
+        "4ad845a3230582f54e71f8a6aef200d2970b1cccb70b2721ffb3e66adbc54a0d",
+        "e16f926a544c9946d1fda8b01990426a00294aecc8c54876c1e318508af83de6",
+        "0a811e68c6a82e90e74e655507a46a20b1d0a2af8d4884e792331687d1419231",
+        "0307d9f66386b826de15254ca2ae5094a6d8de448f3265f389234bd5ba527b9f",
+        "1befb6f940ddd2a89d87b927804c3d02305910d191982b55be84b03a8d889024"
+      ]
+    },
+    "crystalline_iceplant_mmlg_6546_input": {
+      "key": "crystalline_iceplant_mmlg_6546_input",
+      "mode": "input",
+      "mesh": "out/polyhaven-matched-face-20261124/crystalline_iceplant/exports/manymesh.obj",
+      "mesh_sha256": "7789583b17436746330cc2b0e639250a464567530afe8f1a35ab4d4e3affb07f",
+      "command_sha256": "547f2aef4f4685d8a259144e5b741ed49edf392779213cefaa8f43fd193dde8e",
+      "return_code": 0,
+      "elapsed_seconds": 1.9547536000027321,
+      "camera_file": "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_input\\cameras.txt",
+      "camera_sha256": "3890369ef83d571feaa8aa4195f167730a68f6338e18d061fdd245ae74041d5a",
+      "frame_count": 12,
+      "frames": [
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_input\\frame_v00.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_input\\frame_v01.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_input\\frame_v02.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_input\\frame_v03.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_input\\frame_v04.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_input\\frame_v05.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_input\\frame_v06.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_input\\frame_v07.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_input\\frame_v08.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_input\\frame_v09.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_input\\frame_v10.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_input\\frame_v11.png"
+      ],
+      "frame_sha256": [
+        "534ba51d7c48c9f6f1230d4889ab2e1fdca1e5879fde1d9d45f181a29e65be3e",
+        "3dee535951cef9d82f7df4429ea98dfb7cb9536c2d57550f250c31e4ce221187",
+        "1d98e3b90eec378ed24d0440ce4ebfa60bcdc7db232a172fc8bbaf4633ca5143",
+        "693819344fb897b84932eaff145ca6aa4327ab49bb97cba847807024acecf7fd",
+        "f0440301cd809c41f14bc2b6e8ba6dec28d1d63e752389f0ff2e9f014f5553cb",
+        "7611890ae0dd75e8a32e0ee8b3eea2862ab73e796a6058d02389d7a72869d440",
+        "81891d9250799916a587dcc1cbdfbcbe882b9439dc4d7c028a38e56dc8e4e4e3",
+        "97c6d731cf6c98b57d63c60dc61a656e2d3b8b490edaacabf67493c367583b07",
+        "4ce6fe15bad794a9d3e69676adbf3eb32bb415dc34d4dffc599422bc578709b9",
+        "c72b0b0654ca124e85ef6247058f853afcc9dec0b44b4551448d0d9500b0a07d",
+        "e3d3472315e904a23ef20e9720c4ef24fee8da9c198c759c5917bf3b43e5bc10",
+        "3e0ebea1d3611240980d7bed5d88eb09d9d5dc83f9e29d4b076af5014f24fd8f"
+      ]
+    },
+    "crystalline_iceplant_mmlg_6546_fsr": {
+      "key": "crystalline_iceplant_mmlg_6546_fsr",
+      "mode": "fsr",
+      "mesh": "out/polyhaven-matched-face-20261124/crystalline_iceplant/exports/manymesh.obj",
+      "mesh_sha256": "7789583b17436746330cc2b0e639250a464567530afe8f1a35ab4d4e3affb07f",
+      "command_sha256": "f579dc185b20111ea56fb81a9a292e25894c10194dc7df138ef3bb77c7e496f0",
+      "return_code": 0,
+      "elapsed_seconds": 2.526541300001554,
+      "camera_file": "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_fsr\\cameras.txt",
+      "camera_sha256": "bd4a77ea2ffe71537b3326a63a6c17fe833c78db4b3e8e5343b9298106b3feea",
+      "frame_count": 12,
+      "frames": [
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_fsr\\frame_v00.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_fsr\\frame_v01.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_fsr\\frame_v02.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_fsr\\frame_v03.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_fsr\\frame_v04.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_fsr\\frame_v05.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_fsr\\frame_v06.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_fsr\\frame_v07.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_fsr\\frame_v08.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_fsr\\frame_v09.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_fsr\\frame_v10.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_mmlg_6546_fsr\\frame_v11.png"
+      ],
+      "frame_sha256": [
+        "4d69d5a6b9d05c25969bb7e764a4f87b0a7fd26036036f55b80395dc92eea192",
+        "3244e1727df38ad7478ab8c18211d3283957d9d5848a5b97db2252672cf18f05",
+        "33567f272ef50e5c37dbe4106c26020ec987c5dc5f1b58bb89936ac42beeb775",
+        "1ed6b7325e8050cc06cf965861473cba2c55a08173f85de233729681edc9ffdf",
+        "9955a317d8b1679ab78e7970733d94ac1cd9f42b6a967be6759a08493387fd55",
+        "5c973bfc256350ba9964dee9a4829a3631ed263510d97c8a5609416746c4441b",
+        "88389fa1988855a0e98b898b335c7fb43808e24b1e279aabe434d4ef4b542b65",
+        "022441fd0013aff94cf0da7a37a4e2860f370af9c3b0bff135c745e810183794",
+        "b96b0cc6149de041e1ed4de67fc0d880921730d658f20f6c24358cfc5eacf7fe",
+        "a5478e281add44b8157efc793c54e9cb99c23185439f71a1f79c3c73a3b33544",
+        "b0c1527177e8b8a073e81a51b3b2d3fd5fab534a409a97d1fa05f1a092aa7c5e",
+        "674f47b0462d92dc03ce5f48cd3378218a2ef0a40130be11043cbdc1e242a2e5"
+      ]
+    },
+    "crystalline_iceplant_meshoptimizer_6546_input": {
+      "key": "crystalline_iceplant_meshoptimizer_6546_input",
+      "mode": "input",
+      "mesh": "out/polyhaven-matched-face-20261124/crystalline_iceplant/exports/meshoptimizer_lock_border.obj",
+      "mesh_sha256": "16d221a3f69d04db47b670e87a0f59286cad06af4f1e1bfe5ae31c20c902bea1",
+      "command_sha256": "2d9f800b9219f119fc97789f93e701ae9b19175304ed60563d2f5a139c87505d",
+      "return_code": 0,
+      "elapsed_seconds": 2.3082773000060115,
+      "camera_file": "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_input\\cameras.txt",
+      "camera_sha256": "3890369ef83d571feaa8aa4195f167730a68f6338e18d061fdd245ae74041d5a",
+      "frame_count": 12,
+      "frames": [
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_input\\frame_v00.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_input\\frame_v01.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_input\\frame_v02.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_input\\frame_v03.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_input\\frame_v04.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_input\\frame_v05.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_input\\frame_v06.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_input\\frame_v07.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_input\\frame_v08.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_input\\frame_v09.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_input\\frame_v10.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_input\\frame_v11.png"
+      ],
+      "frame_sha256": [
+        "8e7ffc3e559449df7965099547f68f9e638568ab1b1328afe02c571dcfb6c282",
+        "8a6624044082225a9ba884becdac93856d3ca6ca7fc84574c1fd36d8ef92dc5d",
+        "ea9666eed034fae811ff74a18d62cdbbcc0ca8e89b59e8bdaae5a68fa9571811",
+        "5154df7293373629585329ddf0e819fae4c106c2ec364226428d6e65a09edc77",
+        "1f13a5e2473b15b568d8ff703fbedbe9027e5286b00add7a45b6e65b947f3ed3",
+        "eaf98192c9606f048ada21ed9f15b1bbef0f1e2e776415224e58582e150d64d5",
+        "74a5629ad15a46b30771f69182ab7165a938e6e743f3021a015db17c12e86554",
+        "752477971df9d194ab655b888ee4e89c626917ccc54dcc400784b4e594c6b524",
+        "622d2fa61fbf54a0ae1c11bef99f4f3fef656dadb38faa96212810405d2ef0f8",
+        "5d582880518b162443a739d2e0314758122efa9a208f525b90a9110f239241c8",
+        "28e49a09764a6386b2b76513920ad530a05938813ddf56fa07dd3ed298505041",
+        "fb27fea326bd0c42613dce2882dda78ab86d2bf71c26450e101cdd2dd5835256"
+      ]
+    },
+    "crystalline_iceplant_meshoptimizer_6546_fsr": {
+      "key": "crystalline_iceplant_meshoptimizer_6546_fsr",
+      "mode": "fsr",
+      "mesh": "out/polyhaven-matched-face-20261124/crystalline_iceplant/exports/meshoptimizer_lock_border.obj",
+      "mesh_sha256": "16d221a3f69d04db47b670e87a0f59286cad06af4f1e1bfe5ae31c20c902bea1",
+      "command_sha256": "e72fc8d5d31faf8e8539180d40ec68b15cc4186556d184e5f6e14d9a65cde34f",
+      "return_code": 0,
+      "elapsed_seconds": 2.6516828000021633,
+      "camera_file": "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_fsr\\cameras.txt",
+      "camera_sha256": "bd4a77ea2ffe71537b3326a63a6c17fe833c78db4b3e8e5343b9298106b3feea",
+      "frame_count": 12,
+      "frames": [
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_fsr\\frame_v00.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_fsr\\frame_v01.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_fsr\\frame_v02.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_fsr\\frame_v03.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_fsr\\frame_v04.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_fsr\\frame_v05.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_fsr\\frame_v06.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_fsr\\frame_v07.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_fsr\\frame_v08.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_fsr\\frame_v09.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_fsr\\frame_v10.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_meshoptimizer_6546_fsr\\frame_v11.png"
+      ],
+      "frame_sha256": [
+        "c15bf968f9ae24eca673fe7fa8d00a0a891409eb6ee275a20e1427a390d462ba",
+        "70a7828ec355fcf0659614bb3c38e67d17c863dd56eaa371602e03d2c988d7e5",
+        "83d521b75a7a6462d20ceedcd0a579e23394def2c1f101f98c1a25ef7bc9673b",
+        "5348575b3e2adcdc04d77317e0c972a4d16ecfa30b48d1e6208954a86c4f32d7",
+        "7b298f7c6cf9b383a0567ad70e80fdb796b934b2b2085217424c306694ca275b",
+        "2f52a2a73162a7e2369ad187fa91606472738bdb76108c640c932f5ef858a6a0",
+        "4c423a26063c84ceec08cf643ec9ea6da16d5be0989969620aceb13e8ac099c8",
+        "35f2dbc3fb9518e9fa18dd0a5909a0db559a3c8e756da79c6f126e07f9031f49",
+        "a5c56be8ba272500f8380b49db6fc1ed7afced61c188db6c28a2b5306a41103f",
+        "086aa9f68c20ce4beb0095a99ed71ed3c757b6f207bda4c88618ea4a79e289a8",
+        "b8d30f81c9ba51b59220dd1eea52cc1b6b558dfa4797963a2301374738c8eef8",
+        "6b4af6dd152d73b718fb79e5666fb566593606bb142a3a8fcccb6a5693d83fee"
+      ]
+    },
+    "crystalline_iceplant_qem_6546_input": {
+      "key": "crystalline_iceplant_qem_6546_input",
+      "mode": "input",
+      "mesh": "out/polyhaven-matched-face-20261124/crystalline_iceplant/exports/qem_preserve_border.obj",
+      "mesh_sha256": "07e1459b62ff31f3203336395f2aad19f8246e944c2b7a50d1439bd3b1447380",
+      "command_sha256": "49394a5767e4ecdbcc2adfd83f38be067ab71e2c6e986f730cf38ef7fdf8ecf2",
+      "return_code": 0,
+      "elapsed_seconds": 2.2769931000075303,
+      "camera_file": "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_input\\cameras.txt",
+      "camera_sha256": "3890369ef83d571feaa8aa4195f167730a68f6338e18d061fdd245ae74041d5a",
+      "frame_count": 12,
+      "frames": [
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_input\\frame_v00.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_input\\frame_v01.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_input\\frame_v02.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_input\\frame_v03.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_input\\frame_v04.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_input\\frame_v05.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_input\\frame_v06.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_input\\frame_v07.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_input\\frame_v08.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_input\\frame_v09.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_input\\frame_v10.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_input\\frame_v11.png"
+      ],
+      "frame_sha256": [
+        "5bfe30218a8820021828565ac510f07119b6be91ac4b7395dce286e86847e5f7",
+        "6d8d5b35ed9faf6f0f7f6a563d9374eae7318a79e07d12f1250104048d71b6c2",
+        "21a222bafa7f2fa8c674458eb4798e4d37a090a062c3cda3a0969d43e3b73440",
+        "cdb77992601c74247311b6c864c2a1f1f246644e3a9b3ff5c38d7125ef53f419",
+        "318e30fd6dc663624a288d24f7aae6c07cecf109490d074bad41cd30d3690e22",
+        "d5b4d39ae747490474b81cc86de61bd6ec1283cb007c07208ef119f0ad252d3e",
+        "9a54e174b1d42e7a8c1df7ebb76c9d9ba84ae67e7322d70080c5d808f11828fa",
+        "34cddd5060c7c7df3763a57312a9b354f00fe83c65d09941179377ced193c2c9",
+        "36aeded0ebc1544565a7a4c5bcbb576f525a320d9bd030233e7a1b42cf140f3b",
+        "1db0a69ca5a9bacb13b8c4ad7209caf6fd795c5a8d746da5e2b0d7913cd70148",
+        "4c7e8834131b4549a1cc7c45406b462269821d6b22aaae27a80edfa13d7c0237",
+        "6ea5d375bdede4a7aa39f1be2e958fec43fd51189802570d26edb9c095e82f6b"
+      ]
+    },
+    "crystalline_iceplant_qem_6546_fsr": {
+      "key": "crystalline_iceplant_qem_6546_fsr",
+      "mode": "fsr",
+      "mesh": "out/polyhaven-matched-face-20261124/crystalline_iceplant/exports/qem_preserve_border.obj",
+      "mesh_sha256": "07e1459b62ff31f3203336395f2aad19f8246e944c2b7a50d1439bd3b1447380",
+      "command_sha256": "29cde6058dccac8f18ce0a6f583fbcee940f9944a89619668c89b449ebc8a36f",
+      "return_code": 0,
+      "elapsed_seconds": 2.426470199992764,
+      "camera_file": "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_fsr\\cameras.txt",
+      "camera_sha256": "bd4a77ea2ffe71537b3326a63a6c17fe833c78db4b3e8e5343b9298106b3feea",
+      "frame_count": 12,
+      "frames": [
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_fsr\\frame_v00.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_fsr\\frame_v01.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_fsr\\frame_v02.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_fsr\\frame_v03.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_fsr\\frame_v04.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_fsr\\frame_v05.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_fsr\\frame_v06.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_fsr\\frame_v07.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_fsr\\frame_v08.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_fsr\\frame_v09.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_fsr\\frame_v10.png",
+        "E:\\ManyMesh\\out\\fsr1-attribute-preserving-captures-20261129\\base_v1\\crystalline_iceplant_qem_6546_fsr\\frame_v11.png"
+      ],
+      "frame_sha256": [
+        "e3f0073fea04922498ed49249c165c4f741c5645557a4c98085689c611d02793",
+        "537800ba2203646d4bc1822771fa10baffa4044b735746d8a5094d86457af65c",
+        "9131eb4065838db14fcd5ef93eb001c23fa4655596e0698277ced83a4786b07a",
+        "356883eaae960c3b11863ef2a79f767aef00fa6e7be0461fe9b33783914e4d17",
+        "254b8d54dbbc6ab622cfb78222b1a6993e2e282dd0cdbd5ae3320ef78c89b780",
+        "e1305aacbcfee54e6b1fd6be32a96267ff9dda854aedccaefd27027c82390fe3",
+        "56f7b3427732b83162aa05c4204d42097b047312dbc221ac0bc5df634b979328",
+        "8dc2b73ab77bf692f4de5ea11b2fabdb34cf39eb0de1d1192f0aa3b5c3759a11",
+        "9dc2296e180ef7eb64c3d5c35c431a296257502352daccfd107b07b3d58aa4ae",
+        "59ac2a456ffbd90f9f1cde8d6672006148abc22c8f3aee6dc8ce8f8f012faec5",
+        "205e4c4959e2c5431816227ba302bba98f35aa88f66b3303c8b765fb46d4e966",
+        "bb01666641c2436acd922284e5fe6c237ca05faa4eebe55e56d8e8e9c2a80ddf"
+      ]
+    }
+  },
+  "capture_progress": {
+    "completed": 12,
+    "total": 12
+  },
+  "base_parity": {
+    "thingi84736_mmlg_5290": {
+      "mean_rgb_rmse": 0.004147688392549753,
+      "max_view_rgb_rmse": 0.004945449996739626,
+      "mean_pearson_rgb": 0.9990777408144358,
+      "views": [
+        {
+          "view": 0,
+          "rgb_rmse": 0.004801827948540449,
+          "pearson_rgb": 0.9997116419957053
+        },
+        {
+          "view": 1,
+          "rgb_rmse": 0.004945449996739626,
+          "pearson_rgb": 0.9997152004726954
+        },
+        {
+          "view": 2,
+          "rgb_rmse": 0.004248421173542738,
+          "pearson_rgb": 0.9997621985129832
+        },
+        {
+          "view": 3,
+          "rgb_rmse": 0.00429521594196558,
+          "pearson_rgb": 0.9996200292735129
+        },
+        {
+          "view": 4,
+          "rgb_rmse": 0.003410825040191412,
+          "pearson_rgb": 0.9992501805353202
+        },
+        {
+          "view": 5,
+          "rgb_rmse": 0.0038029425777494907,
+          "pearson_rgb": 0.9988078159307934
+        },
+        {
+          "view": 6,
+          "rgb_rmse": 0.004214550834149122,
+          "pearson_rgb": 0.9975916449483438
+        },
+        {
+          "view": 7,
+          "rgb_rmse": 0.0034622736275196075,
+          "pearson_rgb": 0.9981632148461326
+        }
+      ],
+      "passes_gate": true
+    },
+    "thingi84736_meshoptimizer_5290": {
+      "mean_rgb_rmse": 0.0037319831899367273,
+      "max_view_rgb_rmse": 0.004592749755829573,
+      "mean_pearson_rgb": 0.999233389795132,
+      "views": [
+        {
+          "view": 0,
+          "rgb_rmse": 0.003916904330253601,
+          "pearson_rgb": 0.9998082051253517
+        },
+        {
+          "view": 1,
+          "rgb_rmse": 0.004592749755829573,
+          "pearson_rgb": 0.9997510011841446
+        },
+        {
+          "view": 2,
+          "rgb_rmse": 0.0039810664020478725,
+          "pearson_rgb": 0.9997884417199486
+        },
+        {
+          "view": 3,
+          "rgb_rmse": 0.0033367336727678776,
+          "pearson_rgb": 0.9997681359663303
+        },
+        {
+          "view": 4,
+          "rgb_rmse": 0.002989385277032852,
+          "pearson_rgb": 0.9994039013257362
+        },
+        {
+          "view": 5,
+          "rgb_rmse": 0.0035059573128819466,
+          "pearson_rgb": 0.9989988795514161
+        },
+        {
+          "view": 6,
+          "rgb_rmse": 0.003864094614982605,
+          "pearson_rgb": 0.998090087432984
+        },
+        {
+          "view": 7,
+          "rgb_rmse": 0.0036689741536974907,
+          "pearson_rgb": 0.9982584660551448
+        }
+      ],
+      "passes_gate": true
+    },
+    "crystalline_iceplant_mmlg_6546": {
+      "mean_rgb_rmse": 0.0014537031383952126,
+      "max_view_rgb_rmse": 0.0019921388011425734,
+      "mean_pearson_rgb": 0.9978618669824341,
+      "views": [
+        {
+          "view": 0,
+          "rgb_rmse": 0.0016360812587663531,
+          "pearson_rgb": 0.9977750680131723
+        },
+        {
+          "view": 1,
+          "rgb_rmse": 0.0019921388011425734,
+          "pearson_rgb": 0.9965251893231138
+        },
+        {
+          "view": 2,
+          "rgb_rmse": 0.0016362190945073962,
+          "pearson_rgb": 0.9977480816813579
+        },
+        {
+          "view": 3,
+          "rgb_rmse": 0.0011960390256717801,
+          "pearson_rgb": 0.9987067655453156
+        },
+        {
+          "view": 4,
+          "rgb_rmse": 0.001515046926215291,
+          "pearson_rgb": 0.9979317682458972
+        },
+        {
+          "view": 5,
+          "rgb_rmse": 0.0011890054447576404,
+          "pearson_rgb": 0.9984189216072886
+        },
+        {
+          "view": 6,
+          "rgb_rmse": 0.001284570898860693,
+          "pearson_rgb": 0.9978080741744128
+        },
+        {
+          "view": 7,
+          "rgb_rmse": 0.0011805236572399735,
+          "pearson_rgb": 0.9979810672689146
+        }
+      ],
+      "passes_gate": true
+    },
+    "crystalline_iceplant_meshoptimizer_6546": {
+      "mean_rgb_rmse": 0.0018876899121096358,
+      "max_view_rgb_rmse": 0.002133176662027836,
+      "mean_pearson_rgb": 0.996170375183148,
+      "views": [
+        {
+          "view": 0,
+          "rgb_rmse": 0.0014458723599091172,
+          "pearson_rgb": 0.9982573378972344
+        },
+        {
+          "view": 1,
+          "rgb_rmse": 0.0016036321176216006,
+          "pearson_rgb": 0.9976818909687883
+        },
+        {
+          "view": 2,
+          "rgb_rmse": 0.0020329479593783617,
+          "pearson_rgb": 0.9965158145339901
+        },
+        {
+          "view": 3,
+          "rgb_rmse": 0.0019843177869915962,
+          "pearson_rgb": 0.996398487509762
+        },
+        {
+          "view": 4,
+          "rgb_rmse": 0.0019454250577837229,
+          "pearson_rgb": 0.9966558099605275
+        },
+        {
+          "view": 5,
+          "rgb_rmse": 0.001940124318934977,
+          "pearson_rgb": 0.9958625253012329
+        },
+        {
+          "view": 6,
+          "rgb_rmse": 0.002133176662027836,
+          "pearson_rgb": 0.9939404988143101
+        },
+        {
+          "view": 7,
+          "rgb_rmse": 0.0020160230342298746,
+          "pearson_rgb": 0.9940506364793387
+        }
+      ],
+      "passes_gate": true
+    },
+    "crystalline_iceplant_qem_6546": {
+      "mean_rgb_rmse": 0.0018644261144800112,
+      "max_view_rgb_rmse": 0.0022961462382227182,
+      "mean_pearson_rgb": 0.9962627439485152,
+      "views": [
+        {
+          "view": 0,
+          "rgb_rmse": 0.001341613125987351,
+          "pearson_rgb": 0.9985241811189152
+        },
+        {
+          "view": 1,
+          "rgb_rmse": 0.001478879596106708,
+          "pearson_rgb": 0.9980279922854611
+        },
+        {
+          "view": 2,
+          "rgb_rmse": 0.0020495636854320765,
+          "pearson_rgb": 0.9963996602499707
+        },
+        {
+          "view": 3,
+          "rgb_rmse": 0.002080354606732726,
+          "pearson_rgb": 0.996106707522955
+        },
+        {
+          "view": 4,
+          "rgb_rmse": 0.00190752896014601,
+          "pearson_rgb": 0.9968068896069447
+        },
+        {
+          "view": 5,
+          "rgb_rmse": 0.0022961462382227182,
+          "pearson_rgb": 0.9942130634413492
+        },
+        {
+          "view": 6,
+          "rgb_rmse": 0.0018639331683516502,
+          "pearson_rgb": 0.9953621707402485
+        },
+        {
+          "view": 7,
+          "rgb_rmse": 0.0018973895348608494,
+          "pearson_rgb": 0.9946612866222773
+        }
+      ],
+      "passes_gate": true
+    }
+  },
+  "decision": "advance_to_attribute_preserving_direction_capture"
+}

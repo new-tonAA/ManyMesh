@@ -1,0 +1,170 @@
+{
+  "status": "d3d12_backface_capture_complete",
+  "source_sha256": "b23ac1e5f6a8b513dd87bb2d50584676a0098c9e669fb342eaff5c1e2091cc7c",
+  "geometry_sha256": "3403b80d4868eb483b6c97e0bcef4d30b97332833653be55faead9af3888ecbe",
+  "prior_receipt_sha256": "95ab6f518c57e1e7a34aa9c72ba0c16f763b0bb9716b2df6c59446ebecd8e200",
+  "protocol_sha256": "926b7621a516bf61c1343f85b5cc9d3e0cf474acfe32f686cdcd52db2996dd1c",
+  "script_sha256": "ef399526fe0ca1e46ff0dc5e2b0f57dc13256b0418228dd0033cd12e656ca2fd",
+  "archive_sha256": "0a9b9599cf92b0d8c9948fcbed16be6b85966166dd001773aa327fabed7e2d2e",
+  "archive_bytes": 37467,
+  "adapter": {
+    "vendor": "31.0.101.4502",
+    "architecture": "",
+    "device": "Intel(R) Iris(R) Xe Graphics",
+    "description": "",
+    "stackgroup_min_size": 4,
+    "stackgroup_max_size": 128,
+    "vendor_id": 32902,
+    "device_id": 42912,
+    "adapter_type": "IntegratedGPU",
+    "backend_type": "D3D12"
+  },
+  "wgpu_version": "0.33.0",
+  "resolution": [
+    640,
+    640
+  ],
+  "cull_mode": "none",
+  "front_color_rgba8": [
+    0,
+    255,
+    0,
+    255
+  ],
+  "back_color_rgba8": [
+    255,
+    0,
+    0,
+    255
+  ],
+  "view_indices": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  "rows": [
+    {
+      "arm": "source",
+      "view_index": 0,
+      "visible_pixels": 139596,
+      "front_pixels": 139596,
+      "back_pixels": 0,
+      "back_fraction_visible": 0.0,
+      "interior_pixels": 135756,
+      "back_fraction_interior": 0.0
+    },
+    {
+      "arm": "source",
+      "view_index": 4,
+      "visible_pixels": 114522,
+      "front_pixels": 114521,
+      "back_pixels": 1,
+      "back_fraction_visible": 8.731946700197342e-06,
+      "interior_pixels": 111274,
+      "back_fraction_interior": 8.986825314089544e-06
+    },
+    {
+      "arm": "source",
+      "view_index": 8,
+      "visible_pixels": 64983,
+      "front_pixels": 64983,
+      "back_pixels": 0,
+      "back_fraction_visible": 0.0,
+      "interior_pixels": 62247,
+      "back_fraction_interior": 0.0
+    },
+    {
+      "arm": "source",
+      "view_index": 12,
+      "visible_pixels": 41815,
+      "front_pixels": 41815,
+      "back_pixels": 0,
+      "back_fraction_visible": 0.0,
+      "interior_pixels": 39679,
+      "back_fraction_interior": 0.0
+    },
+    {
+      "arm": "source",
+      "view_index": 16,
+      "visible_pixels": 33010,
+      "front_pixels": 33008,
+      "back_pixels": 2,
+      "back_fraction_visible": 6.058770069675856e-05,
+      "interior_pixels": 31322,
+      "back_fraction_interior": 6.385288295766554e-05
+    },
+    {
+      "arm": "source",
+      "view_index": 20,
+      "visible_pixels": 18194,
+      "front_pixels": 18193,
+      "back_pixels": 1,
+      "back_fraction_visible": 5.496317467296911e-05,
+      "interior_pixels": 16746,
+      "back_fraction_interior": 0.0
+    },
+    {
+      "arm": "candidate",
+      "view_index": 0,
+      "visible_pixels": 139518,
+      "front_pixels": 139518,
+      "back_pixels": 0,
+      "back_fraction_visible": 0.0,
+      "interior_pixels": 135667,
+      "back_fraction_interior": 0.0
+    },
+    {
+      "arm": "candidate",
+      "view_index": 4,
+      "visible_pixels": 114460,
+      "front_pixels": 114460,
+      "back_pixels": 0,
+      "back_fraction_visible": 0.0,
+      "interior_pixels": 111212,
+      "back_fraction_interior": 0.0
+    },
+    {
+      "arm": "candidate",
+      "view_index": 8,
+      "visible_pixels": 64973,
+      "front_pixels": 64973,
+      "back_pixels": 0,
+      "back_fraction_visible": 0.0,
+      "interior_pixels": 62238,
+      "back_fraction_interior": 0.0
+    },
+    {
+      "arm": "candidate",
+      "view_index": 12,
+      "visible_pixels": 41801,
+      "front_pixels": 41801,
+      "back_pixels": 0,
+      "back_fraction_visible": 0.0,
+      "interior_pixels": 39665,
+      "back_fraction_interior": 0.0
+    },
+    {
+      "arm": "candidate",
+      "view_index": 16,
+      "visible_pixels": 32990,
+      "front_pixels": 32989,
+      "back_pixels": 1,
+      "back_fraction_visible": 3.031221582297666e-05,
+      "interior_pixels": 31303,
+      "back_fraction_interior": 3.194581988946746e-05
+    },
+    {
+      "arm": "candidate",
+      "view_index": 20,
+      "visible_pixels": 18192,
+      "front_pixels": 18191,
+      "back_pixels": 1,
+      "back_fraction_visible": 5.496921723834653e-05,
+      "interior_pixels": 16744,
+      "back_fraction_interior": 0.0
+    }
+  ]
+}

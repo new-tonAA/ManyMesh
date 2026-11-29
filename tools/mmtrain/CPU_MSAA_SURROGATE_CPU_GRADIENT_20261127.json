@@ -1,0 +1,192 @@
+{
+  "status": "cpu_gradient_complete",
+  "backend": "Mitsuba llvm_ad_rgb CPU",
+  "source_sha256": "b23ac1e5f6a8b513dd87bb2d50584676a0098c9e669fb342eaff5c1e2091cc7c",
+  "geometry_sha256": "3403b80d4868eb483b6c97e0bcef4d30b97332833653be55faead9af3888ecbe",
+  "prior_receipt_sha256": "95ab6f518c57e1e7a34aa9c72ba0c16f763b0bb9716b2df6c59446ebecd8e200",
+  "direction_sha256": "d142daa0f44f6ca637970dfd1c365e5959e508b5bbe236b9707b9427367bfad4",
+  "protocol_sha256": "b51b61f388f0104b9c8ae6a33f3829155f4d5dc39f7f24f6cdabff66b55cb480",
+  "step_scan_sha256": "d7493b5ced0294d87f32e425567de7997396a74b86b488d4e9b5e0add3feff76",
+  "script_sha256": "6536088f6956e2115165b863d3ba708ccd34295e5f37444707c84f5c18405c2a",
+  "mi_variant": "llvm_ad_rgb",
+  "package_versions": {
+    "mitsuba": "3.9.0",
+    "drjit": "1.4.0",
+    "numpy": "2.3.4"
+  },
+  "view_indices": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  "views": [
+    {
+      "view_index": 0,
+      "linear_rgb_mse": 0.02559010498225689
+    },
+    {
+      "view_index": 4,
+      "linear_rgb_mse": 0.00761669036000967
+    },
+    {
+      "view_index": 8,
+      "linear_rgb_mse": 0.011283044703304768
+    },
+    {
+      "view_index": 12,
+      "linear_rgb_mse": 0.007458825130015612
+    },
+    {
+      "view_index": 16,
+      "linear_rgb_mse": 0.002444678219035268
+    },
+    {
+      "view_index": 20,
+      "linear_rgb_mse": 0.003174841869622469
+    }
+  ],
+  "directions": [
+    {
+      "index": 0,
+      "cpu_gradient_projection": 0.012283279399497544
+    },
+    {
+      "index": 1,
+      "cpu_gradient_projection": 0.0013633353811012105
+    },
+    {
+      "index": 2,
+      "cpu_gradient_projection": 0.0036807070335467765
+    },
+    {
+      "index": 3,
+      "cpu_gradient_projection": 0.0052503657823029905
+    },
+    {
+      "index": 4,
+      "cpu_gradient_projection": 0.004378190400943364
+    },
+    {
+      "index": 5,
+      "cpu_gradient_projection": 0.010764155580624175
+    },
+    {
+      "index": 6,
+      "cpu_gradient_projection": -0.006019280296541644
+    },
+    {
+      "index": 7,
+      "cpu_gradient_projection": -0.00614711777117752
+    },
+    {
+      "index": 8,
+      "cpu_gradient_projection": -0.00441055514933711
+    },
+    {
+      "index": 9,
+      "cpu_gradient_projection": -0.014466982436964919
+    },
+    {
+      "index": 10,
+      "cpu_gradient_projection": -0.00912393869748178
+    },
+    {
+      "index": 11,
+      "cpu_gradient_projection": 0.0063201859025909714
+    },
+    {
+      "index": 12,
+      "cpu_gradient_projection": -0.013462276954019466
+    },
+    {
+      "index": 13,
+      "cpu_gradient_projection": -0.004896063783165544
+    },
+    {
+      "index": 14,
+      "cpu_gradient_projection": 0.00211336899055411
+    },
+    {
+      "index": 15,
+      "cpu_gradient_projection": 0.005683049026257498
+    },
+    {
+      "index": 16,
+      "cpu_gradient_projection": -0.006393584067304654
+    },
+    {
+      "index": 17,
+      "cpu_gradient_projection": -0.005184338935783833
+    },
+    {
+      "index": 18,
+      "cpu_gradient_projection": -0.009555918899291953
+    },
+    {
+      "index": 19,
+      "cpu_gradient_projection": -0.02117329483578207
+    },
+    {
+      "index": 20,
+      "cpu_gradient_projection": 0.011971855240117141
+    },
+    {
+      "index": 21,
+      "cpu_gradient_projection": -0.003573770919814574
+    },
+    {
+      "index": 22,
+      "cpu_gradient_projection": 0.0030320529598538972
+    },
+    {
+      "index": 23,
+      "cpu_gradient_projection": 0.0024399569920522356
+    },
+    {
+      "index": 24,
+      "cpu_gradient_projection": -0.006560780773967477
+    },
+    {
+      "index": 25,
+      "cpu_gradient_projection": 0.010366086409423122
+    },
+    {
+      "index": 26,
+      "cpu_gradient_projection": -0.012667694891496203
+    },
+    {
+      "index": 27,
+      "cpu_gradient_projection": -0.006662308338598289
+    },
+    {
+      "index": 28,
+      "cpu_gradient_projection": 0.007069987500262158
+    },
+    {
+      "index": 29,
+      "cpu_gradient_projection": 0.0012053780959488947
+    },
+    {
+      "index": 30,
+      "cpu_gradient_projection": 0.0005689610114394985
+    },
+    {
+      "index": 31,
+      "cpu_gradient_projection": 0.0006747711377869162
+    }
+  ],
+  "elapsed_seconds": 4.011156344,
+  "shading": {
+    "ambient_emission": 0.2,
+    "diffuse_scale": 0.75,
+    "light_direction": [
+      0.36,
+      0.8,
+      0.48
+    ],
+    "face_normals": true
+  }
+}

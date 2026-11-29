@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "status": "independent_numpy_audit_pass",
+  "decision": "stop_before_optimizer_update",
+  "runner_receipt_sha256": "0f6a0232e6c15c980f2d95b7b3bb4afa28b3f9f1df9452cf1e171bda8dc05d6a",
+  "audit_runner_sha256": "5df931552826eb37c1e0c175808c7fd0b27a198029e98273c31f1a37c618bf8b",
+  "protocol_sha256": "1557736d8b847d2bafcfb42cd639d644e2932d322dcc173e5aaee54f8f258ecf",
+  "geometry_receipt_sha256": "4ea2e52aaa2606210d5874d72c8fdde55d7c03b203efb219bc76a309d291cbda",
+  "base_capture_receipt_sha256": "c957cf45f57d73b9b867459c5dc87c26356e51441fab2269aa7eb04fa74fdfab",
+  "verified_capture_count": 640,
+  "verified_frame_count": 7680,
+  "training_views": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "nontraining_views_used": [],
+  "statistic_implementation": "NumPy stable average ranks and Pearson correlation; no SciPy dependency",
+  "bootstrap_seed": 20261215,
+  "bootstrap_samples": 2000,
+  "thresholds": {
+    "rho_min": 0.5,
+    "bootstrap_lower_strict_min": 0.0,
+    "sign_agreement_min": 0.7
+  },
+  "arms": {
+    "thingi84736_mmlg_5290": {
+      "direction_count": 32,
+      "spearman_rho": 0.877932551319648,
+      "bootstrap_rho_95_lower": 0.6145819546148105,
+      "sign_agreement": 0.90625,
+      "passes_gate": true,
+      "max_abs_delta_vs_runner": 1.1102230246251565e-16
+    },
+    "thingi84736_meshoptimizer_5290": {
+      "direction_count": 32,
+      "spearman_rho": 0.9560117302052784,
+      "bootstrap_rho_95_lower": 0.8893005274552784,
+      "sign_agreement": 0.96875,
+      "passes_gate": true,
+      "max_abs_delta_vs_runner": 1.1102230246251565e-16
+    },
+    "crystalline_iceplant_mmlg_6546": {
+      "direction_count": 32,
+      "spearman_rho": 0.6521260997067447,
+      "bootstrap_rho_95_lower": 0.3423561930748762,
+      "sign_agreement": 0.75,
+      "passes_gate": true,
+      "max_abs_delta_vs_runner": 5.551115123125783e-17
+    },
+    "crystalline_iceplant_meshoptimizer_6546": {
+      "direction_count": 32,
+      "spearman_rho": 0.784457478005865,
+      "bootstrap_rho_95_lower": 0.6199961429526053,
+      "sign_agreement": 0.9375,
+      "passes_gate": true,
+      "max_abs_delta_vs_runner": 1.1102230246251565e-16
+    },
+    "crystalline_iceplant_qem_6546": {
+      "direction_count": 32,
+      "spearman_rho": 0.2947214076246334,
+      "bootstrap_rho_95_lower": -0.1089903264373009,
+      "sign_agreement": 0.5,
+      "passes_gate": false,
+      "max_abs_delta_vs_runner": 1.3877787807814457e-17
+    }
+  }
+}

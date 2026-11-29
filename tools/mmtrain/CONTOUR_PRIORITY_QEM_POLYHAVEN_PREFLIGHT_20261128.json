@@ -1,0 +1,1722 @@
+{
+  "title": "Current ProgressiveQEM contour priority three-asset development recheck",
+  "date": "2026-11-28",
+  "scope": "Exploratory development-only replication; three available Poly Haven reference meshes, not held-out confirmation data.",
+  "method": {
+    "importance": "fraction of 64 Fibonacci-sphere directions in which a vertex touches an apparent-contour edge",
+    "lambda": 1,
+    "priority": "multiply QEM queue cost by 1 + max(endpoint importance); surviving endpoint inherits max importance",
+    "face_budget": "remove vertex count equivalent of one half of source faces, yielding exact face target",
+    "views": "12 distinct scoring directions at orthographic scales 1.0 and 0.55; 192x192 CPU flat-shaded render; four coverage samples per pixel; fixed light"
+  },
+  "quality_metrics": {
+    "psnr_db": "higher is better",
+    "ssim": "higher is better",
+    "flip": "lower is better",
+    "silhouette_xor_fraction": "lower is better"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+  },
+  "implementation_sha256": {
+    "bench_contour_importance_qem.py": "dd33dfaed65d759fffd068b5c7a77b5922dab4cccc423f01a6e60a4f61ce0d3c",
+    "progressive_geometry_baseline.py": "db49999d8bb74a1c35e00897618f1a5ad3c55f631380184838b38ae2ef8ddd39"
+  },
+  "assets": [
+    {
+      "source_sha256": "c9dbd3d248ae5a4f0b62c056f05f4cccfc0c792f344f1f00cb8b9a0d2efdcd49",
+      "source_faces": 13094,
+      "target_faces": 6546,
+      "script_sha256": "dd33dfaed65d759fffd068b5c7a77b5922dab4cccc423f01a6e60a4f61ce0d3c",
+      "qem_script_sha256": "db49999d8bb74a1c35e00897618f1a5ad3c55f631380184838b38ae2ef8ddd39",
+      "precompute_seconds": 0.20782690000123694,
+      "fitting_views": 64,
+      "lambda": 1,
+      "nonzero_importance_vertices": 7601,
+      "arms": {
+        "qem": {
+          "faces": 6546,
+          "topology_error": null,
+          "boundary_edges": 2298,
+          "boundary_preserved": true,
+          "seconds": 49.84562019999976,
+          "collapses": 3274
+        },
+        "contour_priority": {
+          "faces": 6546,
+          "topology_error": null,
+          "boundary_edges": 2298,
+          "boundary_preserved": true,
+          "seconds": 49.88015919999998,
+          "collapses": 3274
+        }
+      },
+      "views": [
+        {
+          "view": 0,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 2.9718220689691997e-05,
+            "psnr_db": 45.269771965191694,
+            "ssim": 0.9992034466169692,
+            "flip": 0.0017679124139249325,
+            "silhouette_xor_fraction": 5.425347222222222e-05,
+            "silhouette_xor_mse_share": 0.3729803332537866,
+            "coverage_mae": 6.781684027777778e-05
+          },
+          "contour_priority": {
+            "mse": 1.7607243741723266e-05,
+            "psnr_db": 47.54308623671988,
+            "ssim": 0.9996793567869849,
+            "flip": 0.0016153991455212235,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 4.0690104166666664e-05
+          }
+        },
+        {
+          "view": 1,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 8.78359752125251e-06,
+            "psnr_db": 50.56327572518725,
+            "ssim": 0.9998337635652549,
+            "flip": 0.0010343543253839016,
+            "silhouette_xor_fraction": 0.00010850694444444444,
+            "silhouette_xor_mse_share": 0.45110425077178806,
+            "coverage_mae": 6.103515625e-05
+          },
+          "contour_priority": {
+            "mse": 8.705168818616772e-06,
+            "psnr_db": 50.60222802228122,
+            "ssim": 0.9998272203666155,
+            "flip": 0.0010744095779955387,
+            "silhouette_xor_fraction": 8.138020833333333e-05,
+            "silhouette_xor_mse_share": 0.4120381463554895,
+            "coverage_mae": 5.425347222222222e-05
+          }
+        },
+        {
+          "view": 2,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 1.0953736410141398e-05,
+            "psnr_db": 49.6043771411003,
+            "ssim": 0.99982505574274,
+            "flip": 0.0014222384197637439,
+            "silhouette_xor_fraction": 2.712673611111111e-05,
+            "silhouette_xor_mse_share": 0.15599649617244926,
+            "coverage_mae": 4.7471788194444445e-05
+          },
+          "contour_priority": {
+            "mse": 1.0342993747063097e-05,
+            "psnr_db": 49.853537378719786,
+            "ssim": 0.9998320862087211,
+            "flip": 0.0014171593356877565,
+            "silhouette_xor_fraction": 2.712673611111111e-05,
+            "silhouette_xor_mse_share": 0.1652079215907716,
+            "coverage_mae": 4.0690104166666664e-05
+          }
+        },
+        {
+          "view": 3,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 9.809428264769961e-06,
+            "psnr_db": 50.08356304413263,
+            "ssim": 0.9998442556616077,
+            "flip": 0.0011942957062274218,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 2.712673611111111e-05
+          },
+          "contour_priority": {
+            "mse": 8.210400513691317e-06,
+            "psnr_db": 50.85635656931294,
+            "ssim": 0.9998604174592312,
+            "flip": 0.001148161944001913,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 1.3563368055555555e-05
+          }
+        },
+        {
+          "view": 4,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 1.9240479756717503e-05,
+            "psnr_db": 47.157841031351396,
+            "ssim": 0.9997752557573177,
+            "flip": 0.0014630906516686082,
+            "silhouette_xor_fraction": 5.425347222222222e-05,
+            "silhouette_xor_mse_share": 0.3080809175863489,
+            "coverage_mae": 7.459852430555556e-05
+          },
+          "contour_priority": {
+            "mse": 2.4380062823059506e-05,
+            "psnr_db": 46.12965179617024,
+            "ssim": 0.9995807885608944,
+            "flip": 0.001546690589748323,
+            "silhouette_xor_fraction": 8.138020833333333e-05,
+            "silhouette_xor_mse_share": 0.41084170359850103,
+            "coverage_mae": 8.816189236111111e-05
+          }
+        },
+        {
+          "view": 5,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 2.239806938570635e-05,
+            "psnr_db": 46.49789414311772,
+            "ssim": 0.9996262071419829,
+            "flip": 0.001831343863159418,
+            "silhouette_xor_fraction": 2.712673611111111e-05,
+            "silhouette_xor_mse_share": 0.17887874837027382,
+            "coverage_mae": 4.0690104166666664e-05
+          },
+          "contour_priority": {
+            "mse": 2.2105213272672898e-05,
+            "psnr_db": 46.55505290633784,
+            "ssim": 0.999628381315533,
+            "flip": 0.001772817806340754,
+            "silhouette_xor_fraction": 2.712673611111111e-05,
+            "silhouette_xor_mse_share": 0.1812485845851891,
+            "coverage_mae": 3.390842013888889e-05
+          }
+        },
+        {
+          "view": 6,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 1.91858299692426e-05,
+            "psnr_db": 47.17019408700972,
+            "ssim": 0.9997536594828514,
+            "flip": 0.0011311540147289634,
+            "silhouette_xor_fraction": 5.425347222222222e-05,
+            "silhouette_xor_mse_share": 0.5669275929549902,
+            "coverage_mae": 5.425347222222222e-05
+          },
+          "contour_priority": {
+            "mse": 1.7563440476953307e-05,
+            "psnr_db": 47.55390406778436,
+            "ssim": 0.9997785718451854,
+            "flip": 0.001116190105676651,
+            "silhouette_xor_fraction": 5.425347222222222e-05,
+            "silhouette_xor_mse_share": 0.6192964537659437,
+            "coverage_mae": 4.7471788194444445e-05
+          }
+        },
+        {
+          "view": 7,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 2.4690857415951128e-05,
+            "psnr_db": 46.07463828474276,
+            "ssim": 0.9995290899918756,
+            "flip": 0.0016200271202251315,
+            "silhouette_xor_fraction": 0.00010850694444444444,
+            "silhouette_xor_mse_share": 0.42976379549217725,
+            "coverage_mae": 4.0690104166666664e-05
+          },
+          "contour_priority": {
+            "mse": 2.724271046926396e-05,
+            "psnr_db": 45.64749685184955,
+            "ssim": 0.9994788053685632,
+            "flip": 0.0016583648975938559,
+            "silhouette_xor_fraction": 0.00010850694444444444,
+            "silhouette_xor_mse_share": 0.4263816363719891,
+            "coverage_mae": 4.7471788194444445e-05
+          }
+        },
+        {
+          "view": 8,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 1.8413223813490532e-05,
+            "psnr_db": 47.348701679415,
+            "ssim": 0.9997013270883407,
+            "flip": 0.0019799014553427696,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 1.3563368055555555e-05
+          },
+          "contour_priority": {
+            "mse": 1.8400291421034646e-05,
+            "psnr_db": 47.351752986456255,
+            "ssim": 0.9997033577722906,
+            "flip": 0.0019916906021535397,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 2.0345052083333332e-05
+          }
+        },
+        {
+          "view": 9,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 1.4921895024349609e-05,
+            "psnr_db": 48.26176019600814,
+            "ssim": 0.999827407941955,
+            "flip": 0.0012663768138736486,
+            "silhouette_xor_fraction": 5.425347222222222e-05,
+            "silhouette_xor_mse_share": 0.4134306242835975,
+            "coverage_mae": 3.390842013888889e-05
+          },
+          "contour_priority": {
+            "mse": 1.1481461457131872e-05,
+            "psnr_db": 49.40002827759383,
+            "ssim": 0.9998624094444577,
+            "flip": 0.001245311927050352,
+            "silhouette_xor_fraction": 2.712673611111111e-05,
+            "silhouette_xor_mse_share": 0.34187195697987066,
+            "coverage_mae": 2.0345052083333332e-05
+          }
+        },
+        {
+          "view": 10,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 8.996773409799649e-06,
+            "psnr_db": 50.459132174015345,
+            "ssim": 0.9998660106267544,
+            "flip": 0.0011049907188862562,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 4.0690104166666664e-05
+          },
+          "contour_priority": {
+            "mse": 1.0780192046862315e-05,
+            "psnr_db": 49.67373502215175,
+            "ssim": 0.9998438471170822,
+            "flip": 0.0011762952199205756,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 4.0690104166666664e-05
+          }
+        },
+        {
+          "view": 11,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 1.1674612996069888e-05,
+            "psnr_db": 49.32757507032261,
+            "ssim": 0.9998064815006295,
+            "flip": 0.0016189324669539928,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 1.3563368055555555e-05
+          },
+          "contour_priority": {
+            "mse": 1.181436626938357e-05,
+            "psnr_db": 49.27589569257278,
+            "ssim": 0.9998012289635229,
+            "flip": 0.001694422448053956,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 1.3563368055555555e-05
+          }
+        },
+        {
+          "view": 0,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 6.062371844162502e-06,
+            "psnr_db": 52.17357429084332,
+            "ssim": 0.9998736837761748,
+            "flip": 0.0007335451664403081,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 1.3563368055555555e-05
+          },
+          "contour_priority": {
+            "mse": 5.869637479174676e-06,
+            "psnr_db": 52.31388720840264,
+            "ssim": 0.9998730992928845,
+            "flip": 0.0007151183672249317,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 1.3563368055555555e-05
+          }
+        },
+        {
+          "view": 1,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 1.0395974838737245e-06,
+            "psnr_db": 59.831347802878774,
+            "ssim": 0.9999740374546104,
+            "flip": 0.0003951840626541525,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 0.0
+          },
+          "contour_priority": {
+            "mse": 9.695122602417877e-07,
+            "psnr_db": 60.13446694556716,
+            "ssim": 0.9999779802882468,
+            "flip": 0.0003906555939465761,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 0.0
+          }
+        },
+        {
+          "view": 2,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 3.862613604810115e-06,
+            "psnr_db": 54.13118734177699,
+            "ssim": 0.999872039800549,
+            "flip": 0.0006334654171951115,
+            "silhouette_xor_fraction": 2.712673611111111e-05,
+            "silhouette_xor_mse_share": 0.30338049465385025,
+            "coverage_mae": 1.3563368055555555e-05
+          },
+          "contour_priority": {
+            "mse": 4.100402756418471e-06,
+            "psnr_db": 53.87173483207234,
+            "ssim": 0.9998653907119005,
+            "flip": 0.0006573650171048939,
+            "silhouette_xor_fraction": 2.712673611111111e-05,
+            "silhouette_xor_mse_share": 0.2857869569640858,
+            "coverage_mae": 2.0345052083333332e-05
+          }
+        },
+        {
+          "view": 3,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 5.746571163868598e-06,
+            "psnr_db": 52.40591210751187,
+            "ssim": 0.9999061129797312,
+            "flip": 0.0006742238765582442,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 2.0345052083333332e-05
+          },
+          "contour_priority": {
+            "mse": 5.227606769832118e-06,
+            "psnr_db": 52.81697088290226,
+            "ssim": 0.9999058361513539,
+            "flip": 0.000703111058101058,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 2.712673611111111e-05
+          }
+        },
+        {
+          "view": 4,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 1.0990864891708318e-05,
+            "psnr_db": 49.58968130786978,
+            "ssim": 0.9997199157936261,
+            "flip": 0.0007207673043012619,
+            "silhouette_xor_fraction": 8.138020833333333e-05,
+            "silhouette_xor_mse_share": 0.7059136111743718,
+            "coverage_mae": 3.390842013888889e-05
+          },
+          "contour_priority": {
+            "mse": 1.0938718147934552e-05,
+            "psnr_db": 49.610335677554076,
+            "ssim": 0.9997192393896658,
+            "flip": 0.0007279340643435717,
+            "silhouette_xor_fraction": 8.138020833333333e-05,
+            "silhouette_xor_mse_share": 0.7092788223179893,
+            "coverage_mae": 2.712673611111111e-05
+          }
+        },
+        {
+          "view": 5,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 4.4858714863941225e-06,
+            "psnr_db": 53.481531724715865,
+            "ssim": 0.9999187439889038,
+            "flip": 0.0007639122195541859,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 0.0
+          },
+          "contour_priority": {
+            "mse": 4.590999321842026e-06,
+            "psnr_db": 53.38092771385643,
+            "ssim": 0.9999165824748149,
+            "flip": 0.0008077749516814947,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 0.0
+          }
+        },
+        {
+          "view": 6,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 9.565798677858945e-07,
+            "psnr_db": 60.192787635450706,
+            "ssim": 0.9999803110631375,
+            "flip": 0.0004117992939427495,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 0.0
+          },
+          "contour_priority": {
+            "mse": 1.006223567858516e-06,
+            "psnr_db": 59.97305514806896,
+            "ssim": 0.9999794593192027,
+            "flip": 0.0004229787737131119,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 0.0
+          }
+        },
+        {
+          "view": 7,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 5.2601463379469435e-06,
+            "psnr_db": 52.790021735499096,
+            "ssim": 0.9998680319972383,
+            "flip": 0.0007839158643037081,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 6.781684027777777e-06
+          },
+          "contour_priority": {
+            "mse": 6.5659008020419496e-06,
+            "psnr_db": 51.827056828998906,
+            "ssim": 0.999834262918354,
+            "flip": 0.0008391742594540119,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 6.781684027777777e-06
+          }
+        },
+        {
+          "view": 8,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 5.3239739523260295e-06,
+            "psnr_db": 52.73764077988637,
+            "ssim": 0.999905313553699,
+            "flip": 0.0008695449214428663,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 1.3563368055555555e-05
+          },
+          "contour_priority": {
+            "mse": 5.9459803120594635e-06,
+            "psnr_db": 52.25776533136142,
+            "ssim": 0.9999006547944589,
+            "flip": 0.0008454995695501566,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 1.3563368055555555e-05
+          }
+        },
+        {
+          "view": 9,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 6.612207110513051e-06,
+            "psnr_db": 51.79653551721239,
+            "ssim": 0.9999092847535875,
+            "flip": 0.0005470451433211565,
+            "silhouette_xor_fraction": 2.712673611111111e-05,
+            "silhouette_xor_mse_share": 0.618359621451104,
+            "coverage_mae": 1.3563368055555555e-05
+          },
+          "contour_priority": {
+            "mse": 3.6702964137724816e-06,
+            "psnr_db": 54.352988606341654,
+            "ssim": 0.9999172961284324,
+            "flip": 0.000512159604113549,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 6.781684027777777e-06
+          }
+        },
+        {
+          "view": 10,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 3.919766435986159e-06,
+            "psnr_db": 54.067398101694415,
+            "ssim": 0.9998567459352823,
+            "flip": 0.0005887335282750428,
+            "silhouette_xor_fraction": 2.712673611111111e-05,
+            "silhouette_xor_mse_share": 0.16187739463601536,
+            "coverage_mae": 6.781684027777777e-06
+          },
+          "contour_priority": {
+            "mse": 3.938122089794523e-06,
+            "psnr_db": 54.04710823976941,
+            "ssim": 0.9998572211204233,
+            "flip": 0.0005778339691460133,
+            "silhouette_xor_fraction": 2.712673611111111e-05,
+            "silhouette_xor_mse_share": 0.16112288135593225,
+            "coverage_mae": 6.781684027777777e-06
+          }
+        },
+        {
+          "view": 11,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 3.4008020419496775e-06,
+            "psnr_db": 54.68418647276639,
+            "ssim": 0.9999418233755439,
+            "flip": 0.0006553297862410545,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 0.0
+          },
+          "contour_priority": {
+            "mse": 3.125884408774403e-06,
+            "psnr_db": 55.05027085676908,
+            "ssim": 0.9999523797867389,
+            "flip": 0.0005983932642266154,
+            "silhouette_xor_fraction": 0.0,
+            "silhouette_xor_mse_share": 0.0,
+            "coverage_mae": 0.0
+          }
+        }
+      ],
+      "geometry_sha256": "d96fd246b308e75d3a2c0686f2faf95ab58872eb0c7a67acf92a9fc98bb12804",
+      "geometry_path_local_ignored": "out\\contour-polyhaven-preflight-20261128\\crystalline_iceplant-fixed.npz",
+      "source_path_local_ignored": "out/polyhaven-matched-face-20261124/crystalline_iceplant/exports/reference.obj"
+    },
+    {
+      "source_sha256": "99440712b1f6dc9659adde64cecf5f18b01126400a37c2d924d1b9a71cd626af",
+      "source_faces": 7012,
+      "target_faces": 3506,
+      "script_sha256": "dd33dfaed65d759fffd068b5c7a77b5922dab4cccc423f01a6e60a4f61ce0d3c",
+      "qem_script_sha256": "db49999d8bb74a1c35e00897618f1a5ad3c55f631380184838b38ae2ef8ddd39",
+      "precompute_seconds": 0.05752310000025318,
+      "fitting_views": 64,
+      "lambda": 1,
+      "nonzero_importance_vertices": 3456,
+      "arms": {
+        "qem": {
+          "faces": 3506,
+          "topology_error": null,
+          "boundary_edges": 0,
+          "boundary_preserved": true,
+          "seconds": 33.46793760000037,
+          "collapses": 1753
+        },
+        "contour_priority": {
+          "faces": 3506,
+          "topology_error": null,
+          "boundary_edges": 0,
+          "boundary_preserved": true,
+          "seconds": 33.945907799999986,
+          "collapses": 1753
+        }
+      },
+      "views": [
+        {
+          "view": 0,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 9.122467920991927e-05,
+            "psnr_db": 40.398876551500166,
+            "ssim": 0.973719279293722,
+            "flip": 0.01185668632388115,
+            "silhouette_xor_fraction": 0.000244140625,
+            "silhouette_xor_mse_share": 0.16416292820787204,
+            "coverage_mae": 0.0003933376736111111
+          },
+          "contour_priority": {
+            "mse": 9.93829329798368e-05,
+            "psnr_db": 40.026881905431665,
+            "ssim": 0.9717012604839114,
+            "flip": 0.012403776869177818,
+            "silhouette_xor_fraction": 0.0002712673611111111,
+            "silhouette_xor_mse_share": 0.15372603671257484,
+            "coverage_mae": 0.0004001193576388889
+          }
+        },
+        {
+          "view": 1,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 6.576705607351874e-05,
+            "psnr_db": 41.81991598001485,
+            "ssim": 0.9790376254938707,
+            "flip": 0.01243611704558134,
+            "silhouette_xor_fraction": 0.00018988715277777778,
+            "silhouette_xor_mse_share": 0.13635988810585545,
+            "coverage_mae": 0.00025770399305555556
+          },
+          "contour_priority": {
+            "mse": 7.108602393844247e-05,
+            "psnr_db": 41.48215776528343,
+            "ssim": 0.977774163464778,
+            "flip": 0.012897927314043045,
+            "silhouette_xor_fraction": 0.000244140625,
+            "silhouette_xor_mse_share": 0.1453881771606641,
+            "coverage_mae": 0.0002848307291666667
+          }
+        },
+        {
+          "view": 2,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 6.617672089260541e-05,
+            "psnr_db": 41.79294756268475,
+            "ssim": 0.9801091680718234,
+            "flip": 0.012077969498932362,
+            "silhouette_xor_fraction": 0.0003255208333333333,
+            "silhouette_xor_mse_share": 0.15824145343596147,
+            "coverage_mae": 0.0002848307291666667
+          },
+          "contour_priority": {
+            "mse": 6.335829368512112e-05,
+            "psnr_db": 41.981965273326225,
+            "ssim": 0.9796334674171167,
+            "flip": 0.01228557899594307,
+            "silhouette_xor_fraction": 0.00035264756944444444,
+            "silhouette_xor_mse_share": 0.14460576131687244,
+            "coverage_mae": 0.0002848307291666667
+          }
+        },
+        {
+          "view": 3,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 7.490942319193473e-05,
+            "psnr_db": 41.254635470155506,
+            "ssim": 0.97965244798079,
+            "flip": 0.00995011255145073,
+            "silhouette_xor_fraction": 0.00035264756944444444,
+            "silhouette_xor_mse_share": 0.23439553585351175,
+            "coverage_mae": 0.00037299262152777775
+          },
+          "contour_priority": {
+            "mse": 8.521820867508223e-05,
+            "psnr_db": 40.69467599104159,
+            "ssim": 0.978357779074256,
+            "flip": 0.010300860740244389,
+            "silhouette_xor_fraction": 0.00037977430555555556,
+            "silhouette_xor_mse_share": 0.30198996450862803,
+            "coverage_mae": 0.0003933376736111111
+          }
+        },
+        {
+          "view": 4,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 6.657220179738562e-05,
+            "psnr_db": 41.7670707903088,
+            "ssim": 0.9794923630180312,
+            "flip": 0.010549550876021385,
+            "silhouette_xor_fraction": 0.00021701388888888888,
+            "silhouette_xor_mse_share": 0.16953985173487737,
+            "coverage_mae": 0.00023057725694444444
+          },
+          "contour_priority": {
+            "mse": 6.405539135588876e-05,
+            "psnr_db": 41.93444311078174,
+            "ssim": 0.9790907665765355,
+            "flip": 0.010671517811715603,
+            "silhouette_xor_fraction": 0.00018988715277777778,
+            "silhouette_xor_mse_share": 0.1717986792231644,
+            "coverage_mae": 0.00021023220486111112
+          }
+        },
+        {
+          "view": 5,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 8.741588104468368e-05,
+            "psnr_db": 40.58409660917845,
+            "ssim": 0.9807925438692727,
+            "flip": 0.010568367317318916,
+            "silhouette_xor_fraction": 0.000244140625,
+            "silhouette_xor_mse_share": 0.3128093040569239,
+            "coverage_mae": 0.00021701388888888888
+          },
+          "contour_priority": {
+            "mse": 9.260761085479947e-05,
+            "psnr_db": 40.33353319836263,
+            "ssim": 0.9800129609325445,
+            "flip": 0.010902726091444492,
+            "silhouette_xor_fraction": 0.0003255208333333333,
+            "silhouette_xor_mse_share": 0.34380236769555106,
+            "coverage_mae": 0.0002712673611111111
+          }
+        },
+        {
+          "view": 6,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 3.404014281366141e-05,
+            "psnr_db": 44.68008626523555,
+            "ssim": 0.9959659353840579,
+            "flip": 0.0030627355445176363,
+            "silhouette_xor_fraction": 0.0003255208333333333,
+            "silhouette_xor_mse_share": 0.44081277497947213,
+            "coverage_mae": 0.0002780490451388889
+          },
+          "contour_priority": {
+            "mse": 3.441351349908155e-05,
+            "psnr_db": 44.63270985171384,
+            "ssim": 0.995985960471046,
+            "flip": 0.003108448814600706,
+            "silhouette_xor_fraction": 0.0003255208333333333,
+            "silhouette_xor_mse_share": 0.43603016050041205,
+            "coverage_mae": 0.00030517578125
+          }
+        },
+        {
+          "view": 7,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 6.058074952475543e-05,
+            "psnr_db": 42.176653577372065,
+            "ssim": 0.989253082239344,
+            "flip": 0.006683884188532829,
+            "silhouette_xor_fraction": 0.0004069010416666667,
+            "silhouette_xor_mse_share": 0.1340338941033075,
+            "coverage_mae": 0.0004543728298611111
+          },
+          "contour_priority": {
+            "mse": 5.8276280623905334e-05,
+            "psnr_db": 42.345081740616195,
+            "ssim": 0.9888238762825811,
+            "flip": 0.006966301240026951,
+            "silhouette_xor_fraction": 0.00037977430555555556,
+            "silhouette_xor_mse_share": 0.1344949281639023,
+            "coverage_mae": 0.00042724609375
+          }
+        },
+        {
+          "view": 8,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 7.5386253017002e-05,
+            "psnr_db": 41.22707842235984,
+            "ssim": 0.9816237017070758,
+            "flip": 0.009871434420347214,
+            "silhouette_xor_fraction": 0.00021701388888888888,
+            "silhouette_xor_mse_share": 0.15870442207551452,
+            "coverage_mae": 0.0002780490451388889
+          },
+          "contour_priority": {
+            "mse": 7.821636109509164e-05,
+            "psnr_db": 41.067023928467265,
+            "ssim": 0.9804959675119168,
+            "flip": 0.010343102738261223,
+            "silhouette_xor_fraction": 0.000244140625,
+            "silhouette_xor_mse_share": 0.16474390770757,
+            "coverage_mae": 0.00029839409722222225
+          }
+        },
+        {
+          "view": 9,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 6.811032215173652e-05,
+            "psnr_db": 41.66787065563953,
+            "ssim": 0.9862485138941062,
+            "flip": 0.006282004993408918,
+            "silhouette_xor_fraction": 0.00037977430555555556,
+            "silhouette_xor_mse_share": 0.2494150649859737,
+            "coverage_mae": 0.00037977430555555556
+          },
+          "contour_priority": {
+            "mse": 6.965386576743988e-05,
+            "psnr_db": 41.570547753652455,
+            "ssim": 0.985696331141115,
+            "flip": 0.006457200273871422,
+            "silhouette_xor_fraction": 0.00029839409722222225,
+            "silhouette_xor_mse_share": 0.23174179174203122,
+            "coverage_mae": 0.00037299262152777775
+          }
+        },
+        {
+          "view": 10,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 0.0001088919960004699,
+            "psnr_db": 39.630040414616666,
+            "ssim": 0.9746707251549528,
+            "flip": 0.011942841112613678,
+            "silhouette_xor_fraction": 0.0004069010416666667,
+            "silhouette_xor_mse_share": 0.23860349471119396,
+            "coverage_mae": 0.0003458658854166667
+          },
+          "contour_priority": {
+            "mse": 0.00010944099691892005,
+            "psnr_db": 39.608199595346505,
+            "ssim": 0.9733880755422696,
+            "flip": 0.012357699684798717,
+            "silhouette_xor_fraction": 0.0004069010416666667,
+            "silhouette_xor_mse_share": 0.23740656173881877,
+            "coverage_mae": 0.00035942925347222225
+          }
+        },
+        {
+          "view": 11,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 8.44739703479431e-05,
+            "psnr_db": 40.73277093130241,
+            "ssim": 0.9766983331491764,
+            "flip": 0.012207825668156147,
+            "silhouette_xor_fraction": 0.0003255208333333333,
+            "silhouette_xor_mse_share": 0.14507311436063824,
+            "coverage_mae": 0.0002780490451388889
+          },
+          "contour_priority": {
+            "mse": 8.507261496646588e-05,
+            "psnr_db": 40.70210217623543,
+            "ssim": 0.9758969909340873,
+            "flip": 0.01259038969874382,
+            "silhouette_xor_fraction": 0.0003255208333333333,
+            "silhouette_xor_mse_share": 0.14405225424909035,
+            "coverage_mae": 0.00029839409722222225
+          }
+        },
+        {
+          "view": 0,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 1.9897528728266904e-05,
+            "psnr_db": 47.012008595864536,
+            "ssim": 0.9953153079113447,
+            "flip": 0.002497009001672268,
+            "silhouette_xor_fraction": 5.425347222222222e-05,
+            "silhouette_xor_mse_share": 0.20739684669573966,
+            "coverage_mae": 6.781684027777778e-05
+          },
+          "contour_priority": {
+            "mse": 2.246147982613525e-05,
+            "psnr_db": 46.48561634577079,
+            "ssim": 0.9948786566144658,
+            "flip": 0.002596974838525057,
+            "silhouette_xor_fraction": 5.425347222222222e-05,
+            "silhouette_xor_mse_share": 0.1837227443259908,
+            "coverage_mae": 6.781684027777778e-05
+          }
+        },
+        {
+          "view": 1,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 1.5376197456106624e-05,
+            "psnr_db": 48.13151052571803,
+            "ssim": 0.9965754859358572,
+            "flip": 0.0025578560307621956,
+            "silhouette_xor_fraction": 2.712673611111111e-05,
+            "silhouette_xor_mse_share": 0.14857018829019478,
+            "coverage_mae": 6.103515625e-05
+          },
+          "contour_priority": {
+            "mse": 1.596441272587466e-05,
+            "psnr_db": 47.968470529844254,
+            "ssim": 0.99635324416136,
+            "flip": 0.002666275016963482,
+            "silhouette_xor_fraction": 2.712673611111111e-05,
+            "silhouette_xor_mse_share": 0.14309605937075365,
+            "coverage_mae": 7.459852430555556e-05
+          }
+        },
+        {
+          "view": 2,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 1.565904139433551e-05,
+            "psnr_db": 48.05234827839574,
+            "ssim": 0.9966875936100396,
+            "flip": 0.0026223736349493265,
+            "silhouette_xor_fraction": 0.00018988715277777778,
+            "silhouette_xor_mse_share": 0.26092284739982946,
+            "coverage_mae": 9.494357638888889e-05
+          },
+          "contour_priority": {
+            "mse": 1.6447917334144982e-05,
+            "psnr_db": 47.83889085407027,
+            "ssim": 0.9965601682072439,
+            "flip": 0.0027050485368818045,
+            "silhouette_xor_fraction": 0.00021701388888888888,
+            "silhouette_xor_mse_share": 0.26555406193725106,
+            "coverage_mae": 0.00011528862847222222
+          }
+        },
+        {
+          "view": 3,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 2.2857377904865646e-05,
+            "psnr_db": 46.40973591384401,
+            "ssim": 0.9959241502550261,
+            "flip": 0.0023038878571242094,
+            "silhouette_xor_fraction": 0.00013563368055555556,
+            "silhouette_xor_mse_share": 0.2692595499260827,
+            "coverage_mae": 0.00011528862847222222
+          },
+          "contour_priority": {
+            "mse": 2.822515512196164e-05,
+            "psnr_db": 45.49363662567677,
+            "ssim": 0.9955565674649707,
+            "flip": 0.002415331779047847,
+            "silhouette_xor_fraction": 0.00016276041666666666,
+            "silhouette_xor_mse_share": 0.34865056608235534,
+            "coverage_mae": 0.00013563368055555556
+          }
+        },
+        {
+          "view": 4,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 1.8434499684950237e-05,
+            "psnr_db": 47.34368644714435,
+            "ssim": 0.9962942392378173,
+            "flip": 0.0023527469020336866,
+            "silhouette_xor_fraction": 0.00010850694444444444,
+            "silhouette_xor_mse_share": 0.24329584285681957,
+            "coverage_mae": 0.00010850694444444444
+          },
+          "contour_priority": {
+            "mse": 1.875071753919433e-05,
+            "psnr_db": 47.26982108344259,
+            "ssim": 0.9962324691156411,
+            "flip": 0.002419173950329423,
+            "silhouette_xor_fraction": 0.00010850694444444444,
+            "silhouette_xor_mse_share": 0.23919282710748213,
+            "coverage_mae": 0.00011528862847222222
+          }
+        },
+        {
+          "view": 5,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 1.449846346490666e-05,
+            "psnr_db": 48.386780214940906,
+            "ssim": 0.9968517224985293,
+            "flip": 0.0022402668837457895,
+            "silhouette_xor_fraction": 2.712673611111111e-05,
+            "silhouette_xor_mse_share": 0.019450998446222004,
+            "coverage_mae": 4.7471788194444445e-05
+          },
+          "contour_priority": {
+            "mse": 1.518012569951728e-05,
+            "psnr_db": 48.18724632236275,
+            "ssim": 0.9967641768811174,
+            "flip": 0.00226300535723567,
+            "silhouette_xor_fraction": 5.425347222222222e-05,
+            "silhouette_xor_mse_share": 0.037155106078927094,
+            "coverage_mae": 6.781684027777778e-05
+          }
+        },
+        {
+          "view": 6,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 7.2880289098210105e-06,
+            "psnr_db": 51.37389913292078,
+            "ssim": 0.9993524205187329,
+            "flip": 0.0008259352762252092,
+            "silhouette_xor_fraction": 8.138020833333333e-05,
+            "silhouette_xor_mse_share": 0.4346307956496851,
+            "coverage_mae": 6.781684027777778e-05
+          },
+          "contour_priority": {
+            "mse": 7.669743074244948e-06,
+            "psnr_db": 51.152191840701285,
+            "ssim": 0.9993517961196083,
+            "flip": 0.0008572395890951157,
+            "silhouette_xor_fraction": 8.138020833333333e-05,
+            "silhouette_xor_mse_share": 0.41299972803916235,
+            "coverage_mae": 8.138020833333333e-05
+          }
+        },
+        {
+          "view": 7,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 1.8706914274424364e-05,
+            "psnr_db": 47.2799784393295,
+            "ssim": 0.9982326684858975,
+            "flip": 0.0018209258560091257,
+            "silhouette_xor_fraction": 0.00013563368055555556,
+            "silhouette_xor_mse_share": 0.33767450158333706,
+            "coverage_mae": 0.00016954210069444444
+          },
+          "contour_priority": {
+            "mse": 1.8788263194711434e-05,
+            "psnr_db": 47.26113364647495,
+            "ssim": 0.9981558103782842,
+            "flip": 0.0018670319113880396,
+            "silhouette_xor_fraction": 0.00013563368055555556,
+            "silhouette_xor_mse_share": 0.3362124475431311,
+            "coverage_mae": 0.00016276041666666666
+          }
+        },
+        {
+          "view": 8,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 1.625810318680849e-05,
+            "psnr_db": 47.88930124397231,
+            "ssim": 0.9970284138791033,
+            "flip": 0.0020853925962001085,
+            "silhouette_xor_fraction": 5.425347222222222e-05,
+            "silhouette_xor_mse_share": 0.09301549830647646,
+            "coverage_mae": 6.103515625e-05
+          },
+          "contour_priority": {
+            "mse": 1.4962360897518049e-05,
+            "psnr_db": 48.24999874127464,
+            "ssim": 0.9969488479600114,
+            "flip": 0.002133646048605442,
+            "silhouette_xor_fraction": 2.712673611111111e-05,
+            "silhouette_xor_mse_share": 0.02855071655606981,
+            "coverage_mae": 6.781684027777778e-05
+          }
+        },
+        {
+          "view": 9,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 2.410931692938613e-05,
+            "psnr_db": 46.178150939776174,
+            "ssim": 0.9972280073953971,
+            "flip": 0.001575528527610004,
+            "silhouette_xor_fraction": 0.00021701388888888888,
+            "silhouette_xor_mse_share": 0.5839908637873753,
+            "coverage_mae": 0.00012885199652777778
+          },
+          "contour_priority": {
+            "mse": 2.478764177239523e-05,
+            "psnr_db": 46.05764788841392,
+            "ssim": 0.9970293785652694,
+            "flip": 0.0016364483162760735,
+            "silhouette_xor_fraction": 0.00021701388888888888,
+            "silhouette_xor_mse_share": 0.5716617859907772,
+            "coverage_mae": 0.0001220703125
+          }
+        },
+        {
+          "view": 10,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 1.8698570795420562e-05,
+            "psnr_db": 47.28191587013386,
+            "ssim": 0.9956921460115497,
+            "flip": 0.002443993464112282,
+            "silhouette_xor_fraction": 2.712673611111111e-05,
+            "silhouette_xor_mse_share": 0.015081879434206408,
+            "coverage_mae": 6.103515625e-05
+          },
+          "contour_priority": {
+            "mse": 1.811118987355291e-05,
+            "psnr_db": 47.42053016359445,
+            "ssim": 0.9954274682029034,
+            "flip": 0.002525120973587036,
+            "silhouette_xor_fraction": 2.712673611111111e-05,
+            "silhouette_xor_mse_share": 0.015571013958630848,
+            "coverage_mae": 6.103515625e-05
+          }
+        },
+        {
+          "view": 11,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 1.98345354617882e-05,
+            "psnr_db": 47.025779665407015,
+            "ssim": 0.9964029414446793,
+            "flip": 0.0026759468019008636,
+            "silhouette_xor_fraction": 0.00010850694444444444,
+            "silhouette_xor_mse_share": 0.27822063308444633,
+            "coverage_mae": 7.459852430555556e-05
+          },
+          "contour_priority": {
+            "mse": 1.9700622623777176e-05,
+            "psnr_db": 47.055200480618716,
+            "ssim": 0.9962518192153965,
+            "flip": 0.0027558309957385063,
+            "silhouette_xor_fraction": 0.00010850694444444444,
+            "silhouette_xor_mse_share": 0.2801118075554803,
+            "coverage_mae": 7.459852430555556e-05
+          }
+        }
+      ],
+      "geometry_sha256": "0f2a7bacb50f9011809f7ce1e68a6682d99bfa05e1b294bb9be62e85bf768933",
+      "geometry_path_local_ignored": "out\\contour-polyhaven-preflight-20261128\\food_apple_01-fixed.npz",
+      "source_path_local_ignored": "out/polyhaven-matched-face-20261124/food_apple_01/exports/reference.obj"
+    },
+    {
+      "source_sha256": "36c462629961d37637046ac93c7ec5027d1dc9e1e6aa23239f94ecf2c2d2c0ba",
+      "source_faces": 12416,
+      "target_faces": 6208,
+      "script_sha256": "dd33dfaed65d759fffd068b5c7a77b5922dab4cccc423f01a6e60a4f61ce0d3c",
+      "qem_script_sha256": "db49999d8bb74a1c35e00897618f1a5ad3c55f631380184838b38ae2ef8ddd39",
+      "precompute_seconds": 0.2915680000005523,
+      "fitting_views": 64,
+      "lambda": 1,
+      "nonzero_importance_vertices": 6198,
+      "arms": {
+        "qem": {
+          "faces": 6208,
+          "topology_error": null,
+          "boundary_edges": 0,
+          "boundary_preserved": true,
+          "seconds": 63.1133721999995,
+          "collapses": 3104
+        },
+        "contour_priority": {
+          "faces": 6208,
+          "topology_error": null,
+          "boundary_edges": 0,
+          "boundary_preserved": true,
+          "seconds": 62.60417469999993,
+          "collapses": 3104
+        }
+      },
+      "views": [
+        {
+          "view": 0,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 0.0001150978756834978,
+            "psnr_db": 39.38932691899735,
+            "ssim": 0.9942021299305656,
+            "flip": 0.004359357990324497,
+            "silhouette_xor_fraction": 0.00018988715277777778,
+            "silhouette_xor_mse_share": 0.05324049742840675,
+            "coverage_mae": 0.0002780490451388889
+          },
+          "contour_priority": {
+            "mse": 0.00011598895924110385,
+            "psnr_db": 39.355833484357355,
+            "ssim": 0.9943628064106602,
+            "flip": 0.004556168802082539,
+            "silhouette_xor_fraction": 0.00021701388888888888,
+            "silhouette_xor_mse_share": 0.07317424065315514,
+            "coverage_mae": 0.0002644856770833333
+          }
+        },
+        {
+          "view": 1,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 0.00020573141940599768,
+            "psnr_db": 36.86699377568087,
+            "ssim": 0.9884215665148904,
+            "flip": 0.007940251380205154,
+            "silhouette_xor_fraction": 0.0003255208333333333,
+            "silhouette_xor_mse_share": 0.15034826778599025,
+            "coverage_mae": 0.00035942925347222225
+          },
+          "contour_priority": {
+            "mse": 0.00019153373835917808,
+            "psnr_db": 37.177547146841476,
+            "ssim": 0.9887217854461386,
+            "flip": 0.00784907303750515,
+            "silhouette_xor_fraction": 0.00029839409722222225,
+            "silhouette_xor_mse_share": 0.1339948858908961,
+            "coverage_mae": 0.0003458658854166667
+          }
+        },
+        {
+          "view": 2,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 0.0002417927700083301,
+            "psnr_db": 36.165566893827354,
+            "ssim": 0.9815172664833322,
+            "flip": 0.010476510971784592,
+            "silhouette_xor_fraction": 0.0005154079861111111,
+            "silhouette_xor_mse_share": 0.1741330614202627,
+            "coverage_mae": 0.0005764431423611111
+          },
+          "contour_priority": {
+            "mse": 0.00023935772566107053,
+            "psnr_db": 36.20952550392921,
+            "ssim": 0.9812141934603114,
+            "flip": 0.010441528633236885,
+            "silhouette_xor_fraction": 0.0005154079861111111,
+            "silhouette_xor_mse_share": 0.1740989263803681,
+            "coverage_mae": 0.00054931640625
+          }
+        },
+        {
+          "view": 3,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 0.0002654327662437524,
+            "psnr_db": 35.76045466850266,
+            "ssim": 0.9866050888933229,
+            "flip": 0.007846072316169739,
+            "silhouette_xor_fraction": 0.0004069010416666667,
+            "silhouette_xor_mse_share": 0.15538675769806248,
+            "coverage_mae": 0.00042724609375
+          },
+          "contour_priority": {
+            "mse": 0.0002570367233222265,
+            "psnr_db": 35.90004823762741,
+            "ssim": 0.986595974043249,
+            "flip": 0.00770700816065073,
+            "silhouette_xor_fraction": 0.0004069010416666667,
+            "silhouette_xor_mse_share": 0.11861141497521663,
+            "coverage_mae": 0.0004001193576388889
+          }
+        },
+        {
+          "view": 4,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 0.00024591695167990946,
+            "psnr_db": 36.09211533208024,
+            "ssim": 0.9885219719988779,
+            "flip": 0.008218002505600452,
+            "silhouette_xor_fraction": 0.0003255208333333333,
+            "silhouette_xor_mse_share": 0.11716029130611064,
+            "coverage_mae": 0.0004475911458333333
+          },
+          "contour_priority": {
+            "mse": 0.00023738407570272115,
+            "psnr_db": 36.24548417927328,
+            "ssim": 0.9887895645691803,
+            "flip": 0.00798195693641901,
+            "silhouette_xor_fraction": 0.0003255208333333333,
+            "silhouette_xor_mse_share": 0.12137166998518531,
+            "coverage_mae": 0.0004001193576388889
+          }
+        },
+        {
+          "view": 5,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 0.00017860551764278698,
+            "psnr_db": 37.481051286232784,
+            "ssim": 0.9847589678993444,
+            "flip": 0.007715205196291208,
+            "silhouette_xor_fraction": 0.00018988715277777778,
+            "silhouette_xor_mse_share": 0.057942410284678565,
+            "coverage_mae": 0.0003662109375
+          },
+          "contour_priority": {
+            "mse": 0.00016816281932162844,
+            "psnr_db": 37.742700201219584,
+            "ssim": 0.9845612798476422,
+            "flip": 0.007707161828875542,
+            "silhouette_xor_fraction": 0.00016276041666666666,
+            "silhouette_xor_mse_share": 0.039151575291490937,
+            "coverage_mae": 0.0003323025173611111
+          }
+        },
+        {
+          "view": 6,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 4.0190538361314024e-05,
+            "psnr_db": 43.95876176296595,
+            "ssim": 0.9961902313593937,
+            "flip": 0.0020032019820064306,
+            "silhouette_xor_fraction": 0.0004069010416666667,
+            "silhouette_xor_mse_share": 0.2678534357483912,
+            "coverage_mae": 0.00035264756944444444
+          },
+          "contour_priority": {
+            "mse": 3.793988490003844e-05,
+            "psnr_db": 44.209039909843625,
+            "ssim": 0.9964102791648991,
+            "flip": 0.0019189920276403427,
+            "silhouette_xor_fraction": 0.00035264756944444444,
+            "silhouette_xor_mse_share": 0.25597888833910604,
+            "coverage_mae": 0.00031195746527777775
+          }
+        },
+        {
+          "view": 7,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 0.00024990346594792596,
+            "psnr_db": 36.022277205377335,
+            "ssim": 0.9852261592494332,
+            "flip": 0.009071733802556992,
+            "silhouette_xor_fraction": 0.00043402777777777775,
+            "silhouette_xor_mse_share": 0.09230951574104523,
+            "coverage_mae": 0.00044080946180555556
+          },
+          "contour_priority": {
+            "mse": 0.00024393996432995856,
+            "psnr_db": 36.12717044023421,
+            "ssim": 0.9855378837079787,
+            "flip": 0.009014138951897621,
+            "silhouette_xor_fraction": 0.0004069010416666667,
+            "silhouette_xor_mse_share": 0.07241801540503193,
+            "coverage_mae": 0.0004475911458333333
+          }
+        },
+        {
+          "view": 8,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 0.00032955824282327313,
+            "psnr_db": 34.820678214296834,
+            "ssim": 0.976245928479304,
+            "flip": 0.011653727851808071,
+            "silhouette_xor_fraction": 0.00043402777777777775,
+            "silhouette_xor_mse_share": 0.14620027393167911,
+            "coverage_mae": 0.00035942925347222225
+          },
+          "contour_priority": {
+            "mse": 0.00031526461176790976,
+            "psnr_db": 35.01324775767997,
+            "ssim": 0.976154177238357,
+            "flip": 0.011484513059258461,
+            "silhouette_xor_fraction": 0.0004069010416666667,
+            "silhouette_xor_mse_share": 0.1141713476641327,
+            "coverage_mae": 0.00031873914930555556
+          }
+        },
+        {
+          "view": 9,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 0.00017702651424131738,
+            "psnr_db": 37.51961682077057,
+            "ssim": 0.9897990800418986,
+            "flip": 0.006388665642589331,
+            "silhouette_xor_fraction": 0.0005967881944444445,
+            "silhouette_xor_mse_share": 0.21970698508531938,
+            "coverage_mae": 0.0005086263020833334
+          },
+          "contour_priority": {
+            "mse": 0.00017499028819043956,
+            "psnr_db": 37.56986053612797,
+            "ssim": 0.9901988091467259,
+            "flip": 0.0064582605846226215,
+            "silhouette_xor_fraction": 0.0005967881944444445,
+            "silhouette_xor_mse_share": 0.21757663314785944,
+            "coverage_mae": 0.0004950629340277778
+          }
+        },
+        {
+          "view": 10,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 0.0002193387993132983,
+            "psnr_db": 36.588845382393316,
+            "ssim": 0.9854555000948103,
+            "flip": 0.008951111696660519,
+            "silhouette_xor_fraction": 0.000244140625,
+            "silhouette_xor_mse_share": 0.09736331078240991,
+            "coverage_mae": 0.00041368272569444444
+          },
+          "contour_priority": {
+            "mse": 0.00021599973901597675,
+            "psnr_db": 36.655467735897616,
+            "ssim": 0.9851712869868523,
+            "flip": 0.008800542913377285,
+            "silhouette_xor_fraction": 0.000244140625,
+            "silhouette_xor_mse_share": 0.09811904536579052,
+            "coverage_mae": 0.0003390842013888889
+          }
+        },
+        {
+          "view": 11,
+          "screen_scale": 1.0,
+          "qem": {
+            "mse": 0.00018868193723567858,
+            "psnr_db": 37.24269673414006,
+            "ssim": 0.98052712111113,
+            "flip": 0.009400628507137299,
+            "silhouette_xor_fraction": 0.00048828125,
+            "silhouette_xor_mse_share": 0.1625210596834746,
+            "coverage_mae": 0.00041368272569444444
+          },
+          "contour_priority": {
+            "mse": 0.00017611832655175358,
+            "psnr_db": 37.541954497898,
+            "ssim": 0.9804775564458542,
+            "flip": 0.00924013927578926,
+            "silhouette_xor_fraction": 0.0004069010416666667,
+            "silhouette_xor_mse_share": 0.11650519932728515,
+            "coverage_mae": 0.00037977430555555556
+          }
+        },
+        {
+          "view": 0,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 3.353411081208082e-05,
+            "psnr_db": 44.74513204889945,
+            "ssim": 0.9989647509242866,
+            "flip": 0.0015728824073448777,
+            "silhouette_xor_fraction": 8.138020833333333e-05,
+            "silhouette_xor_mse_share": 0.1387465167197452,
+            "coverage_mae": 9.494357638888889e-05
+          },
+          "contour_priority": {
+            "mse": 3.279070683284206e-05,
+            "psnr_db": 44.84249221626018,
+            "ssim": 0.9989536848689854,
+            "flip": 0.001529761590063572,
+            "silhouette_xor_fraction": 8.138020833333333e-05,
+            "silhouette_xor_mse_share": 0.14189206381517006,
+            "coverage_mae": 8.816189236111111e-05
+          }
+        },
+        {
+          "view": 1,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 5.4832926839036264e-05,
+            "psnr_db": 42.60958571987794,
+            "ssim": 0.9974591494546458,
+            "flip": 0.002502638613805175,
+            "silhouette_xor_fraction": 5.425347222222222e-05,
+            "silhouette_xor_mse_share": 0.08692245071858427,
+            "coverage_mae": 0.00010172526041666667
+          },
+          "contour_priority": {
+            "mse": 5.241206640608314e-05,
+            "psnr_db": 42.805687173997164,
+            "ssim": 0.9975433640833424,
+            "flip": 0.0024377310182899237,
+            "silhouette_xor_fraction": 5.425347222222222e-05,
+            "silhouette_xor_mse_share": 0.09093731096182622,
+            "coverage_mae": 0.00010850694444444444
+          }
+        },
+        {
+          "view": 2,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 5.8263765405399625e-05,
+            "psnr_db": 42.346014517038185,
+            "ssim": 0.9958491677609776,
+            "flip": 0.0031689959578216076,
+            "silhouette_xor_fraction": 0.00013563368055555556,
+            "silhouette_xor_mse_share": 0.156985028246565,
+            "coverage_mae": 0.00010850694444444444
+          },
+          "contour_priority": {
+            "mse": 5.2891816448801747e-05,
+            "psnr_db": 42.76611517871447,
+            "ssim": 0.9958946009869502,
+            "flip": 0.003112384583801031,
+            "silhouette_xor_fraction": 0.00010850694444444444,
+            "silhouette_xor_mse_share": 0.13316927736500878,
+            "coverage_mae": 9.494357638888889e-05
+          }
+        },
+        {
+          "view": 3,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 7.449224924174462e-05,
+            "psnr_db": 41.27888912307454,
+            "ssim": 0.9968620783390372,
+            "flip": 0.002605247078463435,
+            "silhouette_xor_fraction": 0.00013563368055555556,
+            "silhouette_xor_mse_share": 0.17337201227571067,
+            "coverage_mae": 0.00010172526041666667
+          },
+          "contour_priority": {
+            "mse": 7.286652235785382e-05,
+            "psnr_db": 41.37471957205473,
+            "ssim": 0.9966982224810309,
+            "flip": 0.0025928812101483345,
+            "silhouette_xor_fraction": 0.00013563368055555556,
+            "silhouette_xor_mse_share": 0.1772401197707638,
+            "coverage_mae": 0.00010850694444444444
+          }
+        },
+        {
+          "view": 4,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 6.594268630654876e-05,
+            "psnr_db": 41.808333649825585,
+            "ssim": 0.9976938860401091,
+            "flip": 0.0026064554695039988,
+            "silhouette_xor_fraction": 5.425347222222222e-05,
+            "silhouette_xor_mse_share": 0.045783513633200476,
+            "coverage_mae": 9.494357638888889e-05
+          },
+          "contour_priority": {
+            "mse": 6.525726950638643e-05,
+            "psnr_db": 41.853711019106605,
+            "ssim": 0.9977640808635132,
+            "flip": 0.0025590434670448303,
+            "silhouette_xor_fraction": 5.425347222222222e-05,
+            "silhouette_xor_mse_share": 0.04626439169708552,
+            "coverage_mae": 0.00010172526041666667
+          }
+        },
+        {
+          "view": 5,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 4.8162732549446786e-05,
+            "psnr_db": 43.17288881021814,
+            "ssim": 0.9970039484815668,
+            "flip": 0.002366382861509919,
+            "silhouette_xor_fraction": 2.712673611111111e-05,
+            "silhouette_xor_mse_share": 0.13104374187960155,
+            "coverage_mae": 7.459852430555556e-05
+          },
+          "contour_priority": {
+            "mse": 4.622162215921226e-05,
+            "psnr_db": 43.35154816917657,
+            "ssim": 0.9970602256173029,
+            "flip": 0.00234685349278152,
+            "silhouette_xor_fraction": 2.712673611111111e-05,
+            "silhouette_xor_mse_share": 0.13654701842107636,
+            "coverage_mae": 7.459852430555556e-05
+          }
+        },
+        {
+          "view": 6,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 1.4855147192319195e-05,
+            "psnr_db": 48.281230406293986,
+            "ssim": 0.9987941462421088,
+            "flip": 0.0007852860144339502,
+            "silhouette_xor_fraction": 8.138020833333333e-05,
+            "silhouette_xor_mse_share": 0.16403156505377856,
+            "coverage_mae": 0.00012885199652777778
+          },
+          "contour_priority": {
+            "mse": 1.4684523046691444e-05,
+            "psnr_db": 48.33140154796879,
+            "ssim": 0.9988258440718855,
+            "flip": 0.0007701290305703878,
+            "silhouette_xor_fraction": 8.138020833333333e-05,
+            "silhouette_xor_mse_share": 0.16593750000000002,
+            "coverage_mae": 0.00012885199652777778
+          }
+        },
+        {
+          "view": 7,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 6.073176649472425e-05,
+            "psnr_db": 42.16584086442832,
+            "ssim": 0.9972608055430948,
+            "flip": 0.0025666714645922184,
+            "silhouette_xor_fraction": 0.00013563368055555556,
+            "silhouette_xor_mse_share": 0.11952960248387473,
+            "coverage_mae": 0.00010850694444444444
+          },
+          "contour_priority": {
+            "mse": 6.231494163569566e-05,
+            "psnr_db": 42.054078074032866,
+            "ssim": 0.997225504943111,
+            "flip": 0.0026066754944622517,
+            "silhouette_xor_fraction": 0.00016276041666666666,
+            "silhouette_xor_mse_share": 0.15387550711636563,
+            "coverage_mae": 0.00010850694444444444
+          }
+        },
+        {
+          "view": 8,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 7.466078751762142e-05,
+            "psnr_db": 41.26907433472752,
+            "ssim": 0.9955938451246653,
+            "flip": 0.003523918567225337,
+            "silhouette_xor_fraction": 0.00018988715277777778,
+            "silhouette_xor_mse_share": 0.14251151043762011,
+            "coverage_mae": 0.00016276041666666666
+          },
+          "contour_priority": {
+            "mse": 7.726562166260841e-05,
+            "psnr_db": 41.12013696809494,
+            "ssim": 0.9956393799969813,
+            "flip": 0.0034865906927734613,
+            "silhouette_xor_fraction": 0.00018988715277777778,
+            "silhouette_xor_mse_share": 0.18913461330799294,
+            "coverage_mae": 0.00013563368055555556
+          }
+        },
+        {
+          "view": 9,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 4.036867163804519e-05,
+            "psnr_db": 43.93955541146003,
+            "ssim": 0.9980182977418858,
+            "flip": 0.002019382081925869,
+            "silhouette_xor_fraction": 8.138020833333333e-05,
+            "silhouette_xor_mse_share": 0.051174470635650574,
+            "coverage_mae": 9.494357638888889e-05
+          },
+          "contour_priority": {
+            "mse": 4.2121636576743994e-05,
+            "psnr_db": 43.75494763259552,
+            "ssim": 0.9979424044655835,
+            "flip": 0.0021281177178025246,
+            "silhouette_xor_fraction": 8.138020833333333e-05,
+            "silhouette_xor_mse_share": 0.04904475631134307,
+            "coverage_mae": 0.00011528862847222222
+          }
+        },
+        {
+          "view": 10,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 4.954941875987868e-05,
+            "psnr_db": 43.0496143564607,
+            "ssim": 0.997506826516264,
+            "flip": 0.0025695106014609337,
+            "silhouette_xor_fraction": 8.138020833333333e-05,
+            "silhouette_xor_mse_share": 0.09224240995504064,
+            "coverage_mae": 6.781684027777778e-05
+          },
+          "contour_priority": {
+            "mse": 5.2799203831859534e-05,
+            "psnr_db": 42.773726262168886,
+            "ssim": 0.9974508334237875,
+            "flip": 0.0026212118100374937,
+            "silhouette_xor_fraction": 8.138020833333333e-05,
+            "silhouette_xor_mse_share": 0.15253152555228977,
+            "coverage_mae": 6.781684027777778e-05
+          }
+        },
+        {
+          "view": 11,
+          "screen_scale": 0.55,
+          "qem": {
+            "mse": 4.8104328196420174e-05,
+            "psnr_db": 43.17815846136447,
+            "ssim": 0.9963866257285119,
+            "flip": 0.002927727298811078,
+            "silhouette_xor_fraction": 8.138020833333333e-05,
+            "silhouette_xor_mse_share": 0.12984996964703843,
+            "coverage_mae": 0.00013563368055555556
+          },
+          "contour_priority": {
+            "mse": 4.9081766761715576e-05,
+            "psnr_db": 43.09079812671727,
+            "ssim": 0.9963694489597507,
+            "flip": 0.002934490330517292,
+            "silhouette_xor_fraction": 5.425347222222222e-05,
+            "silhouette_xor_mse_share": 0.12151836332265221,
+            "coverage_mae": 0.00013563368055555556
+          }
+        }
+      ],
+      "geometry_sha256": "98f5159de69ab99b08bb4bd91f9eefc1e8f941a7ca87c7b08fcce1d5a61cb0cd",
+      "geometry_path_local_ignored": "out\\contour-polyhaven-preflight-20261128\\rock_09-fixed.npz",
+      "source_path_local_ignored": "out/polyhaven-matched-face-20261124/rock_09/exports/reference.obj"
+    }
+  ],
+  "limitations": [
+    "Three assets are not independent confirmation evidence.",
+    "This is CPU flat-shaded raster scoring, not hardware GPU, MSAA, temporal AA, or mobile evidence.",
+    "No statistical significance claim is made.",
+    "The contour signal uses face-facing signs and does not account for occlusion.",
+    "No comparison against meshoptimizer is included in this recheck."
+  ]
+}

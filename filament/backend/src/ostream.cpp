@@ -360,6 +360,7 @@ io::ostream& operator<<(io::ostream& out, BufferObjectBinding binding) {
         CASE(BufferObjectBinding, VERTEX)
         CASE(BufferObjectBinding, UNIFORM)
         CASE(BufferObjectBinding, SHADER_STORAGE)
+        CASE(BufferObjectBinding, INDIRECT)
     }
     return out;
 }

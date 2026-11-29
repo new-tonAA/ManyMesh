@@ -1,0 +1,1014 @@
+{
+  "status": "diagnostic_complete",
+  "interpretation": "step-size diagnostic on the same CPU operator; no pass/fail gate",
+  "gradient_receipt_sha256": "1b6c3ab888c015bc7c50b4b91efcbedd877ba8c3389bff4fda9ce4acd42cd61f",
+  "image_audit_sha256": "b982eeb3c166120bb2139ffc545c7de8e5a4b329eebcfc501859241efeddc0c9",
+  "module_sha256": "c268cdf75c5b72bc2a91b1b268bf3f126badda807f374591cd2f31a277bf7a7e",
+  "runner_sha256": "0a457245862356fe93b8c87be8cded9253177efc0023a5c63b655d467b46ea8c",
+  "scales": [
+    1.0,
+    0.1,
+    0.01,
+    0.001,
+    0.0001
+  ],
+  "summary": [
+    {
+      "scale": 1.0,
+      "spearman_rho": 0.44024926686217003,
+      "sign_agreement": 0.6875,
+      "median_abs_difference": 7.377895843892665e-06
+    },
+    {
+      "scale": 0.1,
+      "spearman_rho": 0.3936950146627565,
+      "sign_agreement": 0.6875,
+      "median_abs_difference": 7.470635199643045e-06
+    },
+    {
+      "scale": 0.01,
+      "spearman_rho": 0.3892961876832844,
+      "sign_agreement": 0.71875,
+      "median_abs_difference": 7.416809796249405e-06
+    },
+    {
+      "scale": 0.001,
+      "spearman_rho": 0.3951612903225806,
+      "sign_agreement": 0.71875,
+      "median_abs_difference": 7.350236317149594e-06
+    },
+    {
+      "scale": 0.0001,
+      "spearman_rho": 0.4395161290322581,
+      "sign_agreement": 0.65625,
+      "median_abs_difference": 7.345804627689745e-06
+    }
+  ],
+  "directions": [
+    {
+      "direction": 0,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": -9.08328508349617e-06,
+          "cpu_finite_difference": 4.000806560118993e-07
+        },
+        {
+          "scale": 0.1,
+          "autograd": -9.08328508349617e-06,
+          "cpu_finite_difference": 7.117402371174345e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": -9.08328508349617e-06,
+          "cpu_finite_difference": 7.379033680384358e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": -9.08328508349617e-06,
+          "cpu_finite_difference": 6.29370315271179e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": -9.08328508349617e-06,
+          "cpu_finite_difference": 4.486840528746446e-07
+        }
+      ]
+    },
+    {
+      "direction": 1,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": -3.442453881537707e-05,
+          "cpu_finite_difference": -1.0879424128991861e-06
+        },
+        {
+          "scale": 0.1,
+          "autograd": -3.442453881537707e-05,
+          "cpu_finite_difference": -1.133685145759955e-06
+        },
+        {
+          "scale": 0.01,
+          "autograd": -3.442453881537707e-05,
+          "cpu_finite_difference": -1.7562342691235244e-06
+        },
+        {
+          "scale": 0.001,
+          "autograd": -3.442453881537707e-05,
+          "cpu_finite_difference": -1.5867650186388953e-06
+        },
+        {
+          "scale": 0.0001,
+          "autograd": -3.442453881537707e-05,
+          "cpu_finite_difference": -1.2126596023639042e-06
+        }
+      ]
+    },
+    {
+      "direction": 2,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": -4.2653342309980263e-07,
+          "cpu_finite_difference": -4.800155390209208e-07
+        },
+        {
+          "scale": 0.1,
+          "autograd": -4.2653342309980263e-07,
+          "cpu_finite_difference": -4.1314099992935854e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": -4.2653342309980263e-07,
+          "cpu_finite_difference": -5.199278045135239e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": -4.2653342309980263e-07,
+          "cpu_finite_difference": -4.7900051924898435e-08
+        },
+        {
+          "scale": 0.0001,
+          "autograd": -4.2653342309980263e-07,
+          "cpu_finite_difference": -4.6687394691010314e-07
+        }
+      ]
+    },
+    {
+      "direction": 3,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": 9.270109129507395e-06,
+          "cpu_finite_difference": 1.4112386755490056e-07
+        },
+        {
+          "scale": 0.1,
+          "autograd": 9.270109129507395e-06,
+          "cpu_finite_difference": 8.931237971410155e-09
+        },
+        {
+          "scale": 0.01,
+          "autograd": 9.270109129507395e-06,
+          "cpu_finite_difference": 2.3234557981292406e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": 9.270109129507395e-06,
+          "cpu_finite_difference": 1.788673055595306e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": 9.270109129507395e-06,
+          "cpu_finite_difference": -6.063298011819522e-09
+        }
+      ]
+    },
+    {
+      "direction": 4,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": 1.9236888713673277e-05,
+          "cpu_finite_difference": 3.205059329047799e-08
+        },
+        {
+          "scale": 0.1,
+          "autograd": 1.9236888713673277e-05,
+          "cpu_finite_difference": -5.2932591643184423e-08
+        },
+        {
+          "scale": 0.01,
+          "autograd": 1.9236888713673277e-05,
+          "cpu_finite_difference": 2.66178782718877e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": 1.9236888713673277e-05,
+          "cpu_finite_difference": 1.8189896167086772e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": 1.9236888713673277e-05,
+          "cpu_finite_difference": 2.0615213240186373e-07
+        }
+      ]
+    },
+    {
+      "direction": 5,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": -4.659166052078945e-06,
+          "cpu_finite_difference": 1.0525460917657863e-07
+        },
+        {
+          "scale": 0.1,
+          "autograd": -4.659166052078945e-06,
+          "cpu_finite_difference": -6.173650035634637e-08
+        },
+        {
+          "scale": 0.01,
+          "autograd": -4.659166052078945e-06,
+          "cpu_finite_difference": -3.1911137436206144e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": -4.659166052078945e-06,
+          "cpu_finite_difference": -2.1221507514231536e-08
+        },
+        {
+          "scale": 0.0001,
+          "autograd": -4.659166052078945e-06,
+          "cpu_finite_difference": 0.0
+        }
+      ]
+    },
+    {
+      "direction": 6,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": -5.989612276380285e-06,
+          "cpu_finite_difference": 6.514407383898894e-09
+        },
+        {
+          "scale": 0.1,
+          "autograd": -5.989612276380285e-06,
+          "cpu_finite_difference": 1.2974851415492594e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": -5.989612276380285e-06,
+          "cpu_finite_difference": 2.5405218669523794e-08
+        },
+        {
+          "scale": 0.001,
+          "autograd": -5.989612276380285e-06,
+          "cpu_finite_difference": -1.9341917104990594e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": -5.989612276380285e-06,
+          "cpu_finite_difference": 2.425319204727809e-07
+        }
+      ]
+    },
+    {
+      "direction": 7,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": 4.940613772911698e-07,
+          "cpu_finite_difference": 4.5399489560319733e-07
+        },
+        {
+          "scale": 0.1,
+          "autograd": 4.940613772911698e-07,
+          "cpu_finite_difference": 5.898922002719095e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": 4.940613772911698e-07,
+          "cpu_finite_difference": 1.558873918838799e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": 4.940613772911698e-07,
+          "cpu_finite_difference": 4.94765084013693e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": 4.940613772911698e-07,
+          "cpu_finite_difference": 5.093170329928398e-07
+        }
+      ]
+    },
+    {
+      "direction": 8,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": 6.481387966772445e-06,
+          "cpu_finite_difference": -5.92203529474015e-07
+        },
+        {
+          "scale": 0.1,
+          "autograd": 6.481387966772445e-06,
+          "cpu_finite_difference": -6.402600168560942e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": 6.481387966772445e-06,
+          "cpu_finite_difference": -7.419051447262367e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": 6.481387966772445e-06,
+          "cpu_finite_difference": -6.718134151206812e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": 6.481387966772445e-06,
+          "cpu_finite_difference": -4.729372449219227e-07
+        }
+      ]
+    },
+    {
+      "direction": 9,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": -4.138637481787555e-05,
+          "cpu_finite_difference": -7.654252840438858e-07
+        },
+        {
+          "scale": 0.1,
+          "autograd": -4.138637481787555e-05,
+          "cpu_finite_difference": -1.0277896459835272e-06
+        },
+        {
+          "scale": 0.01,
+          "autograd": -4.138637481787555e-05,
+          "cpu_finite_difference": -7.818016456440091e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": -4.138637481787555e-05,
+          "cpu_finite_difference": -7.554868908243861e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": -4.138637481787555e-05,
+          "cpu_finite_difference": -9.64064383879304e-07
+        }
+      ]
+    },
+    {
+      "direction": 10,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": -2.9236219252955684e-06,
+          "cpu_finite_difference": -3.263163913895066e-07
+        },
+        {
+          "scale": 0.1,
+          "autograd": -2.9236219252955684e-06,
+          "cpu_finite_difference": -4.796189993309478e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": -2.9236219252955684e-06,
+          "cpu_finite_difference": -6.492579511056343e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": -2.9236219252955684e-06,
+          "cpu_finite_difference": -5.966284923886178e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": -2.9236219252955684e-06,
+          "cpu_finite_difference": -6.002665031701326e-07
+        }
+      ]
+    },
+    {
+      "direction": 11,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": 6.737498660906264e-06,
+          "cpu_finite_difference": -5.528697026117394e-08
+        },
+        {
+          "scale": 0.1,
+          "autograd": 6.737498660906264e-06,
+          "cpu_finite_difference": -2.2233507479541004e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": 6.737498660906264e-06,
+          "cpu_finite_difference": -5.671002630454799e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": 6.737498660906264e-06,
+          "cpu_finite_difference": -4.026029358043341e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": 6.737498660906264e-06,
+          "cpu_finite_difference": -1.940255363782247e-07
+        }
+      ]
+    },
+    {
+      "direction": 12,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": 1.9513992081480563e-05,
+          "cpu_finite_difference": 9.805517038330436e-07
+        },
+        {
+          "scale": 0.1,
+          "autograd": 1.9513992081480563e-05,
+          "cpu_finite_difference": 8.087954483926296e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": 1.9513992081480563e-05,
+          "cpu_finite_difference": 3.17110486018161e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": 1.9513992081480563e-05,
+          "cpu_finite_difference": 9.713402633337864e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": 1.9513992081480563e-05,
+          "cpu_finite_difference": 9.76190979902943e-07
+        }
+      ]
+    },
+    {
+      "direction": 13,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": 2.9888378113203845e-07,
+          "cpu_finite_difference": 1.619822190453609e-07
+        },
+        {
+          "scale": 0.1,
+          "autograd": 2.9888378113203845e-07,
+          "cpu_finite_difference": 5.226987317049255e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": 2.9888378113203845e-07,
+          "cpu_finite_difference": 2.0354491425678134e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": 2.9888378113203845e-07,
+          "cpu_finite_difference": 4.99615718278316e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": 2.9888378113203845e-07,
+          "cpu_finite_difference": 3.213547946264346e-07
+        }
+      ]
+    },
+    {
+      "direction": 14,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": -5.850264386708659e-05,
+          "cpu_finite_difference": -1.0015064617618918e-06
+        },
+        {
+          "scale": 0.1,
+          "autograd": -5.850264386708659e-05,
+          "cpu_finite_difference": -1.1309020919725299e-06
+        },
+        {
+          "scale": 0.01,
+          "autograd": -5.850264386708659e-05,
+          "cpu_finite_difference": -9.427822078578174e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": -5.850264386708659e-05,
+          "cpu_finite_difference": -8.809971276946271e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": -5.850264386708659e-05,
+          "cpu_finite_difference": -1.0428872580329578e-06
+        }
+      ]
+    },
+    {
+      "direction": 15,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": -4.023518724712479e-05,
+          "cpu_finite_difference": 1.258182237506844e-06
+        },
+        {
+          "scale": 0.1,
+          "autograd": -4.023518724712479e-05,
+          "cpu_finite_difference": 1.0170272920125474e-06
+        },
+        {
+          "scale": 0.01,
+          "autograd": -4.023518724712479e-05,
+          "cpu_finite_difference": 1.0435542208142579e-06
+        },
+        {
+          "scale": 0.001,
+          "autograd": -4.023518724712479e-05,
+          "cpu_finite_difference": 1.4357889407771534e-06
+        },
+        {
+          "scale": 0.0001,
+          "autograd": -4.023518724712479e-05,
+          "cpu_finite_difference": 1.242976092423002e-06
+        }
+      ]
+    },
+    {
+      "direction": 16,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": 9.07163458426415e-08,
+          "cpu_finite_difference": 2.7247854935315747e-08
+        },
+        {
+          "scale": 0.1,
+          "autograd": 9.07163458426415e-08,
+          "cpu_finite_difference": -1.7084554807903865e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": 9.07163458426415e-08,
+          "cpu_finite_difference": 7.47604644857347e-08
+        },
+        {
+          "scale": 0.001,
+          "autograd": 9.07163458426415e-08,
+          "cpu_finite_difference": 2.8194331521310306e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": 9.07163458426415e-08,
+          "cpu_finite_difference": 6.669627813001473e-08
+        }
+      ]
+    },
+    {
+      "direction": 17,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": -5.84157908178895e-06,
+          "cpu_finite_difference": 2.559221078020831e-07
+        },
+        {
+          "scale": 0.1,
+          "autograd": -5.84157908178895e-06,
+          "cpu_finite_difference": 6.978795378624151e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": -5.84157908178895e-06,
+          "cpu_finite_difference": 4.2825073857481283e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": -5.84157908178895e-06,
+          "cpu_finite_difference": 3.4257635424713345e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": -5.84157908178895e-06,
+          "cpu_finite_difference": 3.4560798667371273e-07
+        }
+      ]
+    },
+    {
+      "direction": 18,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": 6.858105831971291e-06,
+          "cpu_finite_difference": -1.0260725199865799e-06
+        },
+        {
+          "scale": 0.1,
+          "autograd": 6.858105831971291e-06,
+          "cpu_finite_difference": -1.0285900013210874e-06
+        },
+        {
+          "scale": 0.01,
+          "autograd": 6.858105831971291e-06,
+          "cpu_finite_difference": -1.1072188499383628e-06
+        },
+        {
+          "scale": 0.001,
+          "autograd": 6.858105831971291e-06,
+          "cpu_finite_difference": -8.725085868614239e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": 6.858105831971291e-06,
+          "cpu_finite_difference": -8.791782117138306e-07
+        }
+      ]
+    },
+    {
+      "direction": 19,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": 3.393758307386937e-05,
+          "cpu_finite_difference": 7.222600591679414e-08
+        },
+        {
+          "scale": 0.1,
+          "autograd": 3.393758307386937e-05,
+          "cpu_finite_difference": 6.256717218396564e-08
+        },
+        {
+          "scale": 0.01,
+          "autograd": 3.393758307386937e-05,
+          "cpu_finite_difference": 5.050727243845662e-08
+        },
+        {
+          "scale": 0.001,
+          "autograd": 3.393758307386937e-05,
+          "cpu_finite_difference": -2.492015317064518e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": 3.393758307386937e-05,
+          "cpu_finite_difference": -2.4253192047278087e-08
+        }
+      ]
+    },
+    {
+      "direction": 20,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": -8.439182333101295e-06,
+          "cpu_finite_difference": -7.56982141562427e-07
+        },
+        {
+          "scale": 0.1,
+          "autograd": -8.439182333101295e-06,
+          "cpu_finite_difference": -6.195599174437424e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": -8.439182333101295e-06,
+          "cpu_finite_difference": -9.101616645542284e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": -8.439182333101295e-06,
+          "cpu_finite_difference": -8.919110806952327e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": -8.439182333101295e-06,
+          "cpu_finite_difference": -6.85152675335606e-07
+        }
+      ]
+    },
+    {
+      "direction": 21,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": 2.4606298706449554e-05,
+          "cpu_finite_difference": 7.700806842573608e-07
+        },
+        {
+          "scale": 0.1,
+          "autograd": 2.4606298706449554e-05,
+          "cpu_finite_difference": 8.611095836386085e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": 2.4606298706449554e-05,
+          "cpu_finite_difference": 7.429359053882459e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": 2.4606298706449554e-05,
+          "cpu_finite_difference": 7.197134473576247e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": 2.4606298706449554e-05,
+          "cpu_finite_difference": 9.822542779147625e-07
+        }
+      ]
+    },
+    {
+      "direction": 22,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": -1.408694539388004e-06,
+          "cpu_finite_difference": -7.794927417611083e-07
+        },
+        {
+          "scale": 0.1,
+          "autograd": -1.408694539388004e-06,
+          "cpu_finite_difference": -7.523522072006017e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": -1.408694539388004e-06,
+          "cpu_finite_difference": -4.33889605725805e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": -1.408694539388004e-06,
+          "cpu_finite_difference": -6.414969000445581e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": -1.408694539388004e-06,
+          "cpu_finite_difference": -6.548361852765083e-07
+        }
+      ]
+    },
+    {
+      "direction": 23,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": 4.357822586698035e-05,
+          "cpu_finite_difference": 3.541432912849511e-07
+        },
+        {
+          "scale": 0.1,
+          "autograd": 4.357822586698035e-05,
+          "cpu_finite_difference": 2.0689185475930572e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": 4.357822586698035e-05,
+          "cpu_finite_difference": 1.7826096154749393e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": 4.357822586698035e-05,
+          "cpu_finite_difference": 3.1407879674816286e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": 4.357822586698035e-05,
+          "cpu_finite_difference": 3.637978807091713e-07
+        }
+      ]
+    },
+    {
+      "direction": 24,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": 1.594910350159277e-06,
+          "cpu_finite_difference": 8.314661196588229e-08
+        },
+        {
+          "scale": 0.1,
+          "autograd": 1.594910350159277e-06,
+          "cpu_finite_difference": 2.2935031059508523e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": 1.594910350159277e-06,
+          "cpu_finite_difference": 2.907351396667461e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": 1.594910350159277e-06,
+          "cpu_finite_difference": 2.4010660659712357e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": 1.594910350159277e-06,
+          "cpu_finite_difference": 4.8506384094556175e-08
+        }
+      ]
+    },
+    {
+      "direction": 25,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": -4.0168407148636714e-07,
+          "cpu_finite_difference": -4.4391163100954145e-07
+        },
+        {
+          "scale": 0.1,
+          "autograd": -4.0168407148636714e-07,
+          "cpu_finite_difference": -6.596322540038576e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": -4.0168407148636714e-07,
+          "cpu_finite_difference": -1.165365877871712e-06
+        },
+        {
+          "scale": 0.001,
+          "autograd": -4.0168407148636714e-07,
+          "cpu_finite_difference": -3.9896496891363614e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": -4.0168407148636714e-07,
+          "cpu_finite_difference": -3.6986117872099083e-07
+        }
+      ]
+    },
+    {
+      "direction": 26,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": 1.6413023757877454e-06,
+          "cpu_finite_difference": -1.800799509510398e-07
+        },
+        {
+          "scale": 0.1,
+          "autograd": 1.6413023757877454e-06,
+          "cpu_finite_difference": 1.910181405643622e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": 1.6413023757877454e-06,
+          "cpu_finite_difference": -1.6243575373664498e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": 1.6413023757877454e-06,
+          "cpu_finite_difference": -9.09494524877393e-08
+        },
+        {
+          "scale": 0.0001,
+          "autograd": 1.6413023757877454e-06,
+          "cpu_finite_difference": 1.39455854271849e-07
+        }
+      ]
+    },
+    {
+      "direction": 27,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": 1.3652855367733234e-06,
+          "cpu_finite_difference": -3.935868638412406e-08
+        },
+        {
+          "scale": 0.1,
+          "autograd": 1.3652855367733234e-06,
+          "cpu_finite_difference": -4.3261631314332284e-08
+        },
+        {
+          "scale": 0.01,
+          "autograd": 1.3652855367733234e-06,
+          "cpu_finite_difference": -1.9099388737231493e-08
+        },
+        {
+          "scale": 0.001,
+          "autograd": 1.3652855367733234e-06,
+          "cpu_finite_difference": -1.7704826286527955e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": 1.3652855367733234e-06,
+          "cpu_finite_difference": -1.697723443309466e-07
+        }
+      ]
+    },
+    {
+      "direction": 28,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": -1.9053180642695604e-05,
+          "cpu_finite_difference": -2.58894336487477e-07
+        },
+        {
+          "scale": 0.1,
+          "autograd": -1.9053180642695604e-05,
+          "cpu_finite_difference": -1.6176879095534485e-08
+        },
+        {
+          "scale": 0.01,
+          "autograd": -1.9053180642695604e-05,
+          "cpu_finite_difference": -9.367795428261161e-08
+        },
+        {
+          "scale": 0.001,
+          "autograd": -1.9053180642695604e-05,
+          "cpu_finite_difference": -2.467762432919092e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": -1.9053180642695604e-05,
+          "cpu_finite_difference": -3.0316490059097606e-07
+        }
+      ]
+    },
+    {
+      "direction": 29,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": -1.113379653361335e-06,
+          "cpu_finite_difference": -7.485383927511673e-08
+        },
+        {
+          "scale": 0.1,
+          "autograd": -1.113379653361335e-06,
+          "cpu_finite_difference": -4.8982352988484e-07
+        },
+        {
+          "scale": 0.01,
+          "autograd": -1.113379653361335e-06,
+          "cpu_finite_difference": -8.460119715891778e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": -1.113379653361335e-06,
+          "cpu_finite_difference": -5.408461684434466e-07
+        },
+        {
+          "scale": 0.0001,
+          "autograd": -1.113379653361335e-06,
+          "cpu_finite_difference": -3.395446886618932e-07
+        }
+      ]
+    },
+    {
+      "direction": 30,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": 3.6510938054827115e-05,
+          "cpu_finite_difference": 1.5325895219575614e-06
+        },
+        {
+          "scale": 0.1,
+          "autograd": 3.6510938054827115e-05,
+          "cpu_finite_difference": 1.7461631311258923e-06
+        },
+        {
+          "scale": 0.01,
+          "autograd": 3.6510938054827115e-05,
+          "cpu_finite_difference": 1.0935157964316506e-06
+        },
+        {
+          "scale": 0.001,
+          "autograd": 3.6510938054827115e-05,
+          "cpu_finite_difference": 1.3569660524126448e-06
+        },
+        {
+          "scale": 0.0001,
+          "autograd": 3.6510938054827115e-05,
+          "cpu_finite_difference": 1.7583564234276612e-06
+        }
+      ]
+    },
+    {
+      "direction": 31,
+      "scales": [
+        {
+          "scale": 1.0,
+          "autograd": -9.698696738761706e-06,
+          "cpu_finite_difference": -1.2189957487862557e-06
+        },
+        {
+          "scale": 0.1,
+          "autograd": -9.698696738761706e-06,
+          "cpu_finite_difference": -1.179644944689547e-06
+        },
+        {
+          "scale": 0.01,
+          "autograd": -9.698696738761706e-06,
+          "cpu_finite_difference": -9.579404528873663e-07
+        },
+        {
+          "scale": 0.001,
+          "autograd": -9.698696738761706e-06,
+          "cpu_finite_difference": -1.205383587906302e-06
+        },
+        {
+          "scale": 0.0001,
+          "autograd": -9.698696738761706e-06,
+          "cpu_finite_difference": -1.2247861983875434e-06
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "base and geometry endpoints come from 8-bit PNGs",
+    "this tests only the CPU FSR operator's local input derivative",
+    "it does not establish geometry-gradient fidelity"
+  ]
+}

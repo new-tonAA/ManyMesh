@@ -1,0 +1,289 @@
+{
+  "status": "calibration_complete",
+  "mitsuba_version": "3.9.0",
+  "variant": "llvm_ad_rgb",
+  "resolution": [
+    64,
+    64
+  ],
+  "fov_degrees": 90.0,
+  "sampler": "stratified, 1 spp, jitter=false",
+  "tested_offsets": [
+    -0.1,
+    -0.02,
+    -0.01,
+    0.0,
+    0.01,
+    0.02,
+    0.1
+  ],
+  "rows": [
+    {
+      "axis": "x",
+      "principal_point_offset": -0.1,
+      "central_axis_transition_pixels": [
+        37
+      ],
+      "central_profile_pixels_28_to_36": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "image_sha256": "c25be1e18d7c7d2f19c6fed7faa8ee713e2c6dc3633f638dc3f34c805e1bdae7"
+    },
+    {
+      "axis": "x",
+      "principal_point_offset": -0.02,
+      "central_axis_transition_pixels": [
+        32
+      ],
+      "central_profile_pixels_28_to_36": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "image_sha256": "1c546696621bf2be1a0013b2805a9415679a410ba2a497b9b78f1bb2206780ff"
+    },
+    {
+      "axis": "x",
+      "principal_point_offset": -0.01,
+      "central_axis_transition_pixels": [
+        32
+      ],
+      "central_profile_pixels_28_to_36": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "image_sha256": "1c546696621bf2be1a0013b2805a9415679a410ba2a497b9b78f1bb2206780ff"
+    },
+    {
+      "axis": "x",
+      "principal_point_offset": 0.0,
+      "central_axis_transition_pixels": [
+        31
+      ],
+      "central_profile_pixels_28_to_36": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "image_sha256": "e87fd80f8e595efb299d76ad2879753b1b9acbd3bc6ba2ad15c43352b60249ef"
+    },
+    {
+      "axis": "x",
+      "principal_point_offset": 0.01,
+      "central_axis_transition_pixels": [
+        30
+      ],
+      "central_profile_pixels_28_to_36": [
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "image_sha256": "6e43a1cf87e52f7e455c0b5b7825c8ee6369c40cb59cd0a05101196da8fa62ab"
+    },
+    {
+      "axis": "x",
+      "principal_point_offset": 0.02,
+      "central_axis_transition_pixels": [
+        30
+      ],
+      "central_profile_pixels_28_to_36": [
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "image_sha256": "6e43a1cf87e52f7e455c0b5b7825c8ee6369c40cb59cd0a05101196da8fa62ab"
+    },
+    {
+      "axis": "x",
+      "principal_point_offset": 0.1,
+      "central_axis_transition_pixels": [
+        25
+      ],
+      "central_profile_pixels_28_to_36": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "image_sha256": "f90da25d91bdeec9be493faf7b4d115563c248b3ceaba7e86c699e5d62c4148d"
+    },
+    {
+      "axis": "y",
+      "principal_point_offset": -0.1,
+      "central_axis_transition_pixels": [
+        37
+      ],
+      "central_profile_pixels_28_to_36": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "image_sha256": "14fb553613eac4cef57b9820057ef4571148afcecedcf6724f8d5d09e3c324c4"
+    },
+    {
+      "axis": "y",
+      "principal_point_offset": -0.02,
+      "central_axis_transition_pixels": [
+        32
+      ],
+      "central_profile_pixels_28_to_36": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "image_sha256": "85d710f66ef58fe51bf56eaf22e23431b7b9abccd1830ebb6616a24829d872e5"
+    },
+    {
+      "axis": "y",
+      "principal_point_offset": -0.01,
+      "central_axis_transition_pixels": [
+        32
+      ],
+      "central_profile_pixels_28_to_36": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "image_sha256": "85d710f66ef58fe51bf56eaf22e23431b7b9abccd1830ebb6616a24829d872e5"
+    },
+    {
+      "axis": "y",
+      "principal_point_offset": 0.0,
+      "central_axis_transition_pixels": [
+        31
+      ],
+      "central_profile_pixels_28_to_36": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "image_sha256": "8a700f9aa0212a35a887abfa6e63c02b6cc94c56431df9269e18426433dffb1e"
+    },
+    {
+      "axis": "y",
+      "principal_point_offset": 0.01,
+      "central_axis_transition_pixels": [
+        30
+      ],
+      "central_profile_pixels_28_to_36": [
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "image_sha256": "594dae8d18d9b154a4cb3bb453fd4d9e6e23d4d28c0aa834fe3d101bc760bef1"
+    },
+    {
+      "axis": "y",
+      "principal_point_offset": 0.02,
+      "central_axis_transition_pixels": [
+        30
+      ],
+      "central_profile_pixels_28_to_36": [
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "image_sha256": "594dae8d18d9b154a4cb3bb453fd4d9e6e23d4d28c0aa834fe3d101bc760bef1"
+    },
+    {
+      "axis": "y",
+      "principal_point_offset": 0.1,
+      "central_axis_transition_pixels": [
+        25
+      ],
+      "central_profile_pixels_28_to_36": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "image_sha256": "1add39c0cd27d2508add153bca5f0d2a26bc2baed3af9849510b1b43599bb4c4"
+    }
+  ],
+  "interpretation": "Use measured edge displacement to derive parameter units and sign; do not assume the parameter is in pixels."
+}

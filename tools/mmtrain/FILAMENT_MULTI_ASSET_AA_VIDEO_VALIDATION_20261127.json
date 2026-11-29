@@ -1,0 +1,559 @@
+{
+  "schema": "manymesh-filament-aa-screen-lossless-video-v1",
+  "ffmpeg": "D:\\anaconda\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+  "ffmpeg_sha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+  "ffmpeg_version": "ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers",
+  "encoder_script_sha256": "5cb0709bdbe8a4cf19be29000071fe7fb73e7da3619269c68222fdc2c854b7ed",
+  "encoder_runtime": {
+    "python": "3.12.3",
+    "opencv": "4.10.0",
+    "Pillow": "12.1.1"
+  },
+  "assets": {
+    "camera": {
+      "source_native": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\camera\\source_native.mkv",
+        "video_sha256": "aa8eb0a22f28615500e4244cd3dd240ff1c72b10f6f00825530e34d2636fec98",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "source_taa": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\camera\\source_taa.mkv",
+        "video_sha256": "d033cbf274fd110ce901c25d99ac1730d42db4f4692bd4881696d034bcc300b0",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "source_msaa4": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\camera\\source_msaa4.mkv",
+        "video_sha256": "b183d1129cf07282157b9ee8dd5f100184d8a0bb78f7526d17496fc1c84c58df",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_native": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\camera\\cut_native.mkv",
+        "video_sha256": "37e4b291d1be71d0142be04a4a57f664303c383ce5e561da567a9cad83af7693",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_taa": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\camera\\cut_taa.mkv",
+        "video_sha256": "e31967118b6c2d18b4dcd723583799d972194697a65661994c971c145e18784d",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_msaa4": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\camera\\cut_msaa4.mkv",
+        "video_sha256": "affd8e1d886ee10bbe3568f7efbd3874faa24c409c963c9aa699652f6c185066",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      }
+    },
+    "cloth": {
+      "source_native": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\cloth\\source_native.mkv",
+        "video_sha256": "4e5e0096b34782cc06bbf8eefd8f2c4bfda76298e30b24837c32777cf817f1c2",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "source_taa": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\cloth\\source_taa.mkv",
+        "video_sha256": "af7e2b91c42c952caf6c1f5da848ba30f041e1e5fda2640ee6c178d03b4bb86f",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "source_msaa4": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\cloth\\source_msaa4.mkv",
+        "video_sha256": "89a95e7066005d9a448750dc3a59a7d9d5c0df9b4958f7bf32f309d2ce2816a3",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_native": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\cloth\\cut_native.mkv",
+        "video_sha256": "ba5e33fa606e9d3b5f1961165292b9f76abf15a0ebb783e47f662ea233cc259e",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_taa": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\cloth\\cut_taa.mkv",
+        "video_sha256": "0e4c7ee8b2c1443453fe775c681892e8b2a19c25856b52d4677d6896ac31bd07",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_msaa4": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\cloth\\cut_msaa4.mkv",
+        "video_sha256": "e083ce5387f317770f918133e0245322ba3513d1096c86004dafcc2815521423",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      }
+    },
+    "material_sphere": {
+      "source_native": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\material_sphere\\source_native.mkv",
+        "video_sha256": "24000ad226f8ef39d9e644204dab7ca7edf12ff810ee5e3c0e52d443e7bbf7bb",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "source_taa": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\material_sphere\\source_taa.mkv",
+        "video_sha256": "ae3404520038fae45c9ba58cee8de6ec9df0d912afc08254c190a7f4baf88342",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "source_msaa4": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\material_sphere\\source_msaa4.mkv",
+        "video_sha256": "38da269d73c0dac4d30573462b88448cebc7a6b2ed6cd92ed528cad8f099d017",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_native": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\material_sphere\\cut_native.mkv",
+        "video_sha256": "777aa58be6b0ce8c4775a8604b48d93a53f6a610d0e5750f51b393012ab8ec05",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_taa": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\material_sphere\\cut_taa.mkv",
+        "video_sha256": "a4c5c8af455b4d59ca5347c565980bcc05f9742e9b6303179ec79a6da219877c",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_msaa4": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\material_sphere\\cut_msaa4.mkv",
+        "video_sha256": "290dbdd927d1461c387793089117750a50d81b06c8420ffcdbc91feb5b94c49c",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      }
+    },
+    "monkey": {
+      "source_native": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\monkey\\source_native.mkv",
+        "video_sha256": "d82c4fce58bec6b0b2d3b80dcaadea1e6498e2e734091fb49adc2e4e0827edcd",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "source_taa": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\monkey\\source_taa.mkv",
+        "video_sha256": "7a246cb239f0ce07888b24a5fa7649860dd704f7dbb579bf02543405272ffca7",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "source_msaa4": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\monkey\\source_msaa4.mkv",
+        "video_sha256": "891e27195389c0a73dcba858bb12497d4d08d438ab4a5e7e133b71f92bd07627",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_native": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\monkey\\cut_native.mkv",
+        "video_sha256": "8815d2a0dbdc073409a0d987c683b139d8db722bd681639e127bdf5e3e0e3ca3",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_taa": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\monkey\\cut_taa.mkv",
+        "video_sha256": "c57efc30ee424b6d63001356df060660bc504b94a21794be72c6471a016f7935",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_msaa4": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\monkey\\cut_msaa4.mkv",
+        "video_sha256": "d235bb395920f91c6cf8f3c897e13999eda803b765df354459739984eac16f1a",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      }
+    },
+    "rounded_cube": {
+      "source_native": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\rounded_cube\\source_native.mkv",
+        "video_sha256": "2b7694b240407393e8bcf2e5a4879edf2a14e334af937b9c361a59409522ae93",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "source_taa": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\rounded_cube\\source_taa.mkv",
+        "video_sha256": "78665573d1cf411554e67aa2bfb6cc8fa4cfe97cf47b9a2d24f63cf0db1f11c2",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "source_msaa4": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\rounded_cube\\source_msaa4.mkv",
+        "video_sha256": "600b53590e3ac09a260cded32e2fc208b3304d01f27e8e92b93d7d8cdcdd660b",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_native": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\rounded_cube\\cut_native.mkv",
+        "video_sha256": "29d4a3e21d6e8be0adec53038e20bbaaeb7e5a21ba7a44b7aa718580fc738aa9",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_taa": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\rounded_cube\\cut_taa.mkv",
+        "video_sha256": "8a86745a752cbfa47a3c1995b7ceb237f72e51521666f4cbe18dbd0bdac8c22a",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_msaa4": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\rounded_cube\\cut_msaa4.mkv",
+        "video_sha256": "4a7b59efac2272bcac5fab3adbdf99968053c07da8460f6d94d73467e0277c49",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      }
+    },
+    "shapes": {
+      "source_native": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\shapes\\source_native.mkv",
+        "video_sha256": "31436c83175f2c9837a3b83784e1102b1d918ad97c3daa4d9a89400d97dc9269",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "source_taa": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\shapes\\source_taa.mkv",
+        "video_sha256": "5b18bd6f3c40b24f97c8c7636953e35b04dc6bb50776acdb6ae0c556371b6933",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "source_msaa4": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\shapes\\source_msaa4.mkv",
+        "video_sha256": "127a9694be66a9bc518c3415b7334eae6f0294dcc2a7238d8a6de72b8fcb7aa7",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_native": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\shapes\\cut_native.mkv",
+        "video_sha256": "57d87acb9fae4058f1827c7e457bcfe9c015b885f26942b5944e2e728dea8d2d",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_taa": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\shapes\\cut_taa.mkv",
+        "video_sha256": "48c0bf6f13d2191dd68e8b134650a8eea3cc0b31cabb1779a69ca1edf9bc3b10",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_msaa4": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\shapes\\cut_msaa4.mkv",
+        "video_sha256": "2b9affaec67d35de1fe4a1eb14b8e057016401bce5db62bc7c4709796ed63474",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      }
+    },
+    "sphere": {
+      "source_native": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\sphere\\source_native.mkv",
+        "video_sha256": "374e1b972159f60ff30489ecdc5df349b5c0ca7b9024989e8ed35604657b8d60",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "source_taa": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\sphere\\source_taa.mkv",
+        "video_sha256": "178a0918f8d0b3a83bb6a56d2e6119a3b119b40775025df8bd58f54fc8c36499",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "source_msaa4": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\sphere\\source_msaa4.mkv",
+        "video_sha256": "4b7991220e7894e4e04817142b8a57a75bbd3b5056c172ceee266cf190eff319",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_native": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\sphere\\cut_native.mkv",
+        "video_sha256": "5075ea780bc54747b27b79ff951c941385777ebe4fda903ab8dc6ee80ccc8c8d",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_taa": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\sphere\\cut_taa.mkv",
+        "video_sha256": "eb28caa03bbb1f467572f6fd7840f1c30ac8153162c63df4f143f5810a7e4d2b",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_msaa4": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\sphere\\cut_msaa4.mkv",
+        "video_sha256": "3bce3abcbc634bb3aae82c45e0067b64c6a2bf4b37501f23c221438896374c00",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      }
+    },
+    "torus": {
+      "source_native": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\torus\\source_native.mkv",
+        "video_sha256": "de2f1c6f7eac24e777441929f811a5bdee9d72a6408bcee5c7b512151135f0d8",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "source_taa": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\torus\\source_taa.mkv",
+        "video_sha256": "1172477417ee1d78aa88d4c1d8ac64ebcd8a549ad8e372a5b58f0dc625d365ae",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "source_msaa4": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\torus\\source_msaa4.mkv",
+        "video_sha256": "0b32debd8ff97aeb3064239f1d877664b074777d6f908fe83766f6bca5423680",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_native": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\torus\\cut_native.mkv",
+        "video_sha256": "883a14440759b1345eb47ed000ceb7d3f27a6652607200ecf9c3cd4382eb1a05",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_taa": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\torus\\cut_taa.mkv",
+        "video_sha256": "71e54964a95f8652a43cb22c9400c8c323d14e726214b15036bbab7deff20e4f",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      },
+      "cut_msaa4": {
+        "video_path": "E:\\ManyMesh\\out\\taa-cut-multiasset-20261127\\videos\\torus\\cut_msaa4.mkv",
+        "video_sha256": "23de71a73033bacb16093a72a662fa5a6c671724111ad59b380e7c80c5abbf8c",
+        "width": 320,
+        "height": 180,
+        "frame_count_reported": 32,
+        "fps": 30.0,
+        "backend": "FFMPEG",
+        "decoded_frames": 32,
+        "pixel_exact": true
+      }
+    }
+  },
+  "encoding": "FFV1 level 3, bgr0, 30 fps"
+}

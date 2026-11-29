@@ -1,6 +1,6 @@
 # SIGGRAPH 2027 prior-art screen
 
-Updated 2026-11-27. This is a bounded lead list, not a systematic review,
+Updated 2026-11-28. This is a bounded lead list, not a systematic review,
 novelty opinion, or legal assessment. Sources were checked at their publisher,
 author, project, or explicitly identified preview pages; only entries marked
 **paper text inspected** were checked beyond an abstract or summary. Read the full closest papers,
@@ -12,7 +12,7 @@ a paper is not evidence that none exists.
 | Work | What the primary source establishes | Review status and consequence |
 |---|---|---|
 | Liu, Zhang, and Yuksel, [Simplifying Textured Triangle Meshes in the Wild](https://doi.org/10.1145/3763277), ACM TOG / SIGGRAPH Asia 2025 | Simplifies arbitrary textured triangle meshes, including non-manifold components and triangle soups, with a simplicial-complex formulation, modified QEM, and successive mapping for texture transfer. It evaluates Thingi10K, Real-World Textured Things, and Poly Haven, reports geometric and texture metrics, and includes a 73-participant preference study. | **Full paper text inspected.** This is a strong recent comparator for simplification quality on real-world assets and overlaps two datasets used in the ManyMesh evaluation. It does not optimize a cluster DAG or evaluate the result through a specified final AA/upscaler. The authors' publication page links the paper but not an implementation. The MIT [community TypeScript port](https://github.com/illusioneering/textured-mesh-simplification) at commit `3b9195cb75cf32014bf7a0ff0b1e42f94ecc5fe9` passes type checking. Its WSL test suite has 457/458 passing (the lone failure is an unrelated texture-worker progress assertion), but that is not a fidelity check. On one geometry-only BarramundiFish screen at 50% faces, it preserves the boundary but trails meshoptimizer by 19.31 dB PSNR and 0.03723 LDR-FLIP over 24 views without MSAA. This is a third-party port, no texture transfer was used, and the one reused asset is not a reproduction or rejection of the paper; see the [protocol](../../tools/mmtrain/STMW_COMMUNITY_PORT_BARRAMUNDIFISH_PROTOCOL_20261127.md) and [result](../../tools/mmtrain/STMW_COMMUNITY_PORT_BARRAMUNDIFISH_20261127.md). Do not treat it as a validated paper baseline. Any broad asset-quality claim must either include a verified implementation or state this reproduction gap. |
-| Bhosikar et al., [Fast and Robust Mesh Simplification for Generated and Real-World 3D Assets](https://b22237.github.io/FA-QEM/), CVPR 2026 Workshop on 3D Geometry Generation for Scientific Computing | The project describes FA-QEM as combining geometric, boundary-curvature, normal-consistency, and area-preservation terms, with successive texture mapping, and evaluates generated and real-world assets including Thingi10K. | **Author project and paper abstract inspected; implementation unavailable on 2026-11-27 (the project page says code is coming soon).** Treat this as an additional recent simplification baseline to assess when code is released. Its abstract does not establish an image-space cluster-DAG objective or a final-AA/upscaler evaluation. Do not claim a direct comparison until the method, license, and reproducible implementation are verified. |
+| Bhosikar et al., [Fast and Robust Mesh Simplification for Generated and Real-World 3D Assets](https://b22237.github.io/FA-QEM/), CVPR 2026 Workshop on 3D Geometry Generation for Scientific Computing | The project describes FA-QEM as combining geometric, boundary-curvature, normal-consistency, and area-preservation terms, with successive texture mapping, and evaluates generated and real-world assets including Thingi10K. | **Author project and paper abstract rechecked on 2026-11-28.** The page still labels code “Soon”; its code link resolves to `github.com/yourusername/FA-QEM`, which returns 404. No author implementation was available to audit at this check. Treat FA-QEM as a required recent baseline to revisit when a real implementation is released; do not substitute the placeholder or an unverified port. Its abstract does not establish an image-space cluster-DAG objective or final-AA/upscaler evaluation. |
 | Choi et al., [LTM: Lightweight Textured Mesh Extraction and Refinement of Large Unbounded Scenes](https://openaccess.thecvf.com/content/CVPR2024/papers/Choi_LTM_Lightweight_Textured_Mesh_Extraction_and_Refinement_of_Large_Unbounded_CVPR_2024_paper.pdf), CVPR 2024 | Extracts meshes from neural SDF scene reconstructions, applies vertex clustering and geometry-aware QSlim decimation, then uses nvdiffrast to optimize per-vertex deformation and a neural appearance field against multi-view image L1 loss. It regularizes with Laplacian smoothness, adjacent-face normal consistency, and a high-resolution normal target. During optimization it subdivides faces with large displacement and re-decimates; it reports PSNR/SSIM/LPIPS, mesh/storage size, and 212 FPS with 115 MB GPU memory at 1080p in a browser on a 2020 MacBook Pro M1. | **Full paper text inspected** (Sections 3.2–4.2, Tables 1–5). This is direct prior art for image-guided optimization and topology refinement after mesh simplification, plus a laptop rendering result. It reconstructs captured unbounded scenes rather than simplifying an authored asset into a legal cluster-DAG, and does not optimize through a specified final MSAA/upscaler. The MacBook result is not a phone measurement. A cluster-DAG/post-reconstruction distinction remains a test question, not proof of novelty. |
 | Hasselgren et al., [Appearance-Driven Automatic 3D Model Simplification](https://diglib.eg.org/items/82ec8df1-d62a-40f0-a007-90374b5140dc), EGSR 2021 | Differentiable image-space optimization jointly fits mesh vertex positions and materials; uses include appearance-preserving decimation and LOD. It fits a fixed initial topology and samples randomized views and lights. For its shape-and-appearance prefiltering application (Sections 4.2 and 5.2), it uses MSAA during training to improve silhouette visibility gradients; the paper does not state that every simplification experiment uses MSAA. Final 1-spp results are un-antialiased unless stated otherwise. | **Full paper text inspected.** This is a direct precedent for fixed-topology render-matched mesh placement and scale-aware prefiltering. It does not build/optimize a cluster DAG, alter topology during fitting, or train through a temporal upscaler. Those differences define a comparison, not novelty. The paper reports 2048², batch 8, 10k steps, about 30 minutes on an A6000 for final results; the local CPU-only host cannot reproduce that setup. |
 | Reiser et al., [Binary Opacity Grids: Capturing Fine Geometric Detail for Mesh-Based View Synthesis](https://www.cvlibs.net/publications/Reiser2024SIGGRAPH.pdf), SIGGRAPH 2024 | Reconstructs a binary opacity grid from multi-view images, extracts a triangle mesh, then simplifies it with QEM in chunks and uses temporal AA to render subpixel/thin structures. It evaluates TAA after moving-camera sequences: outdoor-scene PSNR/SSIM/LPIPS are 23.92/0.676/0.270 versus 23.94/0.680/0.263 for 16x SSAA, with 448 versus 50 FPS on their desktop. Its table reports 67 FPS on a Pixel 8 Pro at 400x750 for the TAA viewer. | **Full paper text inspected** (mesh extraction/simplification, test-time AA, Tables 3–6, Appendix D). Thin-geometry reconstruction, TAA for mesh-based subpixel detail, and a phone result are established. It reconstructs from captured images and does not optimize an authored cluster LOD or fit simplification through TAA; its results are a strong temporal-AA baseline and scope control, not a ManyMesh result. |
@@ -60,6 +60,7 @@ a paper is not evidence that none exists.
 | Tile-based GPU geometry cost | Meta's developer documentation explains that mobile tiled renderers run a position-only vertex pass for binning and then rerun vertex work for triangles in each touched tile. It also describes tile timelines in RenderDoc Meta Fork. | **Official developer documentation checked.** This supports measuring triangle-to-tile work and GPU time on a real device. It is not itself a quantitative predictive model for cluster selection. No such model has been established as absent; a broader proceedings and citation search is required before making a gap claim. |
 | Mobile neural upscaling | Arm documents Neural Super Sampling on Mali G2-Ultra NX and its system-level neural graphics pipeline. | **Official product and developer material checked.** It is a relevant device-specific reconstruction baseline if accessible; it cannot stand in for unavailable phone hardware or unrelated upscalers. |
 | Upscaler-facing LOD practice | Epic's [Nanite course](https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf) says Nanite selects clusters below one pixel of error and relies on temporal AA to blend subpixel LOD changes. Current [TSR thin-geometry documentation](https://dev.epicgames.com/documentation/en-us/unreal-engine/thin-geometry-detection-with-temporal-super-resolution) describes temporal coverage accumulation and history-rejection relaxation for subpixel geometry, with additional GPU passes. | **Full Nanite course PDF and current Epic documentation inspected.** Engines already couple mesh LOD behavior and temporal reconstruction in practice, and TSR explicitly treats geometry-induced temporal instability. These sources do not optimize mesh geometry offline against TSR, so they are implementation baselines and scope limits, not evidence that the narrow optimization question is answered. |
+| Stochastic LOD selection with temporal accumulation | NVIDIA's [DXR stochastic-LOD implementation](https://developer.nvidia.com/blog/implementing-stochastic-lod-with-microsoft-dxr/) randomly selects mesh LODs and accumulates frames for antialiasing when the camera is still. | **Official implementation article inspected.** Stochastic per-frame LOD choice plus temporal accumulation is already demonstrated in ray tracing; Nanite separately uses TAA to blend subpixel raster LOD transitions. A ManyMesh jittered-cut experiment may be a useful baseline, but this mechanism alone is not a novelty claim. The DXR article does not establish a rasterized authored cluster-DAG optimization or an equal-cost quality gain. |
 | Cross-topology temporal sample reuse | Wang et al., [Real-Time Level-of-Detail Rendering with ReSTIR](https://doi.org/10.1145/3799902.3811100), SIGGRAPH 2026, maps surface points between differently tessellated LoDs using UV-space correspondences and Jacobian correction, preserving ReSTIR path reuse through topology changes. The implementation uses one LoD per object per frame and evaluates path-traced rendering. | **Full eight-page paper inspected** (Sections 4–5). It establishes temporal ReSTIR reuse across changing mesh topology and narrows broad claims about temporal LOD reconstruction. It does not optimize triangle geometry against raster MSAA or an image upscaler; that distinction remains a test question, not a novelty claim. See the [existing ManyMesh ReSTIR prior-art correction](../../tools/mmgeo/RESTIR_MIXED_CUT_PRIOR_ART_CORRECTION_20261117.md). |
 
 ### In-engine stochastic rasterizer gradients
@@ -99,20 +100,46 @@ novelty claim. Their discussion also identifies the practical failure mode
 seen in the local Deliot-style replay: quality constraints can force small
 steps and stall an unconstrained optimizer.
 
+### Differentiable simplification and deployed-mesh objectives
+
+Oh, [DiffSimp: Differentiable Mesh Simplification for Gradient-Based Low-Poly
+Modeling](https://arxiv.org/abs/2611.31018), arXiv:2611.31018v1 (23 Nov 2026),
+integrates QEM-based parallel edge collapses into upstream geometry
+optimization. It records a collapse history and differentiates the resulting
+collapse map while the discrete topology is fixed. The full arXiv v1 HTML was
+reviewed on 28 Nov 2026, including Sections 4-5 and Appendices C-E. The paper
+reports image-space optimization in inverse rendering with held-out-view
+PSNR/SSIM/LPIPS, an explicit-mesh Large Steps frontend, and post-simplification
+fine-tuning as a control. Its implementation uses CUDA. The paper text contains
+no `MSAA`, antialiasing, EASU, or RCAS terms and does not describe a pre-existing
+cluster DAG with shared-boundary and legal-cut constraints.
+
+This closes broad claims that differentiating through simplification, optimizing
+the deployed simplified result, or using held-out image metrics is itself new.
+It makes DiffSimp the closest direct method prior art for the current
+direction. A defensible ManyMesh distinction would have to demonstrate a
+measurable benefit specifically from optimizing a shared, locked-boundary
+cluster DAG for an actual final reconstruction operator, beyond single-mesh
+post-simplification fine-tuning and the forward simplifier alone. That
+distinction is still unproven and may be incremental. A comparison against a
+DiffSimp-style deployed-mesh objective is required; no claim about an
+unavailable reproduction or public implementation is made here.
+
 ## Candidate gap and required test
 
 The remaining experiment question is narrowly phrased as **whether offline
 optimization of an existing triangle-mesh cluster hierarchy for quality after
 a specified final antialiasing or upscaling pipeline yields a measurable gain
-over applying the same operator to unoptimized geometry**. This is not an
-established gap or novelty claim. Differentiable image-space geometry fitting,
-image-guided adaptive per-triangle LOD, and changing mesh topology under
-multi-view image losses with antialiasing-derived visibility gradients are
-also established. In-engine per-pixel stochastic rasterizer gradients are
-established too. HLOD, parent-child vertex relations, view-dependent
-selection, crack-free cuts, and crack-/popping-free transitions are
-established mechanisms too. See Deliot et al., Hasselgren et al., Dou et al.,
-DMesh++, Quick-VDR, Li (2022, 2023), and HLOD ASAP.
+over both unoptimized geometry and a separately fine-tuned single simplified
+mesh**. This is not an established gap or novelty claim. Differentiable
+image-space geometry fitting, differentiable QEM simplification, deployed-mesh
+fine-tuning, image-guided adaptive per-triangle LOD, and changing mesh topology
+under multi-view image losses are established. In-engine per-pixel stochastic
+rasterizer gradients are established too. HLOD, parent-child vertex
+relations, view-dependent selection, crack-free cuts, and crack-/popping-free
+transitions are established mechanisms too. See DiffSimp, Deliot et al.,
+Hasselgren et al., Dou et al., DMesh++, Quick-VDR, Li (2022, 2023), and HLOD
+ASAP.
 “LOD for upscalers,” “silhouette aware,” “differentiable LOD,” “cluster
 hierarchy optimization,” and “temporal stability” are not novelty claims by
 themselves.
@@ -134,7 +161,8 @@ Before investing in a custom method:
    by its publisher abstract and the authors' correction.
 3. If the matched-face baseline has a held-out signal, test whether the
    cluster-DAG constraints add a repeatable benefit after actual MSAA or an
-   available upscaler, at both matched faces and matched complete frame time.
+   available upscaler, against DiffSimp's forward-only and deployed-mesh
+   fine-tuning controls, at matched faces and matched complete frame time.
 4. Treat any unlocated prior art as unresolved. Update this screen with full
    citations, exact sections compared, implementation differences, and negative
    results; do not turn a search gap into a novelty statement.

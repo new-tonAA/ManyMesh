@@ -1,0 +1,49 @@
+{
+  "status": "synthetic_sidedness_complete",
+  "protocol_sha256": "262af6197a3a57e68dd278710382b0cab15359def976002ec299ecf668e6673a",
+  "script_sha256": "c00b5d6e839ccfe77ea2ba31df2d374af7a6084c1555fe0872032d4293e7f55f",
+  "mitsuba_version": "3.9.0",
+  "rows": [
+    {
+      "view_side": "front",
+      "bsdf_two_sided": false,
+      "mean": 0.559999942779541,
+      "stddev": 0.0,
+      "min": 0.559999942779541,
+      "max": 0.559999942779541,
+      "gpu_expected": 0.56
+    },
+    {
+      "view_side": "front",
+      "bsdf_two_sided": true,
+      "mean": 0.559999942779541,
+      "stddev": 0.0,
+      "min": 0.559999942779541,
+      "max": 0.559999942779541,
+      "gpu_expected": 0.56
+    },
+    {
+      "view_side": "back",
+      "bsdf_two_sided": false,
+      "mean": 0.0,
+      "stddev": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "gpu_expected": 0.56
+    },
+    {
+      "view_side": "back",
+      "bsdf_two_sided": true,
+      "mean": 0.0,
+      "stddev": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "gpu_expected": 0.56
+    }
+  ],
+  "limits": [
+    "synthetic scene only",
+    "post-hoc diagnostic",
+    "not a parity or gradient validation"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "status": "scored",
+  "decision": "renderer_parity_pass",
+  "capture_valid": true,
+  "script_sha256": "7bd61c123beb0982dd0b17a556514facbff9610cc698999cd4265f99f7ed017f",
+  "protocol_sha256": "8cc70e3ee5c8ad7b8531bb63cb773d38eedee289e27528f03c70a362a43a1311",
+  "pattern_receipt_sha256": "a4b321b08a58c166342eb6ad78da8ea9a9e8f120949422d0c7aac52fee2a9c43",
+  "cpu_receipt_sha256": "5fa67376c3250f224d0c098c05bb64b0a22219b0906ea1958718fd5f56a8fe35",
+  "gpu_receipt_sha256": "25a298af7e177f92136aed8abf89d403358ac1ffab892c1a63351c9d65accee5",
+  "source_sha256": "b23ac1e5f6a8b513dd87bb2d50584676a0098c9e669fb342eaff5c1e2091cc7c",
+  "geometry_sha256": "3403b80d4868eb483b6c97e0bcef4d30b97332833653be55faead9af3888ecbe",
+  "comparison_count": 12,
+  "gpu_sample_mode": "arithmetic mean of four saved per-sample captures",
+  "pass_thresholds": {
+    "pearson_correlation_min": 0.99,
+    "normalized_rmse_max": 0.02
+  },
+  "all_pairs_pass": true,
+  "per_view": [
+    {
+      "arm": "source",
+      "view_index": 0,
+      "pearson_correlation": 0.9999981146510627,
+      "normalized_rmse": 0.0027503112063089327,
+      "cpu_mean": 0.1846609410202086,
+      "d3d12_mean": 0.18624708870767337
+    },
+    {
+      "arm": "source",
+      "view_index": 4,
+      "pearson_correlation": 0.9999297508200083,
+      "normalized_rmse": 0.002184714662798836,
+      "cpu_mean": 0.08160146746627334,
+      "d3d12_mean": 0.08240082093277123
+    },
+    {
+      "arm": "source",
+      "view_index": 8,
+      "pearson_correlation": 0.9999592923605094,
+      "normalized_rmse": 0.0017148835596464047,
+      "cpu_mean": 0.06723437332899493,
+      "d3d12_mean": 0.06742647333170225
+    },
+    {
+      "arm": "source",
+      "view_index": 12,
+      "pearson_correlation": 0.9999982192878797,
+      "normalized_rmse": 0.001502885902240162,
+      "cpu_mean": 0.05481960519511176,
+      "d3d12_mean": 0.05529180335750425
+    },
+    {
+      "arm": "source",
+      "view_index": 16,
+      "pearson_correlation": 0.9999362909242278,
+      "normalized_rmse": 0.00117961425138687,
+      "cpu_mean": 0.0239432477683863,
+      "d3d12_mean": 0.024168466171145157
+    },
+    {
+      "arm": "source",
+      "view_index": 20,
+      "pearson_correlation": 0.9999634153492867,
+      "normalized_rmse": 0.000889834979430761,
+      "cpu_mean": 0.018736812412519156,
+      "d3d12_mean": 0.018794820418247583
+    },
+    {
+      "arm": "candidate",
+      "view_index": 0,
+      "pearson_correlation": 0.9999718644834039,
+      "normalized_rmse": 0.002863940263962994,
+      "cpu_mean": 0.18455609818268384,
+      "d3d12_mean": 0.18578833405666956
+    },
+    {
+      "arm": "candidate",
+      "view_index": 4,
+      "pearson_correlation": 0.9999037328501152,
+      "normalized_rmse": 0.0025040308211892875,
+      "cpu_mean": 0.08154011405853452,
+      "d3d12_mean": 0.08233172193262363
+    },
+    {
+      "arm": "candidate",
+      "view_index": 8,
+      "pearson_correlation": 0.999956668139993,
+      "normalized_rmse": 0.001769424689355186,
+      "cpu_mean": 0.0672158873195258,
+      "d3d12_mean": 0.06750356673202987
+    },
+    {
+      "arm": "candidate",
+      "view_index": 12,
+      "pearson_correlation": 0.9999715030580104,
+      "normalized_rmse": 0.001686941817346233,
+      "cpu_mean": 0.054792860102770645,
+      "d3d12_mean": 0.05515970888969605
+    },
+    {
+      "arm": "candidate",
+      "view_index": 16,
+      "pearson_correlation": 0.999911684668345,
+      "normalized_rmse": 0.0013774053904520894,
+      "cpu_mean": 0.02392459151957155,
+      "d3d12_mean": 0.024149846851214532
+    },
+    {
+      "arm": "candidate",
+      "view_index": 20,
+      "pearson_correlation": 0.9999485127301333,
+      "normalized_rmse": 0.001055900454153229,
+      "cpu_mean": 0.01873278293799558,
+      "d3d12_mean": 0.018815000317299563
+    }
+  ],
+  "limits": [
+    "post-hoc renderer parity diagnostic only",
+    "reused development views",
+    "not gradient validation",
+    "not quality, generalization, or performance evidence"
+  ]
+}

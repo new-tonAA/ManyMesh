@@ -1,0 +1,37 @@
+{
+  "status": "scored",
+  "decision": "close_this_fixed_topology_optimizer_configuration",
+  "protocol": "tools\\mmtrain\\CPU_MSAA_SURROGATE_SHADER_MATCHED_OPTIMIZER_PROTOCOL_20261127.md",
+  "protocol_sha256": "1dff0b510d9f46de25c4942dfaf98265b977b957e85469288690be0da607151a",
+  "cpu_receipt_sha256": "db5f3dc8dd3c81e5fbdf18f879562ff6bb0368606c9b4bca050c7b26c7ff0a84",
+  "gpu_receipt_sha256": "10d22e57e300ee2c334c1b7a0c45a7ebab2cda64f69afa231d66c01a3f0ea55f",
+  "source_sha256": "b23ac1e5f6a8b513dd87bb2d50584676a0098c9e669fb342eaff5c1e2091cc7c",
+  "geometry_sha256": "3403b80d4868eb483b6c97e0bcef4d30b97332833653be55faead9af3888ecbe",
+  "accepted_steps": 8,
+  "structural_pass": true,
+  "held_out_mean_mse": {
+    "meshoptimizer_initial": 1.7336091332254e-05,
+    "shader_matched_fit": 1.7428228147764457e-05
+  },
+  "held_out_relative_improvement": -0.0053147398536737,
+  "held_out_per_view_nonregression": false,
+  "train_mean_mse": {
+    "meshoptimizer_initial": 4.364848564364365e-05,
+    "shader_matched_fit": 3.706380152834754e-05
+  },
+  "thresholds": {
+    "minimum_accepted_steps": 1,
+    "minimum_held_out_mean_mse_improvement": 0.01,
+    "maximum_per_view_regression": 0.01
+  },
+  "pass": false,
+  "scope": "single reused Thingi10K asset; four training views; two correlated held-out views",
+  "limits": [
+    "development feasibility only",
+    "flat grayscale shader",
+    "no equal-face QEM arm",
+    "not a hierarchy-boundary experiment",
+    "no FLIP/SSIM/LPIPS",
+    "no mobile or human-preference evidence"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "status": "scored",
+  "decision": "direct_projective_primal_parity_pass",
+  "source_sha256": "b23ac1e5f6a8b513dd87bb2d50584676a0098c9e669fb342eaff5c1e2091cc7c",
+  "geometry_sha256": "3403b80d4868eb483b6c97e0bcef4d30b97332833653be55faead9af3888ecbe",
+  "prior_receipt_sha256": "95ab6f518c57e1e7a34aa9c72ba0c16f763b0bb9716b2df6c59446ebecd8e200",
+  "pattern_receipt_sha256": "a4b321b08a58c166342eb6ad78da8ea9a9e8f120949422d0c7aac52fee2a9c43",
+  "gpu_receipt_sha256": "25a298af7e177f92136aed8abf89d403358ac1ffab892c1a63351c9d65accee5",
+  "protocol_sha256": "d3e7d3b709406656afa8cef284e29b0b68d29397c5c89c20f02580ff70684bb4",
+  "runner_sha256": "5f9333e405878a414960ae4f2ea321982605cbaf39c6ea9323e29ddc911d68cd",
+  "view_index": 0,
+  "face_count": 2286,
+  "pearson_correlation": 0.9991519444659032,
+  "rmse": 0.01097289296639141,
+  "direct_projective_mean": 0.18456768834311332,
+  "d3d12_mean": 0.18578833405666956,
+  "pass_thresholds": {
+    "pearson_min": 0.99,
+    "rmse_max": 0.02
+  },
+  "limits": [
+    "one reused view",
+    "primal image only",
+    "not derivative or geometry-quality evidence"
+  ]
+}

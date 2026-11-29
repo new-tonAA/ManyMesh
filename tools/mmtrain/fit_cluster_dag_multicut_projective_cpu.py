@@ -35,7 +35,7 @@ def face_key(points):
 def read_global_cut(candidate_dir, source_positions, source_faces):
     """Return a legal exported cut indexed by the shared MMLG position IDs."""
     from audit_mixed_group_cut_geometry import read_mmb
-    from bench_stream_rate_distortion_pilot import load_binary_xyz_ply
+    from ply_io import load_binary_xyz_ply
     from fit_cluster_dag_projective_cpu import read_labeled_cut
 
     result = read_labeled_cut(candidate_dir, source_positions, source_faces)

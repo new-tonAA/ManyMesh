@@ -1,70 +1,88 @@
 # ManyMesh
 
-ManyMesh is a mesh level-of-detail research prototype built in the Filament
-repository. It measures image quality and rendering cost for simplified
-geometry. **No SIGGRAPH-ready method or mobile-performance claim is established.**
+ManyMesh studies cluster-based mesh level of detail: how much geometry can be
+removed before image quality falls, and whether that trade can pay for itself
+at render time? **No SIGGRAPH-ready contribution or mobile-performance claim
+is established.**
 
-## Research question
+![Suzanne shown as a full mesh, an 8-cluster LOD, and a silhouette-difference view.](docs/manymesh/suzanne-lod.png)
 
-Can offline fitting improve a constrained cluster-LOD mesh after the same
-antialiasing or upscaling pipeline used by its controls, at matched face count
-and complete cost? This remains unproven; see the [current research status](MANYMESH.md)
-and [prior-art audit](docs/manymesh/siggraph-prior-art-screen-20261123.md).
-
-![Khronos Suzanne at two geometry budgets: full mesh, cluster LOD, and silhouette mismatch.](docs/manymesh/suzanne-lod.png)
-
-*Illustrative fixed-view CPU render: 3,936-triangle source versus a 982-triangle,
-8-cluster meshoptimizer cut, 384 × 384, orthographic, 4 samples per pixel.
-Asset: UX3D / Norbert Nopper, Khronos glTF Sample Assets, CC0 1.0. This is not
-a held-out benchmark; see the [figure receipt](docs/manymesh/suzanne-lod.json).*
+*Illustrative fixed-view comparison: CC0 Khronos Suzanne, 3,936 source
+triangles versus a 982-triangle meshoptimizer cut. Orthographic view, 384x384,
+four samples per pixel. Orange marks missing coverage; blue marks extra
+coverage. This is a development figure, not a benchmark result. See the
+[figure receipt](docs/manymesh/suzanne-lod.json) for source hashes and license.*
 
 ## Evidence snapshot
 
 | Finding | Scope and conditions |
 |---|---|
-| **−2.27 dB PSNR** for ManyMesh versus meshoptimizer | Mean paired delta; 95% source-family group-bootstrap CI [−2.69, −1.83]. 21 Poly Haven models, exact 50% face retention, 24 view-distance pairs per model, native sampling at 640 × 360 on Intel Iris Xe / D3D12. The full source mesh is the reference. |
-| **31.0% → 16.3%** of squared grayscale error inside silhouette-XOR pixels | Same 21-model, 24-view cohort: native sampling versus 4× MSAA. This is a post-hoc geometric diagnostic, not a perceptual score; MSAA also reduces error outside the contour mask. |
-| **26.155 ms → 6.657 ms** raster interval at 10,000 instances | A standard meshoptimizer cut on one BarramundiFish asset, 1280 × 720, 4× MSAA, Intel Iris Xe / D3D12. This is a single-view raster-only desktop result, not a ManyMesh or full-frame win. |
+| **-2.27 dB PSNR** for ManyMesh versus meshoptimizer | Mean paired difference; 95% source-family bootstrap interval [-2.69, -1.83]. 21 Poly Haven models, matched at 50% face retention, 24 view-distance pairs per model, native sampling, 640x360, Intel Iris Xe / D3D12. Reference: full source mesh. |
+| **FSR changes the geometry ranking** | On the same 21-model development cohort, exact-face ManyMesh's 640x360 PSNR interaction was +4.014 dB vs QEM and +6.868 dB vs meshoptimizer after switching from full-resolution 4x MSAA to half-resolution MSAA plus FSR1 EASU/RCAS; both 95% source-group intervals exclude zero. FSR PSNR is near-tied, FLIP favors ManyMesh, while SSIM/silhouette are mixed. Vulkan llvmpipe software; image quality only. |
+| **FSR1 swap oracle: +0.003 dB PSNR** | Per-view best-of-17 upper bound over geometry-ranked legal DAG cuts; four reused fixtures, 32 views, exact face budget. 95% asset-bootstrap CI [+0.00062, +0.00613] misses the pre-set +0.25 dB practical margin. CPU llvmpipe; this closes the tested selector screen, not a method result. |
+| **0.171% of pixels; 31.0% of error** at silhouette XOR | Median native-sampling contour-mask pixel share and group-mean share of squared grayscale error across the same 21-model cohort. With 4x MSAA, the error share falls to 16.3%. This is a post-hoc geometric diagnostic, not a perceptual score. |
+| **MSAA vs TAA: +1.019 dB PSNR, -0.000997 LDR-FLIP** | Mean paired cut-to-source differences over eight repository fixtures and 32 frames each; MSAA had lower FLIP and slightly lower SSIM. Captures were 320x180 on Vulkan llvmpipe CPU software. Not an equal-frame-time result. |
+| **26.155 ms to 6.657 ms** raster interval at 10,000 instances | Standard meshoptimizer cut on one BarramundiFish asset, 1280x720, 4x MSAA, Intel Iris Xe / D3D12. Single-view raster-only desktop measurement; not a ManyMesh or full-frame win. |
 
-The 21-model screen reports LDR-FLIP, PSNR, SSIM, silhouette XOR, sampled
-surface distance, and normal agreement. Its post-hoc LPIPS supplement uses the
-same cohort. Those controls beat the tested ManyMesh cuts; details and
-uncertainty are in the [quality report](tools/mmtrain/POLYHAVEN_QUALITY_SCREEN_20261124.md),
+The image-quality studies report PSNR, SSIM, LDR-FLIP, and task-specific
+geometry diagnostics; the multi-frame screen also reports CGVQM-5. They do not
+agree on one universal ranking. ManyMesh loses to matched-face QEM and
+meshoptimizer under native and full-resolution MSAA; the FSR screen shows an
+operator-dependent ranking change, not an optimized-method win. Read the
+[21-model quality report](tools/mmtrain/POLYHAVEN_QUALITY_SCREEN_20261124.md),
+[FSR1 follow-up](tools/mmtrain/FILAMENT_FSR1_GEOMETRY_RANKING_640X360_RESULT_20261128.md),
 [silhouette analysis](tools/mmtrain/POLYHAVEN_SILHOUETTE_ATTRIBUTION_20261125.md),
-and [instance-scale report](tools/mmtrain/INSTANCE_SCALE_BARRAMUNDIFISH_SCREEN_20261125.md).
+and [eight-model AA report](tools/mmtrain/FILAMENT_MULTI_ASSET_AA_SCREEN_20261127.md)
+for protocols, per-model results, and limits. A fixed silhouette-priority QEM
+variant also failed its pre-set LDR-FLIP gate on 18 development models
+(mean delta +0.000028; 95% source-family interval crosses zero); see the
+[full result](tools/mmtrain/CONTOUR_PRIORITY_QEM_POLYHAVEN_18_VALIDATION_RESULT_20261128.md).
+The exploratory midpoint-gradient signal passed a fresh 32-direction
+confirmation (rho 0.788; bootstrap lower bound 0.548; sign agreement 78.1%).
+This validates directional prediction on one software-rendered asset only; no
+geometry was optimized and no image-quality gain was measured. See the
+[confirmation result](tools/mmtrain/FILAMENT_FSR1_SECANT_ADJOINT_CONFIRMATION_20261128_RESULT.md)
+and [research gate](MANYMESH_NEXT_EXPERIMENT_GATE.md).
+The same estimator also passed on a real 5,290-face MMLG cut with all 1,109
+cluster-boundary vertices locked (rho 0.995; bootstrap lower bound 0.975;
+32/32 signs). This remains derivative evidence only; the geometry optimizer
+and image-quality comparison were not run in that single-cut test. See the
+[DAG-cut result](tools/mmtrain/FILAMENT_FSR1_DAG_INTERIOR_ADJOINT_20261128_RESULT.md).
+The corrected attribute-preserving five-arm FSR1 derivative gate passes four
+arms but fails the equal-face QEM control (rho 0.295; bootstrap lower bound
+-0.109; 50% sign agreement), so it stops before optimizer updates. This is
+derivative evidence only, not an image-quality result. See the
+[gate report](tools/mmtrain/FILAMENT_FSR1_ATTRIBUTE_PRESERVING_DIRECTION_GATE_RESULT_20261129.md)
+and [independent audit](tools/mmtrain/filament_fsr1_attribute_preserving_direction_gate_AUDIT_20261129.json).
+The actual-FSR1 legal-swap oracle then found only +0.003 dB mean PSNR headroom
+and failed its frozen practical-effect margin; see the
+[protocol](tools/mmtrain/FILAMENT_FSR1_DAG_SWAP_ORACLE_PROTOCOL_20261129.md)
+and [result](tools/mmtrain/FILAMENT_FSR1_DAG_SWAP_ORACLE_RESULT_20261129.md).
 
-## Evidence status
+## Status
 
 | Works in measured scope | Does not work in tested scope | Not measured |
 |---|---|---|
-| CPU quality and topology evaluation; fixed-view desktop comparisons; one raster-only 10,000-instance diagnostic; RGB fitting improves raw QEM on two reused development assets. | QEM-initialized RGB fitting loses to the existing meshoptimizer-initialized fit on the shoe model. The local [CPU PyTorch3D silhouette fit](tools/mmtrain/PYTORCH3D_CPU_SILHOUETTE_PLACEMENT_20261127.md) fails the reserved-view FLIP gate after 4× MSAA on both reused assets. Current ManyMesh cuts lose to matched-face QEM and meshoptimizer. Tested decoders and contour controls did not beat their controls. | Physical-phone performance, power, equal-complete-frame-time MSAA/SMAA/upscaler comparison, an asset-held-out optimization win, user preference, and a validated temporal-quality gain. |
+| Reproducible CPU geometry and image-quality evaluation; fixed-view desktop comparisons; Vulkan and OpenGL compute tests under CPU llvmpipe. | Current ManyMesh cuts lose to matched-face QEM and meshoptimizer under native/full-resolution MSAA. FSR changes the ranking but no geometry optimization has passed its quality gate. The filtered-boundary proxy found perfect ranking on 10 informative views, but only 4/18 models supplied enough signal; no final-image gain was measured. | Equal-complete-frame-time quality, physical-phone performance and power, an untouched asset-held-out optimization win, user preference, and a validated custom temporal-method gain. |
 
-## Local verification
-
-On the D-drive WSL2 Ubuntu build, `test_manymesh` passed 94 of 95 tests; one
-was skipped. Vulkan `compute_test` passed 7/7 on the CPU llvmpipe software
-device. Software OpenGL aborted in three tests, and the Iris Xe route skipped
-all seven because it exposed only Filament feature level 1. Hardware GPU compute
-therefore remains unverified. See the [local verification receipt](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261126.md).
-
-The original meshoptimizer-initialized CPU RGB fit did not consistently beat
-exact-face QEM. A follow-up fit initialized from QEM beat raw QEM on both reused
-assets, but lost to the existing meshoptimizer-initialized fit on the shoe by
-5.421 dB PSNR, 0.001038 SSIM, and 0.001950 mean LDR-FLIP. That stronger-baseline
-gate fails, so neither fit is advanced to the unscored 30-model pool. The two
-assets were reused during development; no generalization claim is established.
-See the [original fit report](tools/mmtrain/PROJECTIVE_RGB_CPU_LOCAL_RERUN_20261126.md),
-[QEM control](tools/mmtrain/PROJECTIVE_RGB_CPU_QEM_CONTROL_DEV_20261126.md),
-[QEM-initialized fit result](tools/mmtrain/PROJECTIVE_RGB_QEM_INITIALIZED_FIT_DEV_20261127.md),
-[protocol history](tools/mmtrain/PROJECTIVE_RGB_CPU_PROTOCOL_20261125.md), and
-[source workflow](https://github.com/new-tonAA/ManyMesh/actions/runs/45852622096).
-The separate CUDA placement control and hardware/mobile tests remain unrun.
+On this laptop, the latest D-drive WSL run of `test_manymesh` passed 94 tests
+and skipped one HTTP integration test; `test_utils` passed 336/336. Vulkan
+`compute_test` passed 7/7 on CPU llvmpipe. OpenGL `compute_test` passed 6/7;
+the remaining graphics-consumes-compute-output test is Vulkan-only and was
+skipped as expected. A full desktop Debug build completed with parallelism 2
+after repairing a zero-byte generated Abseil object left by an interrupted
+build. The Iris Xe OpenGL route still skips all seven compute tests because it
+exposes only Filament feature level 1, so hardware GPU compute remains
+unverified. See the [latest local build/test record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261129.md)
+and [compute-test record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261126.md).
 
 ## Research index
 
-- [Current status and next gate](MANYMESH.md)
-- [SIGGRAPH 2027 direction](SIGGRAPH_2027_DIRECTION.md)
-- [Research roadmap](MANYMESH_RESEARCH_ROADMAP.md)
-- [Dated experiment history](MANYMESH_HISTORY.md)
-- [Learned-LOD research](MANYMESH_LEARNED_LOD_RESEARCH.md)
-- [Filament documentation](filament/README.md)
+[Current status and next gate](MANYMESH.md) ·
+[SIGGRAPH 2027 direction](SIGGRAPH_2027_DIRECTION.md) ·
+[Research roadmap](MANYMESH_RESEARCH_ROADMAP.md) ·
+[Dated experiment history](MANYMESH_HISTORY.md) ·
+[Prior-art screen](docs/manymesh/siggraph-prior-art-screen-20261123.md) ·
+[Filament documentation](filament/README.md)
+
+中文简介：[README.zh-CN.md](README.zh-CN.md)

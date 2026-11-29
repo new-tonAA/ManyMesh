@@ -1,0 +1,142 @@
+{
+  "status": "cpu_optimizer_complete",
+  "backend": "Mitsuba llvm_ad_rgb direct_projective",
+  "source_sha256": "b23ac1e5f6a8b513dd87bb2d50584676a0098c9e669fb342eaff5c1e2091cc7c",
+  "geometry_sha256": "3403b80d4868eb483b6c97e0bcef4d30b97332833653be55faead9af3888ecbe",
+  "prior_receipt_sha256": "95ab6f518c57e1e7a34aa9c72ba0c16f763b0bb9716b2df6c59446ebecd8e200",
+  "protocol": "tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_OPTIMIZER_PROTOCOL_20261127.md",
+  "protocol_sha256": "1dff0b510d9f46de25c4942dfaf98265b977b957e85469288690be0da607151a",
+  "runner_sha256": "b9b5d17ba72dd703a68fca4080cb141861f4769ef2d380a62e4d928315c1d6b2",
+  "cpu_reference_receipt_sha256": "5fa67376c3250f224d0c098c05bb64b0a22219b0906ea1958718fd5f56a8fe35",
+  "gpu_reference_receipt_sha256": "11c933e13f266860569246070cb72070994050480e0119a5851fd8f6d41edad2",
+  "pattern_receipt_sha256": "a4b321b08a58c166342eb6ad78da8ea9a9e8f120949422d0c7aac52fee2a9c43",
+  "candidate_archive": "out/msaa-shader-matched-optimizer-20261127/cpu.npz",
+  "candidate_archive_sha256": "66f43a5c53b1cad90112e59a42354fc668365a8e04c189589ecf59b5cd772894",
+  "face_count": 2286,
+  "vertex_count": 1143,
+  "train_views": [
+    0,
+    4,
+    8,
+    12
+  ],
+  "held_out_views": [
+    16,
+    20
+  ],
+  "initial_train_mse": 0.0004431900451891124,
+  "final_train_mse": 0.0004315721453167498,
+  "accepted_steps": 8,
+  "iterations": [
+    {
+      "iteration": 0,
+      "train_loss_before": 0.0004431900451891124,
+      "train_loss_after": 0.00044121715473011136,
+      "max_gradient_step_norm": 0.004095522156775511,
+      "accepted": true,
+      "backtracks": 0,
+      "min_normal_ratio": 0.9420519319691973,
+      "max_displacement": 0.0001000000000000039
+    },
+    {
+      "iteration": 1,
+      "train_loss_before": 0.00044121715473011136,
+      "train_loss_after": 0.00043809236376546323,
+      "max_gradient_step_norm": 0.003513767089293822,
+      "accepted": true,
+      "backtracks": 0,
+      "min_normal_ratio": 0.88364145253196,
+      "max_displacement": 0.00019994740439787162
+    },
+    {
+      "iteration": 2,
+      "train_loss_before": 0.00043809236376546323,
+      "train_loss_after": 0.00043629802530631423,
+      "max_gradient_step_norm": 0.0028222754888171616,
+      "accepted": true,
+      "backtracks": 0,
+      "min_normal_ratio": 0.8217690173250647,
+      "max_displacement": 0.0002997210583040376
+    },
+    {
+      "iteration": 3,
+      "train_loss_before": 0.00043629802530631423,
+      "train_loss_after": 0.0004343249020166695,
+      "max_gradient_step_norm": 0.0023062901512473527,
+      "accepted": true,
+      "backtracks": 0,
+      "min_normal_ratio": 0.7602000069829307,
+      "max_displacement": 0.00039690662897382147
+    },
+    {
+      "iteration": 4,
+      "train_loss_before": 0.0004343249020166695,
+      "train_loss_after": 0.0004334459372330457,
+      "max_gradient_step_norm": 0.0017077141431066265,
+      "accepted": true,
+      "backtracks": 0,
+      "min_normal_ratio": 0.6953416132814224,
+      "max_displacement": 0.0004950497659292252
+    },
+    {
+      "iteration": 5,
+      "train_loss_before": 0.0004334459372330457,
+      "train_loss_after": 0.0004326184862293303,
+      "max_gradient_step_norm": 0.0011338374429675838,
+      "accepted": true,
+      "backtracks": 0,
+      "min_normal_ratio": 0.6276614345911476,
+      "max_displacement": 0.0004999000000000071
+    },
+    {
+      "iteration": 6,
+      "train_loss_before": 0.0004326184862293303,
+      "train_loss_after": 0.00043167913099750876,
+      "max_gradient_step_norm": 0.0010016857599001454,
+      "accepted": true,
+      "backtracks": 0,
+      "min_normal_ratio": 0.5849582199508246,
+      "max_displacement": 0.0004998999999999995
+    },
+    {
+      "iteration": 7,
+      "train_loss_before": 0.00043167913099750876,
+      "train_loss_after": 0.0004315721453167498,
+      "max_gradient_step_norm": 0.0009978521801422245,
+      "accepted": true,
+      "backtracks": 0,
+      "min_normal_ratio": 0.5620476948623275,
+      "max_displacement": 0.0004999000000000064
+    }
+  ],
+  "structural": {
+    "pass": true,
+    "faces_unchanged": true,
+    "open_boundary_edges": 0,
+    "open_boundary_vertices_locked": true,
+    "max_displacement": 0.0004999027555251142,
+    "max_displacement_limit": 0.0005,
+    "min_signed_normal_ratio": 0.5620507114797334,
+    "normal_floor": 0.2
+  },
+  "optimizer": {
+    "type": "full_batch_steepest_descent",
+    "max_iterations": 8,
+    "max_step": 0.0001,
+    "max_backtracks": 8,
+    "render_seed_rule": "20261128 + 4 * view_index + sample_index"
+  },
+  "package_versions": {
+    "mitsuba": "3.9.0",
+    "drjit": "1.4.0",
+    "numpy": "2.3.4"
+  },
+  "elapsed_seconds": 34.060510827,
+  "limits": [
+    "one reused asset",
+    "four training and two correlated held-out views",
+    "flat grayscale shader",
+    "not QEM comparison or DAG hierarchy fit",
+    "not asset-generalization or mobile evidence"
+  ]
+}

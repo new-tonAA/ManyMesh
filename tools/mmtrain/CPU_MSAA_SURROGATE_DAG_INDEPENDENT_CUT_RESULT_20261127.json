@@ -1,0 +1,1315 @@
+{
+  "status": "heldout_hardware_quality_scored",
+  "decision": "close_independent_cut_position_fit_family",
+  "pass": false,
+  "budgets_passing": 0,
+  "quality_gate_pass": false,
+  "hierarchy_consistency": {
+    "shared_mmlg_vertex_count": 2637,
+    "pairwise_shared_vertex_comparisons": 4903,
+    "max_position_divergence": 0.006222436491788161,
+    "rms_position_divergence": 0.0005265028007762249,
+    "tolerance": 1e-06,
+    "pass": false
+  },
+  "source_sha256": "b23ac1e5f6a8b513dd87bb2d50584676a0098c9e669fb342eaff5c1e2091cc7c",
+  "geometry_sha256": "3403b80d4868eb483b6c97e0bcef4d30b97332833653be55faead9af3888ecbe",
+  "manifest_sha256": "ef6d8cec4ed73372c5f105680fe3a251a29c25c6c10e0fd6bbdd3fb49b3636dd",
+  "protocol_sha256": "4328ce2d3c4920ed8c07810ba1fe9318bae12a8f1a6fda7a78ebb88d4c4723db",
+  "capture_receipt_sha256": "a89b655a89977ccb23efeb99eb87e0301d2dbad4d281f95569753cc4aa28f614",
+  "capture_archive_sha256": "0b7ed79613711481f285566383349bddd95ca56b526bf1525d9d8aef4aacb3ab",
+  "fit_receipt_sha256": "2158681224ba6e80ebee30a3f5989551e1d2777b2da1f8c50962dbf539f711c2",
+  "fit_archive_sha256": "59efb37631a7282a43d3e96d6a3af9ae600c3407871ed55293ab1f539df6e482",
+  "hardware": {
+    "vendor": "31.0.101.4502",
+    "architecture": "",
+    "device": "Intel(R) Iris(R) Xe Graphics",
+    "description": "",
+    "stackgroup_min_size": 4,
+    "stackgroup_max_size": 128,
+    "vendor_id": 32902,
+    "device_id": 42912,
+    "adapter_type": "IntegratedGPU",
+    "backend_type": "D3D12"
+  },
+  "metrics": "sRGB pooled PSNR, Gaussian SSIM, LDR-FLIP at 67 ppd, linear coverage XOR",
+  "flip_evaluator_version": "1.7",
+  "scikit_image_version": "0.25.2",
+  "numpy_version": "2.3.4",
+  "heldout_view_ids": [
+    1,
+    4,
+    7,
+    10,
+    13,
+    16,
+    19,
+    22
+  ],
+  "independent_units": "one reused asset; four held-out viewing direction groups",
+  "budget_results": {
+    "2286": {
+      "face_count": 2286,
+      "control": "meshoptimizer",
+      "per_view": [
+        {
+          "view_id": 1,
+          "direction_group": 1,
+          "screen_scale": 1.0,
+          "dag_02286": {
+            "mse_srgb": 0.0005205239004120177,
+            "psnr_db": 32.83559324599649,
+            "ssim": 0.9903609918213993,
+            "flip": 0.007199892308562994,
+            "silhouette_xor_fraction": 0.00102783203125
+          },
+          "control_02286_meshoptimizer": {
+            "mse_srgb": 6.723646252439597e-05,
+            "psnr_db": 41.723951439319784,
+            "ssim": 0.9980630708192811,
+            "flip": 0.0034277020022273064,
+            "silhouette_xor_fraction": 0.0005517578125
+          },
+          "dagfit_02286": {
+            "mse_srgb": 0.00036268774237105286,
+            "psnr_db": 34.4046712186806,
+            "ssim": 0.9916063294802817,
+            "flip": 0.007060114294290543,
+            "silhouette_xor_fraction": 0.00074951171875
+          },
+          "controlfit_02286_meshoptimizer": {
+            "mse_srgb": 6.192266375955046e-05,
+            "psnr_db": 42.08150369650891,
+            "ssim": 0.9981856862642388,
+            "flip": 0.0033338689245283604,
+            "silhouette_xor_fraction": 0.00051025390625
+          }
+        },
+        {
+          "view_id": 4,
+          "direction_group": 4,
+          "screen_scale": 1.0,
+          "dag_02286": {
+            "mse_srgb": 0.0004468553410399112,
+            "psnr_db": 33.49833046792051,
+            "ssim": 0.9913833405551755,
+            "flip": 0.006580472458153963,
+            "silhouette_xor_fraction": 0.0008642578125
+          },
+          "control_02286_meshoptimizer": {
+            "mse_srgb": 3.820736169930061e-05,
+            "psnr_db": 44.1785295024654,
+            "ssim": 0.9976565453202155,
+            "flip": 0.00336935231462121,
+            "silhouette_xor_fraction": 0.00033203125
+          },
+          "dagfit_02286": {
+            "mse_srgb": 0.00028185220356617967,
+            "psnr_db": 35.499785654459174,
+            "ssim": 0.9923337745374433,
+            "flip": 0.006672442425042391,
+            "silhouette_xor_fraction": 0.0004931640625
+          },
+          "controlfit_02286_meshoptimizer": {
+            "mse_srgb": 3.3648005543831514e-05,
+            "psnr_db": 44.730406731035686,
+            "ssim": 0.9977811601402838,
+            "flip": 0.003249611472710967,
+            "silhouette_xor_fraction": 0.00026611328125
+          }
+        },
+        {
+          "view_id": 7,
+          "direction_group": 7,
+          "screen_scale": 1.0,
+          "dag_02286": {
+            "mse_srgb": 0.0002859514732874091,
+            "psnr_db": 35.43707661527018,
+            "ssim": 0.9850884260607277,
+            "flip": 0.007792711723595858,
+            "silhouette_xor_fraction": 0.00075927734375
+          },
+          "control_02286_meshoptimizer": {
+            "mse_srgb": 6.91939814227549e-05,
+            "psnr_db": 41.5993167936637,
+            "ssim": 0.9969056064904142,
+            "flip": 0.003240006510168314,
+            "silhouette_xor_fraction": 0.00064453125
+          },
+          "dagfit_02286": {
+            "mse_srgb": 0.000191194308470779,
+            "psnr_db": 37.185250400752146,
+            "ssim": 0.9876714159464896,
+            "flip": 0.008130165748298168,
+            "silhouette_xor_fraction": 0.00052978515625
+          },
+          "controlfit_02286_meshoptimizer": {
+            "mse_srgb": 5.723381263838423e-05,
+            "psnr_db": 42.42347322540682,
+            "ssim": 0.997220013609654,
+            "flip": 0.0029972372576594353,
+            "silhouette_xor_fraction": 0.0005517578125
+          }
+        },
+        {
+          "view_id": 10,
+          "direction_group": 10,
+          "screen_scale": 1.0,
+          "dag_02286": {
+            "mse_srgb": 0.00037420772977265316,
+            "psnr_db": 34.26887245796624,
+            "ssim": 0.9883320488594732,
+            "flip": 0.0062416368164122105,
+            "silhouette_xor_fraction": 0.00089111328125
+          },
+          "control_02286_meshoptimizer": {
+            "mse_srgb": 4.4563617080233266e-05,
+            "psnr_db": 43.51019566168422,
+            "ssim": 0.9983890811780983,
+            "flip": 0.00209201592952013,
+            "silhouette_xor_fraction": 0.00050537109375
+          },
+          "dagfit_02286": {
+            "mse_srgb": 0.00025215652333084206,
+            "psnr_db": 35.98329792089649,
+            "ssim": 0.9912377330795782,
+            "flip": 0.006189446896314621,
+            "silhouette_xor_fraction": 0.000634765625
+          },
+          "controlfit_02286_meshoptimizer": {
+            "mse_srgb": 3.903892372060458e-05,
+            "psnr_db": 44.08502164075162,
+            "ssim": 0.9985618873820193,
+            "flip": 0.0019526962423697114,
+            "silhouette_xor_fraction": 0.0004638671875
+          }
+        },
+        {
+          "view_id": 13,
+          "direction_group": 1,
+          "screen_scale": 0.55,
+          "dag_02286": {
+            "mse_srgb": 0.00015208427855030847,
+            "psnr_db": 38.1791567806889,
+            "ssim": 0.9964259318311226,
+            "flip": 0.0025826808996498585,
+            "silhouette_xor_fraction": 0.00045166015625
+          },
+          "control_02286_meshoptimizer": {
+            "mse_srgb": 2.802640644885557e-05,
+            "psnr_db": 45.52432583990773,
+            "ssim": 0.9992035693960425,
+            "flip": 0.0012486294144764543,
+            "silhouette_xor_fraction": 0.00029296875
+          },
+          "dagfit_02286": {
+            "mse_srgb": 0.00011013800858068024,
+            "psnr_db": 39.58062780317425,
+            "ssim": 0.9969104903086649,
+            "flip": 0.0024130186066031456,
+            "silhouette_xor_fraction": 0.000322265625
+          },
+          "controlfit_02286_meshoptimizer": {
+            "mse_srgb": 2.7084573943900737e-05,
+            "psnr_db": 45.67277991727812,
+            "ssim": 0.9992266867730863,
+            "flip": 0.0012118419399484992,
+            "silhouette_xor_fraction": 0.00028564453125
+          }
+        },
+        {
+          "view_id": 16,
+          "direction_group": 4,
+          "screen_scale": 0.55,
+          "dag_02286": {
+            "mse_srgb": 0.0001043710688089039,
+            "psnr_db": 39.814198691299275,
+            "ssim": 0.9971081148055401,
+            "flip": 0.0017853649333119392,
+            "silhouette_xor_fraction": 0.000302734375
+          },
+          "control_02286_meshoptimizer": {
+            "mse_srgb": 1.566153311181484e-05,
+            "psnr_db": 48.051657269899835,
+            "ssim": 0.9992227282646352,
+            "flip": 0.0008557252585887909,
+            "silhouette_xor_fraction": 0.0001806640625
+          },
+          "dagfit_02286": {
+            "mse_srgb": 5.909093158917855e-05,
+            "psnr_db": 42.284791631621445,
+            "ssim": 0.9975977562788838,
+            "flip": 0.0016336702974513173,
+            "silhouette_xor_fraction": 0.0001904296875
+          },
+          "controlfit_02286_meshoptimizer": {
+            "mse_srgb": 1.481052338818234e-05,
+            "psnr_db": 48.294295937014056,
+            "ssim": 0.9992237736677817,
+            "flip": 0.0008406126289628446,
+            "silhouette_xor_fraction": 0.00015869140625
+          }
+        },
+        {
+          "view_id": 19,
+          "direction_group": 7,
+          "screen_scale": 0.55,
+          "dag_02286": {
+            "mse_srgb": 7.507370315896101e-05,
+            "psnr_db": 41.24512161170561,
+            "ssim": 0.994776775907987,
+            "flip": 0.002298974897712469,
+            "silhouette_xor_fraction": 0.00033447265625
+          },
+          "control_02286_meshoptimizer": {
+            "mse_srgb": 2.5426032098185834e-05,
+            "psnr_db": 45.947214090856754,
+            "ssim": 0.9988337823504554,
+            "flip": 0.0010461737401783466,
+            "silhouette_xor_fraction": 0.0002880859375
+          },
+          "dagfit_02286": {
+            "mse_srgb": 4.9312577143663107e-05,
+            "psnr_db": 43.07042300043899,
+            "ssim": 0.9958008518790884,
+            "flip": 0.0022711551282554865,
+            "silhouette_xor_fraction": 0.00024658203125
+          },
+          "controlfit_02286_meshoptimizer": {
+            "mse_srgb": 2.2458310660322666e-05,
+            "psnr_db": 46.48622914970956,
+            "ssim": 0.9989031373648056,
+            "flip": 0.0009908999782055616,
+            "silhouette_xor_fraction": 0.00026611328125
+          }
+        },
+        {
+          "view_id": 22,
+          "direction_group": 10,
+          "screen_scale": 0.55,
+          "dag_02286": {
+            "mse_srgb": 0.00010328209531524912,
+            "psnr_db": 39.85974959988151,
+            "ssim": 0.9959884579621816,
+            "flip": 0.001995361875742674,
+            "silhouette_xor_fraction": 0.00037353515625
+          },
+          "control_02286_meshoptimizer": {
+            "mse_srgb": 1.9796060801362536e-05,
+            "psnr_db": 47.034212209724345,
+            "ssim": 0.9992859407842655,
+            "flip": 0.0008212166139855981,
+            "silhouette_xor_fraction": 0.00027099609375
+          },
+          "dagfit_02286": {
+            "mse_srgb": 7.259989774309528e-05,
+            "psnr_db": 41.39063991002946,
+            "ssim": 0.9970683248877424,
+            "flip": 0.0019677376840263605,
+            "silhouette_xor_fraction": 0.0002734375
+          },
+          "controlfit_02286_meshoptimizer": {
+            "mse_srgb": 1.8750639424380823e-05,
+            "psnr_db": 47.269839176031866,
+            "ssim": 0.9993257828640619,
+            "flip": 0.0007782924803905189,
+            "silhouette_xor_fraction": 0.00026123046875
+          }
+        }
+      ],
+      "summaries": {
+        "dag_02286": {
+          "pooled_mse_srgb": 0.00025779369879317673,
+          "pooled_psnr_db": 35.88727702237841,
+          "mean_ssim": 0.9924330109754509,
+          "mean_flip": 0.004559636989142746,
+          "worst_flip": 0.007792711723595858,
+          "mean_silhouette_xor_fraction": 0.0006256103515625,
+          "heldout_direction_group_mean_psnr_db": {
+            "1": 35.507375013342696,
+            "4": 36.656264579609896,
+            "7": 38.3410991134879,
+            "10": 37.064311028923875
+          }
+        },
+        "control_02286_meshoptimizer": {
+          "pooled_mse_srgb": 3.851393189836294e-05,
+          "pooled_psnr_db": 44.14382141865592,
+          "mean_ssim": 0.9984450405754259,
+          "mean_flip": 0.002012602722970769,
+          "worst_flip": 0.0034277020022273064,
+          "mean_silhouette_xor_fraction": 0.00038330078125,
+          "heldout_direction_group_mean_psnr_db": {
+            "1": 43.62413863961376,
+            "4": 46.11509338618262,
+            "7": 43.773265442260225,
+            "10": 45.27220393570428
+          }
+        },
+        "dagfit_02286": {
+          "pooled_mse_srgb": 0.00017237902409943383,
+          "pooled_psnr_db": 37.635155823170095,
+          "mean_ssim": 0.9937783345497715,
+          "mean_flip": 0.004542218885035254,
+          "worst_flip": 0.008130165748298168,
+          "mean_silhouette_xor_fraction": 0.00042999267578125,
+          "heldout_direction_group_mean_psnr_db": {
+            "1": 36.99264951092742,
+            "4": 38.89228864304031,
+            "7": 40.127836700595566,
+            "10": 38.68696891546298
+          }
+        },
+        "controlfit_02286_meshoptimizer": {
+          "pooled_mse_srgb": 3.436843163489467e-05,
+          "pooled_psnr_db": 44.638402859556464,
+          "mean_ssim": 0.9985535160082415,
+          "mean_flip": 0.0019193826155969873,
+          "worst_flip": 0.0033338689245283604,
+          "mean_silhouette_xor_fraction": 0.000345458984375,
+          "heldout_direction_group_mean_psnr_db": {
+            "1": 43.87714180689352,
+            "4": 46.51235133402487,
+            "7": 44.45485118755819,
+            "10": 45.67743040839174
+          }
+        }
+      },
+      "fitted_dag_minus_fitted_control": {
+        "pooled_psnr_db": -7.0032470363863695,
+        "mean_ssim": -0.004775181458470001,
+        "mean_flip": 0.0026228362694382668,
+        "mean_silhouette_xor_fraction": 8.453369140624999e-05,
+        "direction_group_psnr_db_delta": {
+          "1": -6.884492295966098,
+          "4": -7.620062690984561,
+          "7": -4.327014486962625,
+          "10": -6.990461492928766
+        },
+        "minimum_direction_group_psnr_delta_db": -7.620062690984561
+      },
+      "gate_thresholds": {
+        "psnr_delta_db_min": 0.1,
+        "flip_delta_max": -0.0001,
+        "ssim_delta_min": -0.001,
+        "direction_group_psnr_min_db": -0.1
+      },
+      "pass": false,
+      "fitted_geometry_structure": {
+        "independent_cut": {
+          "pass": true,
+          "locked_vertices": 0,
+          "locked_vertices_unchanged": true,
+          "max_displacement": 0.00622245089622144,
+          "displacement_limit": 0.012,
+          "min_signed_normal_ratio_by_layout": [
+            0.3898073268953314
+          ],
+          "normal_floor": 0.2,
+          "face_counts": [
+            2286
+          ]
+        },
+        "control": {
+          "pass": true,
+          "locked_vertices": 0,
+          "locked_vertices_unchanged": true,
+          "max_displacement": 0.0007881292089383436,
+          "displacement_limit": 0.012,
+          "min_signed_normal_ratio_by_layout": [
+            0.8135841982475011
+          ],
+          "normal_floor": 0.2,
+          "face_counts": [
+            2286
+          ]
+        }
+      },
+      "surface_vs_original_source": {
+        "dag_raw": {
+          "samples_per_direction": 20000,
+          "chamfer_l1_mean": 0.00761471937305316,
+          "chamfer_l2_squared_mean": 7.348149985691118e-05,
+          "bidirectional_distance_p95": 0.014807409004004126,
+          "bidirectional_distance_max_sampled": 0.02737198418079158,
+          "normal_consistency_absdot": 0.9424564558035367
+        },
+        "dag_fit": {
+          "samples_per_direction": 20000,
+          "chamfer_l1_mean": 0.0076519426088745264,
+          "chamfer_l2_squared_mean": 7.413890145169966e-05,
+          "bidirectional_distance_p95": 0.014782248578271111,
+          "bidirectional_distance_max_sampled": 0.028148288060503193,
+          "normal_consistency_absdot": 0.9426129989738803
+        },
+        "control_raw": {
+          "samples_per_direction": 20000,
+          "chamfer_l1_mean": 0.007560263146708789,
+          "chamfer_l2_squared_mean": 7.250806187532617e-05,
+          "bidirectional_distance_p95": 0.014761123668081947,
+          "bidirectional_distance_max_sampled": 0.027008939448765968,
+          "normal_consistency_absdot": 0.9423348011245081
+        },
+        "control_fit": {
+          "samples_per_direction": 20000,
+          "chamfer_l1_mean": 0.007512391363071559,
+          "chamfer_l2_squared_mean": 7.175500875174155e-05,
+          "bidirectional_distance_p95": 0.01461657635152201,
+          "bidirectional_distance_max_sampled": 0.027772912097421595,
+          "normal_consistency_absdot": 0.9439070500768956
+        }
+      },
+      "standard_geometry_bytes": {
+        "dag_raw": 41148,
+        "dag_fit": 41148,
+        "control_raw": 41148,
+        "control_fit": 41148
+      }
+    },
+    "5290": {
+      "face_count": 5290,
+      "control": "meshoptimizer",
+      "per_view": [
+        {
+          "view_id": 1,
+          "direction_group": 1,
+          "screen_scale": 1.0,
+          "dag_05290": {
+            "mse_srgb": 0.0002979773529163543,
+            "psnr_db": 35.258167422231125,
+            "ssim": 0.9929676903105397,
+            "flip": 0.005308113060891628,
+            "silhouette_xor_fraction": 0.0007177734375
+          },
+          "control_05290_meshoptimizer": {
+            "mse_srgb": 4.4822794939092246e-05,
+            "psnr_db": 43.4850106639132,
+            "ssim": 0.9987815391289013,
+            "flip": 0.002290052594617009,
+            "silhouette_xor_fraction": 0.00045166015625
+          },
+          "dagfit_05290": {
+            "mse_srgb": 0.0001907145183558967,
+            "psnr_db": 37.19616244542618,
+            "ssim": 0.9940536241155395,
+            "flip": 0.005260079633444548,
+            "silhouette_xor_fraction": 0.00055419921875
+          },
+          "controlfit_05290_meshoptimizer": {
+            "mse_srgb": 4.6660467174248766e-05,
+            "psnr_db": 43.310509172743146,
+            "ssim": 0.9987190470429085,
+            "flip": 0.0024800121318548918,
+            "silhouette_xor_fraction": 0.00047607421875
+          }
+        },
+        {
+          "view_id": 4,
+          "direction_group": 4,
+          "screen_scale": 1.0,
+          "dag_05290": {
+            "mse_srgb": 0.00015182727880635126,
+            "psnr_db": 38.18650191742718,
+            "ssim": 0.9962230960192883,
+            "flip": 0.0029767558444291353,
+            "silhouette_xor_fraction": 0.00048828125
+          },
+          "control_05290_meshoptimizer": {
+            "mse_srgb": 2.3225105276969416e-05,
+            "psnr_db": 46.34042308718464,
+            "ssim": 0.9991416707197164,
+            "flip": 0.0016793155809864402,
+            "silhouette_xor_fraction": 0.00025634765625
+          },
+          "dagfit_05290": {
+            "mse_srgb": 7.913712204331791e-05,
+            "psnr_db": 41.01619747643822,
+            "ssim": 0.9968730215325156,
+            "flip": 0.0031117633916437626,
+            "silhouette_xor_fraction": 0.00029541015625
+          },
+          "controlfit_05290_meshoptimizer": {
+            "mse_srgb": 2.4665657279001607e-05,
+            "psnr_db": 46.07907307169603,
+            "ssim": 0.9990727210110938,
+            "flip": 0.001947049400769174,
+            "silhouette_xor_fraction": 0.0002587890625
+          }
+        },
+        {
+          "view_id": 7,
+          "direction_group": 7,
+          "screen_scale": 1.0,
+          "dag_05290": {
+            "mse_srgb": 0.000181560244411032,
+            "psnr_db": 37.40979241294406,
+            "ssim": 0.9901872923576204,
+            "flip": 0.00535291712731123,
+            "silhouette_xor_fraction": 0.000625
+          },
+          "control_05290_meshoptimizer": {
+            "mse_srgb": 4.352807010572946e-05,
+            "psnr_db": 43.61230587632686,
+            "ssim": 0.9985723393030688,
+            "flip": 0.0018059127032756805,
+            "silhouette_xor_fraction": 0.000498046875
+          },
+          "dagfit_05290": {
+            "mse_srgb": 0.00011848312894279456,
+            "psnr_db": 39.26343485338918,
+            "ssim": 0.9918855383118925,
+            "flip": 0.005270614754408598,
+            "silhouette_xor_fraction": 0.00050537109375
+          },
+          "controlfit_05290_meshoptimizer": {
+            "mse_srgb": 4.4119526995154427e-05,
+            "psnr_db": 43.5536915227209,
+            "ssim": 0.9984158591296487,
+            "flip": 0.0020641926676034927,
+            "silhouette_xor_fraction": 0.00049072265625
+          }
+        },
+        {
+          "view_id": 10,
+          "direction_group": 10,
+          "screen_scale": 1.0,
+          "dag_05290": {
+            "mse_srgb": 0.0001879107943416747,
+            "psnr_db": 37.260482715845406,
+            "ssim": 0.9913344438493009,
+            "flip": 0.004843057598918676,
+            "silhouette_xor_fraction": 0.00056640625
+          },
+          "control_05290_meshoptimizer": {
+            "mse_srgb": 2.8536389766160576e-05,
+            "psnr_db": 45.44600971789385,
+            "ssim": 0.9990333591307342,
+            "flip": 0.0014026238350197673,
+            "silhouette_xor_fraction": 0.0003662109375
+          },
+          "dagfit_05290": {
+            "mse_srgb": 0.00011586901334679655,
+            "psnr_db": 39.36032691144034,
+            "ssim": 0.993241486533609,
+            "flip": 0.004578019492328167,
+            "silhouette_xor_fraction": 0.0004150390625
+          },
+          "controlfit_05290_meshoptimizer": {
+            "mse_srgb": 2.9420327090714515e-05,
+            "psnr_db": 45.313525031617615,
+            "ssim": 0.9989175201157654,
+            "flip": 0.0016140731750056148,
+            "silhouette_xor_fraction": 0.00041015625
+          }
+        },
+        {
+          "view_id": 13,
+          "direction_group": 1,
+          "screen_scale": 0.55,
+          "dag_05290": {
+            "mse_srgb": 7.614623570077139e-05,
+            "psnr_db": 41.183515612024124,
+            "ssim": 0.9975760381278256,
+            "flip": 0.001961533911526203,
+            "silhouette_xor_fraction": 0.0003271484375
+          },
+          "control_05290_meshoptimizer": {
+            "mse_srgb": 2.388744861327563e-05,
+            "psnr_db": 46.21830234191032,
+            "ssim": 0.9993594135690559,
+            "flip": 0.0010454932926222682,
+            "silhouette_xor_fraction": 0.00025146484375
+          },
+          "dagfit_05290": {
+            "mse_srgb": 4.860364299358544e-05,
+            "psnr_db": 43.13331177801133,
+            "ssim": 0.9980122443074517,
+            "flip": 0.0018594547873362899,
+            "silhouette_xor_fraction": 0.0002490234375
+          },
+          "controlfit_05290_meshoptimizer": {
+            "mse_srgb": 2.4007444664917442e-05,
+            "psnr_db": 46.19654063474215,
+            "ssim": 0.9993537901836368,
+            "flip": 0.0010866197990253568,
+            "silhouette_xor_fraction": 0.0002587890625
+          }
+        },
+        {
+          "view_id": 16,
+          "direction_group": 4,
+          "screen_scale": 0.55,
+          "dag_05290": {
+            "mse_srgb": 6.238864255428745e-05,
+            "psnr_db": 42.04894463601819,
+            "ssim": 0.9984625337894234,
+            "flip": 0.0011106444289907813,
+            "silhouette_xor_fraction": 0.0002490234375
+          },
+          "control_05290_meshoptimizer": {
+            "mse_srgb": 1.3715654286339251e-05,
+            "psnr_db": 48.627834701470164,
+            "ssim": 0.9995739273862474,
+            "flip": 0.0006101048202253878,
+            "silhouette_xor_fraction": 0.00015869140625
+          },
+          "dagfit_05290": {
+            "mse_srgb": 2.863994031568673e-05,
+            "psnr_db": 45.43027891412887,
+            "ssim": 0.9988543765337912,
+            "flip": 0.0009981585899367929,
+            "silhouette_xor_fraction": 0.00016357421875
+          },
+          "controlfit_05290_meshoptimizer": {
+            "mse_srgb": 1.343597676075614e-05,
+            "psnr_db": 48.71730755997692,
+            "ssim": 0.9995589027506304,
+            "flip": 0.0006487630307674408,
+            "silhouette_xor_fraction": 0.0001513671875
+          }
+        },
+        {
+          "view_id": 19,
+          "direction_group": 7,
+          "screen_scale": 0.55,
+          "dag_05290": {
+            "mse_srgb": 5.2800080926247436e-05,
+            "psnr_db": 42.77365411826116,
+            "ssim": 0.9965260957539998,
+            "flip": 0.001703695859760046,
+            "silhouette_xor_fraction": 0.00029541015625
+          },
+          "control_05290_meshoptimizer": {
+            "mse_srgb": 2.1356683441418056e-05,
+            "psnr_db": 46.70466189608131,
+            "ssim": 0.9992302427729782,
+            "flip": 0.000771703664213419,
+            "silhouette_xor_fraction": 0.00026123046875
+          },
+          "dagfit_05290": {
+            "mse_srgb": 3.43180440095825e-05,
+            "psnr_db": 44.64477473155875,
+            "ssim": 0.9972535197757059,
+            "flip": 0.0016248620813712478,
+            "silhouette_xor_fraction": 0.00025146484375
+          },
+          "controlfit_05290_meshoptimizer": {
+            "mse_srgb": 2.063956142477341e-05,
+            "psnr_db": 46.852995353793446,
+            "ssim": 0.9992166935936514,
+            "flip": 0.0008216396672651172,
+            "silhouette_xor_fraction": 0.00025634765625
+          }
+        },
+        {
+          "view_id": 22,
+          "direction_group": 10,
+          "screen_scale": 0.55,
+          "dag_05290": {
+            "mse_srgb": 5.152630732255581e-05,
+            "psnr_db": 42.87970980513924,
+            "ssim": 0.9969570368111348,
+            "flip": 0.001660119160078466,
+            "silhouette_xor_fraction": 0.0002734375
+          },
+          "control_05290_meshoptimizer": {
+            "mse_srgb": 1.6282988708749e-05,
+            "psnr_db": 47.88265878280376,
+            "ssim": 0.9994182640850229,
+            "flip": 0.0006888777716085315,
+            "silhouette_xor_fraction": 0.000224609375
+          },
+          "dagfit_05290": {
+            "mse_srgb": 3.546911964894761e-05,
+            "psnr_db": 44.50149590675194,
+            "ssim": 0.9977324828879265,
+            "flip": 0.0015461145667359233,
+            "silhouette_xor_fraction": 0.0002294921875
+          },
+          "controlfit_05290_meshoptimizer": {
+            "mse_srgb": 1.6851204679895203e-05,
+            "psnr_db": 47.73369046298315,
+            "ssim": 0.9993786612556275,
+            "flip": 0.0007383115589618683,
+            "silhouette_xor_fraction": 0.0002392578125
+          }
+        }
+      ],
+      "summaries": {
+        "dag_05290": {
+          "pooled_mse_srgb": 0.0001327671171224093,
+          "pooled_psnr_db": 38.76909474822173,
+          "mean_ssim": 0.9950292783773915,
+          "mean_flip": 0.0031146046239882708,
+          "worst_flip": 0.00535291712731123,
+          "mean_silhouette_xor_fraction": 0.00044281005859375005,
+          "heldout_direction_group_mean_psnr_db": {
+            "1": 38.220841517127624,
+            "4": 40.117723276722685,
+            "7": 40.09172326560261,
+            "10": 40.07009626049232
+          }
+        },
+        "control_05290_meshoptimizer": {
+          "pooled_mse_srgb": 2.6919391892216707e-05,
+          "pooled_psnr_db": 45.69934755028954,
+          "mean_ssim": 0.9991388445119656,
+          "mean_flip": 0.001286760532821063,
+          "worst_flip": 0.002290052594617009,
+          "mean_silhouette_xor_fraction": 0.00030853271484375004,
+          "heldout_direction_group_mean_psnr_db": {
+            "1": 44.85165650291176,
+            "4": 47.4841288943274,
+            "7": 45.15848388620408,
+            "10": 46.6643342503488
+          }
+        },
+        "dagfit_05290": {
+          "pooled_mse_srgb": 8.140431620707601e-05,
+          "pooled_psnr_db": 40.89352567405392,
+          "mean_ssim": 0.995988286749804,
+          "mean_flip": 0.003031133412150666,
+          "worst_flip": 0.005270614754408598,
+          "mean_silhouette_xor_fraction": 0.00033294677734375,
+          "heldout_direction_group_mean_psnr_db": {
+            "1": 40.16473711171876,
+            "4": 43.22323819528354,
+            "7": 41.95410479247396,
+            "10": 41.93091140909614
+          }
+        },
+        "controlfit_05290_meshoptimizer": {
+          "pooled_mse_srgb": 2.7475020758682686e-05,
+          "pooled_psnr_db": 45.610619707742465,
+          "mean_ssim": 0.9990791493853702,
+          "mean_flip": 0.0014250826789066195,
+          "worst_flip": 0.0024800121318548918,
+          "mean_silhouette_xor_fraction": 0.00031768798828125,
+          "heldout_direction_group_mean_psnr_db": {
+            "1": 44.753524903742644,
+            "4": 47.39819031583647,
+            "7": 45.20334343825717,
+            "10": 46.52360774730038
+          }
+        }
+      },
+      "fitted_dag_minus_fitted_control": {
+        "pooled_psnr_db": -4.7170940336885465,
+        "mean_ssim": -0.0030908626355662383,
+        "mean_flip": 0.0016060507332440466,
+        "mean_silhouette_xor_fraction": 1.52587890625e-05,
+        "direction_group_psnr_db_delta": {
+          "1": -4.588787792023886,
+          "4": -4.1749521205529305,
+          "7": -3.2492386457832083,
+          "10": -4.592696338204242
+        },
+        "minimum_direction_group_psnr_delta_db": -4.592696338204242
+      },
+      "gate_thresholds": {
+        "psnr_delta_db_min": 0.1,
+        "flip_delta_max": -0.0001,
+        "ssim_delta_min": -0.001,
+        "direction_group_psnr_min_db": -0.1
+      },
+      "pass": false,
+      "fitted_geometry_structure": {
+        "independent_cut": {
+          "pass": true,
+          "locked_vertices": 1109,
+          "locked_vertices_unchanged": true,
+          "max_displacement": 0.0052519307515655,
+          "displacement_limit": 0.012,
+          "min_signed_normal_ratio_by_layout": [
+            0.20170699318361093
+          ],
+          "normal_floor": 0.2,
+          "face_counts": [
+            5290
+          ]
+        },
+        "control": {
+          "pass": true,
+          "locked_vertices": 0,
+          "locked_vertices_unchanged": true,
+          "max_displacement": 0.0005165317108990409,
+          "displacement_limit": 0.012,
+          "min_signed_normal_ratio_by_layout": [
+            0.8839804886078525
+          ],
+          "normal_floor": 0.2,
+          "face_counts": [
+            5290
+          ]
+        }
+      },
+      "surface_vs_original_source": {
+        "dag_raw": {
+          "samples_per_direction": 20000,
+          "chamfer_l1_mean": 0.007604837581558324,
+          "chamfer_l2_squared_mean": 7.336956937185115e-05,
+          "bidirectional_distance_p95": 0.01478790576253648,
+          "bidirectional_distance_max_sampled": 0.028688989265671275,
+          "normal_consistency_absdot": 0.9435001081683172
+        },
+        "dag_fit": {
+          "samples_per_direction": 20000,
+          "chamfer_l1_mean": 0.007590293838663869,
+          "chamfer_l2_squared_mean": 7.295670556522465e-05,
+          "bidirectional_distance_p95": 0.014746565211722462,
+          "bidirectional_distance_max_sampled": 0.028854596739947173,
+          "normal_consistency_absdot": 0.9416237429624469
+        },
+        "control_raw": {
+          "samples_per_direction": 20000,
+          "chamfer_l1_mean": 0.007584973476722302,
+          "chamfer_l2_squared_mean": 7.307225334104978e-05,
+          "bidirectional_distance_p95": 0.014843908946792167,
+          "bidirectional_distance_max_sampled": 0.026753538809040783,
+          "normal_consistency_absdot": 0.9411662486248726
+        },
+        "control_fit": {
+          "samples_per_direction": 20000,
+          "chamfer_l1_mean": 0.007513037203108081,
+          "chamfer_l2_squared_mean": 7.165872706965554e-05,
+          "bidirectional_distance_p95": 0.014570368134083005,
+          "bidirectional_distance_max_sampled": 0.02681524646308134,
+          "normal_consistency_absdot": 0.944023672405963
+        }
+      },
+      "standard_geometry_bytes": {
+        "dag_raw": 95220,
+        "dag_fit": 95220,
+        "control_raw": 95220,
+        "control_fit": 95220
+      }
+    },
+    "7934": {
+      "face_count": 7934,
+      "control": "qem",
+      "per_view": [
+        {
+          "view_id": 1,
+          "direction_group": 1,
+          "screen_scale": 1.0,
+          "dag_07934": {
+            "mse_srgb": 8.334565374588099e-05,
+            "psnr_db": 40.791170425473794,
+            "ssim": 0.9974646178263719,
+            "flip": 0.0026242868043482304,
+            "silhouette_xor_fraction": 0.00050048828125
+          },
+          "control_07934_qem": {
+            "mse_srgb": 4.236546917669948e-05,
+            "psnr_db": 43.72987979633037,
+            "ssim": 0.9989425128247823,
+            "flip": 0.0018480669241398573,
+            "silhouette_xor_fraction": 0.0004248046875
+          },
+          "dagfit_07934": {
+            "mse_srgb": 7.394343246310165e-05,
+            "psnr_db": 41.31100393292468,
+            "ssim": 0.9976347851543259,
+            "flip": 0.0027073111850768328,
+            "silhouette_xor_fraction": 0.00047607421875
+          },
+          "controlfit_07934_qem": {
+            "mse_srgb": 4.2785041819004556e-05,
+            "psnr_db": 43.687080391858714,
+            "ssim": 0.9989259996063374,
+            "flip": 0.0018986365757882595,
+            "silhouette_xor_fraction": 0.0004248046875
+          }
+        },
+        {
+          "view_id": 4,
+          "direction_group": 4,
+          "screen_scale": 1.0,
+          "dag_07934": {
+            "mse_srgb": 4.2810235028851726e-05,
+            "psnr_db": 43.684523878757304,
+            "ssim": 0.9984465769498707,
+            "flip": 0.0018815859220921993,
+            "silhouette_xor_fraction": 0.00031494140625
+          },
+          "control_07934_qem": {
+            "mse_srgb": 2.251680672346268e-05,
+            "psnr_db": 46.47493199997979,
+            "ssim": 0.9994053526120211,
+            "flip": 0.0011106577003374696,
+            "silhouette_xor_fraction": 0.00026123046875
+          },
+          "dagfit_07934": {
+            "mse_srgb": 3.649231476696269e-05,
+            "psnr_db": 44.37798587755261,
+            "ssim": 0.9984223537786511,
+            "flip": 0.002194782719016075,
+            "silhouette_xor_fraction": 0.00024169921875
+          },
+          "controlfit_07934_qem": {
+            "mse_srgb": 2.2299492463697667e-05,
+            "psnr_db": 46.51705021378917,
+            "ssim": 0.9994060955156635,
+            "flip": 0.0011716290609911084,
+            "silhouette_xor_fraction": 0.00026611328125
+          }
+        },
+        {
+          "view_id": 7,
+          "direction_group": 7,
+          "screen_scale": 1.0,
+          "dag_07934": {
+            "mse_srgb": 5.638550540780329e-05,
+            "psnr_db": 42.488325224427726,
+            "ssim": 0.9980048721681452,
+            "flip": 0.001987396739423275,
+            "silhouette_xor_fraction": 0.000498046875
+          },
+          "control_07934_qem": {
+            "mse_srgb": 3.72584713716817e-05,
+            "psnr_db": 44.28774967165539,
+            "ssim": 0.9989216418735144,
+            "flip": 0.0014057934749871492,
+            "silhouette_xor_fraction": 0.0004541015625
+          },
+          "dagfit_07934": {
+            "mse_srgb": 5.229126412067409e-05,
+            "psnr_db": 42.81570859145727,
+            "ssim": 0.997905660660111,
+            "flip": 0.002366616390645504,
+            "silhouette_xor_fraction": 0.00046630859375
+          },
+          "controlfit_07934_qem": {
+            "mse_srgb": 3.747158043540644e-05,
+            "psnr_db": 44.26297989321434,
+            "ssim": 0.9988863074129251,
+            "flip": 0.0014731429982930422,
+            "silhouette_xor_fraction": 0.00044921875
+          }
+        },
+        {
+          "view_id": 10,
+          "direction_group": 10,
+          "screen_scale": 1.0,
+          "dag_07934": {
+            "mse_srgb": 5.75238899045516e-05,
+            "psnr_db": 42.40151753588992,
+            "ssim": 0.997902915689059,
+            "flip": 0.0019692557398229837,
+            "silhouette_xor_fraction": 0.0004150390625
+          },
+          "control_07934_qem": {
+            "mse_srgb": 2.7549877700869808e-05,
+            "psnr_db": 45.598803247234585,
+            "ssim": 0.999097548011239,
+            "flip": 0.0012919801520183682,
+            "silhouette_xor_fraction": 0.0003662109375
+          },
+          "dagfit_07934": {
+            "mse_srgb": 5.171884306419461e-05,
+            "psnr_db": 42.863511987269874,
+            "ssim": 0.9979361758913688,
+            "flip": 0.002142559038475156,
+            "silhouette_xor_fraction": 0.00037109375
+          },
+          "controlfit_07934_qem": {
+            "mse_srgb": 2.700591618647774e-05,
+            "psnr_db": 45.685410845193466,
+            "ssim": 0.9990894088199379,
+            "flip": 0.001314245630055666,
+            "silhouette_xor_fraction": 0.00035400390625
+          }
+        },
+        {
+          "view_id": 13,
+          "direction_group": 1,
+          "screen_scale": 0.55,
+          "dag_07934": {
+            "mse_srgb": 3.0946783566090374e-05,
+            "psnr_db": 45.09384482414064,
+            "ssim": 0.9988969253354257,
+            "flip": 0.001202880870550871,
+            "silhouette_xor_fraction": 0.00026611328125
+          },
+          "control_07934_qem": {
+            "mse_srgb": 2.3425073946956587e-05,
+            "psnr_db": 46.30319029481613,
+            "ssim": 0.9993973826002972,
+            "flip": 0.0009649029234424233,
+            "silhouette_xor_fraction": 0.00025390625
+          },
+          "dagfit_07934": {
+            "mse_srgb": 2.85411581316497e-05,
+            "psnr_db": 45.44528408236789,
+            "ssim": 0.998929539708363,
+            "flip": 0.0011894196504727006,
+            "silhouette_xor_fraction": 0.0002490234375
+          },
+          "controlfit_07934_qem": {
+            "mse_srgb": 2.3419742424568567e-05,
+            "psnr_db": 46.304178857027544,
+            "ssim": 0.9993927323073336,
+            "flip": 0.0009711699676699936,
+            "silhouette_xor_fraction": 0.00025390625
+          }
+        },
+        {
+          "view_id": 16,
+          "direction_group": 4,
+          "screen_scale": 0.55,
+          "dag_07934": {
+            "mse_srgb": 1.6414699304254653e-05,
+            "psnr_db": 47.84767068566627,
+            "ssim": 0.9993360818151181,
+            "flip": 0.0006968288798816502,
+            "silhouette_xor_fraction": 0.0001611328125
+          },
+          "control_07934_qem": {
+            "mse_srgb": 1.3347932166039023e-05,
+            "psnr_db": 48.745860090887014,
+            "ssim": 0.9996447388892752,
+            "flip": 0.000514405604917556,
+            "silhouette_xor_fraction": 0.0001513671875
+          },
+          "dagfit_07934": {
+            "mse_srgb": 1.5061140671304151e-05,
+            "psnr_db": 48.22142135141078,
+            "ssim": 0.9993289081078013,
+            "flip": 0.0007231686031445861,
+            "silhouette_xor_fraction": 0.000146484375
+          },
+          "controlfit_07934_qem": {
+            "mse_srgb": 1.3118415569688401e-05,
+            "psnr_db": 48.82118615485833,
+            "ssim": 0.9996448924797372,
+            "flip": 0.00052705651614815,
+            "silhouette_xor_fraction": 0.00014892578125
+          }
+        },
+        {
+          "view_id": 19,
+          "direction_group": 7,
+          "screen_scale": 0.55,
+          "dag_07934": {
+            "mse_srgb": 2.2886969262501112e-05,
+            "psnr_db": 46.4041171364774,
+            "ssim": 0.9990949432859345,
+            "flip": 0.0008388973656110466,
+            "silhouette_xor_fraction": 0.000263671875
+          },
+          "control_07934_qem": {
+            "mse_srgb": 1.9926869777608937e-05,
+            "psnr_db": 47.00560917309548,
+            "ssim": 0.9993290440535839,
+            "flip": 0.0007124143885448575,
+            "silhouette_xor_fraction": 0.0002490234375
+          },
+          "dagfit_07934": {
+            "mse_srgb": 2.1949566809804644e-05,
+            "psnr_db": 46.585740464454545,
+            "ssim": 0.9990237860146203,
+            "flip": 0.0009185147355310619,
+            "silhouette_xor_fraction": 0.00025390625
+          },
+          "controlfit_07934_qem": {
+            "mse_srgb": 1.9957094017781786e-05,
+            "psnr_db": 46.99902696712077,
+            "ssim": 0.9993136668142187,
+            "flip": 0.0007316643605008721,
+            "silhouette_xor_fraction": 0.0002490234375
+          }
+        },
+        {
+          "view_id": 22,
+          "direction_group": 10,
+          "screen_scale": 0.55,
+          "dag_07934": {
+            "mse_srgb": 2.370869334090475e-05,
+            "psnr_db": 46.25092380668465,
+            "ssim": 0.9990134046948709,
+            "flip": 0.0008949012844823301,
+            "silhouette_xor_fraction": 0.0002392578125
+          },
+          "control_07934_qem": {
+            "mse_srgb": 1.543441930073275e-05,
+            "psnr_db": 48.115097056202785,
+            "ssim": 0.9994424767282755,
+            "flip": 0.0006715984782204032,
+            "silhouette_xor_fraction": 0.0002197265625
+          },
+          "dagfit_07934": {
+            "mse_srgb": 2.2162187730621063e-05,
+            "psnr_db": 46.54387370638564,
+            "ssim": 0.9990207232865459,
+            "flip": 0.0009263402316719294,
+            "silhouette_xor_fraction": 0.00023681640625
+          },
+          "controlfit_07934_qem": {
+            "mse_srgb": 1.5483829430271712e-05,
+            "psnr_db": 48.10121621510909,
+            "ssim": 0.9994409162388788,
+            "flip": 0.0006810639169998467,
+            "silhouette_xor_fraction": 0.00021728515625
+          }
+        }
+      ],
+      "summaries": {
+        "dag_07934": {
+          "pooled_mse_srgb": 4.1752803695104814e-05,
+          "pooled_psnr_db": 43.79314356385643,
+          "mean_ssim": 0.9985200422205995,
+          "mean_flip": 0.0015120042007765733,
+          "worst_flip": 0.0026242868043482304,
+          "mean_silhouette_xor_fraction": 0.00033233642578125,
+          "heldout_direction_group_mean_psnr_db": {
+            "1": 42.94250762480722,
+            "4": 45.76609728221179,
+            "7": 44.44622118045257,
+            "10": 44.32622067128729
+          }
+        },
+        "control_07934_qem": {
+          "pooled_mse_srgb": 2.522811502050637e-05,
+          "pooled_psnr_db": 45.98115197630464,
+          "mean_ssim": 0.9992725871991236,
+          "mean_flip": 0.0010649774558260106,
+          "worst_flip": 0.0018480669241398573,
+          "mean_silhouette_xor_fraction": 0.00029754638671875,
+          "heldout_direction_group_mean_psnr_db": {
+            "1": 45.01653504557325,
+            "4": 47.610396045433404,
+            "7": 45.646679422375435,
+            "10": 46.856950151718685
+          }
+        },
+        "dagfit_07934": {
+          "pooled_mse_srgb": 3.776998846978907e-05,
+          "pooled_psnr_db": 44.228531477514466,
+          "mean_ssim": 0.9985252415752234,
+          "mean_flip": 0.0016460890692542307,
+          "worst_flip": 0.0027073111850768328,
+          "mean_silhouette_xor_fraction": 0.00030517578125,
+          "heldout_direction_group_mean_psnr_db": {
+            "1": 43.378144007646284,
+            "4": 46.2997036144817,
+            "7": 44.70072452795591,
+            "10": 44.70369284682776
+          }
+        },
+        "controlfit_07934_qem": {
+          "pooled_mse_srgb": 2.519263904336211e-05,
+          "pooled_psnr_db": 45.98726335799353,
+          "mean_ssim": 0.9992625023993791,
+          "mean_flip": 0.0010960761283058673,
+          "worst_flip": 0.0018986365757882595,
+          "mean_silhouette_xor_fraction": 0.00029541015625,
+          "heldout_direction_group_mean_psnr_db": {
+            "1": 44.995629624443126,
+            "4": 47.66911818432375,
+            "7": 45.63100343016755,
+            "10": 46.893313530151275
+          }
+        }
+      },
+      "fitted_dag_minus_fitted_control": {
+        "pooled_psnr_db": -1.7587318804790613,
+        "mean_ssim": -0.0007372608241557055,
+        "mean_flip": 0.0005500129409483634,
+        "mean_silhouette_xor_fraction": 9.765625000000009e-06,
+        "direction_group_psnr_db_delta": {
+          "1": -1.6174856167968414,
+          "4": -1.36941456984205,
+          "7": -0.93027890221164,
+          "10": -2.1896206833235183
+        },
+        "minimum_direction_group_psnr_delta_db": -2.1896206833235183
+      },
+      "gate_thresholds": {
+        "psnr_delta_db_min": 0.1,
+        "flip_delta_max": -0.0001,
+        "ssim_delta_min": -0.001,
+        "direction_group_psnr_min_db": -0.1
+      },
+      "pass": false,
+      "fitted_geometry_structure": {
+        "independent_cut": {
+          "pass": true,
+          "locked_vertices": 1697,
+          "locked_vertices_unchanged": true,
+          "max_displacement": 0.001090071942188387,
+          "displacement_limit": 0.012,
+          "min_signed_normal_ratio_by_layout": [
+            0.4921063310697964
+          ],
+          "normal_floor": 0.2,
+          "face_counts": [
+            7934
+          ]
+        },
+        "control": {
+          "pass": true,
+          "locked_vertices": 0,
+          "locked_vertices_unchanged": true,
+          "max_displacement": 0.0001366581571189454,
+          "displacement_limit": 0.012,
+          "min_signed_normal_ratio_by_layout": [
+            0.9492727780088769
+          ],
+          "normal_floor": 0.2,
+          "face_counts": [
+            7934
+          ]
+        }
+      },
+      "surface_vs_original_source": {
+        "dag_raw": {
+          "samples_per_direction": 20000,
+          "chamfer_l1_mean": 0.007579773408642195,
+          "chamfer_l2_squared_mean": 7.293093301836935e-05,
+          "bidirectional_distance_p95": 0.014796749967093221,
+          "bidirectional_distance_max_sampled": 0.02578359501367052,
+          "normal_consistency_absdot": 0.9425714729500253
+        },
+        "dag_fit": {
+          "samples_per_direction": 20000,
+          "chamfer_l1_mean": 0.007546089839324352,
+          "chamfer_l2_squared_mean": 7.235877706929743e-05,
+          "bidirectional_distance_p95": 0.014697169188344624,
+          "bidirectional_distance_max_sampled": 0.028432569350243478,
+          "normal_consistency_absdot": 0.9420253643678156
+        },
+        "control_raw": {
+          "samples_per_direction": 20000,
+          "chamfer_l1_mean": 0.007593463718961245,
+          "chamfer_l2_squared_mean": 7.357149926909989e-05,
+          "bidirectional_distance_p95": 0.014891920742008107,
+          "bidirectional_distance_max_sampled": 0.028791448555130873,
+          "normal_consistency_absdot": 0.9406747484276151
+        },
+        "control_fit": {
+          "samples_per_direction": 20000,
+          "chamfer_l1_mean": 0.0075198719551057575,
+          "chamfer_l2_squared_mean": 7.204856567830719e-05,
+          "bidirectional_distance_p95": 0.014699090248058422,
+          "bidirectional_distance_max_sampled": 0.0276436284145789,
+          "normal_consistency_absdot": 0.9404170919949618
+        }
+      },
+      "standard_geometry_bytes": {
+        "dag_raw": 142812,
+        "dag_fit": 142812,
+        "control_raw": 142812,
+        "control_fit": 142812
+      }
+    }
+  },
+  "limitations": [
+    "independent per-cut fits are an upper-bound diagnostic, not a shared DAG",
+    "no asset-level confidence interval",
+    "one development asset only",
+    "fixed flat-face grayscale shader",
+    "not mobile performance evidence",
+    "not a novelty determination",
+    "no human preference study"
+  ]
+}

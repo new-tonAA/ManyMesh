@@ -86,6 +86,14 @@ class ProgressiveQEM:
     def neighbors(self,v):
         return set(int(i) for fi in self.inc[v] for i in self.f[fi])-{v}
 
+    def edge_priority(self,u,v):
+        """Scale a collapse's queue cost; subclasses may override this policy."""
+        return 1.
+
+    def accept(self,keep,remove):
+        """Observe an accepted collapse; subclasses may propagate edge metadata."""
+        pass
+
     def push(self,u,v):
         u,v=sorted((int(u),int(v)))
         if u in self.locked or v in self.locked or not self.inc[u] or not self.inc[v]:return
@@ -100,8 +108,9 @@ class ProgressiveQEM:
             h=np.r_[point,1.];scored.append((max(0.,float(h@Q@h)),index,point))
         # Each placement has its own queue entry. If the optimal placement fails a gate,
         # its next alternative competes at its own QEM cost rather than being hidden.
+        priority=self.edge_priority(u,v)
         for cost,index,point in scored:
-            heapq.heappush(self.heap,(cost,u,v,int(self.versions[u]),int(self.versions[v]),
+            heapq.heappush(self.heap,(cost*priority,u,v,int(self.versions[u]),int(self.versions[v]),
                                       index,tuple(point)))
 
     def legal(self,u,v,target):
@@ -143,6 +152,7 @@ class ProgressiveQEM:
                 if len(set(self.f[fi]))<3:self.alive[fi]=False;count-=1
                 else:
                     for vertex in self.f[fi]:self.inc[vertex].add(fi)
+            self.accept(u,v)
             self.p[u]=target;self.q[u]+=self.q[v];self.q[v]=0
             for vertex in touched:self.versions[vertex]+=1
             self.actions.append(dict(keep=u,remove=v,target=list(point),qem=cost,

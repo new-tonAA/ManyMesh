@@ -1,0 +1,63 @@
+{
+  "status": "capture_complete",
+  "backend": "Intel Iris Xe D3D12, one 4x-MSAA sample bit per render pass",
+  "source_sha256": "b23ac1e5f6a8b513dd87bb2d50584676a0098c9e669fb342eaff5c1e2091cc7c",
+  "geometry_sha256": "3403b80d4868eb483b6c97e0bcef4d30b97332833653be55faead9af3888ecbe",
+  "prior_receipt_sha256": "95ab6f518c57e1e7a34aa9c72ba0c16f763b0bb9716b2df6c59446ebecd8e200",
+  "pattern_receipt_sha256": "a4b321b08a58c166342eb6ad78da8ea9a9e8f120949422d0c7aac52fee2a9c43",
+  "protocol_sha256": "411375e335d8dc3571fd3ce76e253c8b5b3e7e4ac9e4974f853e7745f14df3d3",
+  "script_sha256": "e88642408cc43eff75fdff7cff7d624623000a9cc4bcaa24d6ba69fe28302772",
+  "shader_sha256": "9c1b7230ca1d97b91dac55fc4b7b7acf050b2ba1688a409ef62c21709632ee0a",
+  "capture_archive_sha256": "cf3659dfd51a11922483166dae740a3b8ebdf1807d99982c9ddbbed76860f6a9",
+  "capture_archive_bytes": 434878,
+  "adapter": {
+    "vendor": "31.0.101.4502",
+    "architecture": "",
+    "device": "Intel(R) Iris(R) Xe Graphics",
+    "description": "",
+    "stackgroup_min_size": 4,
+    "stackgroup_max_size": 128,
+    "vendor_id": 32902,
+    "device_id": 42912,
+    "adapter_type": "IntegratedGPU",
+    "backend_type": "D3D12"
+  },
+  "wgpu_version": "0.33.0",
+  "sample_masks": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "view_indices": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  "resolution": [
+    640,
+    640
+  ],
+  "source_reference_resolution": [
+    1280,
+    1280
+  ],
+  "decode": "single enabled sample contribution = resolved rgba8unorm red * 4",
+  "captures": [
+    "gpu_candidate_sample_0",
+    "gpu_candidate_sample_1",
+    "gpu_candidate_sample_2",
+    "gpu_candidate_sample_3",
+    "gpu_source_sample_0",
+    "gpu_source_sample_1",
+    "gpu_source_sample_2",
+    "gpu_source_sample_3"
+  ],
+  "limits": [
+    "diagnostic only",
+    "not image-quality or gradient evidence"
+  ]
+}
