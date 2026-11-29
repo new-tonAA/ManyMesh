@@ -170,3 +170,24 @@ Before investing in a custom method:
 The research decision and stop gates are in
 [`SIGGRAPH_2027_DIRECTION.md`](../../SIGGRAPH_2027_DIRECTION.md). This page is
 an index to verify, not a substitute for reading the papers.
+
+## Candidate screen: shared progressive-collapse parameters
+
+On 2026-11-29, the proposal to optimize one shared set of progressive
+edge-collapse records across all levels of a cluster DAG was screened and
+rejected as a novelty candidate. DiffSimp already makes a fixed QEM collapse
+history locally differentiable and optimizes the deployed simplified mesh;
+Hoppe's progressive meshes encode refinement through vertex-split records;
+HLOD ASAP constructs clustered progressive-mesh hierarchies with refinable,
+consistent boundary portions. Combining those established representations
+with ManyMesh's DAG does not by itself define a defensible new mechanism. The
+remaining testable distinction would be a measured quality gain from
+optimizing cluster construction for the final FSR operator, beyond
+single-mesh fitting and geometry-driven construction. No implementation or
+result exists for that distinction. Do not implement the collapse-record
+variant under a renamed objective.
+
+Primary descriptions: [DiffSimp](https://arxiv.org/abs/2611.31018),
+[Progressive Meshes](https://doi.org/10.1145/237170.237216), and
+[HLOD ASAP](https://doi.org/10.1111/cgf.70380). This is a bounded prior-art
+screen, not an exhaustive novelty search.

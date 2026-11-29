@@ -1,0 +1,296 @@
+{
+  "status": "pass_independent_hash_and_psnr_audit",
+  "receipt_sha256": "d385203225be0fec856577a71734f114e567e1250df44f5f69b1035edf4003e2",
+  "manifest_sha256": "fde256d148ee31a43aef7ce104ad6cdcc65a42807eef7003da8056815db81dbe",
+  "protocol_sha256": "0eb262fea8892911a4776e53e0b9aaee04005f5968f74fe56c0ad584d8127b16",
+  "runner_sha256": "ab3a43e121f639a7dd45f9f65abd08561ba2a1c6411dc19f8afaa502f03a5c78",
+  "asset_count": 21,
+  "renderer_run_count": 294,
+  "image_count": 3528,
+  "psnr_rows_recomputed": 3024,
+  "assets": [
+    {
+      "asset": "crystalline_iceplant",
+      "group": "collection:crystalline_iceplant",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "rock_09",
+      "group": "collection:rock_09",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "food_apple_01",
+      "group": "collection:food_apple_01",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "Ottoman_01",
+      "group": "collection:Ottoman_01",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "SchoolChair_01",
+      "group": "collection:SchoolChair_01",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "Sofa_01",
+      "group": "collection:Sofa_01",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "moon_rock_02",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "moon_rock_03",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "moon_rock_05",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "moon_rock_06",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "group": "collection:food_pears_asian_01",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "lemon",
+      "group": "collection:lemon",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "Megaphone_01",
+      "group": "collection:Megaphone_01",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "drain_cleaner",
+      "group": "collection:drain_cleaner",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "dustpan",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "group": "collection:antique_ceramic_vase_01",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "brass_vase_01",
+      "group": "collection:brass_vase_01",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "bronze_shark_statue",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "bronze_whale_statue",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "bull_head",
+      "group": "collection:bull_head",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "group": "collection:concrete_cat_statue",
+      "runs": 14,
+      "images": 168,
+      "metric_rows": 144,
+      "status": "pass"
+    }
+  ],
+  "psnr_interactions": [
+    {
+      "control": "qem",
+      "metric": "psnr_db",
+      "fullres_msaa4": {
+        "group_count": 16,
+        "mean": -3.986359627683267,
+        "ci95_percentile": [
+          -4.960913739310924,
+          -2.9686254261442966
+        ]
+      },
+      "halfres_fsr1": {
+        "group_count": 16,
+        "mean": 0.0024849735316698944,
+        "ci95_percentile": [
+          -0.010836426327197245,
+          0.015322228466765418
+        ]
+      },
+      "operator_interaction": {
+        "group_count": 16,
+        "mean": 3.988844601214937,
+        "ci95_percentile": [
+          2.969426826014069,
+          4.968310567981633
+        ]
+      }
+    },
+    {
+      "control": "qem",
+      "metric": "ldr_flip",
+      "fullres_msaa4": {
+        "group_count": 16,
+        "mean": 0.000299567764645619,
+        "ci95_percentile": [
+          0.00012892202981128596,
+          0.00045590786758340705
+        ]
+      },
+      "halfres_fsr1": {
+        "group_count": 16,
+        "mean": -0.00010728097751982396,
+        "ci95_percentile": [
+          -0.0001472399771248293,
+          -7.338616366420595e-05
+        ]
+      },
+      "operator_interaction": {
+        "group_count": 16,
+        "mean": -0.00040684874216544294,
+        "ci95_percentile": [
+          -0.0005563977830338408,
+          -0.00025356788982683196
+        ]
+      }
+    },
+    {
+      "control": "meshoptimizer",
+      "metric": "psnr_db",
+      "fullres_msaa4": {
+        "group_count": 16,
+        "mean": -6.85312971343234,
+        "ci95_percentile": [
+          -8.118295051796098,
+          -5.613851222574241
+        ]
+      },
+      "halfres_fsr1": {
+        "group_count": 16,
+        "mean": -0.0036687461078642562,
+        "ci95_percentile": [
+          -0.01833797194675837,
+          0.00897637511145937
+        ]
+      },
+      "operator_interaction": {
+        "group_count": 16,
+        "mean": 6.849460967324475,
+        "ci95_percentile": [
+          5.605958340085664,
+          8.11881033952704
+        ]
+      }
+    },
+    {
+      "control": "meshoptimizer",
+      "metric": "ldr_flip",
+      "fullres_msaa4": {
+        "group_count": 16,
+        "mean": 0.0005588674715713498,
+        "ci95_percentile": [
+          0.0004130277973963814,
+          0.0007063178903297599
+        ]
+      },
+      "halfres_fsr1": {
+        "group_count": 16,
+        "mean": -9.700615818372962e-05,
+        "ci95_percentile": [
+          -0.00012171502631240871,
+          -7.116549259585973e-05
+        ]
+      },
+      "operator_interaction": {
+        "group_count": 16,
+        "mean": -0.0006558736297550794,
+        "ci95_percentile": [
+          -0.0008014057880718575,
+          -0.0005077119037687953
+        ]
+      }
+    }
+  ],
+  "note": "PSNR/MSE and provenance were independently recomputed; SSIM and LDR-FLIP values were checked from the scoring receipt, not recomputed by this verifier."
+}

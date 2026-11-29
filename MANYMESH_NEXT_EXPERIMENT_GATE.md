@@ -12,6 +12,27 @@ its owner and must not be linked in a double-blind submission. See the
 [anonymity policy](https://s2027.siggraph.org/anonymity-policy/). The schedule
 does not relax the evidence gate.
 
+## FSR interaction replicated on local Iris Xe: transfer gate passed
+
+The 640x360 comparison was preregistered and repeated across all 21 reused
+models / 16 source groups through OpenGL on the local Iris Xe via WSLg D3D12.
+All 294 renderer runs reported the expected adapter; all 3,528 image hashes,
+camera matches, FSR activation pairs, and 3,024 per-view PSNR rows passed the
+independent audit. The full-resolution-MSAA to half-resolution-FSR PSNR
+interaction was +3.9888 dB vs QEM (95% source-group CI [+2.9694, +4.9683]) and
++6.8495 dB vs meshoptimizer ([+5.6060, +8.1188]). Under FSR, ManyMesh's PSNR
+was near-tied to both controls; FLIP was lower, SSIM was lower, and silhouette
+XOR was slightly higher with intervals crossing zero. The frozen interaction
+and non-regression margins passed on this desktop path. This confirms transfer
+of the operator interaction, not a geometry-optimization gain, equal-time
+result, mobile result, or contribution. Keep all prior optimizer configurations
+closed. Any successor must be a newly frozen mechanism within A+B and beat
+same-face fitted controls before the reserved confirmation pool is scored. See
+the [protocol](tools/mmtrain/FILAMENT_FSR1_IRIS_XE_REPLICATION_PROTOCOL_20261129.md),
+[result](tools/mmtrain/FILAMENT_FSR1_IRIS_XE_REPLICATION_RESULT_20261129.md),
+[receipt](tools/mmtrain/filament_fsr1_iris_xe_20261129.json), and
+[independent audit](tools/mmtrain/filament_fsr1_iris_xe_20261129_AUDIT.json).
+
 ## Same-child parent choice under final FSR1: gate failed
 
 On the reused Shapes asset, replacing one group-2 parent with an audited
@@ -49,6 +70,19 @@ this sampled FSR1 swap-ranking configuration; do not train a selector from it
 or score the reserved confirmation pool. The oracle is an upper bound, not a
 deployable method. See the [protocol](tools/mmtrain/FILAMENT_FSR1_DAG_SWAP_ORACLE_PROTOCOL_20261129.md)
 and [result](tools/mmtrain/FILAMENT_FSR1_DAG_SWAP_ORACLE_RESULT_20261129.md).
+
+## FSR1 cluster-size-only ablation: gate failed
+
+On the reused Monkey asset, a 64-vertex/64-triangle cluster setting was
+compared with the default 128/128 setting at the same 7,872-face cut over
+eight fixed views. Both passed the recorded topology screen, but the smaller
+clusters lost 0.0731 dB mean PSNR and worsened mean LDR-FLIP by 0.0001126.
+Close this cluster-size-only configuration; it is not evidence against a
+different output-aware construction objective. The capture used the
+current-workspace Debug renderer on Vulkan llvmpipe and provides no hardware
+performance or generalization result. See the [frozen protocol](tools/mmtrain/FILAMENT_FSR1_CLUSTER_PARTITION_SCREEN_20261129_PROTOCOL.md),
+[result](tools/mmtrain/FILAMENT_FSR1_CLUSTER_PARTITION_SCREEN_20261129_RESULT.md),
+and [capture and score receipts](tools/mmtrain/filament_fsr1_cluster_partition_screen_capture_20261129.json).
 
 ## FSR1 joint-swap oracle: gate failed
 

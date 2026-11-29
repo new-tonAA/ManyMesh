@@ -475,6 +475,16 @@ review; it is not an exhaustive literature search.
 | 2 | **C: equal-cost geometry versus reconstruction** | The fixed cluster2+4x-MSAA recheck remains ineligible: it ran at 0.2485x source-4x-MSAA median GPU-pass time and produced zero pairs within the frozen 5% time tolerance. The 10% whole-instance mix passed a source-only development rule, but a post-hoc comparison found zero time matches to QEM or meshoptimizer across all nine views; it took median 2.75x and 2.72x their GPU-pass times. Equal-time quality against those stronger geometry controls is unavailable, so close this mix for the current setup and do not score confirmation data. The source-MSAA comparison also had only two time matches, neither passing the FLIP improvement threshold. These are conventional controls on reused assets and offscreen Iris Xe/D3D12 timings, not method or novelty evidence. See the [instance-mix result](tools/mmtrain/EQUAL_GPU_TIME_INSTANCE_MIX_VS_AA_RESULT_20261128.md), [geometry-control audit](tools/mmtrain/equal_gpu_time_mix_vs_simplifiers_diagnostic_20261128.json), [direct-MSAA diagnostic](tools/mmtrain/equal_gpu_time_instance_mix_msaa_diagnostic_20261128.json), and [cluster2 result](tools/mmtrain/EQUAL_GPU_TIME_CLUSTER2_VS_AA_RESULT_20261128.md). |
 | 3 | **D: rate-aware DAG construction** | Parked. Meshlet compression is crowded; reopen only with full-stream byte and decode comparisons against meshoptimizer, Draco, Kuth et al., and AMD DGF. |
 
+The FSR-specific operator interaction has since passed a preregistered
+replication on the local Iris Xe through WSLg D3D12: +3.989 dB PSNR interaction
+against QEM and +6.849 dB against meshoptimizer, each with a 16-source-group
+95% interval above zero. Under FSR, matched-face PSNR remains near-tied and
+other metrics are mixed. This confirms transfer of the interaction to one
+desktop hardware path; it does not change the failed status of all tested
+optimization configurations and is not a method or novelty result. See the
+[replication report](tools/mmtrain/FILAMENT_FSR1_IRIS_XE_REPLICATION_RESULT_20261129.md)
+and [independent audit](tools/mmtrain/filament_fsr1_iris_xe_20261129_AUDIT.json).
+
 The expanded FSR1 oracle also tested 16 coordinated composites at each of 32
 views on the same four reused assets. All composites passed exact-face and
 geometry checks, but the composite-only oracle gained only +0.003066 dB over

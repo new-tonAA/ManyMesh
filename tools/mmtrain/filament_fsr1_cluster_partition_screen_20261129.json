@@ -1,0 +1,250 @@
+{
+  "protocol": "FILAMENT_FSR1_CLUSTER_PARTITION_SCREEN_20261129",
+  "capture_sha256": "277fc4e1d6fa894cb7f32a6836d60e810ea4359f7b7a9d4585a378ad61f6ed1e",
+  "runner_sha256": "099423478f5fc8554a22b6bdbe49f14f1c3ad5351950fed282e53320db4c5358",
+  "metric_runner_sha256": "543006adb5f08c4459c3ec1b82585898cbc92eb8db72c200eb8d0f7efce5ce68",
+  "renderer_sha256": "b90a3109880fbb4d09ce390bacda7fc666edab26bb22c8effc3a2fa29f595176",
+  "source_sha256": "7b754119aa286ff618b9ac30038c8aa9a093e2820242913728c8b20d8000ca88",
+  "default_cut_sha256": "f5695d0923a2ef81a63843e2dce595908c1272652e8bd30f07fcb15e98798d57",
+  "small_cut_sha256": "d59fe03e31c795ff7ef01f6303d7b81c0db0f7dea3eff6370c539ce0b41a0cfa",
+  "metric_direction": {
+    "psnr_db": "higher",
+    "ssim": "higher",
+    "ldr_flip": "lower",
+    "silhouette_xor_fraction": "lower"
+  },
+  "small_minus_default_mean": {
+    "psnr_db": -0.07309787154526504,
+    "ssim": -0.00017014503085807653,
+    "ldr_flip": 0.00011260912287980318,
+    "silhouette_xor_fraction": 3.200954861111129e-05
+  },
+  "small_minus_default_range": {
+    "psnr_db": [
+      -0.16269699104967827,
+      -0.001699881050548413
+    ],
+    "ssim": [
+      -0.0005957342142880462,
+      9.708470070579622e-05
+    ],
+    "ldr_flip": [
+      -1.011975109577179e-05,
+      0.00024360045790672302
+    ],
+    "silhouette_xor_fraction": [
+      -0.0001302083333333333,
+      0.00012586805555555615
+    ]
+  },
+  "passes_preregistered_development_gate": false,
+  "decision": "close this cluster-size-only configuration",
+  "per_view": [
+    {
+      "view": 0,
+      "camera_sha256": "d5f8fffd6c34c6fd29f6992bf5a45f3962b5962039939b0e097ec10e9f2b21be",
+      "default_128": {
+        "mse": 0.004843890036951599,
+        "psnr_db": 23.14805724506524,
+        "ssim": 0.9698891509952496,
+        "ldr_flip": 0.044490497559309006,
+        "silhouette_xor_fraction": 0.003914930555555555
+      },
+      "small_64": {
+        "mse": 0.00484578636510886,
+        "psnr_db": 23.14635736401469,
+        "ssim": 0.9696640207534466,
+        "ldr_flip": 0.04460055008530617,
+        "silhouette_xor_fraction": 0.004040798611111111
+      },
+      "small_minus_default": {
+        "mse": 1.8963281572612761e-06,
+        "psnr_db": -0.001699881050548413,
+        "ssim": -0.00022513024180303987,
+        "ldr_flip": 0.00011005252599716187,
+        "silhouette_xor_fraction": 0.00012586805555555615
+      }
+    },
+    {
+      "view": 1,
+      "camera_sha256": "b28d4a47774e07ccd554e34be5f85c0de8cd40bd73b7a2466f4a620e762b9267",
+      "default_128": {
+        "mse": 0.0024957963550343884,
+        "psnr_db": 26.027908538826225,
+        "ssim": 0.9776814413943561,
+        "ldr_flip": 0.026998674497008324,
+        "silhouette_xor_fraction": 0.0034548611111111112
+      },
+      "small_64": {
+        "mse": 0.0025240545837071212,
+        "psnr_db": 25.979012575315153,
+        "ssim": 0.9773333242284096,
+        "ldr_flip": 0.027085402980446815,
+        "silhouette_xor_fraction": 0.003463541666666667
+      },
+      "small_minus_default": {
+        "mse": 2.825822867273285e-05,
+        "psnr_db": -0.04889596351107173,
+        "ssim": -0.00034811716594651543,
+        "ldr_flip": 8.672848343849182e-05,
+        "silhouette_xor_fraction": 8.680555555555611e-06
+      }
+    },
+    {
+      "view": 2,
+      "camera_sha256": "da8b72292f05a697dcfb3e682aaee11f1776e6696a66df59908e0c8d828e8354",
+      "default_128": {
+        "mse": 0.0009687264157660158,
+        "psnr_db": 30.137988575203252,
+        "ssim": 0.9843735752638471,
+        "ldr_flip": 0.014378810301423073,
+        "silhouette_xor_fraction": 0.002443576388888889
+      },
+      "small_64": {
+        "mse": 0.001005705537934128,
+        "psnr_db": 29.975291584153574,
+        "ssim": 0.9842395597699111,
+        "ldr_flip": 0.01456522662192583,
+        "silhouette_xor_fraction": 0.0025130208333333333
+      },
+      "small_minus_default": {
+        "mse": 3.697912216811213e-05,
+        "psnr_db": -0.16269699104967827,
+        "ssim": -0.00013401549393599055,
+        "ldr_flip": 0.00018641632050275803,
+        "silhouette_xor_fraction": 6.944444444444446e-05
+      }
+    },
+    {
+      "view": 3,
+      "camera_sha256": "bce96a3a2a47ad894c5db7bfc234093b449aab7c65a30ab35345eea9d16fa937",
+      "default_128": {
+        "mse": 0.0007366218210232533,
+        "psnr_db": 31.327554201408645,
+        "ssim": 0.9841452749156638,
+        "ldr_flip": 0.012863419950008392,
+        "silhouette_xor_fraction": 0.0026953125
+      },
+      "small_64": {
+        "mse": 0.0007520759020747007,
+        "psnr_db": 31.237383267105663,
+        "ssim": 0.9842423596163696,
+        "ldr_flip": 0.01285330019891262,
+        "silhouette_xor_fraction": 0.0028081597222222223
+      },
+      "small_minus_default": {
+        "mse": 1.5454081051447378e-05,
+        "psnr_db": -0.09017093430298218,
+        "ssim": 9.708470070579622e-05,
+        "ldr_flip": -1.011975109577179e-05,
+        "silhouette_xor_fraction": 0.00011284722222222252
+      }
+    },
+    {
+      "view": 4,
+      "camera_sha256": "e79e34b8650b831e51e8c8604b6b3498a624ca7b5757eecc7d5b3b6e68aff75e",
+      "default_128": {
+        "mse": 0.0011976085141754596,
+        "psnr_db": 29.216851251180135,
+        "ssim": 0.9820597640280802,
+        "ldr_flip": 0.017118392512202263,
+        "silhouette_xor_fraction": 0.003046875
+      },
+      "small_64": {
+        "mse": 0.0012263529340567018,
+        "psnr_db": 29.113845255311233,
+        "ssim": 0.9814640298137921,
+        "ldr_flip": 0.017361992970108986,
+        "silhouette_xor_fraction": 0.0031640625
+      },
+      "small_minus_default": {
+        "mse": 2.8744419881242224e-05,
+        "psnr_db": -0.10300599586890158,
+        "ssim": -0.0005957342142880462,
+        "ldr_flip": 0.00024360045790672302,
+        "silhouette_xor_fraction": 0.0001171875000000001
+      }
+    },
+    {
+      "view": 5,
+      "camera_sha256": "6392d4668f2350c0a5f44ef16f295d32b898c98bc4b6cc34ee7f8b892a47303a",
+      "default_128": {
+        "mse": 0.0031503073070186676,
+        "psnr_db": 25.016470794698392,
+        "ssim": 0.9750472491751686,
+        "ldr_flip": 0.03269481658935547,
+        "silhouette_xor_fraction": 0.003420138888888889
+      },
+      "small_64": {
+        "mse": 0.0032093049370256455,
+        "psnr_db": 24.935890157883446,
+        "ssim": 0.9750174229946604,
+        "ldr_flip": 0.032794468104839325,
+        "silhouette_xor_fraction": 0.0033550347222222224
+      },
+      "small_minus_default": {
+        "mse": 5.899763000697788e-05,
+        "psnr_db": -0.08058063681494687,
+        "ssim": -2.9826180508174538e-05,
+        "ldr_flip": 9.96515154838562e-05,
+        "silhouette_xor_fraction": -6.510416666666644e-05
+      }
+    },
+    {
+      "view": 6,
+      "camera_sha256": "fae2af188510a1ce6b45215fde35147b25db6f9cf7a1deeb5ec2fb5361da5a63",
+      "default_128": {
+        "mse": 0.00570987164836886,
+        "psnr_db": 22.43373654106456,
+        "ssim": 0.9670093754326815,
+        "ldr_flip": 0.05514369532465935,
+        "silhouette_xor_fraction": 0.0031336805555555554
+      },
+      "small_64": {
+        "mse": 0.005787982186338587,
+        "psnr_db": 22.374728141782178,
+        "ssim": 0.9668677180322505,
+        "ldr_flip": 0.0551961213350296,
+        "silhouette_xor_fraction": 0.0031510416666666666
+      },
+      "small_minus_default": {
+        "mse": 7.811053796972622e-05,
+        "psnr_db": -0.05900839928238355,
+        "ssim": -0.00014165740043103892,
+        "ldr_flip": 5.2426010370254517e-05,
+        "silhouette_xor_fraction": 1.7361111111111223e-05
+      }
+    },
+    {
+      "view": 7,
+      "camera_sha256": "17be2bfccaeaf8dc2b39fff82918006e27ffba637179688096437e7180b401f4",
+      "default_128": {
+        "mse": 0.006376205844084184,
+        "psnr_db": 21.95437670986651,
+        "ssim": 0.9651773760278751,
+        "ldr_flip": 0.058699674904346466,
+        "silhouette_xor_fraction": 0.0033029513888888887
+      },
+      "small_64": {
+        "mse": 0.0064333139542127665,
+        "psnr_db": 21.9156525393849,
+        "ssim": 0.9651936117772175,
+        "ldr_flip": 0.05883179232478142,
+        "silhouette_xor_fraction": 0.0031727430555555554
+      },
+      "small_minus_default": {
+        "mse": 5.710811012858263e-05,
+        "psnr_db": -0.0387241704816077,
+        "ssim": 1.623574934239702e-05,
+        "ldr_flip": 0.00013211742043495178,
+        "silhouette_xor_fraction": -0.0001302083333333333
+      }
+    }
+  ],
+  "limits": [
+    "one reused development asset; views are correlated",
+    "quality-only comparison; no hardware GPU timing",
+    "does not compare against QEM or meshoptimizer",
+    "a pass does not establish a novel or deployable method"
+  ]
+}

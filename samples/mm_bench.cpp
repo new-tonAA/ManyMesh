@@ -378,10 +378,17 @@ int g_frameCounter = 0;
 int g_currentView = 0;
 int g_viewFrame = 0;
 bool g_capturing = false;
+std::atomic<bool> g_captureComplete{ false };
 bool g_repositionCamera = true;
 std::map<uint32_t, Renderer::FrameInfo> g_frameInfo;
 std::vector<double> g_gpuFrameMs;
 std::vector<double> g_cpuFrameMs;
+struct MeasuredFrameWindow {
+    Renderer::FrameInfo::time_point_ns start = 0;
+    Renderer::FrameInfo::time_point_ns end = 0;
+};
+std::vector<MeasuredFrameWindow> g_measuredFrameWindows;
+Renderer::FrameInfo::time_point_ns g_measureWindowStart = 0;
 std::chrono::steady_clock::time_point g_lastFrameTime;
 
 //! Radical inverse, the building block of the Halton sequence used for the sub pixel offsets.
@@ -571,32 +578,40 @@ double percentileOf(std::vector<double> const& sorted, double fraction) {
 }
 
 void reportTiming() {
-    // Only the GPU duration is reported. The driver thread span is not meaningful here:
-    // rendering to an offscreen swap chain never presents, so there is no frame pacing to
-    // measure against and the begin/end timestamps are not comparable.
+    // Report GPU duration only. FrameInfo::beginFrame is used to exclude warmup frames and select
+    // the requested measurement window; it is not treated as a frame-time measurement because
+    // rendering to an offscreen swap chain never presents.
     g_gpuFrameMs.clear();
     for (auto const& [frameId, info]: g_frameInfo) {
-        if (info.gpuFrameDuration > 0) {
+        bool const isMeasured = std::any_of(g_measuredFrameWindows.begin(),
+                g_measuredFrameWindows.end(), [&info](MeasuredFrameWindow const& window) {
+                    return info.beginFrame > window.start && info.beginFrame <= window.end;
+                });
+        if (isMeasured && info.gpuFrameDuration > 0) {
             g_gpuFrameMs.push_back(double(info.gpuFrameDuration) / 1.0e6);
         }
     }
 
+    size_t const requestedGpuSamples = g_measuredFrameWindows.size() * size_t(g_measure);
+
     if (!g_cpuFrameMs.empty()) {
         std::vector<double> cpuSorted = g_cpuFrameMs;
         std::sort(cpuSorted.begin(), cpuSorted.end());
-        printf("  CPU   median %.3f ms  p99 %.3f ms  max %.3f ms\n", medianOf(g_cpuFrameMs),
-                percentileOf(cpuSorted, 0.99), cpuSorted.back());
+        printf("  CPU   median %.3f ms  p99 %.3f ms  max %.3f ms  (%zu samples)\n",
+                medianOf(g_cpuFrameMs), percentileOf(cpuSorted, 0.99), cpuSorted.back(),
+                g_cpuFrameMs.size());
     }
 
     if (g_gpuFrameMs.empty()) {
-        std::cout << "frame time: no GPU samples (GPU timing unavailable)" << std::endl;
+        printf("frame time: no GPU samples from %zu requested measured frames\n",
+                requestedGpuSamples);
         return;
     }
     std::vector<double> sorted = g_gpuFrameMs;
     std::sort(sorted.begin(), sorted.end());
 
-    printf("frame time over %zu measured frames from %d view(s):\n", g_gpuFrameMs.size(),
-            g_viewCount);
+    printf("frame time over %zu GPU samples from %zu requested measured frames across %zu views:\n",
+            g_gpuFrameMs.size(), requestedGpuSamples, g_measuredFrameWindows.size());
     printf("  GPU   median %.3f ms  p99 %.3f ms  max %.3f ms\n", medianOf(g_gpuFrameMs),
             percentileOf(sorted, 0.99), sorted.back());
 }
@@ -3733,26 +3748,16 @@ void captureScreenshot(Engine*, View* view, Renderer* renderer) {
                 std::ofstream stream(out, std::ios::binary | std::ios::trunc);
                 ImageEncoder::encode(stream, ImageEncoder::Format::PNG, image, "",
                         state->path.c_str());
+                stream.close();
+                if (!stream) {
+                    std::cerr << "failed to write " << state->path << std::endl;
+                }
 
                 std::cout << "wrote " << state->path << " (" << v.width << "x" << v.height << ")"
                           << std::endl;
 
                 delete[] static_cast<uint8_t*>(buffer);
-
-                // Move on to the next view, or finish. The mesh is loaded once for the whole
-                // sweep, which is what makes a multi view dataset practical: loading it again
-                // per view costs orders of magnitude more than rendering it.
-                ++g_currentView;
-                g_viewFrame = 0;
-                g_lastFrameTime = {};
-                g_capturing = false;
-                g_repositionCamera = true;
-                if (g_currentView >= g_totalCaptures) {
-                    reportTiming();
-                    if (g_filamentApp != nullptr) {
-                        g_filamentApp->close();
-                    }
-                }
+                g_captureComplete.store(true, std::memory_order_release);
             },
             new CaptureState{ view, pathForView(g_outPath, g_currentView) });
 
@@ -3769,15 +3774,45 @@ void collectFrameInfo(Renderer* renderer) {
 }
 
 void postRender(Engine*, View* view, Scene*, Renderer* renderer) {
+    if (!g_ui && g_viewFrame > g_warmup) {
+        collectFrameInfo(renderer);
+    }
+
+    if (g_captureComplete.exchange(false, std::memory_order_acq_rel)) {
+        // Pixel readback completes asynchronously. Keep all view and frame state on the render
+        // loop thread, and let the next postRender collect the completed frame timings first.
+        ++g_currentView;
+        g_viewFrame = 0;
+        g_lastFrameTime = {};
+        g_capturing = false;
+        g_repositionCamera = true;
+        ++g_frameCounter;
+        if (g_currentView >= g_totalCaptures) {
+            reportTiming();
+            if (g_filamentApp != nullptr) {
+                g_filamentApp->close();
+            }
+        }
+        return;
+    }
+
     auto const now = std::chrono::steady_clock::now();
+    auto const nowNs = std::chrono::duration_cast<std::chrono::nanoseconds>(
+            now.time_since_epoch()).count();
     if (g_lastFrameTime != std::chrono::steady_clock::time_point{}) {
         double const frameMs =
                 std::chrono::duration<double, std::milli>(now - g_lastFrameTime).count();
-        if (!g_ui && g_viewFrame > g_warmup) {
+        if (!g_ui && g_viewFrame > g_warmup && g_viewFrame <= g_warmup + g_measure) {
             g_cpuFrameMs.push_back(frameMs);
         }
     }
     g_lastFrameTime = now;
+
+    if (g_viewFrame == g_warmup) {
+        g_measureWindowStart = nowNs;
+    } else if (g_viewFrame == g_warmup + g_measure) {
+        g_measuredFrameWindows.push_back({ g_measureWindowStart, nowNs });
+    }
 
     if (g_ui) {
         // The interactive viewer stays open: capturing and closing after `measure` frames
@@ -3798,10 +3833,6 @@ void postRender(Engine*, View* view, Scene*, Renderer* renderer) {
 
     // The first frames after startup carry shader compilation and resource uploads, so they are
     // skipped; what is left is steady state. The same applies at the start of every view.
-    if (g_viewFrame > g_warmup) {
-        collectFrameInfo(renderer);
-    }
-
     if (g_viewFrame >= g_warmup + g_measure && !g_capturing) {
         g_capturing = true;
         captureScreenshot(nullptr, view, renderer);

@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import importlib.metadata
 import json
+import os
 import platform
 from pathlib import Path
 import subprocess
@@ -142,6 +143,11 @@ def main():
     parser.add_argument("--bench", type=Path, required=True)
     parser.add_argument("--raw-dir", type=Path, required=True)
     parser.add_argument("--receipt", type=Path, required=True)
+    parser.add_argument("--api", choices=("vulkan", "opengl"), default="vulkan")
+    parser.add_argument("--feature-level", type=int)
+    parser.add_argument("--working-directory", type=Path, default=Path("/root/ManyMesh"))
+    parser.add_argument("--assets-path", type=Path)
+    parser.add_argument("--expected-device", type=str)
     args = parser.parse_args()
 
     data_root = args.data_root.resolve()
@@ -149,6 +155,8 @@ def main():
     bench = args.bench.resolve()
     raw_root = args.raw_dir.resolve()
     receipt_path = args.receipt.resolve()
+    working_directory = args.working_directory.resolve()
+    assets_path = args.assets_path.resolve() if args.assets_path else None
     if raw_root.exists() and any(raw_root.iterdir()):
         raise FileExistsError(f"Refusing to overwrite nonempty raw directory: {raw_root}")
     if receipt_path.exists():
@@ -169,6 +177,13 @@ def main():
         "runner_sha256": digest(Path(__file__)),
         "bench": str(bench),
         "bench_sha256": digest(bench),
+        "renderer_api": args.api,
+        "feature_level": args.feature_level,
+        "working_directory": str(working_directory),
+        "assets_path": str(assets_path) if assets_path else None,
+        "expected_device_substring": args.expected_device,
+        "environment": {key: os.environ.get(key) for key in
+                        ("GALLIUM_DRIVER", "LD_PRELOAD")},
         "source_revision": subprocess.run(
             ["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parents[2],
             check=True, text=True, stdout=subprocess.PIPE).stdout.strip(),
@@ -238,17 +253,21 @@ def main():
                 arm_dir.mkdir(parents=True, exist_ok=True)
                 image_base = arm_dir / "frame.png"
                 camera_file = arm_dir / "cameras.txt"
-                command = [str(bench), "--headless", "--api=vulkan",
+                command = [str(bench), "--headless", f"--api={args.api}",
                            "--window-size", f"{WIDTH}x{HEIGHT}",
                            "--fixed-timestep", "0.0166667", "--out", str(image_base),
                            "--eye", eye, "--target", target,
                            "--warmup", "0", "--measure", "1", "--views", str(VIEWS),
                            "--camera-out", str(camera_file), "--no-shadows", "--msaa", "4"]
+                if args.feature_level is not None:
+                    command.extend(("--feature-level", str(args.feature_level)))
+                if assets_path is not None:
+                    command.extend(("--assets-path", str(assets_path)))
                 if arm.endswith("fsr1"):
                     command.append("--fsr-upscale")
                 command.append(str(files[arm]))
                 started = time.perf_counter()
-                result = subprocess.run(command, cwd="/root/ManyMesh", text=True,
+                result = subprocess.run(command, cwd=working_directory, text=True,
                                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                         timeout=1800)
                 elapsed = time.perf_counter() - started
@@ -263,6 +282,10 @@ def main():
                     write_json(receipt_path, receipt)
                     raise RuntimeError(f"mm_bench failed for {slug}/{distance}/{arm}: "
                                        f"{result.stdout[-3000:]}")
+                if args.expected_device and args.expected_device not in result.stdout:
+                    raise RuntimeError(
+                        f"Expected device {args.expected_device!r} was not reported for "
+                        f"{slug}/{distance}/{arm}: {result.stdout[-3000:]}")
                 camera_sha = digest(camera_file)
                 image_paths = [arm_dir / f"frame_v{view:02d}.png" for view in range(VIEWS)]
                 if not all(path.is_file() for path in image_paths):
@@ -274,6 +297,9 @@ def main():
                     "command": command, "elapsed_seconds": elapsed,
                     "camera_sha256": camera_sha,
                     "camera_file": str(camera_file),
+                    "device_lines": [line.strip() for line in result.stdout.splitlines()
+                                     if "D3D12 (" in line or "Feature level:" in line or
+                                     "FEngine feature level:" in line],
                     "log_sha256": digest(log_path),
                     "images": [{"path": str(path), "sha256": digest(path)}
                                for path in image_paths],
@@ -359,7 +385,9 @@ def main():
             })
     receipt["comparisons"] = comparisons
     receipt["status"] = "complete"
-    receipt["device_scope"] = "Vulkan llvmpipe software rendering; image quality only"
+    receipt["device_scope"] = (
+        "Vulkan llvmpipe software rendering; image quality only" if args.api == "vulkan"
+        else "OpenGL rendering; image quality only; inspect per-run device lines")
     write_json(receipt_path, receipt)
     print(f"complete: {len(by_asset)} assets, {len(comparisons)} paired comparisons", flush=True)
 

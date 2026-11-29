@@ -130,6 +130,29 @@ and [320x180 preflight result](tools/mmtrain/FILAMENT_FSR1_GEOMETRY_RANKING_PREF
 The local build/test outcome is in the
 [latest workstation verification](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261129.md).
 
+The preregistered 640x360 operator-interaction screen has now also been
+replicated on the local Iris Xe through OpenGL/D3D12, using the same 21 reused
+models, source references, and view schedule. Its PSNR interaction was +3.989
+dB against QEM and +6.849 dB against meshoptimizer, with both 95% source-group
+intervals above zero. Under FSR, PSNR remained near-tied; FLIP favored ManyMesh,
+SSIM was lower, and silhouette XOR was mixed. This is desktop image-quality
+evidence only; it does not show that an optimizer can exploit the interaction.
+See the [frozen protocol](tools/mmtrain/FILAMENT_FSR1_IRIS_XE_REPLICATION_PROTOCOL_20261129.md),
+[result](tools/mmtrain/FILAMENT_FSR1_IRIS_XE_REPLICATION_RESULT_20261129.md),
+[score receipt](tools/mmtrain/filament_fsr1_iris_xe_20261129.json), and
+[independent PSNR/hash audit](tools/mmtrain/filament_fsr1_iris_xe_20261129_AUDIT.json).
+
+The current-workspace Debug renderer also screened one smaller cluster
+partition on Monkey at an exact 7,872-face budget. Across eight fixed views,
+64/64 clusters lost 0.0731 dB mean PSNR and worsened mean LDR-FLIP by 0.0001126
+against the default 128/128 partition. Close this cluster-size-only setting;
+this single reused asset does not test or reject a different FSR-aware
+construction objective. Vulkan selected llvmpipe CPU software rendering. See
+the [frozen protocol](tools/mmtrain/FILAMENT_FSR1_CLUSTER_PARTITION_SCREEN_20261129_PROTOCOL.md),
+[result](tools/mmtrain/FILAMENT_FSR1_CLUSTER_PARTITION_SCREEN_20261129_RESULT.md),
+[capture manifest](tools/mmtrain/filament_fsr1_cluster_partition_screen_capture_20261129.json),
+and [per-view score receipt](tools/mmtrain/filament_fsr1_cluster_partition_screen_20261129.json).
+
 A separate frozen upper-bound screen selected among equal-face legal DAG swaps
 using their actual FSR1 outputs on four reused assets and 32 views. The
 per-view oracle improved PSNR over the geometry-ranked choice by only +0.00304
