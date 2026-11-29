@@ -534,6 +534,16 @@ post-reconstruction error outside this mask and still beat fitted controls; no
 candidate is active or validated. See the [frozen diagnostic protocol and result](tools/mmtrain/FILAMENT_FSR1_SILHOUETTE_ATTRIBUTION_IRIS_XE_RESULT_20261129.md)
 and [full per-view receipt](tools/mmtrain/filament_fsr1_silhouette_attribution_iris_xe_20261129.json).
 
+A frozen four-region follow-up then found that 99.34% of ManyMesh's FSR1
+linear-luminance error is on shared-foreground pixels (95% source-group interval
+98.81%–99.66%); shared-background error is 0.005%. QEM and meshoptimizer show
+the same pattern. This makes a filter/background halo an implausible main
+explanation under this mask, but does not distinguish depth/position from
+normal/shading error on the shared surface. The [region protocol and result](tools/mmtrain/FILAMENT_FSR1_ERROR_REGION_ATTRIBUTION_IRIS_XE_RESULT_20261129.md)
+and [per-view receipt](tools/mmtrain/filament_fsr1_error_region_attribution_iris_xe_20261129.json)
+define the next diagnostic gap. No replacement objective or optimizer is yet
+validated.
+
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view
 sets. PSNR changed by +0.0429 dB for the candle holder and -0.0920 dB for the

@@ -46,6 +46,13 @@ for the FSR1 operator and does not establish a replacement method. The frozen
 and hash-checked [per-view receipt](tools/mmtrain/filament_fsr1_silhouette_attribution_iris_xe_20261129.json)
 preserve the paired image analysis.
 
+The follow-up four-region decomposition places 99.3% of FSR1 luminance error
+inside coverage shared by source and candidate and only 0.005% in shared
+background, consistently across ManyMesh, QEM, and meshoptimizer. It does not
+resolve whether that error is due to surface position/depth or shading normals.
+See the [region protocol and result](tools/mmtrain/FILAMENT_FSR1_ERROR_REGION_ATTRIBUTION_IRIS_XE_RESULT_20261129.md)
+and its [hash-checked receipt](tools/mmtrain/filament_fsr1_error_region_attribution_iris_xe_20261129.json).
+
 A separate frozen upper-bound test scored 16 legal equal-face swaps per view
 after actual FSR1 on four reused repository fixtures (32 views). The PSNR oracle
 gain over the geometry-ranked choice was only +0.00304 dB mean (four-asset

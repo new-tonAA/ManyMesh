@@ -317,6 +317,18 @@ perceptually harmless or identify a replacement objective. See the [frozen
 protocol and result](tools/mmtrain/FILAMENT_FSR1_SILHOUETTE_ATTRIBUTION_IRIS_XE_RESULT_20261129.md)
 and [per-view receipt](tools/mmtrain/filament_fsr1_silhouette_attribution_iris_xe_20261129.json).
 
+A paired four-region decomposition of the same captures assigns 99.34% of
+ManyMesh's FSR1 error to pixels covered by both reference and candidate
+(95% source-group interval 98.81%–99.66%); shared-background pixels contribute
+0.005%. The corresponding QEM and meshoptimizer results are nearly identical.
+This argues against spending the next experiment on contour-only or
+background-halo correction. It does not tell whether common-coverage error is
+caused by depth/position or normal/shading mismatch. The [frozen protocol and
+result](tools/mmtrain/FILAMENT_FSR1_ERROR_REGION_ATTRIBUTION_IRIS_XE_RESULT_20261129.md)
+and [per-view receipt](tools/mmtrain/filament_fsr1_error_region_attribution_iris_xe_20261129.json)
+record the diagnosis. Before selecting a new A+B optimizer, isolate these
+interior error components on the same pinned cameras.
+
 The frozen FSR1 ranking study supplied a replacement research question:
 optimize legal cluster-DAG geometry for the final half-resolution-MSAA plus
 FSR1 EASU/RCAS output, keeping group boundaries locked and hierarchy cuts

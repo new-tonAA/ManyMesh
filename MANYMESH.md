@@ -65,6 +65,13 @@ no tested optimization has passed its strongest-baseline gate.
   contradicts contour dominance for this operator/setup and does not establish
   perceptual harmlessness or an optimization gain. See the [protocol and result](tools/mmtrain/FILAMENT_FSR1_SILHOUETTE_ATTRIBUTION_IRIS_XE_RESULT_20261129.md)
   and [per-view receipt](tools/mmtrain/filament_fsr1_silhouette_attribution_iris_xe_20261129.json).
+- **Where FSR1 error remains:** a four-region follow-up found 99.34% of
+  ManyMesh's FSR1 linear-luminance error on pixels classified as foreground in
+  both source and candidate (95% source-group interval 98.81%–99.66%); shared
+  background contributed 0.005%. This rules against a background halo as the
+  main explanation, but does not distinguish depth/position from normal/shading
+  error. See the [protocol and result](tools/mmtrain/FILAMENT_FSR1_ERROR_REGION_ATTRIBUTION_IRIS_XE_RESULT_20261129.md)
+  and [per-view receipt](tools/mmtrain/filament_fsr1_error_region_attribution_iris_xe_20261129.json).
 - **Contour-priority QEM:** a frozen 18-model validation at exact per-asset
   face budgets passed all topology and boundary checks, but failed its primary
   LDR-FLIP gate. Mean contour-minus-QEM FLIP was +0.00002790 (95% source-family
