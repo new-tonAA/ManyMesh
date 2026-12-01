@@ -165,6 +165,40 @@ The next open question is therefore whether the cluster-boundary-locked cut can 
 brought to parity or better at equal faces, not whether its LOD error can be
 re-weighted through the upscaler.
 
+### Next gate BC-1: attribute the base-cut deficit (planned, not run)
+
+The 4.23 dB gap survives an operator-consistent reference, and both the ManyMesh
+cut and the QEM control already preserve the source boundary, so boundary
+preservation alone cannot explain it. The remaining structural candidate is the
+cluster partition: every collapse is confined to a cluster, and group boundaries
+are locked at each DAG level, which constrains both which edges may collapse and
+where new vertices may sit.
+
+Frozen design for BC-1, to be run before any new optimizer:
+
+- **Population and budget:** the same 21 development assets at the same exact
+  per-asset face counts, native 4x-MSAA reference, 24 views per asset, scored
+  with the existing PSNR/SSIM/LDR-FLIP pipeline.
+- **Arms:** (a) current ManyMesh DAG cut; (b) global border-preserving QEM
+  (existing control); (c) global QEM with every cluster-boundary vertex and
+  boundary edge locked, i.e. the same internal seams hard-constrained; (d) if the
+  pipeline exposes it, the same simplifier restricted to the DAG cut's placement
+  candidate set.
+- **Decision rule:** if (c) closes at least half the (a)-(b) gap (>= 2.1 dB), the
+  partition constraint is the dominant cause and the next work is seam-free
+  grouping or boundary-cost-aware partitioning. If (c) is within 0.5 dB of (b),
+  the cause is the cut's error metric or vertex placement and the DAG is not the
+  bottleneck. Anything between is reported as partial and neither branch opens.
+- **Rejection and reporting:** equal face count, watertightness, and boundary
+  sets are verified per arm before scoring. If the locked control cannot be built
+  without leaving cracks or exceeding the face budget, report the arm as
+  infeasible and do not substitute a source-relative diagnostic.
+- **Limits:** development assets only; no confirmation data; desktop image
+  quality only.
+
+This gate is stated here so the next iteration cannot silently re-enter fitting
+without first answering where the 4.23 dB lives.
+
 ## Limits
 
 One hardware path (Iris Xe D3D12 through WSLg), one upscaler (FSR1 EASU+RCAS

@@ -40,6 +40,13 @@ result; it establishes no method and revives no closed configuration. See the
 [receipt](tools/mmtrain/operator_floor_decomposition_20261201.json), and
 [derived statistics](tools/mmtrain/operator_floor_decomposition_20261201_DERIVED.json).
 
+The next gate is BC-1: attribute the base-cut deficit with a constraint factorial
+(current DAG cut, global border-preserving QEM, QEM with the same cluster seams
+locked) at equal faces on the same assets. It is specified in the result above
+and has not been run. If the locked control closes at least half of the 4.23 dB
+gap, the partition is the bottleneck; if it matches global QEM to within 0.5 dB,
+the cut's error metric or placement is. No fitting reopens before BC-1 resolves.
+
 ## FSR interaction replicated on local Iris Xe: transfer gate passed
 
 The 640x360 comparison was preregistered and repeated across all 21 reused
