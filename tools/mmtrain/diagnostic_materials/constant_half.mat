@@ -1,0 +1,12 @@
+material {
+    name : ManyMeshConstantHalfCalibration,
+    shadingModel : unlit,
+    culling : none,
+}
+
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        material.baseColor.rgb = vec3(0.5);
+    }
+}

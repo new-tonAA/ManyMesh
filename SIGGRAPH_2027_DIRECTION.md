@@ -544,6 +544,26 @@ and [per-view receipt](tools/mmtrain/filament_fsr1_error_region_attribution_iris
 define the next diagnostic gap. No replacement objective or optimizer is yet
 validated.
 
+A hash-verified geometry-buffer diagnostic then separated depth from
+shading-normal cause inside that shared foreground. On the same 21 reused assets,
+the full-resolution 4x-MSAA squared-luminance residual correlated far more with
+the octahedral shading-normal difference than with radial view-depth difference
+(ManyMesh rho 0.725 versus 0.234; QEM 0.565 versus 0.091; meshoptimizer 0.613
+versus 0.146; 21 of 21 assets for every arm; 95% source-group intervals exclude
+zero). Under half-resolution 4x MSAA plus FSR1, both correlations collapsed to
+near zero or slightly negative even as absolute depth and normal errors grew
+(ManyMesh rho -0.104 and -0.081, normal interval spanning zero). The operator
+therefore decouples per-pixel geometric deviation from final luminance error,
+which is consistent with the contour and region attributions and offers a
+mechanistic reading of the failed per-pixel FSR-aware optimizers: their signal is
+poorly matched to the quantity being scored after EASU+RCAS. This is descriptive
+correlation on reused assets with an unlit diagnostic buffer, not causal
+attribution, a quality metric, or a method, and it does not reopen any closed
+configuration. It argues against a per-pixel FSR1-fitting objective built on the
+same signal. See the
+[protocol and result](tools/mmtrain/FILAMENT_FSR1_GEOMETRY_BUFFER_ATTRIBUTION_IRIS_XE_RESULT_20261129.md)
+and [calibration record](tools/mmtrain/filament_fsr1_geometry_buffer_calibration_20261129.json).
+
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view
 sets. PSNR changed by +0.0429 dB for the candle holder and -0.0920 dB for the

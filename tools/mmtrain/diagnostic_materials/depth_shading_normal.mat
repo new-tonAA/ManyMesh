@@ -1,0 +1,24 @@
+material {
+    name : ManyMeshDepthAndShadingNormalDiagnostic,
+    shadingModel : unlit,
+    culling : none,
+    requires : [tangents],
+}
+
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+
+        vec3 normal = normalize(getWorldNormalVector());
+        normal /= abs(normal.x) + abs(normal.y) + abs(normal.z);
+        vec2 octahedral = normal.xy;
+        if (normal.z < 0.0) {
+            vec2 signNotZero = vec2(normal.x >= 0.0 ? 1.0 : -1.0,
+                    normal.y >= 0.0 ? 1.0 : -1.0);
+            octahedral = (1.0 - abs(octahedral.yx)) * signNotZero;
+        }
+
+        float radialDepth = length(getWorldPosition() - getWorldCameraPosition()) / 8.0;
+        material.baseColor.rgb = vec3(radialDepth, octahedral * 0.5 + 0.5);
+    }
+}

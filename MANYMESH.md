@@ -72,6 +72,23 @@ no tested optimization has passed its strongest-baseline gate.
   main explanation, but does not distinguish depth/position from normal/shading
   error. See the [protocol and result](tools/mmtrain/FILAMENT_FSR1_ERROR_REGION_ATTRIBUTION_IRIS_XE_RESULT_20261129.md)
   and [per-view receipt](tools/mmtrain/filament_fsr1_error_region_attribution_iris_xe_20261129.json).
+- **Depth versus shading-normal cause inside shared foreground:** a hash-verified
+  diagnostic paired the same 21-model Iris Xe color residuals with same-camera
+  buffers encoding radial view depth and the octahedral shading normal. Under
+  full-resolution 4x MSAA the squared linear-luminance residual tracked
+  shading-normal error far more than depth error: ManyMesh rho 0.725 versus 0.234
+  (95% source-group intervals [0.669, 0.759] and [0.200, 0.273]); QEM and
+  meshoptimizer showed the same ordering, and it held in 21 of 21 assets for all
+  three geometries. Under half-resolution 4x MSAA plus FSR1 both correlations
+  collapsed to near zero or slightly negative (ManyMesh depth -0.104, normal
+  -0.081 with an interval spanning zero) while absolute depth and normal errors
+  grew, so per-pixel geometry error weakly predicts final image error after the
+  operator. This is descriptive correlation on a reused cohort with an unlit
+  diagnostic buffer, not causal attribution, a quality metric, or a method. The
+  constant-0.5 calibration gate was re-derived and passed. See the
+  [protocol and result](tools/mmtrain/FILAMENT_FSR1_GEOMETRY_BUFFER_ATTRIBUTION_IRIS_XE_RESULT_20261129.md),
+  [per-view receipt](tools/mmtrain/filament_fsr1_geometry_buffer_attribution_iris_xe_20261129.json),
+  and [calibration record](tools/mmtrain/filament_fsr1_geometry_buffer_calibration_20261129.json).
 - **Contour-priority QEM:** a frozen 18-model validation at exact per-asset
   face budgets passed all topology and boundary checks, but failed its primary
   LDR-FLIP gate. Mean contour-minus-QEM FLIP was +0.00002790 (95% source-family

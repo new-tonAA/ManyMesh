@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "status": "pass_recomputed_constant_half_calibration",
+  "scope": "re-derivation from the frozen smoke calibration captures of the geometry-buffer diagnostic; not a quality result",
+  "note": "The frozen protocol requires a constant-0.5 diagnostic material to place at least 20 interior pixels at 188 +/- 2 in each operator before full capture. This record recomputes that gate from the local smoke captures after the full capture completed.",
+  "smoke_receipt": "out/filament-fsr1-geometry-buffer-diagnostic-20261129/smoke-combined/captures/capture_receipt.json",
+  "smoke_receipt_sha256": "fd8e34b2744832e25bfda6c9b565c6b101b1d0c488e8dc8dcc808155fa326e1c",
+  "smoke_scope": "smoke",
+  "smoke_expected_images": 48,
+  "smoke_actual_images": 48,
+  "device": "D3D12 (Intel(R) Iris(R) Xe Graphics)",
+  "bench_sha256": "0f3cd1ff20675da579899218efbcdf751b419a6fe4ae6cae457d50e02f676668",
+  "bench_source_sha256": "19bcb6d99ecc9de3ef5e03853e784aa4a4def587a760bbc79c229488f5a8414f",
+  "matc_sha256": "3a6982ac8fe53b8d8f40b1972053c23fd620197ad162a53871c67ad580f78018",
+  "materials": {
+    "constant_half": "e5ddc64d8c781e4b228c7e43825f4a176abdc0da05b75caa367a58e1c599b37e",
+    "depth_shading_normal": "a655957660883be3047313e71609f10342cae7009f6f5d0d05b5aefd9c22d7bc"
+  },
+  "asset": "crystalline_iceplant",
+  "distance": 3.3,
+  "views": 12,
+  "pixel_acceptance_range": [186, 190],
+  "minimum_interior_pixels_required": 20,
+  "channel": "R (red) 8-bit sRGB value",
+  "fullres_msaa4": {
+    "pixels_in_range_per_view": [346, 241, 232, 218, 281, 279, 330, 388, 474, 567, 558, 449],
+    "minimum_pixels_in_range": 218,
+    "maximum_pixels_in_range": 567,
+    "pixels_exactly_188_frame_v00": 229,
+    "passed": true
+  },
+  "halfres_fsr1": {
+    "pixels_in_range_per_view": [103, 61, 33, 27, 43, 45, 71, 82, 120, 206, 205, 151],
+    "minimum_pixels_in_range": 27,
+    "maximum_pixels_in_range": 206,
+    "pixels_exactly_188_frame_v00": 39,
+    "passed": true
+  }
+}

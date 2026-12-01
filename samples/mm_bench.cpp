@@ -63,6 +63,8 @@
 
 #include <filament/Camera.h>
 #include <filament/Color.h>
+#include <filament/ColorGrading.h>
+#include <filament/ColorSpace.h>
 #include <filament/Engine.h>
 #include <filament/IndexBuffer.h>
 #include <filament/IndirectLight.h>
@@ -139,6 +141,7 @@ std::unique_ptr<MeshAssimp> g_meshSet;
 std::map<utils::CString, MaterialInstance*> g_meshMaterialInstances;
 Material* g_material = nullptr;
 MaterialInstance* g_materialInstance = nullptr;
+ColorGrading* g_linearOutputColorGrading = nullptr;
 // A second, invisible renderable that feeds the shadow map with the source mesh or a finer cut.
 // It writes neither colour nor depth to the camera pass, so the visible LOD stays the only
 // surface the camera sees while its shadows come from geometry that still has the small
@@ -308,6 +311,7 @@ int g_msaaSamples = 0;
 bool g_taa = false;
 bool g_fsrUpscale = false;
 bool g_postprocessOnly = false;
+bool g_linearOutput = false;
 //! Distance-aware selection keeps the hierarchy's finest clusters near the camera and promotes
 //! a cluster only when its accumulated geometric error is small enough on screen.
 bool g_distanceLod = false;
@@ -1435,11 +1439,19 @@ void applyMultiSampleAntiAliasing(View* view) {
     view->setMultiSampleAntiAliasingOptions(options);
 }
 
-void applyAntiAliasingAndScaling(View* view) {
+void applyAntiAliasingAndScaling(Engine* engine, View* view) {
     if (view == nullptr) {
         return;
     }
-    view->setPostProcessingEnabled(g_taa || g_fsrUpscale || g_postprocessOnly);
+    view->setPostProcessingEnabled(g_taa || g_fsrUpscale || g_postprocessOnly || g_linearOutput);
+    if (g_linearOutput) {
+        LinearToneMapper const linearToneMapper;
+        g_linearOutputColorGrading = ColorGrading::Builder()
+                .toneMapper(&linearToneMapper)
+                .outputColorSpace(color::Rec709 - color::sRGB - color::D65)
+                .build(*engine);
+        view->setColorGrading(g_linearOutputColorGrading);
+    }
     if (g_taa) {
         View::TemporalAntiAliasingOptions options;
         options.enabled = true;
@@ -2900,7 +2912,7 @@ void setupLodViewer(Engine* engine, View* view, Scene* scene) {
             .build(*engine, g_lightEntity);
     scene->addEntity(g_lightEntity);
 
-    applyAntiAliasingAndScaling(view);
+    applyAntiAliasingAndScaling(engine, view);
     applyScreenSpaceAmbientOcclusion(view);
 }
 
@@ -3572,11 +3584,11 @@ void setup(Engine* engine, View* view, Scene* scene) {
     writeCameraList(int(vp.width), int(vp.height));
 
     view->setCamera(g_camera);
-    applyAntiAliasingAndScaling(view);
+    applyAntiAliasingAndScaling(engine, view);
     applyScreenSpaceAmbientOcclusion(view);
 }
 
-void cleanup(Engine* engine, View*, Scene* scene) {
+void cleanup(Engine* engine, View* view, Scene* scene) {
     if (engine != nullptr) {
         g_gpuCutSelector.destroy(*engine);
     }
@@ -3592,6 +3604,13 @@ void cleanup(Engine* engine, View*, Scene* scene) {
     destroyShadowProxy(engine);
 
     if (engine != nullptr) {
+        if (g_linearOutputColorGrading != nullptr) {
+            if (view != nullptr) {
+                view->setColorGrading(nullptr);
+            }
+            engine->destroy(g_linearOutputColorGrading);
+            g_linearOutputColorGrading = nullptr;
+        }
         if (g_lodIndexBuffer != nullptr) {
             engine->destroy(g_lodIndexBuffer);
             g_lodIndexBuffer = nullptr;
@@ -3981,6 +4000,8 @@ samples::SampleParameters createAppParameters() {
                 "Enable Filament temporal anti-aliasing (implies post-processing)", false),
         samples::Parameter::makeBool("postprocess-only", '\0',
                 "Enable Filament post-processing without TAA or dynamic-resolution upscaling", false),
+        samples::Parameter::makeBool("linear-output", '\0',
+                "Use linear tone mapping with sRGB output for diagnostic buffer captures", false),
         samples::Parameter::makeBool("fsr-upscale", '\0',
                 "Render at fixed half resolution, resolve MSAA, then use Filament FSR1 EASU+RCAS",
                 false),
@@ -4084,6 +4105,7 @@ std::unique_ptr<FilamentApp2> createSampleApp(SampleConfig config, DisplayManage
     g_taa = config.getBool("taa");
     g_fsrUpscale = config.getBool("fsr-upscale");
     g_postprocessOnly = config.getBool("postprocess-only");
+    g_linearOutput = config.getBool("linear-output");
     g_ssao = config.getBool("ssao");
     g_ssaoRadius = std::max(0.0f, config.getFloat("ssao-radius", 0.0f));
     g_ssaoIntensity = std::max(0.0f, config.getFloat("ssao-intensity", 1.0f));
