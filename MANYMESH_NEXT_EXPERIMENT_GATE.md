@@ -1,6 +1,8 @@
-# ManyMesh experiment gates: hierarchy-level final-AA optimization
+# ManyMesh experiment gates
 
-Updated 2026-11-29. **This is a falsification plan, not a contribution claim.**
+Updated 2026-12-01. **This is a falsification plan, not a contribution claim.**
+The current open question is the base cut deficit at equal face count; the
+standard post-FSR1 target is recorded below as invalid at this sample size.
 The published SIGGRAPH 2027 schedule lists the submission form for 21 January,
 the paper for 28 January, and checksum upload/conflicts/review commitment for
 29 January 2027, all at 22:00 UTC. Peer-reviewed papers published after 14
@@ -11,6 +13,32 @@ its owner and must not be linked in a double-blind submission. See the
 [official call](https://s2027.siggraph.org/program/technical-papers/) and
 [anonymity policy](https://s2027.siggraph.org/anonymity-policy/). The schedule
 does not relax the evidence gate.
+
+## Operator floor dominates the standard FSR1 metric: measurement gate passed
+
+A frozen exact decomposition on the same 21 reused models / 16 source groups
+separated the upscaler's own error (`FSR1(full detail)` against the
+full-resolution reference) from the LOD-induced error (candidate against
+`FSR1(full detail)`). All 336 runs / 4,032 images were captured on the expected
+Iris Xe adapter with one camera manifest per asset/distance, the algebra closes
+to a 5.7e-16 relative residual, and 1,512 view/arm pairs reproduce the bound
+prior receipt to 0.0021 dB mean / 0.215 dB max. The floor is 22x to 406x the LOD
+term (median 113x, all 21 assets above 10x) and 97.9%-99.99% of the standard MSE
+(median 99.99%). Against an operator-consistent reference the operator keeps
+68%-91% of the native cross-method magnitude and restores the native asset-level
+ordering in 18 of 21 assets; the standard metric matches in 5 of 21 with 50.8%
+pairwise agreement. The previously reported +3.989 dB / +6.849 dB interaction
+correlates 0.9999 with the negation of the native delta, so it records the
+operator removing sensitivity, not favouring ManyMesh. **Consequence: close the
+"operator destroys LOD signal" reading, treat the standard post-FSR target as an
+invalid optimization objective at this sample size, and re-target the open
+question to the base cut deficit (4.23 dB behind QEM and 6.76 dB behind
+meshoptimizer at exact face count natively).** This is a measurement and protocol
+result; it establishes no method and revives no closed configuration. See the
+[protocol](tools/mmtrain/OPERATOR_FLOOR_DECOMPOSITION_PROTOCOL_20261201.md),
+[result](tools/mmtrain/OPERATOR_FLOOR_DECOMPOSITION_RESULT_20261201.md),
+[receipt](tools/mmtrain/operator_floor_decomposition_20261201.json), and
+[derived statistics](tools/mmtrain/operator_floor_decomposition_20261201_DERIVED.json).
 
 ## FSR interaction replicated on local Iris Xe: transfer gate passed
 
@@ -25,7 +53,10 @@ was near-tied to both controls; FLIP was lower, SSIM was lower, and silhouette
 XOR was slightly higher with intervals crossing zero. The frozen interaction
 and non-regression margins passed on this desktop path. This confirms transfer
 of the operator interaction, not a geometry-optimization gain, equal-time
-result, mobile result, or contribution. Keep all prior optimizer configurations
+result, mobile result, or contribution. The later operator-floor decomposition
+shows that interaction is the negation of the native ranking rather than an
+operator advantage, so read this section as a replication of the arithmetic,
+not of a quality benefit. Keep all prior optimizer configurations
 closed. Any successor must be a newly frozen mechanism within A+B and beat
 same-face fitted controls before the reserved confirmation pool is scored. See
 the [protocol](tools/mmtrain/FILAMENT_FSR1_IRIS_XE_REPLICATION_PROTOCOL_20261129.md),

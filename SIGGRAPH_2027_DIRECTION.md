@@ -471,7 +471,7 @@ review; it is not an exhaustive literature search.
 
 | Priority | Direction | Current disposition |
 |---|---|---|
-| 1 | **A+B: reconstruction-conditioned hierarchy optimization** | All tested local fitting configurations failed. The 640×640 shared-DAG fit lost 1.70–6.60 dB PSNR and worsened FLIP at all three budgets. The per-cut upper bound improved its raw cuts but still lost 1.76–7.00 dB to fitted controls and diverged on shared MMLG vertices. A separate four-asset FSR1 local-swap oracle improved PSNR by only +0.00304 dB mean against geometry-ranked swaps, below its frozen +0.25 dB gate; close that configuration too. Do not advance these results to asset-held-out scoring. The nvdiffmodeling control remains unrun, but CUDA is not needed to substantiate these CPU/D3D12 failures. This work is not a reproduction of Hasselgren et al.'s MSAA-assisted protocol. See the [full-resolution report](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_DAG_FULLRES_20261127.md), [independent-cut diagnostic](tools/mmtrain/CPU_MSAA_SURROGATE_DAG_INDEPENDENT_CUT_20261127.md), and [FSR1 oracle result](tools/mmtrain/FILAMENT_FSR1_DAG_SWAP_ORACLE_RESULT_20261129.md). |
+| 1 | **A+B: reconstruction-conditioned hierarchy optimization** | All tested local fitting configurations failed. The 640×640 shared-DAG fit lost 1.70–6.60 dB PSNR and worsened FLIP at all three budgets. The per-cut upper bound improved its raw cuts but still lost 1.76–7.00 dB to fitted controls and diverged on shared MMLG vertices. A separate four-asset FSR1 local-swap oracle improved PSNR by only +0.00304 dB mean against geometry-ranked swaps, below its frozen +0.25 dB gate; close that configuration too. The operator-floor decomposition now shows the objective these configurations descended was at least 97.9% operator error (median 99.99%) with a small, negatively-signed LOD component, so the failures are consistent with a mis-specified objective; they still do not establish a method or revive any configuration. **Re-target this line to the base cut deficit before any further fitting.** Do not advance these results to asset-held-out scoring. The nvdiffmodeling control remains unrun, but CUDA is not needed to substantiate these CPU/D3D12 failures. This work is not a reproduction of Hasselgren et al.'s MSAA-assisted protocol. See the [full-resolution report](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_DAG_FULLRES_20261127.md), [independent-cut diagnostic](tools/mmtrain/CPU_MSAA_SURROGATE_DAG_INDEPENDENT_CUT_20261127.md), [FSR1 oracle result](tools/mmtrain/FILAMENT_FSR1_DAG_SWAP_ORACLE_RESULT_20261129.md), and [operator-floor result](tools/mmtrain/OPERATOR_FLOOR_DECOMPOSITION_RESULT_20261201.md). |
 | 2 | **C: equal-cost geometry versus reconstruction** | The fixed cluster2+4x-MSAA recheck remains ineligible: it ran at 0.2485x source-4x-MSAA median GPU-pass time and produced zero pairs within the frozen 5% time tolerance. The 10% whole-instance mix passed a source-only development rule, but a post-hoc comparison found zero time matches to QEM or meshoptimizer across all nine views; it took median 2.75x and 2.72x their GPU-pass times. Equal-time quality against those stronger geometry controls is unavailable, so close this mix for the current setup and do not score confirmation data. The source-MSAA comparison also had only two time matches, neither passing the FLIP improvement threshold. These are conventional controls on reused assets and offscreen Iris Xe/D3D12 timings, not method or novelty evidence. See the [instance-mix result](tools/mmtrain/EQUAL_GPU_TIME_INSTANCE_MIX_VS_AA_RESULT_20261128.md), [geometry-control audit](tools/mmtrain/equal_gpu_time_mix_vs_simplifiers_diagnostic_20261128.json), [direct-MSAA diagnostic](tools/mmtrain/equal_gpu_time_instance_mix_msaa_diagnostic_20261128.json), and [cluster2 result](tools/mmtrain/EQUAL_GPU_TIME_CLUSTER2_VS_AA_RESULT_20261128.md). |
 | 3 | **D: rate-aware DAG construction** | Parked. Meshlet compression is crowded; reopen only with full-stream byte and decode comparisons against meshoptimizer, Draco, Kuth et al., and AMD DGF. |
 
@@ -481,9 +481,13 @@ against QEM and +6.849 dB against meshoptimizer, each with a 16-source-group
 95% interval above zero. Under FSR, matched-face PSNR remains near-tied and
 other metrics are mixed. This confirms transfer of the interaction to one
 desktop hardware path; it does not change the failed status of all tested
-optimization configurations and is not a method or novelty result. See the
-[replication report](tools/mmtrain/FILAMENT_FSR1_IRIS_XE_REPLICATION_RESULT_20261129.md)
-and [independent audit](tools/mmtrain/filament_fsr1_iris_xe_20261129_AUDIT.json).
+optimization configurations and is not a method or novelty result. The
+operator-floor decomposition then showed the interaction is the negation of the
+native delta, with the upscaler's own error at 22-406x the LOD term and at least
+97.9% of the standard MSE, so it is not a signal any optimizer can exploit. See
+the [replication report](tools/mmtrain/FILAMENT_FSR1_IRIS_XE_REPLICATION_RESULT_20261129.md),
+[independent audit](tools/mmtrain/filament_fsr1_iris_xe_20261129_AUDIT.json), and
+[operator-floor result](tools/mmtrain/OPERATOR_FLOOR_DECOMPOSITION_RESULT_20261201.md).
 
 The expanded FSR1 oracle also tested 16 coordinated composites at each of 32
 views on the same four reused assets. All composites passed exact-face and
@@ -563,6 +567,27 @@ configuration. It argues against a per-pixel FSR1-fitting objective built on the
 same signal. See the
 [protocol and result](tools/mmtrain/FILAMENT_FSR1_GEOMETRY_BUFFER_ATTRIBUTION_IRIS_XE_RESULT_20261129.md)
 and [calibration record](tools/mmtrain/filament_fsr1_geometry_buffer_calibration_20261129.json).
+
+A frozen exact decomposition then tested whether the standard full-resolution
+reference is a valid target for LOD comparison through the operator. On the same
+21 reused assets, the error of FSR1 applied to the full-detail source against the
+full-resolution reference (the operator floor) is 22x to 406x the error of any
+candidate against that same operator-applied source (the LOD term), with a median
+of 113x and 97.9% to 99.99% of the standard MSE (median 99.99%). The floor and LOD errors are
+slightly anti-aligned, so a 50%-face mesh scores a higher standard PSNR than the
+full-detail source itself in roughly half of 504 views. Against the
+operator-consistent reference the operator retains 68%-91% of the native
+cross-method magnitude and restores the native asset-level ordering in 18 of 21
+assets; the standard metric matches it in 5 of 21, with 50.8% pairwise agreement.
+The previously reported FSR1 interaction correlates 0.9999 with the negation of
+the native delta, so it is an arithmetic restatement rather than an operator
+benefit. **This closes the reading that the operator destroys LOD signal and
+invalidates the standard metric as an optimization target at this sample size.**
+It does not produce a method or revive any closed configuration; it re-targets the
+open question toward the base cut deficit (4.23 dB behind QEM and 6.76 dB behind
+meshoptimizer at exact face count natively, 3.83 and 5.51 dB operator-consistent).
+See the [protocol](tools/mmtrain/OPERATOR_FLOOR_DECOMPOSITION_PROTOCOL_20261201.md)
+and [result](tools/mmtrain/OPERATOR_FLOOR_DECOMPOSITION_RESULT_20261201.md).
 
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view

@@ -1,0 +1,2127 @@
+{
+  "schema": 1,
+  "source_receipt": "/mnt/e/ManyMesh/tools/mmtrain/operator_floor_decomposition_20261201.json",
+  "source_status": "complete",
+  "note": "Post-hoc analysis of the frozen capture. Does not alter the frozen H1/H2 decision recorded in the receipt.",
+  "algebra": {
+    "max_relative_residual": 5.685207062764903e-16,
+    "exact": true
+  },
+  "detectability": [
+    {
+      "pair": "manymesh_minus_qem",
+      "summary": {
+        "native": {
+          "median_per_view_snr": 3.827873156771619,
+          "median_views_for_80pct_power": 0.5358227949691096,
+          "mean_abs_delta_db": 4.229921778503773,
+          "mean_sign_agreement": 0.9702380952380952
+        },
+        "standard": {
+          "median_per_view_snr": 0.4385447083101911,
+          "median_views_for_80pct_power": 40.82333792364087,
+          "mean_abs_delta_db": 0.06454529771325689,
+          "mean_sign_agreement": 0.6170634920634921
+        },
+        "consistent": {
+          "median_per_view_snr": 2.9251110518942185,
+          "median_views_for_80pct_power": 0.9175960691488148,
+          "mean_abs_delta_db": 3.832124494856161,
+          "mean_sign_agreement": 0.9444444444444445
+        }
+      },
+      "per_asset": [
+        {
+          "asset": "crystalline_iceplant",
+          "group": "collection:crystalline_iceplant",
+          "native": {
+            "mean_db": -0.5276569079615747,
+            "sd_db": 0.8130358302800452,
+            "per_view_snr": 0.6489958846952988,
+            "views_for_80pct_power": 18.640277610480926,
+            "sign_agreement": 0.8333333333333334
+          },
+          "standard": {
+            "mean_db": -0.006576448925928939,
+            "sd_db": 0.20270217805920485,
+            "per_view_snr": 0.03244389867388649,
+            "views_for_80pct_power": 7458.821073029629,
+            "sign_agreement": 0.4583333333333333
+          },
+          "consistent": {
+            "mean_db": -0.4593543517568654,
+            "sd_db": 1.43893849150728,
+            "per_view_snr": 0.3192314018062678,
+            "views_for_80pct_power": 77.04155712186373,
+            "sign_agreement": 0.5833333333333334
+          }
+        },
+        {
+          "asset": "rock_09",
+          "group": "collection:rock_09",
+          "native": {
+            "mean_db": -3.6816764634020003,
+            "sd_db": 0.9618073307599044,
+            "per_view_snr": 3.827873156771619,
+            "views_for_80pct_power": 0.5358227949691096,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.07207601073157299,
+            "sd_db": 0.11398472319718649,
+            "per_view_snr": 0.6323304449043227,
+            "views_for_80pct_power": 19.63577636421553,
+            "sign_agreement": 0.7083333333333334
+          },
+          "consistent": {
+            "mean_db": -2.641300552457556,
+            "sd_db": 0.9029744531398646,
+            "per_view_snr": 2.9251110518942185,
+            "views_for_80pct_power": 0.9175960691488148,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "food_apple_01",
+          "group": "collection:food_apple_01",
+          "native": {
+            "mean_db": -3.034946287920132,
+            "sd_db": 1.2675214873610292,
+            "per_view_snr": 2.394394350062553,
+            "views_for_80pct_power": 1.3694459746938124,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.0032444753908957105,
+            "sd_db": 0.03706387588610244,
+            "per_view_snr": 0.08753740167018709,
+            "views_for_80pct_power": 1024.5872775209461,
+            "sign_agreement": 0.4166666666666667
+          },
+          "consistent": {
+            "mean_db": -2.8654584214374146,
+            "sd_db": 1.8470541271796235,
+            "per_view_snr": 1.5513667841520449,
+            "views_for_80pct_power": 3.2621752211505783,
+            "sign_agreement": 0.9166666666666666
+          }
+        },
+        {
+          "asset": "Ottoman_01",
+          "group": "collection:Ottoman_01",
+          "native": {
+            "mean_db": -3.7248635144789435,
+            "sd_db": 0.6646235061669201,
+            "per_view_snr": 5.6044715239780345,
+            "views_for_80pct_power": 0.24995793500417224,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.021426049587742746,
+            "sd_db": 0.051627138536770804,
+            "per_view_snr": 0.41501524576037274,
+            "views_for_80pct_power": 45.58355160983539,
+            "sign_agreement": 0.7083333333333334
+          },
+          "consistent": {
+            "mean_db": -3.097184068427287,
+            "sd_db": 0.925097846847266,
+            "per_view_snr": 3.3479529532821766,
+            "views_for_80pct_power": 0.7004506923840387,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "SchoolChair_01",
+          "group": "collection:SchoolChair_01",
+          "native": {
+            "mean_db": -3.3123594327851067,
+            "sd_db": 1.8454534072834725,
+            "per_view_snr": 1.794875676466379,
+            "views_for_80pct_power": 2.437067272233316,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.0307123737992141,
+            "sd_db": 0.16877089302561224,
+            "per_view_snr": 0.1819767215105822,
+            "views_for_80pct_power": 237.08527903792614,
+            "sign_agreement": 0.6666666666666666
+          },
+          "consistent": {
+            "mean_db": -3.8447540752570597,
+            "sd_db": 1.5783932452030107,
+            "per_view_snr": 2.43586576852244,
+            "views_for_80pct_power": 1.3232123856745908,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "Sofa_01",
+          "group": "collection:Sofa_01",
+          "native": {
+            "mean_db": -0.03266315307927611,
+            "sd_db": 1.0365063245739805,
+            "per_view_snr": 0.031512738808131394,
+            "views_for_80pct_power": 7906.130201507729,
+            "sign_agreement": 0.5416666666666666
+          },
+          "standard": {
+            "mean_db": 0.40187301087687716,
+            "sd_db": 0.7245935064496737,
+            "per_view_snr": 0.5546185651675987,
+            "views_for_80pct_power": 25.523924775473148,
+            "sign_agreement": 1.0
+          },
+          "consistent": {
+            "mean_db": 0.0017523557768936253,
+            "sd_db": 1.379279590096448,
+            "per_view_snr": 0.0012704862665089457,
+            "views_for_80pct_power": 4864030.75400179,
+            "sign_agreement": 0.4166666666666667
+          }
+        },
+        {
+          "asset": "moon_rock_02",
+          "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+          "native": {
+            "mean_db": -3.064736158485749,
+            "sd_db": 1.053036402004303,
+            "per_view_snr": 2.9103800710521166,
+            "views_for_80pct_power": 0.9269084602278502,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.11847756204975173,
+            "sd_db": 0.13755306779226542,
+            "per_view_snr": 0.8613225713633534,
+            "views_for_80pct_power": 10.582897879453721,
+            "sign_agreement": 0.6666666666666666
+          },
+          "consistent": {
+            "mean_db": -3.7448070040629404,
+            "sd_db": 1.3787081180648812,
+            "per_view_snr": 2.7161709973239687,
+            "views_for_80pct_power": 1.0641970401655003,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "moon_rock_03",
+          "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+          "native": {
+            "mean_db": -3.9857626952442993,
+            "sd_db": 0.9680546627024972,
+            "per_view_snr": 4.117290943176011,
+            "views_for_80pct_power": 0.46314091357843273,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.028066176089555455,
+            "sd_db": 0.06448447313867395,
+            "per_view_snr": 0.4352392866605129,
+            "views_for_80pct_power": 41.445757559387275,
+            "sign_agreement": 0.5416666666666666
+          },
+          "consistent": {
+            "mean_db": -3.981584319140539,
+            "sd_db": 0.845359425009513,
+            "per_view_snr": 4.709930712721081,
+            "views_for_80pct_power": 0.3539217276390251,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "moon_rock_05",
+          "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+          "native": {
+            "mean_db": -3.9383296817708264,
+            "sd_db": 1.0907632616893208,
+            "per_view_snr": 3.610618197454995,
+            "views_for_80pct_power": 0.6022448967262681,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.19829401378874176,
+            "sd_db": 0.3637021909665282,
+            "per_view_snr": 0.5452098412214154,
+            "views_for_80pct_power": 26.412462235619085,
+            "sign_agreement": 0.6666666666666666
+          },
+          "consistent": {
+            "mean_db": -3.660876380627857,
+            "sd_db": 1.069749753957079,
+            "per_view_snr": 3.422180156701153,
+            "views_for_80pct_power": 0.6703946262657181,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "moon_rock_06",
+          "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+          "native": {
+            "mean_db": -3.3116574550327122,
+            "sd_db": 0.7039808043710273,
+            "per_view_snr": 4.704187151795307,
+            "views_for_80pct_power": 0.3547864942362532,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.007677470485093707,
+            "sd_db": 0.056515473379941575,
+            "per_view_snr": 0.1358472295450787,
+            "views_for_80pct_power": 425.43644416187595,
+            "sign_agreement": 0.375
+          },
+          "consistent": {
+            "mean_db": -3.1672902233760083,
+            "sd_db": 0.6592904374950813,
+            "per_view_snr": 4.804089431980633,
+            "views_for_80pct_power": 0.340184165576738,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "food_pears_asian_01",
+          "group": "collection:food_pears_asian_01",
+          "native": {
+            "mean_db": -4.378396312633554,
+            "sd_db": 1.4626062413074856,
+            "per_view_snr": 2.9935577935996776,
+            "views_for_80pct_power": 0.8761147010973571,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.05350146168202944,
+            "sd_db": 0.10632094873415784,
+            "per_view_snr": 0.5032071507921089,
+            "views_for_80pct_power": 31.005779480125558,
+            "sign_agreement": 0.7083333333333334
+          },
+          "consistent": {
+            "mean_db": -4.249410192819924,
+            "sd_db": 1.8586776056299164,
+            "per_view_snr": 2.2862545822624116,
+            "views_for_80pct_power": 1.502059318914909,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "lemon",
+          "group": "collection:lemon",
+          "native": {
+            "mean_db": -5.686045849447588,
+            "sd_db": 1.0994775941714026,
+            "per_view_snr": 5.1715886522751315,
+            "views_for_80pct_power": 0.29355421070766163,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.05476241155740894,
+            "sd_db": 0.16052792918287415,
+            "per_view_snr": 0.34113946299664377,
+            "views_for_80pct_power": 67.46403908769751,
+            "sign_agreement": 0.4166666666666667
+          },
+          "consistent": {
+            "mean_db": -5.809649776041776,
+            "sd_db": 1.2352934410891911,
+            "per_view_snr": 4.703052394513851,
+            "views_for_80pct_power": 0.3549577213855066,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "Megaphone_01",
+          "group": "collection:Megaphone_01",
+          "native": {
+            "mean_db": -1.7322965473940373,
+            "sd_db": 0.7286251345541659,
+            "per_view_snr": 2.377486673519713,
+            "views_for_80pct_power": 1.388993071286208,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.06973559372776601,
+            "sd_db": 0.17260293595658263,
+            "per_view_snr": 0.40402321861609375,
+            "views_for_80pct_power": 48.09762297687783,
+            "sign_agreement": 0.6666666666666666
+          },
+          "consistent": {
+            "mean_db": -1.7473484967272883,
+            "sd_db": 1.0992626780437365,
+            "per_view_snr": 1.5895641065854202,
+            "views_for_80pct_power": 3.107278405041162,
+            "sign_agreement": 0.9583333333333334
+          }
+        },
+        {
+          "asset": "drain_cleaner",
+          "group": "collection:drain_cleaner",
+          "native": {
+            "mean_db": -2.3578388007870523,
+            "sd_db": 1.3369861142189354,
+            "per_view_snr": 1.7635477105642918,
+            "views_for_80pct_power": 2.524421294661885,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.06388259560452407,
+            "sd_db": 0.1422023770888857,
+            "per_view_snr": 0.4492371851463025,
+            "views_for_80pct_power": 38.90315891112507,
+            "sign_agreement": 0.5416666666666666
+          },
+          "consistent": {
+            "mean_db": -2.172684263695843,
+            "sd_db": 1.2730546210504343,
+            "per_view_snr": 1.7066701049347737,
+            "views_for_80pct_power": 2.6954861180410687,
+            "sign_agreement": 0.9583333333333334
+          }
+        },
+        {
+          "asset": "dustpan",
+          "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+          "native": {
+            "mean_db": -7.852094886883516,
+            "sd_db": 3.8590485945270383,
+            "per_view_snr": 2.03472298794565,
+            "views_for_80pct_power": 1.8963813627376394,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.016008503231192666,
+            "sd_db": 0.09480554578081722,
+            "per_view_snr": 0.16885618978665062,
+            "views_for_80pct_power": 275.36091200045547,
+            "sign_agreement": 0.4583333333333333
+          },
+          "consistent": {
+            "mean_db": -6.322402398726591,
+            "sd_db": 3.410004152924537,
+            "per_view_snr": 1.8540746917578623,
+            "views_for_80pct_power": 2.2839248524708813,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "antique_ceramic_vase_01",
+          "group": "collection:antique_ceramic_vase_01",
+          "native": {
+            "mean_db": -7.07708970750662,
+            "sd_db": 0.4525522985849164,
+            "per_view_snr": 15.638169841664572,
+            "views_for_80pct_power": 0.03210438913172615,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.05248254294264735,
+            "sd_db": 0.03792165400490335,
+            "per_view_snr": 1.3839729389404072,
+            "views_for_80pct_power": 4.099029700954301,
+            "sign_agreement": 0.9583333333333334
+          },
+          "consistent": {
+            "mean_db": -6.387587815127002,
+            "sd_db": 0.8351560310845966,
+            "per_view_snr": 7.648376563636377,
+            "views_for_80pct_power": 0.1342139746307976,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "brass_vase_01",
+          "group": "collection:brass_vase_01",
+          "native": {
+            "mean_db": -5.941722791918082,
+            "sd_db": 0.5918410089303622,
+            "per_view_snr": 10.039390144080405,
+            "views_for_80pct_power": 0.07789715532627825,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.03389506879286941,
+            "sd_db": 0.06874963149690361,
+            "per_view_snr": 0.4930218250609241,
+            "views_for_80pct_power": 32.3001078059122,
+            "sign_agreement": 0.5
+          },
+          "consistent": {
+            "mean_db": -4.0101532852075685,
+            "sd_db": 1.3253834133187703,
+            "per_view_snr": 3.0256552518384954,
+            "views_for_80pct_power": 0.8576248914187935,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "bronze_shark_statue",
+          "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+          "native": {
+            "mean_db": -9.11738636870358,
+            "sd_db": 2.1121426400693366,
+            "per_view_snr": 4.316652765650466,
+            "views_for_80pct_power": 0.4213490621914644,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.010130486375598657,
+            "sd_db": 0.08020085317355265,
+            "per_view_snr": 0.12631394772916615,
+            "views_for_80pct_power": 492.07765559969613,
+            "sign_agreement": 0.3333333333333333
+          },
+          "consistent": {
+            "mean_db": -7.676022919287036,
+            "sd_db": 1.9156171826495667,
+            "per_view_snr": 4.007075624927326,
+            "views_for_80pct_power": 0.4889688399458906,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "bronze_whale_statue",
+          "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+          "native": {
+            "mean_db": -3.3587865260244363,
+            "sd_db": 0.6224640550901607,
+            "per_view_snr": 5.395952583218534,
+            "views_for_80pct_power": 0.2696497441572819,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.04255624054326157,
+            "sd_db": 0.0696451698245316,
+            "per_view_snr": 0.6110436753974529,
+            "views_for_80pct_power": 21.027699174430165,
+            "sign_agreement": 0.75
+          },
+          "consistent": {
+            "mean_db": -2.3152734354357407,
+            "sd_db": 0.9059804238957351,
+            "per_view_snr": 2.555544661197,
+            "views_for_80pct_power": 1.2021794822983263,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "bull_head",
+          "group": "collection:bull_head",
+          "native": {
+            "mean_db": -5.801847342665635,
+            "sd_db": 0.6305535847664226,
+            "per_view_snr": 9.201196350052987,
+            "views_for_80pct_power": 0.09273585169796064,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.020182472804909146,
+            "sd_db": 0.04602147152265647,
+            "per_view_snr": 0.4385447083101911,
+            "views_for_80pct_power": 40.82333792364087,
+            "sign_agreement": 0.6666666666666666
+          },
+          "consistent": {
+            "mean_db": -4.5669749737048795,
+            "sd_db": 1.0436122600969266,
+            "per_view_snr": 4.376122385991055,
+            "views_for_80pct_power": 0.4099749704935293,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "concrete_cat_statue",
+          "group": "collection:concrete_cat_statue",
+          "native": {
+            "mean_db": -6.910200464454519,
+            "sd_db": 1.4884135049610585,
+            "per_view_snr": 4.642661761279377,
+            "views_for_80pct_power": 0.3642521910863964,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.049890282990812995,
+            "sd_db": 0.08356636701718807,
+            "per_view_snr": 0.5970139036982602,
+            "views_for_80pct_power": 22.027609614370675,
+            "sign_agreement": 0.75
+          },
+          "consistent": {
+            "mean_db": -7.752745082885316,
+            "sd_db": 1.4939468477288387,
+            "per_view_snr": 5.189438362329535,
+            "views_for_80pct_power": 0.2915382522880224,
+            "sign_agreement": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": "manymesh_minus_meshoptimizer",
+      "summary": {
+        "native": {
+          "median_per_view_snr": 6.01479560971984,
+          "median_views_for_80pct_power": 0.21701737887300893,
+          "mean_abs_delta_db": 6.757387443770248,
+          "mean_sign_agreement": 1.0
+        },
+        "standard": {
+          "median_per_view_snr": 0.4504700111769896,
+          "median_views_for_80pct_power": 38.69051346402307,
+          "mean_abs_delta_db": 0.051716596822444325,
+          "mean_sign_agreement": 0.6765873015873015
+        },
+        "consistent": {
+          "median_per_view_snr": 3.9999723317823905,
+          "median_views_for_80pct_power": 0.49070703847108327,
+          "mean_abs_delta_db": 5.506354513560905,
+          "mean_sign_agreement": 0.9920634920634922
+        }
+      },
+      "per_asset": [
+        {
+          "asset": "crystalline_iceplant",
+          "group": "collection:crystalline_iceplant",
+          "native": {
+            "mean_db": -3.5863345279497536,
+            "sd_db": 0.8183675722888831,
+            "per_view_snr": 4.382302829911961,
+            "views_for_80pct_power": 0.4088193951440935,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.007275116354567383,
+            "sd_db": 0.18024011488223518,
+            "per_view_snr": 0.04036346936041835,
+            "views_for_80pct_power": 4819.026180913625,
+            "sign_agreement": 0.5833333333333334
+          },
+          "consistent": {
+            "mean_db": -2.0217815015261618,
+            "sd_db": 1.2448764909220107,
+            "per_view_snr": 1.6240820003185543,
+            "views_for_80pct_power": 2.9765991657579347,
+            "sign_agreement": 0.9583333333333334
+          }
+        },
+        {
+          "asset": "rock_09",
+          "group": "collection:rock_09",
+          "native": {
+            "mean_db": -5.197054668130982,
+            "sd_db": 0.864045099010946,
+            "per_view_snr": 6.01479560971984,
+            "views_for_80pct_power": 0.21701737887300893,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.12079642946687648,
+            "sd_db": 0.16104460886780306,
+            "per_view_snr": 0.7500805541775996,
+            "views_for_80pct_power": 13.954698214383717,
+            "sign_agreement": 0.7083333333333334
+          },
+          "consistent": {
+            "mean_db": -3.6171909815592027,
+            "sd_db": 0.9650962204723061,
+            "per_view_snr": 3.7480107214480585,
+            "views_for_80pct_power": 0.5589006475614944,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "food_apple_01",
+          "group": "collection:food_apple_01",
+          "native": {
+            "mean_db": -4.617797865794457,
+            "sd_db": 1.2336727709454596,
+            "per_view_snr": 3.7431302485954023,
+            "views_for_80pct_power": 0.5603590406759179,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.0019669369102907432,
+            "sd_db": 0.04077705826983067,
+            "per_view_snr": 0.0482363611733611,
+            "views_for_80pct_power": 3374.3271420277156,
+            "sign_agreement": 0.5416666666666666
+          },
+          "consistent": {
+            "mean_db": -4.045036023758531,
+            "sd_db": 1.5423265588937594,
+            "per_view_snr": 2.6226845413722573,
+            "views_for_80pct_power": 1.141416507158599,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "Ottoman_01",
+          "group": "collection:Ottoman_01",
+          "native": {
+            "mean_db": -7.2057791861375975,
+            "sd_db": 0.8646214425506933,
+            "per_view_snr": 8.33402785487259,
+            "views_for_80pct_power": 0.11303849497415022,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.018847080666074618,
+            "sd_db": 0.0379015509350495,
+            "per_view_snr": 0.49726410136546045,
+            "views_for_80pct_power": 31.751339128420746,
+            "sign_agreement": 0.7916666666666666
+          },
+          "consistent": {
+            "mean_db": -5.829462504543692,
+            "sd_db": 1.1489138278379425,
+            "per_view_snr": 5.073890106722567,
+            "views_for_80pct_power": 0.3049679134156578,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "SchoolChair_01",
+          "group": "collection:SchoolChair_01",
+          "native": {
+            "mean_db": -4.784646735489688,
+            "sd_db": 0.5696560123850649,
+            "per_view_snr": 8.39918587966286,
+            "views_for_80pct_power": 0.11129146944917628,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.03740755856651168,
+            "sd_db": 0.17385657317427958,
+            "per_view_snr": 0.21516332620345108,
+            "views_for_80pct_power": 169.58981369685523,
+            "sign_agreement": 0.4583333333333333
+          },
+          "consistent": {
+            "mean_db": -3.498111557989649,
+            "sd_db": 1.0956769332584977,
+            "per_view_snr": 3.1926487195330564,
+            "views_for_80pct_power": 0.7702540465845177,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "Sofa_01",
+          "group": "collection:Sofa_01",
+          "native": {
+            "mean_db": -3.588828703640145,
+            "sd_db": 0.604507225453587,
+            "per_view_snr": 5.936783800966642,
+            "views_for_80pct_power": 0.2227582486477255,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.003842135879883616,
+            "sd_db": 0.4280091128774949,
+            "per_view_snr": 0.008976761859234794,
+            "views_for_80pct_power": 97430.93126826888,
+            "sign_agreement": 0.7916666666666666
+          },
+          "consistent": {
+            "mean_db": -1.593197470387145,
+            "sd_db": 1.354130529148826,
+            "per_view_snr": 1.1765464525702636,
+            "views_for_80pct_power": 5.6717633826681295,
+            "sign_agreement": 0.875
+          }
+        },
+        {
+          "asset": "moon_rock_02",
+          "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+          "native": {
+            "mean_db": -4.095428509693597,
+            "sd_db": 1.1633765909579552,
+            "per_view_snr": 3.5202947536715623,
+            "views_for_80pct_power": 0.6335460756015304,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.12061918324984659,
+            "sd_db": 0.12289933068029761,
+            "per_view_snr": 0.9814470313399636,
+            "views_for_80pct_power": 8.150843047991009,
+            "sign_agreement": 1.0
+          },
+          "consistent": {
+            "mean_db": -3.6232138143088606,
+            "sd_db": 1.5324947622947571,
+            "per_view_snr": 2.3642585302434975,
+            "views_for_80pct_power": 1.4045795228341271,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "moon_rock_03",
+          "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+          "native": {
+            "mean_db": -4.381327660588828,
+            "sd_db": 1.198228076761142,
+            "per_view_snr": 3.6565055898470766,
+            "views_for_80pct_power": 0.5872239750263165,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.07253381285820293,
+            "sd_db": 0.11974351838388639,
+            "per_view_snr": 0.6057431236124731,
+            "views_for_80pct_power": 21.397314815503478,
+            "sign_agreement": 0.6666666666666666
+          },
+          "consistent": {
+            "mean_db": -4.232307904068636,
+            "sd_db": 0.9717791396261484,
+            "per_view_snr": 4.355215842250782,
+            "views_for_80pct_power": 0.4139204612480622,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "moon_rock_05",
+          "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+          "native": {
+            "mean_db": -4.272981187530697,
+            "sd_db": 0.7333094904707012,
+            "per_view_snr": 5.826981981084044,
+            "views_for_80pct_power": 0.2312325197183354,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.24604747319456863,
+            "sd_db": 0.3827165195075871,
+            "per_view_snr": 0.642897446682311,
+            "views_for_80pct_power": 18.995593185127603,
+            "sign_agreement": 0.7916666666666666
+          },
+          "consistent": {
+            "mean_db": -3.831452115016944,
+            "sd_db": 0.8822274111825859,
+            "per_view_snr": 4.342930254095207,
+            "views_for_80pct_power": 0.41626562858182686,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "moon_rock_06",
+          "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+          "native": {
+            "mean_db": -4.006601075195737,
+            "sd_db": 0.4904610758604093,
+            "per_view_snr": 8.169050047788216,
+            "views_for_80pct_power": 0.11765032963883856,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.008653720566914233,
+            "sd_db": 0.09475916621574852,
+            "per_view_snr": 0.09132330847246338,
+            "views_for_80pct_power": 941.3973866171259,
+            "sign_agreement": 0.7916666666666666
+          },
+          "consistent": {
+            "mean_db": -3.4719821951019854,
+            "sd_db": 0.46695227665261385,
+            "per_view_snr": 7.435411215876658,
+            "views_for_80pct_power": 0.14201240341863583,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "food_pears_asian_01",
+          "group": "collection:food_pears_asian_01",
+          "native": {
+            "mean_db": -9.196054552389125,
+            "sd_db": 1.7018933015461506,
+            "per_view_snr": 5.403426022086469,
+            "views_for_80pct_power": 0.26890435881887054,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.05316458894449042,
+            "sd_db": 0.09282509089867763,
+            "per_view_snr": 0.5727394223887348,
+            "views_for_80pct_power": 23.934375899366668,
+            "sign_agreement": 0.7916666666666666
+          },
+          "consistent": {
+            "mean_db": -7.222488809081139,
+            "sd_db": 2.4001743855932642,
+            "per_view_snr": 3.0091516901576787,
+            "views_for_80pct_power": 0.8670579010410923,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "lemon",
+          "group": "collection:lemon",
+          "native": {
+            "mean_db": -7.420261436767535,
+            "sd_db": 0.7147525818206814,
+            "per_view_snr": 10.38158045944512,
+            "views_for_80pct_power": 0.07284660452253244,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.05822642393049652,
+            "sd_db": 0.1532278947397564,
+            "per_view_snr": 0.37999885092325253,
+            "views_for_80pct_power": 54.37154766281079,
+            "sign_agreement": 0.4166666666666667
+          },
+          "consistent": {
+            "mean_db": -6.779875107177342,
+            "sd_db": 0.9736045931354248,
+            "per_view_snr": 6.963684389925929,
+            "views_for_80pct_power": 0.16190419534122272,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "Megaphone_01",
+          "group": "collection:Megaphone_01",
+          "native": {
+            "mean_db": -3.463017527606736,
+            "sd_db": 0.6619696272613627,
+            "per_view_snr": 5.2313843188449605,
+            "views_for_80pct_power": 0.2868818081005712,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.06594121492001159,
+            "sd_db": 0.1451772699877284,
+            "per_view_snr": 0.454211702187164,
+            "views_for_80pct_power": 38.055692021626655,
+            "sign_agreement": 0.5833333333333334
+          },
+          "consistent": {
+            "mean_db": -3.3731051993081853,
+            "sd_db": 1.0325362727861793,
+            "per_view_snr": 3.2668152085410544,
+            "views_for_80pct_power": 0.7356769081516772,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "drain_cleaner",
+          "group": "collection:drain_cleaner",
+          "native": {
+            "mean_db": -10.4073515244596,
+            "sd_db": 3.432385606592861,
+            "per_view_snr": 3.032104407054195,
+            "views_for_80pct_power": 0.8539805090048144,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.057250250817196736,
+            "sd_db": 0.12709003795305504,
+            "per_view_snr": 0.4504700111769896,
+            "views_for_80pct_power": 38.69051346402307,
+            "sign_agreement": 0.625
+          },
+          "consistent": {
+            "mean_db": -9.091554062345159,
+            "sd_db": 3.1068632897090978,
+            "per_view_snr": 2.9262806936047774,
+            "views_for_80pct_power": 0.9168626848592035,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "dustpan",
+          "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+          "native": {
+            "mean_db": -8.999944100309962,
+            "sd_db": 2.638858278461921,
+            "per_view_snr": 3.4105446941832924,
+            "views_for_80pct_power": 0.6749766846414655,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.017006463563583523,
+            "sd_db": 0.08682954754378266,
+            "per_view_snr": 0.1958603268663612,
+            "views_for_80pct_power": 204.66487378985653,
+            "sign_agreement": 0.4166666666666667
+          },
+          "consistent": {
+            "mean_db": -7.734539290308241,
+            "sd_db": 2.6610058708852846,
+            "per_view_snr": 2.906622407313612,
+            "views_for_80pct_power": 0.9293066126045711,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "antique_ceramic_vase_01",
+          "group": "collection:antique_ceramic_vase_01",
+          "native": {
+            "mean_db": -7.394714780747361,
+            "sd_db": 0.648633023513573,
+            "per_view_snr": 11.400459909813122,
+            "views_for_80pct_power": 0.0604075912328384,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.03566872336557244,
+            "sd_db": 0.03993591094390635,
+            "per_view_snr": 0.8931491112265458,
+            "views_for_80pct_power": 9.842112413614462,
+            "sign_agreement": 0.9166666666666666
+          },
+          "consistent": {
+            "mean_db": -6.779904929282029,
+            "sd_db": 1.4769005763360998,
+            "per_view_snr": 4.590630566413375,
+            "views_for_80pct_power": 0.37255600999939215,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "brass_vase_01",
+          "group": "collection:brass_vase_01",
+          "native": {
+            "mean_db": -10.955979315155199,
+            "sd_db": 1.4076763716180847,
+            "per_view_snr": 7.783024234868421,
+            "views_for_80pct_power": 0.12961029418778802,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.04340904060849541,
+            "sd_db": 0.07153457760748116,
+            "per_view_snr": 0.606825986262001,
+            "views_for_80pct_power": 21.321017227264598,
+            "sign_agreement": 0.6666666666666666
+          },
+          "consistent": {
+            "mean_db": -8.17260988760043,
+            "sd_db": 1.3981925849080783,
+            "per_view_snr": 5.845124610024823,
+            "views_for_80pct_power": 0.22979930642851865,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "bronze_shark_statue",
+          "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+          "native": {
+            "mean_db": -12.123581490474171,
+            "sd_db": 0.9832744122981928,
+            "per_view_snr": 12.329804720675995,
+            "views_for_80pct_power": 0.0516444748107134,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.008486192674793447,
+            "sd_db": 0.07798315791627361,
+            "per_view_snr": 0.1088208390317384,
+            "views_for_80pct_power": 662.9978525524753,
+            "sign_agreement": 0.3333333333333333
+          },
+          "consistent": {
+            "mean_db": -9.219469539690722,
+            "sd_db": 1.7068726568756343,
+            "per_view_snr": 5.401381000833777,
+            "views_for_80pct_power": 0.26910801756116187,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "bronze_whale_statue",
+          "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+          "native": {
+            "mean_db": -5.900409066969144,
+            "sd_db": 0.5408115709460376,
+            "per_view_snr": 10.910286288156895,
+            "views_for_80pct_power": 0.06595746694259073,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.026844888901529067,
+            "sd_db": 0.09173966536453512,
+            "per_view_snr": 0.29262030545739065,
+            "views_for_80pct_power": 91.69113385399702,
+            "sign_agreement": 0.7916666666666666
+          },
+          "consistent": {
+            "mean_db": -4.181186902782411,
+            "sd_db": 1.0453039561199342,
+            "per_view_snr": 3.9999723317823905,
+            "views_for_80pct_power": 0.49070703847108327,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "bull_head",
+          "group": "collection:bull_head",
+          "native": {
+            "mean_db": -9.090950729024426,
+            "sd_db": 0.7225332508214618,
+            "per_view_snr": 12.582051716912337,
+            "views_for_80pct_power": 0.0495944787373365,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.021203507189191246,
+            "sd_db": 0.057370721359731855,
+            "per_view_snr": 0.3695875995046117,
+            "views_for_80pct_power": 57.477977683484056,
+            "sign_agreement": 0.7916666666666666
+          },
+          "consistent": {
+            "mean_db": -6.663906022118824,
+            "sd_db": 1.2738504590129949,
+            "per_view_snr": 5.231309511229562,
+            "views_for_80pct_power": 0.2868900129668153,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "concrete_cat_statue",
+          "group": "collection:concrete_cat_statue",
+          "native": {
+            "mean_db": -11.216091675120445,
+            "sd_db": 0.9417495371335632,
+            "per_view_snr": 11.909845699801737,
+            "views_for_80pct_power": 0.05535081144375624,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.0608577906422337,
+            "sd_db": 0.09457447047303091,
+            "per_view_snr": 0.6434906834565682,
+            "views_for_80pct_power": 18.960585094723832,
+            "sign_agreement": 0.75
+          },
+          "consistent": {
+            "mean_db": -10.651068966823717,
+            "sd_db": 1.2557990923393625,
+            "per_view_snr": 8.481507138998163,
+            "views_for_80pct_power": 0.10914157028693755,
+            "sign_agreement": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": "qem_minus_meshoptimizer",
+      "summary": {
+        "native": {
+          "median_per_view_snr": 2.5483655544013346,
+          "median_views_for_80pct_power": 1.2089624429706163,
+          "mean_abs_delta_db": 2.5274656652664738,
+          "mean_sign_agreement": 0.9146825396825398
+        },
+        "standard": {
+          "median_per_view_snr": 0.09316173284030266,
+          "median_views_for_80pct_power": 904.6095034911102,
+          "mean_abs_delta_db": 0.031083143210380092,
+          "mean_sign_agreement": 0.5833333333333334
+        },
+        "consistent": {
+          "median_per_view_snr": 1.5566713381436612,
+          "median_views_for_80pct_power": 3.2399805539391897,
+          "mean_abs_delta_db": 1.7189907865903042,
+          "mean_sign_agreement": 0.8412698412698413
+        }
+      },
+      "per_asset": [
+        {
+          "asset": "crystalline_iceplant",
+          "group": "collection:crystalline_iceplant",
+          "native": {
+            "mean_db": -3.058677619988179,
+            "sd_db": 0.9929032020507167,
+            "per_view_snr": 3.0805395870119714,
+            "views_for_80pct_power": 0.8273374313372069,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.013851565280496322,
+            "sd_db": 0.15640189645952854,
+            "per_view_snr": 0.08856392150002243,
+            "views_for_80pct_power": 1000.9735120995285,
+            "sign_agreement": 0.5833333333333334
+          },
+          "consistent": {
+            "mean_db": -1.5624271497692963,
+            "sd_db": 1.7269395052429513,
+            "per_view_snr": 0.9047376268976424,
+            "views_for_80pct_power": 9.591597746776582,
+            "sign_agreement": 0.7916666666666666
+          }
+        },
+        {
+          "asset": "rock_09",
+          "group": "collection:rock_09",
+          "native": {
+            "mean_db": -1.5153782047289825,
+            "sd_db": 0.3597790338273506,
+            "per_view_snr": 4.211969187332291,
+            "views_for_80pct_power": 0.4425536133484461,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.04872041873530349,
+            "sd_db": 0.06979647549775098,
+            "per_view_snr": 0.6980355152298972,
+            "views_for_80pct_power": 16.11317866886602,
+            "sign_agreement": 0.6666666666666666
+          },
+          "consistent": {
+            "mean_db": -0.9758904291016467,
+            "sd_db": 0.5063946577801848,
+            "per_view_snr": 1.927134131666255,
+            "views_for_80pct_power": 2.114035983595421,
+            "sign_agreement": 0.9583333333333334
+          }
+        },
+        {
+          "asset": "food_apple_01",
+          "group": "collection:food_apple_01",
+          "native": {
+            "mean_db": -1.5828515778743248,
+            "sd_db": 0.3445449591656318,
+            "per_view_snr": 4.594034931485985,
+            "views_for_80pct_power": 0.3720040565423321,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.0012775384806049672,
+            "sd_db": 0.020913917976784675,
+            "per_view_snr": 0.061085564265054904,
+            "views_for_80pct_power": 2104.06466019471,
+            "sign_agreement": 0.3333333333333333
+          },
+          "consistent": {
+            "mean_db": -1.1795776023211164,
+            "sd_db": 0.7577563570533578,
+            "per_view_snr": 1.5566713381436612,
+            "views_for_80pct_power": 3.2399805539391897,
+            "sign_agreement": 0.9583333333333334
+          }
+        },
+        {
+          "asset": "Ottoman_01",
+          "group": "collection:Ottoman_01",
+          "native": {
+            "mean_db": -3.480915671658655,
+            "sd_db": 0.3923338441885872,
+            "per_view_snr": 8.872330856028436,
+            "views_for_80pct_power": 0.09973803431070867,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.002578968921668127,
+            "sd_db": 0.027682706654769736,
+            "per_view_snr": 0.09316173284030266,
+            "views_for_80pct_power": 904.6095034911102,
+            "sign_agreement": 0.625
+          },
+          "consistent": {
+            "mean_db": -2.7322784361164048,
+            "sd_db": 0.5559778940578015,
+            "per_view_snr": 4.914365238831505,
+            "views_for_80pct_power": 0.32508834617849275,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "SchoolChair_01",
+          "group": "collection:SchoolChair_01",
+          "native": {
+            "mean_db": -1.4722873027045817,
+            "sd_db": 1.7598051106546653,
+            "per_view_snr": 0.8366195175765093,
+            "views_for_80pct_power": 11.217091894298818,
+            "sign_agreement": 0.8333333333333334
+          },
+          "standard": {
+            "mean_db": 0.0066951847672975795,
+            "sd_db": 0.08781958027271662,
+            "per_view_snr": 0.0762379499709088,
+            "views_for_80pct_power": 1350.8086797572496,
+            "sign_agreement": 0.4583333333333333
+          },
+          "consistent": {
+            "mean_db": 0.34664251726741124,
+            "sd_db": 1.4807357486935255,
+            "per_view_snr": 0.23410153876088893,
+            "views_for_80pct_power": 143.260916504861,
+            "sign_agreement": 0.625
+          }
+        },
+        {
+          "asset": "Sofa_01",
+          "group": "collection:Sofa_01",
+          "native": {
+            "mean_db": -3.5561655505608685,
+            "sd_db": 0.8706701591907169,
+            "per_view_snr": 4.084400404702402,
+            "views_for_80pct_power": 0.470630036038851,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.3980308749969936,
+            "sd_db": 0.6802339167317445,
+            "per_view_snr": 0.585138237313092,
+            "views_for_80pct_power": 22.930805134407507,
+            "sign_agreement": 0.8333333333333334
+          },
+          "consistent": {
+            "mean_db": -1.5949498261640385,
+            "sd_db": 1.0177738354086012,
+            "per_view_snr": 1.5670965107132282,
+            "views_for_80pct_power": 3.1970157415543787,
+            "sign_agreement": 0.9166666666666666
+          }
+        },
+        {
+          "asset": "moon_rock_02",
+          "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+          "native": {
+            "mean_db": -1.0306923512078472,
+            "sd_db": 0.40445231628080874,
+            "per_view_snr": 2.5483655544013346,
+            "views_for_80pct_power": 1.2089624429706163,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.0021416212000948676,
+            "sd_db": 0.033682400175028875,
+            "per_view_snr": 0.06358279662274785,
+            "views_for_80pct_power": 1942.0348089847992,
+            "sign_agreement": 0.5
+          },
+          "consistent": {
+            "mean_db": 0.12159318975408044,
+            "sd_db": 0.8064210596384557,
+            "per_view_snr": 0.15078126780145668,
+            "views_for_80pct_power": 345.3357028713151,
+            "sign_agreement": 0.5833333333333334
+          }
+        },
+        {
+          "asset": "moon_rock_03",
+          "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+          "native": {
+            "mean_db": -0.395564965344529,
+            "sd_db": 0.7331325696772151,
+            "per_view_snr": 0.5395544840119285,
+            "views_for_80pct_power": 26.969050073703393,
+            "sign_agreement": 0.5833333333333334
+          },
+          "standard": {
+            "mean_db": -0.04446763676864748,
+            "sd_db": 0.08337226551930203,
+            "per_view_snr": 0.5333624616252332,
+            "views_for_80pct_power": 27.598874324923568,
+            "sign_agreement": 0.6666666666666666
+          },
+          "consistent": {
+            "mean_db": -0.25072358492809715,
+            "sd_db": 0.7645615215170982,
+            "per_view_snr": 0.32793121007527726,
+            "views_for_80pct_power": 73.00805165989216,
+            "sign_agreement": 0.6666666666666666
+          }
+        },
+        {
+          "asset": "moon_rock_05",
+          "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+          "native": {
+            "mean_db": -0.33465150575987107,
+            "sd_db": 0.7311889354570005,
+            "per_view_snr": 0.4576813044233369,
+            "views_for_80pct_power": 37.48089189806636,
+            "sign_agreement": 0.5416666666666666
+          },
+          "standard": {
+            "mean_db": -0.04775345940582687,
+            "sd_db": 0.10236819299340841,
+            "per_view_snr": 0.4664872750943427,
+            "views_for_80pct_power": 36.07918003945493,
+            "sign_agreement": 0.6666666666666666
+          },
+          "consistent": {
+            "mean_db": -0.1705757343890871,
+            "sd_db": 0.8320819787531005,
+            "per_view_snr": 0.20499871256038965,
+            "views_for_80pct_power": 186.8245714475969,
+            "sign_agreement": 0.5833333333333334
+          }
+        },
+        {
+          "asset": "moon_rock_06",
+          "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+          "native": {
+            "mean_db": -0.694943620163024,
+            "sd_db": 0.8261440348352569,
+            "per_view_snr": 0.8411894183822367,
+            "views_for_80pct_power": 11.095545535677173,
+            "sign_agreement": 0.7916666666666666
+          },
+          "standard": {
+            "mean_db": -0.016331191052007938,
+            "sd_db": 0.06413872121798939,
+            "per_view_snr": 0.2546229600759085,
+            "views_for_80pct_power": 121.09916164854367,
+            "sign_agreement": 0.7083333333333334
+          },
+          "consistent": {
+            "mean_db": -0.30469197172597706,
+            "sd_db": 0.6718087694470278,
+            "per_view_snr": 0.4535397356851592,
+            "views_for_80pct_power": 38.16854252684912,
+            "sign_agreement": 0.625
+          }
+        },
+        {
+          "asset": "food_pears_asian_01",
+          "group": "collection:food_pears_asian_01",
+          "native": {
+            "mean_db": -4.817658239755571,
+            "sd_db": 0.9957734389703823,
+            "per_view_snr": 4.838106793385623,
+            "views_for_80pct_power": 0.3354172245044997,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.0003368727375390179,
+            "sd_db": 0.03770402747984357,
+            "per_view_snr": 0.00893466189305927,
+            "views_for_80pct_power": 98351.28009750255,
+            "sign_agreement": 0.5
+          },
+          "consistent": {
+            "mean_db": -2.9730786162612155,
+            "sd_db": 1.1372123053626806,
+            "per_view_snr": 2.614356705639972,
+            "views_for_80pct_power": 1.1486998810957867,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "lemon",
+          "group": "collection:lemon",
+          "native": {
+            "mean_db": -1.7342155873199472,
+            "sd_db": 0.8283140829416972,
+            "per_view_snr": 2.093669084027893,
+            "views_for_80pct_power": 1.7911014342427765,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": -0.003464012373087577,
+            "sd_db": 0.017002590938634873,
+            "per_view_snr": 0.20373438292962312,
+            "views_for_80pct_power": 189.15054867661914,
+            "sign_agreement": 0.625
+          },
+          "consistent": {
+            "mean_db": -0.9702253311355667,
+            "sd_db": 1.0155585444253794,
+            "per_view_snr": 0.9553612999086498,
+            "views_for_80pct_power": 8.602030386970458,
+            "sign_agreement": 0.8333333333333334
+          }
+        },
+        {
+          "asset": "Megaphone_01",
+          "group": "collection:Megaphone_01",
+          "native": {
+            "mean_db": -1.7307209802126986,
+            "sd_db": 1.0183224064409386,
+            "per_view_snr": 1.6995805741539265,
+            "views_for_80pct_power": 2.718020605316278,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.0037943788077544247,
+            "sd_db": 0.06124934889761009,
+            "per_view_snr": 0.0619497002996301,
+            "views_for_80pct_power": 2045.7748842784385,
+            "sign_agreement": 0.4166666666666667
+          },
+          "consistent": {
+            "mean_db": -1.6257567025808972,
+            "sd_db": 0.9939436594911695,
+            "per_view_snr": 1.6356628336591759,
+            "views_for_80pct_power": 2.9345984973318076,
+            "sign_agreement": 0.9583333333333334
+          }
+        },
+        {
+          "asset": "drain_cleaner",
+          "group": "collection:drain_cleaner",
+          "native": {
+            "mean_db": -8.049512723672548,
+            "sd_db": 3.9998804610553225,
+            "per_view_snr": 2.0124383221064504,
+            "views_for_80pct_power": 1.9386129263805745,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.006632344787327327,
+            "sd_db": 0.11572508112706278,
+            "per_view_snr": 0.05731121311589494,
+            "views_for_80pct_power": 2390.325580716664,
+            "sign_agreement": 0.2916666666666667
+          },
+          "consistent": {
+            "mean_db": -6.918869798649315,
+            "sd_db": 3.45255639058787,
+            "per_view_snr": 2.0039845887850167,
+            "views_for_80pct_power": 1.9550033556827267,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "dustpan",
+          "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+          "native": {
+            "mean_db": -1.147849213426446,
+            "sd_db": 1.8521513056365098,
+            "per_view_snr": 0.6197383604316152,
+            "views_for_80pct_power": 20.441817383230134,
+            "sign_agreement": 0.7916666666666666
+          },
+          "standard": {
+            "mean_db": 0.000997960332390857,
+            "sd_db": 0.019737233465598823,
+            "per_view_snr": 0.0505623209114013,
+            "views_for_80pct_power": 3071.017282343231,
+            "sign_agreement": 0.625
+          },
+          "consistent": {
+            "mean_db": -1.4121368915816515,
+            "sd_db": 1.7559986352333667,
+            "per_view_snr": 0.804178809281354,
+            "views_for_80pct_power": 12.140344538714478,
+            "sign_agreement": 0.8333333333333334
+          }
+        },
+        {
+          "asset": "antique_ceramic_vase_01",
+          "group": "collection:antique_ceramic_vase_01",
+          "native": {
+            "mean_db": -0.3176250732407417,
+            "sd_db": 0.8058219343258655,
+            "per_view_snr": 0.3941628537407095,
+            "views_for_80pct_power": 50.53413948395892,
+            "sign_agreement": 0.75
+          },
+          "standard": {
+            "mean_db": -0.016813819577074913,
+            "sd_db": 0.019324947539812898,
+            "per_view_snr": 0.8700577086915964,
+            "views_for_80pct_power": 10.371465892688187,
+            "sign_agreement": 0.9166666666666666
+          },
+          "consistent": {
+            "mean_db": -0.392317114155027,
+            "sd_db": 1.097905623541799,
+            "per_view_snr": 0.35733227496315023,
+            "views_for_80pct_power": 61.488199084239525,
+            "sign_agreement": 0.6666666666666666
+          }
+        },
+        {
+          "asset": "brass_vase_01",
+          "group": "collection:brass_vase_01",
+          "native": {
+            "mean_db": -5.014256523237119,
+            "sd_db": 1.2553445183608067,
+            "per_view_snr": 3.99432701533169,
+            "views_for_80pct_power": 0.4920950841228177,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.009513971815626002,
+            "sd_db": 0.020408412573939994,
+            "per_view_snr": 0.46617892406656986,
+            "views_for_80pct_power": 36.12692450394569,
+            "sign_agreement": 0.75
+          },
+          "consistent": {
+            "mean_db": -4.1624566023928615,
+            "sd_db": 1.8166453322912341,
+            "per_view_snr": 2.2912874232544804,
+            "views_for_80pct_power": 1.4954679823320687,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "bronze_shark_statue",
+          "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+          "native": {
+            "mean_db": -3.006195121770592,
+            "sd_db": 1.9600656545007575,
+            "per_view_snr": 1.5337216459396055,
+            "views_for_80pct_power": 3.3376682538535656,
+            "sign_agreement": 0.9166666666666666
+          },
+          "standard": {
+            "mean_db": -0.0016442937008052105,
+            "sd_db": 0.018257829402491942,
+            "per_view_snr": 0.09005964863385059,
+            "views_for_80pct_power": 968.0009096497697,
+            "sign_agreement": 0.625
+          },
+          "consistent": {
+            "mean_db": -1.5434466204036859,
+            "sd_db": 1.79771836098122,
+            "per_view_snr": 0.8585586340461311,
+            "views_for_80pct_power": 10.651146098912898,
+            "sign_agreement": 0.7083333333333334
+          }
+        },
+        {
+          "asset": "bronze_whale_statue",
+          "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+          "native": {
+            "mean_db": -2.5416225409447075,
+            "sd_db": 0.5665816245110812,
+            "per_view_snr": 4.485889465861064,
+            "views_for_80pct_power": 0.39015675053450316,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.015711351641732502,
+            "sd_db": 0.06946016819148265,
+            "per_view_snr": 0.2261922487492488,
+            "views_for_80pct_power": 153.45492291268013,
+            "sign_agreement": 0.4583333333333333
+          },
+          "consistent": {
+            "mean_db": -1.8659134673466706,
+            "sd_db": 1.1415334105990451,
+            "per_view_snr": 1.6345675474951635,
+            "views_for_80pct_power": 2.9385326290539227,
+            "sign_agreement": 0.9583333333333334
+          }
+        },
+        {
+          "asset": "bull_head",
+          "group": "collection:bull_head",
+          "native": {
+            "mean_db": -3.2891033863587906,
+            "sd_db": 0.493897923536735,
+            "per_view_snr": 6.659480086099521,
+            "views_for_80pct_power": 0.17703356406843718,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.0010210343842821008,
+            "sd_db": 0.029375965359448947,
+            "per_view_snr": 0.034757475091918275,
+            "views_for_80pct_power": 6498.8995069107095,
+            "sign_agreement": 0.5
+          },
+          "consistent": {
+            "mean_db": -2.096931048413944,
+            "sd_db": 0.9064865061510688,
+            "per_view_snr": 2.3132512554626863,
+            "views_for_80pct_power": 1.4672044948655343,
+            "sign_agreement": 1.0
+          }
+        },
+        {
+          "asset": "concrete_cat_statue",
+          "group": "collection:concrete_cat_statue",
+          "native": {
+            "mean_db": -4.305891210665926,
+            "sd_db": 1.307195073620281,
+            "per_view_snr": 3.293992838223255,
+            "views_for_80pct_power": 0.7235873415690768,
+            "sign_agreement": 1.0
+          },
+          "standard": {
+            "mean_db": 0.010967507651420702,
+            "sd_db": 0.033321176662757385,
+            "per_view_snr": 0.3291452688607762,
+            "views_for_80pct_power": 72.47046168388924,
+            "sign_agreement": 0.5
+          },
+          "consistent": {
+            "mean_db": -2.8983238839384007,
+            "sd_db": 1.3000780074294436,
+            "per_view_snr": 2.2293461372129975,
+            "views_for_80pct_power": 1.5797241369056212,
+            "sign_agreement": 1.0
+          }
+        }
+      ]
+    }
+  ],
+  "floor_share": [
+    {
+      "asset": "crystalline_iceplant",
+      "group": "collection:crystalline_iceplant",
+      "manymesh": {
+        "floor_share_of_total": 0.995637743854394,
+        "lod_share_of_total": 0.04529023339652636,
+        "ratio_floor_over_lod": 21.983497747458213
+      },
+      "qem": {
+        "floor_share_of_total": 1.0004545488911816,
+        "lod_share_of_total": 0.04624657902166152,
+        "ratio_floor_over_lod": 21.63304983969899
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 0.9988319397740267,
+        "lod_share_of_total": 0.028392293109372805,
+        "ratio_floor_over_lod": 35.17968541414834
+      }
+    },
+    {
+      "asset": "rock_09",
+      "group": "collection:rock_09",
+      "manymesh": {
+        "floor_share_of_total": 0.9787240727375192,
+        "lod_share_of_total": 0.02722382304572074,
+        "ratio_floor_over_lod": 35.95101507579637
+      },
+      "qem": {
+        "floor_share_of_total": 0.9916458504457704,
+        "lod_share_of_total": 0.014490986876816481,
+        "ratio_floor_over_lod": 68.43190590644056
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 0.9974251377847434,
+        "lod_share_of_total": 0.011576656903480616,
+        "ratio_floor_over_lod": 86.15830512216868
+      }
+    },
+    {
+      "asset": "food_apple_01",
+      "group": "collection:food_apple_01",
+      "manymesh": {
+        "floor_share_of_total": 0.9999741392390845,
+        "lod_share_of_total": 0.008520038079580544,
+        "ratio_floor_over_lod": 117.36733215261815
+      },
+      "qem": {
+        "floor_share_of_total": 0.9991904613094739,
+        "lod_share_of_total": 0.004297175485404265,
+        "ratio_floor_over_lod": 232.52261042243035
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 1.0006822668091206,
+        "lod_share_of_total": 0.0033247424121078104,
+        "ratio_floor_over_lod": 300.98038968820777
+      }
+    },
+    {
+      "asset": "Ottoman_01",
+      "group": "collection:Ottoman_01",
+      "manymesh": {
+        "floor_share_of_total": 0.9933474494719066,
+        "lod_share_of_total": 0.01942572318011266,
+        "ratio_floor_over_lod": 51.13567408851266
+      },
+      "qem": {
+        "floor_share_of_total": 0.9999306279611856,
+        "lod_share_of_total": 0.008841770059124121,
+        "ratio_floor_over_lod": 113.0916797513099
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 0.9987802333318452,
+        "lod_share_of_total": 0.004842350453089281,
+        "ratio_floor_over_lod": 206.2593864297145
+      }
+    },
+    {
+      "asset": "SchoolChair_01",
+      "group": "collection:SchoolChair_01",
+      "manymesh": {
+        "floor_share_of_total": 1.0050722547227673,
+        "lod_share_of_total": 0.030547892929766694,
+        "ratio_floor_over_lod": 32.90152473146184
+      },
+      "qem": {
+        "floor_share_of_total": 0.9987185212288847,
+        "lod_share_of_total": 0.011682667701955805,
+        "ratio_floor_over_lod": 85.48719750555675
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 1.0038558293385949,
+        "lod_share_of_total": 0.012319633432454976,
+        "ratio_floor_over_lod": 81.4842287997
+      }
+    },
+    {
+      "asset": "Sofa_01",
+      "group": "collection:Sofa_01",
+      "manymesh": {
+        "floor_share_of_total": 1.0078747904042997,
+        "lod_share_of_total": 0.01840000007385361,
+        "ratio_floor_over_lod": 54.77580360646244
+      },
+      "qem": {
+        "floor_share_of_total": 0.9984059679021277,
+        "lod_share_of_total": 0.016707478537141336,
+        "ratio_floor_over_lod": 59.75802786055565
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 1.004377598738572,
+        "lod_share_of_total": 0.011126876420679367,
+        "ratio_floor_over_lod": 90.26590758857806
+      }
+    },
+    {
+      "asset": "moon_rock_02",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "manymesh": {
+        "floor_share_of_total": 0.9861192410985972,
+        "lod_share_of_total": 0.028582762188874313,
+        "ratio_floor_over_lod": 34.500487901845915
+      },
+      "qem": {
+        "floor_share_of_total": 0.9964189096306607,
+        "lod_share_of_total": 0.011898544973922667,
+        "ratio_floor_over_lod": 83.74292082052493
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 0.9983022394334905,
+        "lod_share_of_total": 0.011527468755941975,
+        "ratio_floor_over_lod": 86.60203385230633
+      }
+    },
+    {
+      "asset": "moon_rock_03",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "manymesh": {
+        "floor_share_of_total": 0.9932377089192808,
+        "lod_share_of_total": 0.02383737407089214,
+        "ratio_floor_over_lod": 41.667245140567935
+      },
+      "qem": {
+        "floor_share_of_total": 0.9973969094677115,
+        "lod_share_of_total": 0.009809264751158049,
+        "ratio_floor_over_lod": 101.67906920342448
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 0.9993025208754184,
+        "lod_share_of_total": 0.009426375662419014,
+        "ratio_floor_over_lod": 106.01131937266497
+      }
+    },
+    {
+      "asset": "moon_rock_05",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "manymesh": {
+        "floor_share_of_total": 0.9922225492450589,
+        "lod_share_of_total": 0.02423745083086187,
+        "ratio_floor_over_lod": 40.93757863271862
+      },
+      "qem": {
+        "floor_share_of_total": 0.9960626712794575,
+        "lod_share_of_total": 0.010102895899298855,
+        "ratio_floor_over_lod": 98.591797956523
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 1.000170351877514,
+        "lod_share_of_total": 0.010074936832778946,
+        "ratio_floor_over_lod": 99.27311391406903
+      }
+    },
+    {
+      "asset": "moon_rock_06",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "manymesh": {
+        "floor_share_of_total": 0.9889132358132582,
+        "lod_share_of_total": 0.027250127777062073,
+        "ratio_floor_over_lod": 36.2902238075258
+      },
+      "qem": {
+        "floor_share_of_total": 0.9926384425313712,
+        "lod_share_of_total": 0.012737819084252967,
+        "ratio_floor_over_lod": 77.9284456754856
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 0.9970975651775741,
+        "lod_share_of_total": 0.011948163873899274,
+        "ratio_floor_over_lod": 83.4519492451665
+      }
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "group": "collection:food_pears_asian_01",
+      "manymesh": {
+        "floor_share_of_total": 1.0058334973067524,
+        "lod_share_of_total": 0.02149375183176793,
+        "ratio_floor_over_lod": 46.7965530252435
+      },
+      "qem": {
+        "floor_share_of_total": 1.000893657309003,
+        "lod_share_of_total": 0.007944307065392226,
+        "ratio_floor_over_lod": 125.98879286391065
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 1.000871791630654,
+        "lod_share_of_total": 0.003955293394267384,
+        "ratio_floor_over_lod": 253.04615659644125
+      }
+    },
+    {
+      "asset": "lemon",
+      "group": "collection:lemon",
+      "manymesh": {
+        "floor_share_of_total": 1.0025371113849206,
+        "lod_share_of_total": 0.018628733474496614,
+        "ratio_floor_over_lod": 53.81670808471381
+      },
+      "qem": {
+        "floor_share_of_total": 0.9987828886737992,
+        "lod_share_of_total": 0.005010406796403213,
+        "ratio_floor_over_lod": 199.34167608721688
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 0.9997520817173197,
+        "lod_share_of_total": 0.0038911892592270736,
+        "ratio_floor_over_lod": 256.92712821578493
+      }
+    },
+    {
+      "asset": "Megaphone_01",
+      "group": "collection:Megaphone_01",
+      "manymesh": {
+        "floor_share_of_total": 1.0058259596999544,
+        "lod_share_of_total": 0.036951808187720044,
+        "ratio_floor_over_lod": 27.21993886172569
+      },
+      "qem": {
+        "floor_share_of_total": 1.006825931073765,
+        "lod_share_of_total": 0.02535062429375168,
+        "ratio_floor_over_lod": 39.71602116804372
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 1.0077129677010113,
+        "lod_share_of_total": 0.017508164373346506,
+        "ratio_floor_over_lod": 57.556745882229635
+      }
+    },
+    {
+      "asset": "drain_cleaner",
+      "group": "collection:drain_cleaner",
+      "manymesh": {
+        "floor_share_of_total": 0.9985518592956041,
+        "lod_share_of_total": 0.012831386256991996,
+        "ratio_floor_over_lod": 77.82104281612438
+      },
+      "qem": {
+        "floor_share_of_total": 0.9987430218615881,
+        "lod_share_of_total": 0.007482378793226347,
+        "ratio_floor_over_lod": 133.47934520045027
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 1.0015182258911166,
+        "lod_share_of_total": 0.0019242126976264826,
+        "ratio_floor_over_lod": 520.4820793078071
+      }
+    },
+    {
+      "asset": "dustpan",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "manymesh": {
+        "floor_share_of_total": 0.9961616970867565,
+        "lod_share_of_total": 0.009764755768217526,
+        "ratio_floor_over_lod": 102.01603816135152
+      },
+      "qem": {
+        "floor_share_of_total": 1.0018630362214782,
+        "lod_share_of_total": 0.0024677112195661253,
+        "ratio_floor_over_lod": 405.9887673556983
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 1.0004060222262794,
+        "lod_share_of_total": 0.0017113399137099867,
+        "ratio_floor_over_lod": 584.574703255483
+      }
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "group": "collection:antique_ceramic_vase_01",
+      "manymesh": {
+        "floor_share_of_total": 1.0116414303573946,
+        "lod_share_of_total": 0.01565842534006665,
+        "ratio_floor_over_lod": 64.60684317782676
+      },
+      "qem": {
+        "floor_share_of_total": 1.0019310979087162,
+        "lod_share_of_total": 0.003481891581536313,
+        "ratio_floor_over_lod": 287.75482361993437
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 1.0046610314262467,
+        "lod_share_of_total": 0.0030705520175316795,
+        "ratio_floor_over_lod": 327.192317762414
+      }
+    },
+    {
+      "asset": "brass_vase_01",
+      "group": "collection:brass_vase_01",
+      "manymesh": {
+        "floor_share_of_total": 1.0053201197673287,
+        "lod_share_of_total": 0.014142222106312118,
+        "ratio_floor_over_lod": 71.0864326843391
+      },
+      "qem": {
+        "floor_share_of_total": 1.003869643404449,
+        "lod_share_of_total": 0.006286363779997876,
+        "ratio_floor_over_lod": 159.6900336246192
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 1.0004027095251384,
+        "lod_share_of_total": 0.002010159130751088,
+        "ratio_floor_over_lod": 497.6733902411706
+      }
+    },
+    {
+      "asset": "bronze_shark_statue",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "manymesh": {
+        "floor_share_of_total": 0.9966992157748839,
+        "lod_share_of_total": 0.019717882828137898,
+        "ratio_floor_over_lod": 50.54798349610689
+      },
+      "qem": {
+        "floor_share_of_total": 1.0009758737649421,
+        "lod_share_of_total": 0.0035535285433281813,
+        "ratio_floor_over_lod": 281.68505235290536
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 1.00108765831602,
+        "lod_share_of_total": 0.0021882624808248945,
+        "ratio_floor_over_lod": 457.4806117128356
+      }
+    },
+    {
+      "asset": "bronze_whale_statue",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "manymesh": {
+        "floor_share_of_total": 0.9867346253605589,
+        "lod_share_of_total": 0.025515436499387315,
+        "ratio_floor_over_lod": 38.672065256820225
+      },
+      "qem": {
+        "floor_share_of_total": 0.9958791202379951,
+        "lod_share_of_total": 0.014671394103238568,
+        "ratio_floor_over_lod": 67.87897000314132
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 0.9965832613981467,
+        "lod_share_of_total": 0.008945053182300025,
+        "ratio_floor_over_lod": 111.4116642000665
+      }
+    },
+    {
+      "asset": "bull_head",
+      "group": "collection:bull_head",
+      "manymesh": {
+        "floor_share_of_total": 1.0034038855465532,
+        "lod_share_of_total": 0.023263691218366783,
+        "ratio_floor_over_lod": 43.13175738656476
+      },
+      "qem": {
+        "floor_share_of_total": 0.9997659860158805,
+        "lod_share_of_total": 0.007453333740121872,
+        "ratio_floor_over_lod": 134.1367528779857
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 1.0002902567977787,
+        "lod_share_of_total": 0.004792759999524564,
+        "ratio_floor_over_lod": 208.70860566709084
+      }
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "group": "collection:concrete_cat_statue",
+      "manymesh": {
+        "floor_share_of_total": 1.0075943467086503,
+        "lod_share_of_total": 0.032087447602027704,
+        "ratio_floor_over_lod": 31.40151124531879
+      },
+      "qem": {
+        "floor_share_of_total": 1.0010851727659607,
+        "lod_share_of_total": 0.005131139583654298,
+        "ratio_floor_over_lod": 195.09996881686996
+      },
+      "meshoptimizer": {
+        "floor_share_of_total": 1.0013434842934352,
+        "lod_share_of_total": 0.002643433747893655,
+        "ratio_floor_over_lod": 378.80407825288876
+      }
+    }
+  ],
+  "frozen_decision": {
+    "h1_pass": true,
+    "h2_pass": true,
+    "next_gate": "re-target toward base cut quality; close operator-destroys-signal reading"
+  },
+  "h1": {
+    "field": "median over geometries of MSE_floor / MSE_lod, per asset",
+    "bootstrap": {
+      "group_count": 16,
+      "mean": 137.17599081655186,
+      "ci95_percentile": [
+        100.9219638972714,
+        174.14460647502108
+      ]
+    },
+    "min": 21.983497747458213,
+    "median": 113.0916797513099,
+    "max": 405.9887673556983,
+    "assets_over_3": 21,
+    "assets_over_10": 21,
+    "asset_count": 21,
+    "pass": true
+  },
+  "h2": {
+    "pairs": [
+      {
+        "pair": "manymesh_minus_qem",
+        "native_mean_db": -4.229921778503776,
+        "standard_mean_db": -0.00013066209599646835,
+        "consistent_mean_db": -3.831957603829791,
+        "mean_abs_native_db": 4.229921778503776,
+        "mean_abs_standard_db": 0.06454529771325636,
+        "mean_abs_consistent_db": 3.8321244948561626,
+        "compression_standard_over_native": 0.015259217804279955,
+        "preservation_consistent_over_native": 0.9059563499095428,
+        "sign_agreement_consistent_native": 0.9523809523809523
+      },
+      {
+        "pair": "manymesh_minus_meshoptimizer",
+        "native_mean_db": -6.757387443770246,
+        "standard_mean_db": -0.024257442747271898,
+        "consistent_mean_db": -5.506354513560906,
+        "mean_abs_native_db": 6.757387443770246,
+        "mean_abs_standard_db": 0.051716596822443825,
+        "mean_abs_consistent_db": 5.506354513560906,
+        "compression_standard_over_native": 0.007653341953941425,
+        "preservation_consistent_over_native": 0.8148644071959068,
+        "sign_agreement_consistent_native": 1.0
+      },
+      {
+        "pair": "qem_minus_meshoptimizer",
+        "native_mean_db": -2.5274656652664698,
+        "standard_mean_db": -0.02412678065127543,
+        "consistent_mean_db": -1.6743969097311144,
+        "mean_abs_native_db": 2.5274656652664698,
+        "mean_abs_standard_db": 0.031083143210379728,
+        "mean_abs_consistent_db": 1.7189907865903027,
+        "compression_standard_over_native": 0.012298146573280015,
+        "preservation_consistent_over_native": 0.6801242882201805,
+        "sign_agreement_consistent_native": 0.9047619047619048
+      }
+    ],
+    "pass": true
+  }
+}

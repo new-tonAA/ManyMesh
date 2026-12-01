@@ -1,8 +1,12 @@
 # ManyMesh research status
 
-Updated 2026-11-29. **No SIGGRAPH-ready contribution is established.** The
+Updated 2026-12-01. **No SIGGRAPH-ready contribution is established.** The
 current cluster cuts lose to matched-face QEM and meshoptimizer controls, and
-no tested optimization has passed its strongest-baseline gate.
+no tested optimization has passed its strongest-baseline gate. The FSR1
+comparison metric that framed the last phase is itself operator-dominated: on the
+same cohort at least 97.9% of the standard post-FSR1 MSE is the upscaler's own
+error (median 99.99%), and its per-asset ranking of the three simplifiers matches
+the native ranking in only 5 of 21 assets.
 
 ## What the evidence says
 
@@ -89,6 +93,26 @@ no tested optimization has passed its strongest-baseline gate.
   [protocol and result](tools/mmtrain/FILAMENT_FSR1_GEOMETRY_BUFFER_ATTRIBUTION_IRIS_XE_RESULT_20261129.md),
   [per-view receipt](tools/mmtrain/filament_fsr1_geometry_buffer_attribution_iris_xe_20261129.json),
   and [calibration record](tools/mmtrain/filament_fsr1_geometry_buffer_calibration_20261129.json).
+- **The FSR1 comparison metric measures the upscaler, not the LOD:** a frozen
+  exact decomposition on the same 21-model cohort separated the operator floor
+  (`FSR1(full detail)` against the full-resolution reference) from the
+  LOD-induced term (`candidate` against `FSR1(full detail)`). The floor is 22x to
+  406x the LOD term (median 113x; 21 of 21 assets above 10x) and 97.9% to 99.99%
+  of the standard MSE (median 99.99%). Against an operator-consistent reference the operator keeps
+  68%-91% of the native cross-method magnitude, keeps the native sign in 19-21 of
+  21 asset-level pair checks, and reproduces the full 3-way order in 18 of 21
+  assets, where the standard metric matches that order in only 5 of 21. The
+  previously reported +3.989 dB interaction correlates 0.9999 with the negation
+  of the native delta, so it is not an operator benefit; the operator removes the
+  penalty by removing sensitivity. The apparent LOD term is also anti-aligned
+  with the floor, so ~50% of views score a 50%-face mesh above the full-detail
+  source itself. This closes the reading that the operator destroys LOD signal,
+  and it means the closed FSR-aware optimizers were descending an objective whose
+  LOD component is small and negatively signed. It does not establish a method,
+  and it does not rescue any closed configuration. See the
+  [protocol](tools/mmtrain/OPERATOR_FLOOR_DECOMPOSITION_PROTOCOL_20261201.md),
+  [result](tools/mmtrain/OPERATOR_FLOOR_DECOMPOSITION_RESULT_20261201.md), and
+  [per-view receipt](tools/mmtrain/operator_floor_decomposition_20261201.json).
 - **Contour-priority QEM:** a frozen 18-model validation at exact per-asset
   face budgets passed all topology and boundary checks, but failed its primary
   LDR-FLIP gate. Mean contour-minus-QEM FLIP was +0.00002790 (95% source-family
@@ -120,7 +144,13 @@ FSR1 EASU+RCAS changed the relative ranking. At 640x360, ManyMesh's PSNR
 interaction was +4.014 dB against QEM and +6.868 dB against meshoptimizer
 (95% source-group intervals exclude zero); its FSR PSNR was near-tied with
 both controls and LDR-FLIP was lower, while SSIM and silhouette results were
-mixed. This motivated a distinct FSR-aware hierarchy optimization. Its initial
+mixed. **The operator-floor decomposition now shows this interaction is the
+negation of the native ranking, not an operator benefit:** the FSR cross-method
+delta is 65-131x smaller than the native delta, and at least 97.9% of the
+standard MSE is the upscaler's own error (median 99.99%). Read the interaction
+below as "the operator removed the native penalty", not as "FSR favours
+ManyMesh". This motivated a distinct FSR-aware hierarchy optimization. Its
+initial
 CPU-gradient probe failed. A later midpoint-secant study reported passing
 derivative gates, but a serialized-geometry audit found 45 of 384 signed
 perturbations below the required normal-ratio floor; those derivative gates no
@@ -169,6 +199,11 @@ dB against QEM and +6.849 dB against meshoptimizer, with both 95% source-group
 intervals above zero. Under FSR, PSNR remained near-tied; FLIP favored ManyMesh,
 SSIM was lower, and silhouette XOR was mixed. This is desktop image-quality
 evidence only; it does not show that an optimizer can exploit the interaction.
+The operator-floor decomposition later showed that interaction is the negation
+of the native delta, not an operator advantage: 97.9%-99.99% of the standard
+post-FSR MSE is the upscaler's own error, and the native cross-method gap is
+retained at 68%-91% only against an operator-consistent reference. So the
+reversal is real but carries no usable geometry signal under this metric.
 See the [frozen protocol](tools/mmtrain/FILAMENT_FSR1_IRIS_XE_REPLICATION_PROTOCOL_20261129.md),
 [result](tools/mmtrain/FILAMENT_FSR1_IRIS_XE_REPLICATION_RESULT_20261129.md),
 [score receipt](tools/mmtrain/filament_fsr1_iris_xe_20261129.json), and

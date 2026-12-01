@@ -7,6 +7,14 @@ plus FSR1 also appeared on the local Iris Xe through WSLg D3D12. This shows
 that the interaction is not specific to Vulkan llvmpipe. It does not establish
 that an optimizer can exploit it.
 
+**Superseding reading (2026-12-01):** the [operator-floor
+decomposition](OPERATOR_FLOOR_DECOMPOSITION_RESULT_20261201.md) shows this
+interaction is the negation of the native delta, not an operator preference. The
+upscaler's own error is 22-406x the LOD-induced error and at least 97.9% of the
+standard MSE, so the post-FSR ranking is not a usable geometry signal at this
+sample size. The replication below is still valid as a transfer check of the
+arithmetic; read its interaction as "the operator removed the native gap".
+
 ## Protocol and execution
 
 The run used 21 reused Poly Haven models, 16 source-family groups, two frozen
