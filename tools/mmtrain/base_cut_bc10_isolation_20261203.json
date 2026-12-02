@@ -1,0 +1,131 @@
+{
+  "status": "post_hoc_geometry_comparison",
+  "script_sha256": "7814089b1e2cb351e19e426427a36b2b0148bfba021bdac798bfdd46fae947a1",
+  "solver_sha256": "e65593e3fead1bb4f7cb3a58d7745cfa038e49517e9efa0ed198180bbf332b53",
+  "assets": [
+    {
+      "asset": "rock_09",
+      "nodes": 69,
+      "welded_faces": 6208,
+      "ownership_sha256": "667b4cdfdbe47f222894394bb756603c29ba2ff95738f7a0ca0e7db3e16b28b5",
+      "seam_sha256": "25f9d584c385cb2be516f2e57c9dc1751d8e4ca623130a7be448719a810c1cd3",
+      "local_catalog": {
+        "faces": 6208,
+        "same_oriented_triangles_nodes": 69,
+        "replaced_faces": 0,
+        "assembled_topology_matches": true,
+        "different_nodes": []
+      },
+      "shared_catalog": {
+        "faces": 6208,
+        "same_oriented_triangles_nodes": 69,
+        "replaced_faces": 0,
+        "assembled_topology_matches": true,
+        "different_nodes": []
+      }
+    },
+    {
+      "asset": "Ottoman_01",
+      "nodes": 22,
+      "welded_faces": 2120,
+      "ownership_sha256": "326ff8a29ebb9f005d30b2bde82b2c192b9ad85dd6ae899fc77215149c1ff150",
+      "seam_sha256": "2be008b546951910a61a739b0f765d36a6f39561977128c47abe896c84968bae",
+      "local_catalog": {
+        "faces": 2120,
+        "same_oriented_triangles_nodes": 13,
+        "replaced_faces": 108,
+        "assembled_topology_matches": true,
+        "different_nodes": [
+          {
+            "node": 103,
+            "replaced_faces": 10
+          },
+          {
+            "node": 104,
+            "replaced_faces": 8
+          },
+          {
+            "node": 105,
+            "replaced_faces": 14
+          },
+          {
+            "node": 106,
+            "replaced_faces": 26
+          },
+          {
+            "node": 108,
+            "replaced_faces": 17
+          },
+          {
+            "node": 71,
+            "replaced_faces": 13
+          },
+          {
+            "node": 90,
+            "replaced_faces": 4
+          },
+          {
+            "node": 94,
+            "replaced_faces": 3
+          },
+          {
+            "node": 96,
+            "replaced_faces": 13
+          }
+        ]
+      },
+      "shared_catalog": {
+        "faces": 2120,
+        "same_oriented_triangles_nodes": 11,
+        "replaced_faces": 635,
+        "assembled_topology_matches": true,
+        "different_nodes": [
+          {
+            "node": 102,
+            "replaced_faces": 47
+          },
+          {
+            "node": 103,
+            "replaced_faces": 102
+          },
+          {
+            "node": 104,
+            "replaced_faces": 36
+          },
+          {
+            "node": 105,
+            "replaced_faces": 52
+          },
+          {
+            "node": 106,
+            "replaced_faces": 142
+          },
+          {
+            "node": 108,
+            "replaced_faces": 116
+          },
+          {
+            "node": 71,
+            "replaced_faces": 54
+          },
+          {
+            "node": 90,
+            "replaced_faces": 9
+          },
+          {
+            "node": 92,
+            "replaced_faces": 8
+          },
+          {
+            "node": 94,
+            "replaced_faces": 18
+          },
+          {
+            "node": 96,
+            "replaced_faces": 51
+          }
+        ]
+      }
+    }
+  ]
+}

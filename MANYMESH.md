@@ -9,6 +9,13 @@ standard per-asset ranking matched native sampling in five of 21 assets.
 
 ## What the evidence says
 
+- **Collapse ranking at protected vertices:** on 12 matched development
+  models, subtracting previously accumulated neighbor-patch error changed
+  PSNR by −0.014 dB [−0.035, +0.004]. Ranking by marginal quadric error
+  changed PSNR by +0.110 dB [−0.084, +0.262] and lowered LDR-FLIP by
+  0.0000236 versus endpoint QEM. Both miss the frozen quality gate.
+  Separate patch solves produced different triangles on the Ottoman probe.
+  See the [result and independent audit](tools/mmtrain/BASE_CUT_BC10_RESULT_20261203.md).
 - **Pair-local face allocation:** on all 12 BC-8 development models, at
   matched total faces, reallocating faces with locked seams added 0.124 dB
   PSNR [0.015, 0.241] with no clear LDR-FLIP gain. With synchronized

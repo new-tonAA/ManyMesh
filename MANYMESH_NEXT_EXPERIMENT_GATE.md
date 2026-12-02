@@ -115,9 +115,22 @@ seams added 0.124 dB [0.015, 0.241] and the FLIP interval crossed zero.
 Reallocating under synchronized seams added 0.073 dB [−0.029, 0.198].
 Union still leads the locked reallocation by 0.339 dB. Compatible stock
 leads by 3.300 dB. Close the tested cumulative-queue-cost allocator. The
-remaining gap motivates a distinct intervention in collapse ranking or
-partition design, with compatible stock as the development gate.
+remaining gap motivates a distinct intervention, with compatible stock
+as the development gate.
 See the [BC-9 result](tools/mmtrain/BASE_CUT_BC9_RESULT_20261203.md).
+
+## BC-10. Marginal quadric priority lowers FLIP with mixed PSNR
+
+All 12 models matched 488 node quotas and the BC-3 geometry and topology
+controls. At 640×360 with 4× MSAA on Iris Xe, subtracting inherited error
+from other patches changed PSNR by −0.014 dB [−0.035, +0.004]. Marginal
+ranking changed PSNR by +0.110 dB [−0.084, +0.262] and LDR-FLIP by
+−0.0000236 [−0.0000361, −0.0000121] versus endpoint QEM. The frozen PSNR
+gate failed. Separate patches produced different geometry on the Ottoman
+probe even with a shared protected-edge catalog. Keep both tested ranking
+configurations closed and compare any different partition design against
+a stock control in the same partition.
+See the [BC-10 result](tools/mmtrain/BASE_CUT_BC10_RESULT_20261203.md).
 
 ## FSR interaction replicated on local Iris Xe: transfer gate passed
 

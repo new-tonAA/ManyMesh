@@ -669,6 +669,15 @@ Union still led locked reallocation by 0.339 dB, and compatible stock
 led by 3.300 dB. This closes the tested allocator and leaves the
 confirmation pool unused. See the [BC-9 result](tools/mmtrain/BASE_CUT_BC9_RESULT_20261203.md).
 
+BC-10 changed collapse priority at the same source endpoints and quotas
+on 12 development models. Subtracting past error from neighboring patches
+changed PSNR by −0.014 dB. Marginal quadric error improved mean LDR-FLIP
+over both endpoint QEM and compatible meshoptimizer, with +0.110 dB PSNR
+[−0.084, +0.262] against endpoint QEM. Both configurations missed the
+predeclared gate. Separately solving each node changed Ottoman's triangle
+sets despite equal quotas and a shared source-edge catalog. See the
+[BC-10 result and scope](tools/mmtrain/BASE_CUT_BC10_RESULT_20261203.md).
+
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view
 sets. PSNR changed by +0.0429 dB for the candle holder and -0.0920 dB for the

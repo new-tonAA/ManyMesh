@@ -95,6 +95,11 @@ Both comparisons used the full source, 24 views per model and 4× MSAA at
 [Seam edits](tools/mmtrain/BASE_CUT_BC8_RESULT_20261203.md) ·
 [Face allocation](tools/mmtrain/BASE_CUT_BC9_RESULT_20261203.md)
 
+With the same 12 models and per-node quotas, ranking by marginal quadric
+error lowered LDR-FLIP over endpoint QEM. PSNR changed by **+0.11 dB**
+[−0.08, +0.26], missing the preset gate on the same Iris Xe setup.
+[Collapse ranking](tools/mmtrain/BASE_CUT_BC10_RESULT_20261203.md)
+
 ## Status
 
 | Works in measured scope | Does not work in tested scope | Not measured |
