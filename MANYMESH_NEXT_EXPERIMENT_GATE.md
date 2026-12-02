@@ -55,9 +55,19 @@ Sixteen also meet every node quota and topology check. Relative to global
 allocation under the same seam contract, the original quotas cost 0.983 dB
 PSNR [0.549, 1.425]. The quota-matched control still led ManyMesh by 5.489 dB
 [4.557, 6.547] on the eligible subset. Leave the whole-cohort decision open.
-The ManyMesh output uses original source positions much more often, so a
-QEM control restricted to current endpoints is the next ablation. See
-[BC-2 result](tools/mmtrain/BASE_CUT_BC2_RESULT_20261202.md).
+The ManyMesh output uses original source positions much more often.
+See the [BC-2 result](tools/mmtrain/BASE_CUT_BC2_RESULT_20261202.md).
+
+## BC-3. Endpoint restriction measured
+
+All 16 BC-2 eligible models also reached all 683 frozen node quotas with
+endpoint-only QEM. Against free placement, endpoint restriction cost
+0.853 dB [0.615, 1.100], an intermediate effect under the frozen rule.
+Endpoint QEM still led the ManyMesh cut by 4.636 dB [3.801, 5.540] and
+trailed archived meshoptimizer by 3.226 dB [2.302, 4.167]. Next, isolate
+collapse ranking or intermediate-level constraints under fixed final quotas.
+The full evidence gate for a new method remains open.
+See the [BC-3 result](tools/mmtrain/BASE_CUT_BC3_RESULT_20261202.md).
 
 ## FSR interaction replicated on local Iris Xe: transfer gate passed
 

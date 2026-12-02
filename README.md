@@ -66,10 +66,12 @@ On 21 reused models rendered at 640×360 with 4× MSAA on Iris Xe, fixing the
 cluster interfaces cost QEM **1.54 dB PSNR**. The seam-locked control still
 beat ManyMesh by **6.16 dB PSNR** and lowered LDR-FLIP on every model.
 On the 16 models that also matched every node's face quota, enforcing the
-original quotas cost another **0.98 dB** in the paired QEM control. That
-control still led ManyMesh by **5.49 dB**. The next test isolates vertex
-placement. [BC-1 result](tools/mmtrain/BASE_CUT_BC1_RESULT_20261202.md) ·
-[BC-2 result](tools/mmtrain/BASE_CUT_BC2_RESULT_20261202.md)
+original quotas cost **0.98 dB** in the paired QEM control. Using only
+original vertex positions cost a further **0.85 dB** at those quotas.
+Even with these restrictions, QEM still led ManyMesh by **4.64 dB**.
+[Seams](tools/mmtrain/BASE_CUT_BC1_RESULT_20261202.md) ·
+[Quotas](tools/mmtrain/BASE_CUT_BC2_RESULT_20261202.md) ·
+[Placement](tools/mmtrain/BASE_CUT_BC3_RESULT_20261202.md)
 
 ## Status
 

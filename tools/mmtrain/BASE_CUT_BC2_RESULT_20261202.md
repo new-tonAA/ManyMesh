@@ -75,10 +75,10 @@ The percentages weight eligible source groups equally. This measures output
 coordinates. Intermediate ancestry and the quality effect of placement
 remain unresolved.
 
-The next controlled intervention restricts the same QEM solver to the two
-current endpoint positions for each collapse. It uses the same fixed seams
-and node quotas. The outcome tests whether excluding midpoints and QEM
-optima materially reduces quality or makes those quotas unattainable.
+The [endpoint control](BASE_CUT_BC3_RESULT_20261202.md) restricts the same
+solver to the two current endpoint positions for each collapse. It uses
+the same fixed seams and node quotas and measures the effect of excluding
+midpoints and QEM optima.
 Equal frame time, mobile performance, mixed-level DAG transitions and
 independent assets remain separate gates.
 

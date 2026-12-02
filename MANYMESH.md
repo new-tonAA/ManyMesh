@@ -9,6 +9,12 @@ standard per-asset ranking matched native sampling in five of 21 assets.
 
 ## What the evidence says
 
+- **Endpoint restriction on Iris Xe:** keeping every output vertex at a source
+  position cost quota QEM 0.853 dB PSNR [0.615, 1.100] on all 16 admitted
+  models. Every node quota and seam check passed. Endpoint QEM still led
+  ManyMesh by 4.636 dB [3.801, 5.540], while trailing meshoptimizer by
+  3.226 dB [2.302, 4.167]. See the
+  [BC-3 result and audit](tools/mmtrain/BASE_CUT_BC3_RESULT_20261202.md).
 - **Node quotas on Iris Xe:** on 16 of the same 21 development models,
   exact per-node quotas cost seam-locked QEM 0.983 dB PSNR [0.549, 1.425].
   The quota-matched QEM output still led ManyMesh by 5.489 dB [4.557, 6.547].
