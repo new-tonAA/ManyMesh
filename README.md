@@ -86,19 +86,17 @@ worsened. The global stock model still leads the constrained one by
 **3.24 dB** at equal total faces.
 [Same partition comparison](tools/mmtrain/BASE_CUT_BC7_RESULT_20261203.md)
 
-On the 12 admitted models, synchronizing internal seam collapses at the
-same node quotas changed PSNR by **−0.15 dB** [−0.48, +0.16]. Reallocating
-faces within locked pairs recovered **+0.12 dB** [+0.01, +0.24], with
-no clear FLIP improvement. Compatible stock still led by **3.30 dB**.
-Both comparisons used the full source, 24 views per model and 4× MSAA at
-640×360 on Iris Xe.
+At the same quotas, synchronized collapses, pair-local face allocation,
+and marginal quadric ranking missed their preset image-quality gates.
 [Seam edits](tools/mmtrain/BASE_CUT_BC8_RESULT_20261203.md) ·
-[Face allocation](tools/mmtrain/BASE_CUT_BC9_RESULT_20261203.md)
-
-With the same 12 models and per-node quotas, ranking by marginal quadric
-error lowered LDR-FLIP over endpoint QEM. PSNR changed by **+0.11 dB**
-[−0.08, +0.26], missing the preset gate on the same Iris Xe setup.
+[Face allocation](tools/mmtrain/BASE_CUT_BC9_RESULT_20261203.md) ·
 [Collapse ranking](tools/mmtrain/BASE_CUT_BC10_RESULT_20261203.md)
+
+Moving locked seams with angular weights added **+0.24 dB** over the
+original meshoptimizer partition, with lower LDR-FLIP. The gain over
+compact repartitioning was **+0.05 dB** [−0.02, +0.16] and missed the
+gate. This used 12 models, 24 views per model, full source references, and
+4× MSAA at 640×360 on Iris Xe. [Repartitioning result](tools/mmtrain/BASE_CUT_BC11_RESULT_20261203.md)
 
 ## Status
 

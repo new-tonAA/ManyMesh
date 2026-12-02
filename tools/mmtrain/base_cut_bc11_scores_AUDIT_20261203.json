@@ -1,0 +1,35 @@
+{
+  "status": "pass",
+  "frames": 576,
+  "models_with_distinct_coverage": 9,
+  "max_psnr_error_db": 1.4210854715202004e-14,
+  "effects_psnr_db": {
+    "angular_partition": {
+      "compact_partition": {
+        "mean": 0.04681918116614483,
+        "ci95_db": [
+          -0.0212938508111394,
+          0.15997697233769392
+        ]
+      },
+      "compatible_meshoptimizer": {
+        "mean": 0.24430719147279484,
+        "ci95_db": [
+          0.03917771771768237,
+          0.49414835247060773
+        ]
+      }
+    },
+    "compact_partition": {
+      "compatible_meshoptimizer": {
+        "mean": 0.19748801030665,
+        "ci95_db": [
+          -0.020471045860561865,
+          0.47340403218511207
+        ]
+      }
+    }
+  },
+  "score_sha256": "f489026df768602add9db3ec73bf9fcff8b28aaca9b7fc627afc33f062ce242f",
+  "script_sha256": "df18202069493500c5a0c348f3c6757f53b4204557da5b9aafd58804f3f3ff05"
+}

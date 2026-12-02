@@ -132,6 +132,18 @@ configurations closed and compare any different partition design against
 a stock control in the same partition.
 See the [BC-10 result](tools/mmtrain/BASE_CUT_BC10_RESULT_20261203.md).
 
+## BC-11. Moving locked seams helps against the original partition
+
+At 640×360 with 4× MSAA on Iris Xe, angular repartitioning with the same
+meshoptimizer solve and every original quota gained 0.244 dB [0.039,
+0.494] with lower FLIP over the original partition. Its 0.047 dB
+[−0.021, +0.160] gain over compact repartitioning and the paired FLIP
+interval both missed the gate. A separate exact solve established
+21 and 24 edges versus 25 and 36 for greedy compact on two tested
+pairs, with local topology and quotas preserved. That probe motivates
+a stronger search control before retesting any feature objective.
+See the [BC-11 result](tools/mmtrain/BASE_CUT_BC11_RESULT_20261203.md).
+
 ## FSR interaction replicated on local Iris Xe: transfer gate passed
 
 The 640x360 comparison was preregistered and repeated across all 21 reused

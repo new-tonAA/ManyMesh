@@ -678,6 +678,16 @@ predeclared gate. Separately solving each node changed Ottoman's triangle
 sets despite equal quotas and a shared source-edge catalog. See the
 [BC-10 result and scope](tools/mmtrain/BASE_CUT_BC10_RESULT_20261203.md).
 
+BC-11 changed the position of locked interfaces while keeping stock
+simplification, node sizes and every quota fixed. Angular-weighted
+partitions improved PSNR and LDR-FLIP relative to the archived 12-model
+partition. The paired gain over compact retiling was 0.047 dB
+[−0.021, +0.160], and both image thresholds failed. The tested feature
+objective extends known feature-weighted partitioning into a controlled
+screen. Two exact balance-constrained cut probes found further reductions
+in edge count and passed local geometry admission. The reserved assets
+remain untouched. See the [BC-11 result](tools/mmtrain/BASE_CUT_BC11_RESULT_20261203.md).
+
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view
 sets. PSNR changed by +0.0429 dB for the candle holder and -0.0920 dB for the

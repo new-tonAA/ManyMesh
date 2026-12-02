@@ -9,6 +9,14 @@ standard per-asset ranking matched native sampling in five of 21 assets.
 
 ## What the evidence says
 
+- **Locked seam placement:** moving balanced patch boundaries before stock
+  simplification improved mean PSNR by 0.244 dB [0.039, 0.494] and reduced
+  LDR-FLIP with angular weighting versus the original partition. Against
+  compact repartitioning the gain was 0.047 dB [−0.021, 0.160], with the
+  FLIP interval crossing zero. All 12 reused assets matched every quota.
+  Two exact balanced cut probes found shorter feasible interfaces, with
+  no new image results for those cuts. See the
+  [repartitioning result and audit](tools/mmtrain/BASE_CUT_BC11_RESULT_20261203.md).
 - **Collapse ranking at protected vertices:** on 12 matched development
   models, subtracting previously accumulated neighbor-patch error changed
   PSNR by −0.014 dB [−0.035, +0.004]. Ranking by marginal quadric error
