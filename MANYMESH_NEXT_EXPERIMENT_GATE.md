@@ -69,6 +69,21 @@ collapse ranking or intermediate-level constraints under fixed final quotas.
 The full evidence gate for a new method remains open.
 See the [BC-3 result](tools/mmtrain/BASE_CUT_BC3_RESULT_20261202.md).
 
+## BC-4. One quadric restart has a small effect
+
+All 16 endpoint-only model pairs met the final quota checks at 640×360
+4× MSAA on Iris Xe. A halfway restart from current surface planes changed
+PSNR by +0.109 dB [-0.014, +0.261], inside the frozen ±0.5 dB band.
+Close the single-restart explanation under this protocol.
+See the [BC-4 result](tools/mmtrain/BASE_CUT_BC4_RESULT_20261202.md).
+
+Next, compare direct simplification with a replay of the Linux hierarchy's
+actual intermediate cluster boundaries and face targets. Verify strict
+feasibility and an exact final face match first. Iceplant verifies the
+chain-only case, and Ottoman verifies six real merges, with source slots
+and necessary two-face-collapse counts confirmed for both. See the
+[lineage preflight](tools/mmtrain/LINUX_DAG_LINEAGE_PREFLIGHT_20261202.md).
+
 ## FSR interaction replicated on local Iris Xe: transfer gate passed
 
 The 640x360 comparison was preregistered and repeated across all 21 reused

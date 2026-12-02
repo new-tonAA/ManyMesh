@@ -9,6 +9,14 @@ standard per-asset ranking matched native sampling in five of 21 assets.
 
 ## What the evidence says
 
+- **Quadric restart on Iris Xe:** a single restart from the halfway mesh
+  changed mean PSNR by +0.109 dB [-0.014, +0.261] across the 16 BC-3 models. The
+  interval meets the frozen small-effect rule. Both branches met all 683
+  final node quotas and the retained arm reproduced the BC-3 OBJ bytes.
+  Two complete Linux DAG builds passed the source lineage preflight for
+  the next test of actual intermediate cluster constraints.
+  See the [BC-4 result](tools/mmtrain/BASE_CUT_BC4_RESULT_20261202.md)
+  and [lineage receipt](tools/mmtrain/LINUX_DAG_LINEAGE_PREFLIGHT_20261202.md).
 - **Endpoint restriction on Iris Xe:** keeping every output vertex at a source
   position cost quota QEM 0.853 dB PSNR [0.615, 1.100] on all 16 admitted
   models. Every node quota and seam check passed. Endpoint QEM still led

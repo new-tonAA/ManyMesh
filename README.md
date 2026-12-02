@@ -69,9 +69,13 @@ On the 16 models that also matched every node's face quota, enforcing the
 original quotas cost **0.98 dB** in the paired QEM control. Using only
 original vertex positions cost a further **0.85 dB** at those quotas.
 Even with these restrictions, QEM still led ManyMesh by **4.64 dB**.
+A single midpoint reset of the error quadrics changed PSNR by **+0.11 dB**
+with a 95% interval of **−0.01 to +0.26 dB**. The next test uses verified
+source face lineage to replay actual intermediate cluster constraints.
 [Seams](tools/mmtrain/BASE_CUT_BC1_RESULT_20261202.md) ·
 [Quotas](tools/mmtrain/BASE_CUT_BC2_RESULT_20261202.md) ·
-[Placement](tools/mmtrain/BASE_CUT_BC3_RESULT_20261202.md)
+[Placement](tools/mmtrain/BASE_CUT_BC3_RESULT_20261202.md) ·
+[Quadric restart](tools/mmtrain/BASE_CUT_BC4_RESULT_20261202.md)
 
 ## Status
 

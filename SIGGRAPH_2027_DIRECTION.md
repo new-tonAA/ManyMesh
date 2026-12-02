@@ -616,6 +616,18 @@ Isolating the cost of collapse ranking and intermediate hierarchy
 construction remains open.
 See the [BC-3 result](tools/mmtrain/BASE_CUT_BC3_RESULT_20261202.md).
 
+BC-4 reset the same endpoint solver's error quadrics once at a shared
+halfway checkpoint. With the same seams and node quotas, the restart was
+within the frozen small-effect band on the 16-model Iris Xe cohort
+(+0.109 dB PSNR [-0.014, +0.261]). The BC-3 baseline reproduced
+byte-for-byte. This closes a single reset as the main explanation under
+these conditions. Two Linux DAG builds passed exact source-leaf coverage,
+selected-cut and per-node source-count checks. This removes a provenance
+obstacle for testing the actual intermediate boundary and quota schedule
+on newly captured hierarchies.
+See the [BC-4 result](tools/mmtrain/BASE_CUT_BC4_RESULT_20261202.md)
+and [lineage preflight](tools/mmtrain/LINUX_DAG_LINEAGE_PREFLIGHT_20261202.md).
+
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view
 sets. PSNR changed by +0.0429 dB for the candle holder and -0.0920 dB for the
