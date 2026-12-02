@@ -9,6 +9,13 @@ standard per-asset ranking matched native sampling in five of 21 assets.
 
 ## What the evidence says
 
+- **Synchronized seam collapses at exact quotas:** all 12 admitted
+  development models matched the face budgets and passed fixed-block
+  topology checks. At 640×360 with 4× MSAA on Iris Xe, the paired result
+  against locked endpoint QEM was −0.149 dB PSNR [−0.483, +0.162] and
+  +0.000020 LDR-FLIP [−0.000018, +0.000069]. Union and compatible stock
+  both scored better. Close this bounded seam prepass.
+  See the [result and raw-frame audit](tools/mmtrain/BASE_CUT_BC8_RESULT_20261203.md).
 - **Patch compatibility at exact quotas:** the strict BC-6 contract
   admitted no stock meshoptimizer models, although all 683 node quotas
   matched. A separate edge and vertex-link compatibility check admitted
@@ -503,16 +510,18 @@ See the [four-arm result](tools/mmtrain/PROJECTIVE_RGB_QEM_INITIALIZED_FIT_DEV_2
 
 ## Local verification
 
-On this laptop, the latest D-drive WSL2 run passed 94/95 `test_manymesh` tests
-(one HTTP integration test skipped), `test_utils` 336/336, Vulkan
+On this laptop, the D-drive WSL2 run passed all 95 `test_manymesh` tests,
+including HTTP Range integration with a loopback fixture. Earlier runs passed
+`test_utils` 336/336, Vulkan
 `compute_test` 7/7, and OpenGL `compute_test` 6/7 (the Vulkan-only graphics
 interop case skipped). Both compute runs used CPU llvmpipe, so they are not
 hardware GPU evidence. The full desktop Debug build completed at parallelism 2.
 The Iris Xe OpenGL route still skips all seven compute tests because it exposes
 only Filament feature level 1. Hardware GPU compute and mobile performance are
 unverified. Native Windows launch of unsigned tests remains blocked by Smart
-App Control. See the [local verification report](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261126.md)
-and [2026-11-29 rerun record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261129.md).
+App Control. See the [CPU suite record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261203.md),
+[compute record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261126.md),
+and [desktop build record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261129.md).
 
 ## Next evidence gate
 

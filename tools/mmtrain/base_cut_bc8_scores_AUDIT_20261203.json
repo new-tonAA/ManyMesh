@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "score_sha256": "ee84d119c8f72ae3bbef4820376ca02e3125606f57950b25d4d774a36e34a577",
+  "script_sha256": "7ae1837d28d922a0af722ffe143228c0c23f1a1f52c1b58a3de1aea7844f9f26",
+  "checked_frames": 864,
+  "max_abs_psnr_error_db": 1.4210854715202004e-14,
+  "synchronized_minus_locked_db": -0.1486763425263554,
+  "ci95_db": [
+    -0.4830111396915796,
+    0.16184835601993086
+  ],
+  "per_asset_delta_db": {
+    "rock_09": 0.10050064933764702,
+    "Ottoman_01": -0.9363233361397363,
+    "moon_rock_03": -0.16164570669587164,
+    "moon_rock_06": 0.03967958683875139,
+    "food_pears_asian_01": -1.098742654455208,
+    "lemon": 0.3794999226142153,
+    "drain_cleaner": -0.022787671721410163,
+    "dustpan": -0.015388810887898785,
+    "antique_ceramic_vase_01": 0.13589641741180003,
+    "bronze_whale_statue": -1.011669435571335,
+    "bull_head": -0.13790793299973103,
+    "concrete_cat_statue": 0.6676133638470461
+  }
+}

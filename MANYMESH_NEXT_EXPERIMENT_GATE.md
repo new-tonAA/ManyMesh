@@ -97,13 +97,17 @@ stock still leads by 3.244 dB at equal total faces. See the
 [strict test](tools/mmtrain/BASE_CUT_BC6_RESULT_20261203.md) and
 [compatibility test](tools/mmtrain/BASE_CUT_BC7_RESULT_20261203.md).
 
-Next, isolate restricted shared boundary edits under a fixed total
-triangle budget and a verified adjacent-patch compatibility condition.
-Compare the original locked partition, the admitted cut from BC-7, and
-matching global stock, and keep the ordinary all-or-nothing group merge
-as a control. Require the exact budget and strict topology for every
-tested cut. Only advance after an improvement in FLIP and PSNR on
-reused development assets, before spending the untouched confirmation pool.
+## BC-8. Synchronized internal seam edits miss both quality thresholds
+
+All 12 development models met the exact total face budget and the topology
+checks. Qualifying blocks covered more than half the source faces of each
+model. At 640×360 with 4× MSAA on Iris Xe, synchronized endpoint collapses
+at the same node quotas changed PSNR by −0.149 dB [−0.483, +0.162] and
+LDR-FLIP by +0.000020 [−0.000018, +0.000069] versus locked endpoint QEM.
+Union QEM led by 0.612 dB and compatible stock by 3.573 dB. Close the
+bounded seam prepass. A subsequent change to partitioning or collapse
+ranking needs its own frozen comparison against compatible stock before
+scoring reserved assets. See the [BC-8 result](tools/mmtrain/BASE_CUT_BC8_RESULT_20261203.md).
 
 ## FSR interaction replicated on local Iris Xe: transfer gate passed
 

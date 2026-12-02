@@ -27,7 +27,7 @@ coverage. This is a development figure, not a benchmark result. See the
 The image-quality studies report PSNR, SSIM, LDR-FLIP, and task-specific
 geometry diagnostics; the multi-frame screen also reports CGVQM-5. They do not
 agree on one universal ranking. ManyMesh loses to matched-face QEM and
-meshoptimizer under native and full-resolution MSAA; the FSR screen shows an
+meshoptimizer under native and full-resolution MSAA. The FSR screen shows a
 reference-dependent ranking change. Read the
 [21-model quality report](tools/mmtrain/POLYHAVEN_QUALITY_SCREEN_20261124.md),
 [FSR1 follow-up](tools/mmtrain/FILAMENT_FSR1_GEOMETRY_RANKING_640X360_RESULT_20261128.md),
@@ -86,21 +86,29 @@ worsened. The global stock model still leads the constrained one by
 **3.24 dB** at equal total faces.
 [Same partition comparison](tools/mmtrain/BASE_CUT_BC7_RESULT_20261203.md)
 
+On the 12 admitted models, synchronizing internal seam collapses at the
+same node quotas changed PSNR by **−0.15 dB** [−0.48, +0.16] and raised
+mean LDR-FLIP. This used the full source, 24 views per model and 4× MSAA
+at 640×360 on Iris Xe. The approach missed both quality thresholds.
+[Synchronized seam experiment](tools/mmtrain/BASE_CUT_BC8_RESULT_20261203.md)
+
 ## Status
 
 | Works in measured scope | Does not work in tested scope | Not measured |
 |---|---|---|
 | Reproducible CPU geometry and image-quality evaluation; fixed-view desktop comparisons; Vulkan and OpenGL compute tests under CPU llvmpipe. | Current ManyMesh cuts lose to matched-face QEM and meshoptimizer under native/full-resolution MSAA. The filtered-boundary proxy supplied enough ranking signal on only 4/18 models. | Equal-complete-frame-time quality, physical-phone performance and power, an untouched asset-held-out optimization win, user preference, and a validated custom temporal-method gain. |
 
-On this laptop, the latest D-drive WSL run of `test_manymesh` passed 94 tests
-and skipped one HTTP integration test; `test_utils` passed 336/336. Vulkan
+On this laptop, `test_manymesh` passed **95/95** in the existing D-drive WSL
+instance, including the HTTP Range integration test with a loopback fixture.
+The earlier `test_utils` run passed 336/336. Vulkan
 `compute_test` passed 7/7 on CPU llvmpipe. OpenGL `compute_test` passed 6/7;
 the remaining graphics-consumes-compute-output test is Vulkan-only and was
 skipped as expected. A full desktop Debug build completed with parallelism 2
 after repairing a zero-byte generated Abseil object left by an interrupted
 build. The Iris Xe OpenGL route still skips all seven compute tests because it
 exposes only Filament feature level 1, so hardware GPU compute remains
-unverified. See the [latest local build/test record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261129.md)
+unverified. See the [WSL CPU test record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261203.md),
+[desktop build record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261129.md),
 and [compute-test record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261126.md).
 
 ## Research index

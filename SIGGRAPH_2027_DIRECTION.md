@@ -648,6 +648,14 @@ collapses or grouping. The two-state compatibility check is limited to
 the fixed partition. See the [BC-6 result](tools/mmtrain/BASE_CUT_BC6_RESULT_20261203.md)
 and [BC-7 result](tools/mmtrain/BASE_CUT_BC7_RESULT_20261203.md).
 
+BC-8 permitted bounded synchronized endpoint collapses between paired
+nodes. With the original exterior and face budgets fixed, it admitted all
+12 development models and changed PSNR by −0.149 dB [−0.483, +0.162]
+relative to locked endpoint QEM. Mean LDR-FLIP rose by 0.000020. Union
+QEM and compatible stock meshoptimizer scored better at the same total
+faces. Close this seam prepass before scoring reserved assets. See the
+[BC-8 result and raw-frame audit](tools/mmtrain/BASE_CUT_BC8_RESULT_20261203.md).
+
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view
 sets. PSNR changed by +0.0429 dB for the candle holder and -0.0920 dB for the

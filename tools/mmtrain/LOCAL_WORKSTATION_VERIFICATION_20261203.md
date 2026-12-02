@@ -1,0 +1,39 @@
+# WSL access and ManyMesh CPU verification
+
+The Windows `WslService` was running. A routine sandboxed WSL call returned
+`Wsl/Service/E_ACCESSDENIED`. The approved WSL invocation on the same host
+launched the existing `ManyMesh-Ubuntu-D` instance with kernel
+`6.18.58.1-microsoft-standard-WSL2` and reused `/root/ManyMesh-build`.
+
+Ninja reported no work for `test_manymesh`. With the default invocation,
+94 tests passed and the HTTP Range integration case skipped because
+`MANYMESH_HTTP_RANGE_TEST_URL` was unset. With a temporary WSL loopback HTTP
+service supplying `206 Partial Content` responses, **95/95 passed** in
+31.738 s. This includes the network-to-cache integration case. The fixture
+used an ephemeral port and removed its temporary graph after the run.
+
+The Linux checkout `HEAD` was `21cef5a92739edd6d1d751417a2c20efe4ec2a2d`.
+Its checked-in `libs/manymesh` files were unchanged relative to Windows
+`48af96d65ec27e9d86c99de6bb925ef968bae4d2`. The binary SHA-256 was
+`c388d777af06f29185ff98434a75fdfae1ffbe51bb16802d88c54ac66f543d77`.
+The suite log SHA-256 was
+`6d7850e12d67b5bbde83750ba23ab634889e2e08cd0a68071d10b95db7dae4d5`.
+
+The existing D-drive virtual disk measured 89,161,465,856 bytes initially,
+89,195,020,288 during the runs, and 89,163,563,008 at the final check.
+D: had 32,936,128,512 bytes free at the final check. The run reused the
+existing distro and build and stored logs and captures under `E:\ManyMesh\out`.
+
+## Reproduction
+
+Inside the approved `ManyMesh-Ubuntu-D` session, run:
+
+```sh
+cmake --build /root/ManyMesh-build --target test_manymesh --parallel 2
+python3 /mnt/e/ManyMesh/tools/mmtrain/run_manymesh_cpu_tests.py \
+  /root/ManyMesh-build/libs/manymesh/test_manymesh
+```
+
+This run verifies the Linux CPU suite, including local HTTP transfer. See
+the [compute record](LOCAL_WORKSTATION_VERIFICATION_20261126.md) for the
+separate compute results and their hardware limitations.
