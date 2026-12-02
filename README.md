@@ -70,12 +70,21 @@ original quotas cost **0.98 dB** in the paired QEM control. Using only
 original vertex positions cost a further **0.85 dB** at those quotas.
 Even with these restrictions, QEM still led ManyMesh by **4.64 dB**.
 A single midpoint reset of the error quadrics changed PSNR by **+0.11 dB**
-with a 95% interval of **−0.01 to +0.26 dB**. The next test uses verified
-source face lineage to replay actual intermediate cluster constraints.
+with a 95% interval of **−0.01 to +0.26 dB**. Replaying the actual
+intermediate DAG schedule changed PSNR by **+0.54 dB** on Iceplant and
+**−0.56 dB** on Ottoman. Both schedules still trail stock meshoptimizer.
 [Seams](tools/mmtrain/BASE_CUT_BC1_RESULT_20261202.md) ·
 [Quotas](tools/mmtrain/BASE_CUT_BC2_RESULT_20261202.md) ·
 [Placement](tools/mmtrain/BASE_CUT_BC3_RESULT_20261202.md) ·
-[Quadric restart](tools/mmtrain/BASE_CUT_BC4_RESULT_20261202.md)
+[Quadric restart](tools/mmtrain/BASE_CUT_BC4_RESULT_20261202.md) ·
+[Intermediate schedule](tools/mmtrain/BASE_CUT_BC5_RESULT_20261203.md)
+
+Putting stock meshoptimizer under the same node quotas and checking
+patch compatibility admitted **12/16** models. Its **+0.34 dB PSNR**
+against endpoint QEM has an interval that crosses zero, and LDR-FLIP
+worsened. The global stock model still leads the constrained one by
+**3.24 dB** at equal total faces.
+[Same partition comparison](tools/mmtrain/BASE_CUT_BC7_RESULT_20261203.md)
 
 ## Status
 

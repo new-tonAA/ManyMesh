@@ -1,0 +1,274 @@
+{
+  "status": "complete",
+  "bc6_geometry_sha256": "01fabe37c363e34f558fba82ccee1485cf8fe7f792401d36a91523ca100b130d",
+  "script_sha256": "61a03bb4e432a0a831c26166c8db562e4435fa1951b038039ba72505a3fcaee1",
+  "assets": [
+    {
+      "asset": "rock_09",
+      "group": "collection:rock_09",
+      "target_faces": 6208,
+      "bc6_status": "assembly_ineligible",
+      "bc6_first_reason": "Introduced a new edge between locked positions",
+      "status": "eligible",
+      "new_internal_chords": 519,
+      "checked_mixed_cuts": 4,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "compatible_meshoptimizer.obj": "a105358542a7009545a713f71db0aac599f856549e853543dfb873b290c7b31f"
+      },
+      "seconds": 0.9874850450000006
+    },
+    {
+      "asset": "food_apple_01",
+      "group": "collection:food_apple_01",
+      "target_faces": 3506,
+      "bc6_status": "node_ineligible",
+      "bc6_first_reason": null,
+      "status": "rejected",
+      "reason": "Nonmanifold or inconsistently oriented edge",
+      "node": 170
+    },
+    {
+      "asset": "Ottoman_01",
+      "group": "collection:Ottoman_01",
+      "target_faces": 2120,
+      "bc6_status": "assembly_ineligible",
+      "bc6_first_reason": "Introduced a new edge between locked positions",
+      "status": "eligible",
+      "new_internal_chords": 107,
+      "checked_mixed_cuts": 4,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "compatible_meshoptimizer.obj": "6eae3f4c848e96c16a5fc6330292d9a96a32a834033b510aab7fa2ae21416c4e"
+      },
+      "seconds": 0.35652047499999995
+    },
+    {
+      "asset": "moon_rock_02",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "target_faces": 1652,
+      "bc6_status": "node_ineligible",
+      "bc6_first_reason": null,
+      "status": "rejected",
+      "reason": "Nonmanifold or inconsistently oriented edge",
+      "node": 83
+    },
+    {
+      "asset": "moon_rock_03",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "target_faces": 2798,
+      "bc6_status": "assembly_ineligible",
+      "bc6_first_reason": "Introduced a new edge between locked positions",
+      "status": "eligible",
+      "new_internal_chords": 209,
+      "checked_mixed_cuts": 4,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "compatible_meshoptimizer.obj": "fa2c305a7e4c276a7bee797cb68cc777870dde5426f962045a3af2e234a19634"
+      },
+      "seconds": 0.39934011300000005
+    },
+    {
+      "asset": "moon_rock_05",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "target_faces": 4924,
+      "bc6_status": "node_ineligible",
+      "bc6_first_reason": null,
+      "status": "rejected",
+      "reason": "Nonmanifold or inconsistently oriented edge",
+      "node": 262
+    },
+    {
+      "asset": "moon_rock_06",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "target_faces": 3460,
+      "bc6_status": "assembly_ineligible",
+      "bc6_first_reason": "Introduced a new edge between locked positions",
+      "status": "eligible",
+      "new_internal_chords": 257,
+      "checked_mixed_cuts": 4,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "compatible_meshoptimizer.obj": "5c94639f26e815492285e2e43fa8879eb1a877adf9449234630afca9d921d2cc"
+      },
+      "seconds": 0.6140875049999996
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "group": "collection:food_pears_asian_01",
+      "target_faces": 6286,
+      "bc6_status": "assembly_ineligible",
+      "bc6_first_reason": "Introduced a new edge between locked positions",
+      "status": "eligible",
+      "new_internal_chords": 309,
+      "checked_mixed_cuts": 4,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "compatible_meshoptimizer.obj": "9a252cb1f3d40e438c19a3f901cc06bff11f291cbe4b9cf140a0aa3b2a8caa08"
+      },
+      "seconds": 1.0598714020000006
+    },
+    {
+      "asset": "lemon",
+      "group": "collection:lemon",
+      "target_faces": 2006,
+      "bc6_status": "assembly_ineligible",
+      "bc6_first_reason": "Introduced a new edge between locked positions",
+      "status": "eligible",
+      "new_internal_chords": 123,
+      "checked_mixed_cuts": 4,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "compatible_meshoptimizer.obj": "df8ddbb3b4356c50b201054e3773a0ac48b103ffad9f032bc15e5409fc52c65b"
+      },
+      "seconds": 0.39657149700000005
+    },
+    {
+      "asset": "drain_cleaner",
+      "group": "collection:drain_cleaner",
+      "target_faces": 2168,
+      "bc6_status": "assembly_ineligible",
+      "bc6_first_reason": "Introduced a new edge between locked positions",
+      "status": "eligible",
+      "new_internal_chords": 92,
+      "checked_mixed_cuts": 4,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "compatible_meshoptimizer.obj": "1b5fad69655fce4ceeb65d593eb671bd202ba1d3e355d2cc37dd9f2e649d40a0"
+      },
+      "seconds": 0.3102258520000003
+    },
+    {
+      "asset": "dustpan",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "target_faces": 2164,
+      "bc6_status": "assembly_ineligible",
+      "bc6_first_reason": "Introduced a new edge between locked positions",
+      "status": "eligible",
+      "new_internal_chords": 98,
+      "checked_mixed_cuts": 4,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "compatible_meshoptimizer.obj": "97e4c0f99ec1a6d4fd5c436387b86fb9f99d41abad65e5121fdde1768dd18a9a"
+      },
+      "seconds": 0.3165853070000004
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "group": "collection:antique_ceramic_vase_01",
+      "target_faces": 4704,
+      "bc6_status": "assembly_ineligible",
+      "bc6_first_reason": "Introduced a new edge between locked positions",
+      "status": "eligible",
+      "new_internal_chords": 308,
+      "checked_mixed_cuts": 4,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "compatible_meshoptimizer.obj": "b32ccc6db744157928810c8bb979fef7a33ad14363efb128bfb7016bd5baa977"
+      },
+      "seconds": 0.7225831370000009
+    },
+    {
+      "asset": "brass_vase_01",
+      "group": "collection:brass_vase_01",
+      "target_faces": 10720,
+      "bc6_status": "assembly_ineligible",
+      "bc6_first_reason": "Nonmanifold or inconsistently oriented edge",
+      "status": "rejected",
+      "reason": "overlapping interior edge or face ownership",
+      "edge_conflicts": 2,
+      "face_conflicts": 2,
+      "first_edges": [
+        [
+          [
+            5848,
+            5868
+          ],
+          [
+            31,
+            33
+          ]
+        ],
+        [
+          [
+            9538,
+            9618
+          ],
+          [
+            33,
+            44
+          ]
+        ]
+      ],
+      "first_faces": [
+        [
+          [
+            5848,
+            5864,
+            5868
+          ],
+          [
+            31,
+            33
+          ]
+        ],
+        [
+          [
+            9538,
+            9572,
+            9618
+          ],
+          [
+            33,
+            44
+          ]
+        ]
+      ]
+    },
+    {
+      "asset": "bronze_whale_statue",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "target_faces": 1908,
+      "bc6_status": "assembly_ineligible",
+      "bc6_first_reason": "Introduced a new edge between locked positions",
+      "status": "eligible",
+      "new_internal_chords": 99,
+      "checked_mixed_cuts": 4,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "compatible_meshoptimizer.obj": "4e4f60f1967b8cd02a880ead14a247c4ae42192b2bbb3704f4d563224e91bf26"
+      },
+      "seconds": 0.257295752000001
+    },
+    {
+      "asset": "bull_head",
+      "group": "collection:bull_head",
+      "target_faces": 8574,
+      "bc6_status": "assembly_ineligible",
+      "bc6_first_reason": "Introduced a new edge between locked positions",
+      "status": "eligible",
+      "new_internal_chords": 537,
+      "checked_mixed_cuts": 4,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "compatible_meshoptimizer.obj": "64fdcaba18de2d60a4e84ba565b2862a25301915078b35898186ae5da736a00d"
+      },
+      "seconds": 1.336565492
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "group": "collection:concrete_cat_statue",
+      "target_faces": 5974,
+      "bc6_status": "assembly_ineligible",
+      "bc6_first_reason": "Introduced a new edge between locked positions",
+      "status": "eligible",
+      "new_internal_chords": 562,
+      "checked_mixed_cuts": 4,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "compatible_meshoptimizer.obj": "1ca791312fe58db07423e120a0fc2f2f0927189cef6bc992a64c2452f5e18210"
+      },
+      "seconds": 0.8942798500000002
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # ManyMesh experiment gates
 
-Updated 2026-12-02. **The base cut deficit remains the open research question.**
+Updated 2026-12-03. **The base cut deficit remains the open research question.**
 BC-1 measured the cost of the static seam contract. BC-2 measured a separate
 node quota penalty. The remaining equal-face gap motivates a placement control.
 The published SIGGRAPH 2027 schedule lists the submission form for 21 January,
@@ -77,12 +77,33 @@ PSNR by +0.109 dB [-0.014, +0.261], inside the frozen ±0.5 dB band.
 Close the single-restart explanation under this protocol.
 See the [BC-4 result](tools/mmtrain/BASE_CUT_BC4_RESULT_20261202.md).
 
-Next, compare direct simplification with a replay of the Linux hierarchy's
-actual intermediate cluster boundaries and face targets. Verify strict
-feasibility and an exact final face match first. Iceplant verifies the
-chain-only case, and Ottoman verifies six real merges, with source slots
-and necessary two-face-collapse counts confirmed for both. See the
-[lineage preflight](tools/mmtrain/LINUX_DAG_LINEAGE_PREFLIGHT_20261202.md).
+## BC-5. Actual intermediate schedule gave mixed results
+
+At 640×360 4× MSAA on Iris Xe, the staged arm gained 0.543 dB on Iceplant
+and lost 0.562 dB on Ottoman versus direct endpoint QEM at the same
+node quotas. Iceplant retained one shared native node. Ottoman replayed
+all 66 stages including six merges. Both schedules trail global stock
+meshoptimizer at exact total faces. See the
+[BC-5 result](tools/mmtrain/BASE_CUT_BC5_RESULT_20261203.md).
+
+## BC-6 and BC-7. The stock gap shrinks under shared constraints
+
+At the same final node quotas and internal partitions, the strict
+contract rejects all 16 stock outputs. A separate compatibility audit
+admits 12 without changing the indices or the quotas, and rejects
+genuine edge and face conflicts. The subset comparison finds +0.336 dB
+PSNR [−0.034, +0.821] and worse FLIP versus endpoint QEM. Global
+stock still leads by 3.244 dB at equal total faces. See the
+[strict test](tools/mmtrain/BASE_CUT_BC6_RESULT_20261203.md) and
+[compatibility test](tools/mmtrain/BASE_CUT_BC7_RESULT_20261203.md).
+
+Next, isolate restricted shared boundary edits under a fixed total
+triangle budget and a verified adjacent-patch compatibility condition.
+Compare the original locked partition, the admitted cut from BC-7, and
+matching global stock, and keep the ordinary all-or-nothing group merge
+as a control. Require the exact budget and strict topology for every
+tested cut. Only advance after an improvement in FLIP and PSNR on
+reused development assets, before spending the untouched confirmation pool.
 
 ## FSR interaction replicated on local Iris Xe: transfer gate passed
 

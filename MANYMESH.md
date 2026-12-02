@@ -1,6 +1,6 @@
 # ManyMesh research status
 
-Updated 2026-12-02. **No SIGGRAPH-ready contribution is established.** The
+Updated 2026-12-03. **No SIGGRAPH-ready contribution is established.** The
 current cluster cuts lose to matched-face QEM and meshoptimizer controls, and
 no tested optimization has passed its strongest-baseline gate. The FSR1
 comparison that framed the last phase used a full-resolution reference. On the
@@ -9,6 +9,20 @@ standard per-asset ranking matched native sampling in five of 21 assets.
 
 ## What the evidence says
 
+- **Patch compatibility at exact quotas:** the strict BC-6 contract
+  admitted no stock meshoptimizer models, although all 683 node quotas
+  matched. A separate edge and vertex-link compatibility check admitted
+  12/16 on the unchanged inputs. On that subset, stock minus endpoint QEM
+  was +0.336 dB PSNR [−0.034, +0.821] with worse LDR-FLIP. Global stock
+  still leads by 3.244 dB at the same total faces. See the
+  [strict gate](tools/mmtrain/BASE_CUT_BC6_RESULT_20261203.md) and
+  [compatibility result](tools/mmtrain/BASE_CUT_BC7_RESULT_20261203.md).
+- **Actual hierarchy schedule on Iris Xe:** staged QEM gained 0.543 dB
+  on Iceplant and lost 0.562 dB on Ottoman versus direct QEM at matched
+  final node quotas. Both trail stock meshoptimizer at the same overall
+  face count. Iceplant has one shared native fallback node. Ottoman matched
+  every stage and six actual merges. See the
+  [BC-5 result](tools/mmtrain/BASE_CUT_BC5_RESULT_20261203.md).
 - **Quadric restart on Iris Xe:** a single restart from the halfway mesh
   changed mean PSNR by +0.109 dB [-0.014, +0.261] across the 16 BC-3 models. The
   interval meets the frozen small-effect rule. Both branches met all 683

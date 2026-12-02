@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "score_sha256": "3dd3e5f3bf2817184f8fe5bfa975ffafe9f0253f7369913176d57aeafa537104",
+  "script_sha256": "5e4187f0cf52ed9920a56e16550fbbd2f18491a4b3fad512c0d4c00733eaa0fa",
+  "checked_capture_frames": 192,
+  "max_abs_psnr_error_db": 7.105427357601002e-15,
+  "direct_minus_staged_db": {
+    "crystalline_iceplant": -0.543223778332667,
+    "Ottoman_01": 0.5623640815538877
+  }
+}

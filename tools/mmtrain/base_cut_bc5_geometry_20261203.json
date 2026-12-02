@@ -1,0 +1,3159 @@
+{
+  "status": "complete",
+  "lineage_sha256": "236a86539d62b88764dc3a07b66a84df2e2fac4f61f2c469fdec4ca1cd96ffcf",
+  "image_archive_sha256": "1cf240ee44adc0118f0bed85736cb617daa108e282f653fc4675bb1fec82f885",
+  "script_sha256": "58f89d8a23c8515e5447fc707b64f89cc5d8215b784c7af9e0678c8589d8e047",
+  "assets": [
+    {
+      "asset": "crystalline_iceplant",
+      "source_faces": 13094,
+      "target_faces": 6546,
+      "reference_sha256": "c9dbd3d248ae5a4f0b62c056f05f4cccfc0c792f344f1f00cb8b9a0d2efdcd49",
+      "frame_receipt_sha256": "af8676400ecbbca97758d711b94f1a232a47da0dc94243737e1d7764eb464e85",
+      "eligible_source_faces": 12970,
+      "paired_nodes": 120,
+      "paired_merges": 0,
+      "roots": [
+        {
+          "node": 123,
+          "target_faces": 56,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 129,
+          "target_faces": 74,
+          "source_faces": 126,
+          "status": "paired"
+        },
+        {
+          "node": 124,
+          "target_faces": 88,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 127,
+          "target_faces": 68,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 131,
+          "target_faces": 62,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 134,
+          "target_faces": 76,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 136,
+          "target_faces": 70,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 8,
+          "target_faces": 8,
+          "source_faces": 8,
+          "status": "paired"
+        },
+        {
+          "node": 139,
+          "target_faces": 42,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 141,
+          "target_faces": 64,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 142,
+          "target_faces": 88,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 146,
+          "target_faces": 96,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 145,
+          "target_faces": 64,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 147,
+          "target_faces": 12,
+          "source_faces": 14,
+          "status": "paired"
+        },
+        {
+          "node": 150,
+          "target_faces": 54,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 152,
+          "target_faces": 78,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 155,
+          "target_faces": 92,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 154,
+          "target_faces": 66,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 156,
+          "target_faces": 6,
+          "source_faces": 8,
+          "status": "paired"
+        },
+        {
+          "node": 158,
+          "target_faces": 62,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 162,
+          "target_faces": 42,
+          "source_faces": 124,
+          "status": "paired"
+        },
+        {
+          "node": 166,
+          "target_faces": 42,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 168,
+          "target_faces": 18,
+          "source_faces": 20,
+          "status": "paired"
+        },
+        {
+          "node": 171,
+          "target_faces": 34,
+          "source_faces": 100,
+          "status": "paired"
+        },
+        {
+          "node": 175,
+          "target_faces": 56,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 177,
+          "target_faces": 60,
+          "source_faces": 124,
+          "status": "paired"
+        },
+        {
+          "node": 181,
+          "target_faces": 42,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 183,
+          "target_faces": 16,
+          "source_faces": 20,
+          "status": "paired"
+        },
+        {
+          "node": 186,
+          "target_faces": 34,
+          "source_faces": 100,
+          "status": "paired"
+        },
+        {
+          "node": 189,
+          "target_faces": 62,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 196,
+          "target_faces": 72,
+          "source_faces": 126,
+          "status": "paired"
+        },
+        {
+          "node": 191,
+          "target_faces": 88,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 194,
+          "target_faces": 70,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 198,
+          "target_faces": 62,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 201,
+          "target_faces": 72,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 203,
+          "target_faces": 70,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 207,
+          "target_faces": 6,
+          "source_faces": 8,
+          "status": "paired"
+        },
+        {
+          "node": 445,
+          "target_faces": 58,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 208,
+          "target_faces": 88,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 42,
+          "target_faces": 14,
+          "source_faces": 14,
+          "status": "paired"
+        },
+        {
+          "node": 217,
+          "target_faces": 62,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 213,
+          "target_faces": 60,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 214,
+          "target_faces": 88,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 219,
+          "target_faces": 62,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 45,
+          "target_faces": 128,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 222,
+          "target_faces": 66,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 47,
+          "target_faces": 8,
+          "source_faces": 8,
+          "status": "paired"
+        },
+        {
+          "node": 448,
+          "target_faces": 44,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 228,
+          "target_faces": 62,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 232,
+          "target_faces": 42,
+          "source_faces": 124,
+          "status": "paired"
+        },
+        {
+          "node": 235,
+          "target_faces": 42,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 236,
+          "target_faces": 18,
+          "source_faces": 20,
+          "status": "paired"
+        },
+        {
+          "node": 239,
+          "target_faces": 34,
+          "source_faces": 100,
+          "status": "paired"
+        },
+        {
+          "node": 243,
+          "target_faces": 54,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 244,
+          "target_faces": 88,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 249,
+          "target_faces": 66,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 247,
+          "target_faces": 74,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 250,
+          "target_faces": 10,
+          "source_faces": 14,
+          "status": "paired"
+        },
+        {
+          "node": 253,
+          "target_faces": 54,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 254,
+          "target_faces": 88,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 257,
+          "target_faces": 84,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 259,
+          "target_faces": 76,
+          "source_faces": 126,
+          "status": "paired"
+        },
+        {
+          "node": 260,
+          "target_faces": 88,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 269,
+          "target_faces": 86,
+          "source_faces": 126,
+          "status": "paired"
+        },
+        {
+          "node": 265,
+          "target_faces": 88,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 264,
+          "target_faces": 68,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 272,
+          "target_faces": 56,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 274,
+          "target_faces": 60,
+          "source_faces": 124,
+          "status": "paired"
+        },
+        {
+          "node": 277,
+          "target_faces": 62,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 282,
+          "target_faces": 38,
+          "source_faces": 124,
+          "status": "paired"
+        },
+        {
+          "node": 286,
+          "target_faces": 24,
+          "source_faces": 100,
+          "status": "paired"
+        },
+        {
+          "node": 289,
+          "target_faces": 42,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 291,
+          "target_faces": 12,
+          "source_faces": 20,
+          "status": "paired"
+        },
+        {
+          "node": 293,
+          "target_faces": 62,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 296,
+          "target_faces": 16,
+          "source_faces": 20,
+          "status": "paired"
+        },
+        {
+          "node": 300,
+          "target_faces": 30,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 304,
+          "target_faces": 36,
+          "source_faces": 124,
+          "direct_failure": "Reached 38 instead of 36 faces",
+          "staged_failure": "ineligible",
+          "status": "native_fallback"
+        },
+        {
+          "node": 307,
+          "target_faces": 60,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 309,
+          "target_faces": 60,
+          "source_faces": 124,
+          "status": "paired"
+        },
+        {
+          "node": 313,
+          "target_faces": 34,
+          "source_faces": 100,
+          "status": "paired"
+        },
+        {
+          "node": 317,
+          "target_faces": 34,
+          "source_faces": 100,
+          "status": "paired"
+        },
+        {
+          "node": 321,
+          "target_faces": 56,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 323,
+          "target_faces": 78,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 324,
+          "target_faces": 88,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 326,
+          "target_faces": 76,
+          "source_faces": 126,
+          "status": "paired"
+        },
+        {
+          "node": 329,
+          "target_faces": 52,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 331,
+          "target_faces": 78,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 333,
+          "target_faces": 76,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 337,
+          "target_faces": 10,
+          "source_faces": 14,
+          "status": "paired"
+        },
+        {
+          "node": 340,
+          "target_faces": 54,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 342,
+          "target_faces": 60,
+          "source_faces": 124,
+          "status": "paired"
+        },
+        {
+          "node": 346,
+          "target_faces": 62,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 351,
+          "target_faces": 42,
+          "source_faces": 124,
+          "status": "paired"
+        },
+        {
+          "node": 353,
+          "target_faces": 62,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 355,
+          "target_faces": 18,
+          "source_faces": 20,
+          "status": "paired"
+        },
+        {
+          "node": 358,
+          "target_faces": 42,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 360,
+          "target_faces": 70,
+          "source_faces": 124,
+          "status": "paired"
+        },
+        {
+          "node": 363,
+          "target_faces": 34,
+          "source_faces": 100,
+          "status": "paired"
+        },
+        {
+          "node": 367,
+          "target_faces": 34,
+          "source_faces": 100,
+          "status": "paired"
+        },
+        {
+          "node": 371,
+          "target_faces": 52,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 374,
+          "target_faces": 46,
+          "source_faces": 124,
+          "status": "paired"
+        },
+        {
+          "node": 375,
+          "target_faces": 88,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 378,
+          "target_faces": 18,
+          "source_faces": 20,
+          "status": "paired"
+        },
+        {
+          "node": 381,
+          "target_faces": 52,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 383,
+          "target_faces": 60,
+          "source_faces": 124,
+          "status": "paired"
+        },
+        {
+          "node": 386,
+          "target_faces": 62,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 389,
+          "target_faces": 60,
+          "source_faces": 124,
+          "status": "paired"
+        },
+        {
+          "node": 390,
+          "target_faces": 68,
+          "source_faces": 100,
+          "status": "paired"
+        },
+        {
+          "node": 395,
+          "target_faces": 48,
+          "source_faces": 100,
+          "status": "paired"
+        },
+        {
+          "node": 400,
+          "target_faces": 34,
+          "source_faces": 100,
+          "status": "paired"
+        },
+        {
+          "node": 404,
+          "target_faces": 34,
+          "source_faces": 100,
+          "status": "paired"
+        },
+        {
+          "node": 408,
+          "target_faces": 56,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 409,
+          "target_faces": 18,
+          "source_faces": 20,
+          "status": "paired"
+        },
+        {
+          "node": 412,
+          "target_faces": 52,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 415,
+          "target_faces": 44,
+          "source_faces": 124,
+          "status": "paired"
+        },
+        {
+          "node": 418,
+          "target_faces": 34,
+          "source_faces": 100,
+          "status": "paired"
+        },
+        {
+          "node": 422,
+          "target_faces": 34,
+          "source_faces": 100,
+          "status": "paired"
+        },
+        {
+          "node": 424,
+          "target_faces": 68,
+          "source_faces": 100,
+          "status": "paired"
+        },
+        {
+          "node": 430,
+          "target_faces": 48,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 431,
+          "target_faces": 18,
+          "source_faces": 20,
+          "status": "paired"
+        },
+        {
+          "node": 335,
+          "target_faces": 62,
+          "source_faces": 128,
+          "status": "paired"
+        }
+      ],
+      "stages": {
+        "121": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "122": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "123": {
+          "input_count": 62,
+          "expected_count": 56,
+          "children": 1,
+          "status": "eligible",
+          "faces": 56
+        },
+        "128": {
+          "input_count": 126,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "129": {
+          "input_count": 88,
+          "expected_count": 74,
+          "children": 1,
+          "status": "eligible",
+          "faces": 74
+        },
+        "124": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "126": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "127": {
+          "input_count": 88,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "130": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "131": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "133": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "134": {
+          "input_count": 88,
+          "expected_count": 76,
+          "children": 1,
+          "status": "eligible",
+          "faces": 76
+        },
+        "135": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "136": {
+          "input_count": 88,
+          "expected_count": 70,
+          "children": 1,
+          "status": "eligible",
+          "faces": 70
+        },
+        "137": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "138": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "139": {
+          "input_count": 62,
+          "expected_count": 42,
+          "children": 1,
+          "status": "eligible",
+          "faces": 42
+        },
+        "140": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "141": {
+          "input_count": 88,
+          "expected_count": 64,
+          "children": 1,
+          "status": "eligible",
+          "faces": 64
+        },
+        "142": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "146": {
+          "input_count": 128,
+          "expected_count": 96,
+          "children": 1,
+          "status": "eligible",
+          "faces": 96
+        },
+        "144": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "145": {
+          "input_count": 88,
+          "expected_count": 64,
+          "children": 1,
+          "status": "eligible",
+          "faces": 64
+        },
+        "147": {
+          "input_count": 14,
+          "expected_count": 12,
+          "children": 1,
+          "status": "eligible",
+          "faces": 12
+        },
+        "148": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "149": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "150": {
+          "input_count": 62,
+          "expected_count": 54,
+          "children": 1,
+          "status": "eligible",
+          "faces": 54
+        },
+        "151": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "152": {
+          "input_count": 88,
+          "expected_count": 78,
+          "children": 1,
+          "status": "eligible",
+          "faces": 78
+        },
+        "155": {
+          "input_count": 128,
+          "expected_count": 92,
+          "children": 1,
+          "status": "eligible",
+          "faces": 92
+        },
+        "153": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "154": {
+          "input_count": 88,
+          "expected_count": 66,
+          "children": 1,
+          "status": "eligible",
+          "faces": 66
+        },
+        "156": {
+          "input_count": 8,
+          "expected_count": 6,
+          "children": 1,
+          "status": "eligible",
+          "faces": 6
+        },
+        "157": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "158": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "160": {
+          "input_count": 124,
+          "expected_count": 86,
+          "children": 1,
+          "status": "eligible",
+          "faces": 86
+        },
+        "161": {
+          "input_count": 86,
+          "expected_count": 60,
+          "children": 1,
+          "status": "eligible",
+          "faces": 60
+        },
+        "162": {
+          "input_count": 60,
+          "expected_count": 42,
+          "children": 1,
+          "status": "eligible",
+          "faces": 42
+        },
+        "164": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "165": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "166": {
+          "input_count": 62,
+          "expected_count": 42,
+          "children": 1,
+          "status": "eligible",
+          "faces": 42
+        },
+        "168": {
+          "input_count": 20,
+          "expected_count": 18,
+          "children": 1,
+          "status": "eligible",
+          "faces": 18
+        },
+        "169": {
+          "input_count": 100,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "170": {
+          "input_count": 68,
+          "expected_count": 48,
+          "children": 1,
+          "status": "eligible",
+          "faces": 48
+        },
+        "171": {
+          "input_count": 48,
+          "expected_count": 34,
+          "children": 1,
+          "status": "eligible",
+          "faces": 34
+        },
+        "173": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "174": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "175": {
+          "input_count": 62,
+          "expected_count": 56,
+          "children": 1,
+          "status": "eligible",
+          "faces": 56
+        },
+        "176": {
+          "input_count": 124,
+          "expected_count": 86,
+          "children": 1,
+          "status": "eligible",
+          "faces": 86
+        },
+        "177": {
+          "input_count": 86,
+          "expected_count": 60,
+          "children": 1,
+          "status": "eligible",
+          "faces": 60
+        },
+        "179": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "180": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "181": {
+          "input_count": 62,
+          "expected_count": 42,
+          "children": 1,
+          "status": "eligible",
+          "faces": 42
+        },
+        "183": {
+          "input_count": 20,
+          "expected_count": 16,
+          "children": 1,
+          "status": "eligible",
+          "faces": 16
+        },
+        "184": {
+          "input_count": 100,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "185": {
+          "input_count": 68,
+          "expected_count": 48,
+          "children": 1,
+          "status": "eligible",
+          "faces": 48
+        },
+        "186": {
+          "input_count": 48,
+          "expected_count": 34,
+          "children": 1,
+          "status": "eligible",
+          "faces": 34
+        },
+        "188": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "189": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "195": {
+          "input_count": 126,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "196": {
+          "input_count": 88,
+          "expected_count": 72,
+          "children": 1,
+          "status": "eligible",
+          "faces": 72
+        },
+        "191": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "193": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "194": {
+          "input_count": 88,
+          "expected_count": 70,
+          "children": 1,
+          "status": "eligible",
+          "faces": 70
+        },
+        "197": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "198": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "200": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "201": {
+          "input_count": 88,
+          "expected_count": 72,
+          "children": 1,
+          "status": "eligible",
+          "faces": 72
+        },
+        "202": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "203": {
+          "input_count": 88,
+          "expected_count": 70,
+          "children": 1,
+          "status": "eligible",
+          "faces": 70
+        },
+        "207": {
+          "input_count": 8,
+          "expected_count": 6,
+          "children": 1,
+          "status": "eligible",
+          "faces": 6
+        },
+        "204": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "205": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "206": {
+          "input_count": 62,
+          "expected_count": 60,
+          "children": 1,
+          "status": "eligible",
+          "faces": 60
+        },
+        "445": {
+          "input_count": 60,
+          "expected_count": 58,
+          "children": 1,
+          "status": "eligible",
+          "faces": 58
+        },
+        "208": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "216": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "217": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "211": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "212": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "213": {
+          "input_count": 62,
+          "expected_count": 60,
+          "children": 1,
+          "status": "eligible",
+          "faces": 60
+        },
+        "214": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "218": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "219": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "221": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "222": {
+          "input_count": 88,
+          "expected_count": 66,
+          "children": 1,
+          "status": "eligible",
+          "faces": 66
+        },
+        "224": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "225": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "226": {
+          "input_count": 62,
+          "expected_count": 52,
+          "children": 1,
+          "status": "eligible",
+          "faces": 52
+        },
+        "448": {
+          "input_count": 52,
+          "expected_count": 44,
+          "children": 1,
+          "status": "eligible",
+          "faces": 44
+        },
+        "227": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "228": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "230": {
+          "input_count": 124,
+          "expected_count": 86,
+          "children": 1,
+          "status": "eligible",
+          "faces": 86
+        },
+        "231": {
+          "input_count": 86,
+          "expected_count": 60,
+          "children": 1,
+          "status": "eligible",
+          "faces": 60
+        },
+        "232": {
+          "input_count": 60,
+          "expected_count": 42,
+          "children": 1,
+          "status": "eligible",
+          "faces": 42
+        },
+        "233": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "234": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "235": {
+          "input_count": 62,
+          "expected_count": 42,
+          "children": 1,
+          "status": "eligible",
+          "faces": 42
+        },
+        "236": {
+          "input_count": 20,
+          "expected_count": 18,
+          "children": 1,
+          "status": "eligible",
+          "faces": 18
+        },
+        "237": {
+          "input_count": 100,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "238": {
+          "input_count": 68,
+          "expected_count": 48,
+          "children": 1,
+          "status": "eligible",
+          "faces": 48
+        },
+        "239": {
+          "input_count": 48,
+          "expected_count": 34,
+          "children": 1,
+          "status": "eligible",
+          "faces": 34
+        },
+        "241": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "242": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "243": {
+          "input_count": 62,
+          "expected_count": 54,
+          "children": 1,
+          "status": "eligible",
+          "faces": 54
+        },
+        "244": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "248": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "249": {
+          "input_count": 88,
+          "expected_count": 66,
+          "children": 1,
+          "status": "eligible",
+          "faces": 66
+        },
+        "246": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "247": {
+          "input_count": 88,
+          "expected_count": 74,
+          "children": 1,
+          "status": "eligible",
+          "faces": 74
+        },
+        "250": {
+          "input_count": 14,
+          "expected_count": 10,
+          "children": 1,
+          "status": "eligible",
+          "faces": 10
+        },
+        "251": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "252": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "253": {
+          "input_count": 62,
+          "expected_count": 54,
+          "children": 1,
+          "status": "eligible",
+          "faces": 54
+        },
+        "254": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "256": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "257": {
+          "input_count": 88,
+          "expected_count": 84,
+          "children": 1,
+          "status": "eligible",
+          "faces": 84
+        },
+        "258": {
+          "input_count": 126,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "259": {
+          "input_count": 88,
+          "expected_count": 76,
+          "children": 1,
+          "status": "eligible",
+          "faces": 76
+        },
+        "260": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "268": {
+          "input_count": 126,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "269": {
+          "input_count": 88,
+          "expected_count": 86,
+          "children": 1,
+          "status": "eligible",
+          "faces": 86
+        },
+        "265": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "263": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "264": {
+          "input_count": 88,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "270": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "271": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "272": {
+          "input_count": 62,
+          "expected_count": 56,
+          "children": 1,
+          "status": "eligible",
+          "faces": 56
+        },
+        "273": {
+          "input_count": 124,
+          "expected_count": 86,
+          "children": 1,
+          "status": "eligible",
+          "faces": 86
+        },
+        "274": {
+          "input_count": 86,
+          "expected_count": 60,
+          "children": 1,
+          "status": "eligible",
+          "faces": 60
+        },
+        "276": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "277": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "279": {
+          "input_count": 124,
+          "expected_count": 86,
+          "children": 1,
+          "status": "eligible",
+          "faces": 86
+        },
+        "280": {
+          "input_count": 86,
+          "expected_count": 60,
+          "children": 1,
+          "status": "eligible",
+          "faces": 60
+        },
+        "281": {
+          "input_count": 60,
+          "expected_count": 42,
+          "children": 1,
+          "status": "eligible",
+          "faces": 42
+        },
+        "282": {
+          "input_count": 42,
+          "expected_count": 38,
+          "children": 1,
+          "status": "eligible",
+          "faces": 38
+        },
+        "283": {
+          "input_count": 100,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "284": {
+          "input_count": 68,
+          "expected_count": 48,
+          "children": 1,
+          "status": "eligible",
+          "faces": 48
+        },
+        "285": {
+          "input_count": 48,
+          "expected_count": 34,
+          "children": 1,
+          "status": "eligible",
+          "faces": 34
+        },
+        "286": {
+          "input_count": 34,
+          "expected_count": 24,
+          "children": 1,
+          "status": "eligible",
+          "faces": 24
+        },
+        "287": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "288": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "289": {
+          "input_count": 62,
+          "expected_count": 42,
+          "children": 1,
+          "status": "eligible",
+          "faces": 42
+        },
+        "291": {
+          "input_count": 20,
+          "expected_count": 12,
+          "children": 1,
+          "status": "eligible",
+          "faces": 12
+        },
+        "292": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "293": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "296": {
+          "input_count": 20,
+          "expected_count": 16,
+          "children": 1,
+          "status": "eligible",
+          "faces": 16
+        },
+        "297": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "298": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "299": {
+          "input_count": 62,
+          "expected_count": 42,
+          "children": 1,
+          "status": "eligible",
+          "faces": 42
+        },
+        "300": {
+          "input_count": 42,
+          "expected_count": 30,
+          "children": 1,
+          "status": "eligible",
+          "faces": 30
+        },
+        "301": {
+          "input_count": 124,
+          "expected_count": 86,
+          "children": 1,
+          "status": "eligible",
+          "faces": 86
+        },
+        "302": {
+          "input_count": 86,
+          "expected_count": 60,
+          "children": 1,
+          "status": "eligible",
+          "faces": 60
+        },
+        "303": {
+          "input_count": 60,
+          "expected_count": 42,
+          "children": 1,
+          "status": "eligible",
+          "faces": 42
+        },
+        "304": {
+          "input_count": 42,
+          "expected_count": 36,
+          "children": 1,
+          "status": "ineligible",
+          "reason": "Reached 38 instead of 36 faces"
+        },
+        "305": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "306": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "307": {
+          "input_count": 62,
+          "expected_count": 60,
+          "children": 1,
+          "status": "eligible",
+          "faces": 60
+        },
+        "308": {
+          "input_count": 124,
+          "expected_count": 86,
+          "children": 1,
+          "status": "eligible",
+          "faces": 86
+        },
+        "309": {
+          "input_count": 86,
+          "expected_count": 60,
+          "children": 1,
+          "status": "eligible",
+          "faces": 60
+        },
+        "311": {
+          "input_count": 100,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "312": {
+          "input_count": 68,
+          "expected_count": 48,
+          "children": 1,
+          "status": "eligible",
+          "faces": 48
+        },
+        "313": {
+          "input_count": 48,
+          "expected_count": 34,
+          "children": 1,
+          "status": "eligible",
+          "faces": 34
+        },
+        "315": {
+          "input_count": 100,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "316": {
+          "input_count": 68,
+          "expected_count": 48,
+          "children": 1,
+          "status": "eligible",
+          "faces": 48
+        },
+        "317": {
+          "input_count": 48,
+          "expected_count": 34,
+          "children": 1,
+          "status": "eligible",
+          "faces": 34
+        },
+        "319": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "320": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "321": {
+          "input_count": 62,
+          "expected_count": 56,
+          "children": 1,
+          "status": "eligible",
+          "faces": 56
+        },
+        "322": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "323": {
+          "input_count": 88,
+          "expected_count": 78,
+          "children": 1,
+          "status": "eligible",
+          "faces": 78
+        },
+        "324": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "325": {
+          "input_count": 126,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "326": {
+          "input_count": 88,
+          "expected_count": 76,
+          "children": 1,
+          "status": "eligible",
+          "faces": 76
+        },
+        "327": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "328": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "329": {
+          "input_count": 62,
+          "expected_count": 52,
+          "children": 1,
+          "status": "eligible",
+          "faces": 52
+        },
+        "330": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "331": {
+          "input_count": 88,
+          "expected_count": 78,
+          "children": 1,
+          "status": "eligible",
+          "faces": 78
+        },
+        "332": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "333": {
+          "input_count": 88,
+          "expected_count": 76,
+          "children": 1,
+          "status": "eligible",
+          "faces": 76
+        },
+        "337": {
+          "input_count": 14,
+          "expected_count": 10,
+          "children": 1,
+          "status": "eligible",
+          "faces": 10
+        },
+        "338": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "339": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "340": {
+          "input_count": 62,
+          "expected_count": 54,
+          "children": 1,
+          "status": "eligible",
+          "faces": 54
+        },
+        "341": {
+          "input_count": 124,
+          "expected_count": 86,
+          "children": 1,
+          "status": "eligible",
+          "faces": 86
+        },
+        "342": {
+          "input_count": 86,
+          "expected_count": 60,
+          "children": 1,
+          "status": "eligible",
+          "faces": 60
+        },
+        "345": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "346": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "349": {
+          "input_count": 124,
+          "expected_count": 86,
+          "children": 1,
+          "status": "eligible",
+          "faces": 86
+        },
+        "350": {
+          "input_count": 86,
+          "expected_count": 60,
+          "children": 1,
+          "status": "eligible",
+          "faces": 60
+        },
+        "351": {
+          "input_count": 60,
+          "expected_count": 42,
+          "children": 1,
+          "status": "eligible",
+          "faces": 42
+        },
+        "352": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "353": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "355": {
+          "input_count": 20,
+          "expected_count": 18,
+          "children": 1,
+          "status": "eligible",
+          "faces": 18
+        },
+        "356": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "357": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "358": {
+          "input_count": 62,
+          "expected_count": 42,
+          "children": 1,
+          "status": "eligible",
+          "faces": 42
+        },
+        "359": {
+          "input_count": 124,
+          "expected_count": 86,
+          "children": 1,
+          "status": "eligible",
+          "faces": 86
+        },
+        "360": {
+          "input_count": 86,
+          "expected_count": 70,
+          "children": 1,
+          "status": "eligible",
+          "faces": 70
+        },
+        "361": {
+          "input_count": 100,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "362": {
+          "input_count": 68,
+          "expected_count": 48,
+          "children": 1,
+          "status": "eligible",
+          "faces": 48
+        },
+        "363": {
+          "input_count": 48,
+          "expected_count": 34,
+          "children": 1,
+          "status": "eligible",
+          "faces": 34
+        },
+        "365": {
+          "input_count": 100,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "366": {
+          "input_count": 68,
+          "expected_count": 48,
+          "children": 1,
+          "status": "eligible",
+          "faces": 48
+        },
+        "367": {
+          "input_count": 48,
+          "expected_count": 34,
+          "children": 1,
+          "status": "eligible",
+          "faces": 34
+        },
+        "369": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "370": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "371": {
+          "input_count": 62,
+          "expected_count": 52,
+          "children": 1,
+          "status": "eligible",
+          "faces": 52
+        },
+        "372": {
+          "input_count": 124,
+          "expected_count": 86,
+          "children": 1,
+          "status": "eligible",
+          "faces": 86
+        },
+        "373": {
+          "input_count": 86,
+          "expected_count": 60,
+          "children": 1,
+          "status": "eligible",
+          "faces": 60
+        },
+        "374": {
+          "input_count": 60,
+          "expected_count": 46,
+          "children": 1,
+          "status": "eligible",
+          "faces": 46
+        },
+        "375": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "378": {
+          "input_count": 20,
+          "expected_count": 18,
+          "children": 1,
+          "status": "eligible",
+          "faces": 18
+        },
+        "379": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "380": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "381": {
+          "input_count": 62,
+          "expected_count": 52,
+          "children": 1,
+          "status": "eligible",
+          "faces": 52
+        },
+        "382": {
+          "input_count": 124,
+          "expected_count": 86,
+          "children": 1,
+          "status": "eligible",
+          "faces": 86
+        },
+        "383": {
+          "input_count": 86,
+          "expected_count": 60,
+          "children": 1,
+          "status": "eligible",
+          "faces": 60
+        },
+        "385": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "386": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "388": {
+          "input_count": 124,
+          "expected_count": 86,
+          "children": 1,
+          "status": "eligible",
+          "faces": 86
+        },
+        "389": {
+          "input_count": 86,
+          "expected_count": 60,
+          "children": 1,
+          "status": "eligible",
+          "faces": 60
+        },
+        "390": {
+          "input_count": 100,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "394": {
+          "input_count": 100,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "395": {
+          "input_count": 68,
+          "expected_count": 48,
+          "children": 1,
+          "status": "eligible",
+          "faces": 48
+        },
+        "398": {
+          "input_count": 100,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "399": {
+          "input_count": 68,
+          "expected_count": 48,
+          "children": 1,
+          "status": "eligible",
+          "faces": 48
+        },
+        "400": {
+          "input_count": 48,
+          "expected_count": 34,
+          "children": 1,
+          "status": "eligible",
+          "faces": 34
+        },
+        "402": {
+          "input_count": 100,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "403": {
+          "input_count": 68,
+          "expected_count": 48,
+          "children": 1,
+          "status": "eligible",
+          "faces": 48
+        },
+        "404": {
+          "input_count": 48,
+          "expected_count": 34,
+          "children": 1,
+          "status": "eligible",
+          "faces": 34
+        },
+        "406": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "407": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "408": {
+          "input_count": 62,
+          "expected_count": 56,
+          "children": 1,
+          "status": "eligible",
+          "faces": 56
+        },
+        "409": {
+          "input_count": 20,
+          "expected_count": 18,
+          "children": 1,
+          "status": "eligible",
+          "faces": 18
+        },
+        "410": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "411": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "412": {
+          "input_count": 62,
+          "expected_count": 52,
+          "children": 1,
+          "status": "eligible",
+          "faces": 52
+        },
+        "413": {
+          "input_count": 124,
+          "expected_count": 86,
+          "children": 1,
+          "status": "eligible",
+          "faces": 86
+        },
+        "414": {
+          "input_count": 86,
+          "expected_count": 60,
+          "children": 1,
+          "status": "eligible",
+          "faces": 60
+        },
+        "415": {
+          "input_count": 60,
+          "expected_count": 44,
+          "children": 1,
+          "status": "eligible",
+          "faces": 44
+        },
+        "416": {
+          "input_count": 100,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "417": {
+          "input_count": 68,
+          "expected_count": 48,
+          "children": 1,
+          "status": "eligible",
+          "faces": 48
+        },
+        "418": {
+          "input_count": 48,
+          "expected_count": 34,
+          "children": 1,
+          "status": "eligible",
+          "faces": 34
+        },
+        "420": {
+          "input_count": 100,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "421": {
+          "input_count": 68,
+          "expected_count": 48,
+          "children": 1,
+          "status": "eligible",
+          "faces": 48
+        },
+        "422": {
+          "input_count": 48,
+          "expected_count": 34,
+          "children": 1,
+          "status": "eligible",
+          "faces": 34
+        },
+        "424": {
+          "input_count": 100,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "428": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "429": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "430": {
+          "input_count": 62,
+          "expected_count": 48,
+          "children": 1,
+          "status": "eligible",
+          "faces": 48
+        },
+        "431": {
+          "input_count": 20,
+          "expected_count": 18,
+          "children": 1,
+          "status": "eligible",
+          "faces": 18
+        },
+        "334": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "335": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        }
+      },
+      "status": "eligible",
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "linux_native.obj": "dd1d633f45cd726dfa3aa821f1ff877cfb64bbe5d751c703558a832dec70ac38",
+        "direct.obj": "f3361942c2db01e2f0bf6029b99710f54e3bc31f2acc26811f8fb48a915ac853",
+        "staged.obj": "d595c19d8399cce3e680ba30023d8e3eae15aa734b2b12c48e14edbc2832f3a1"
+      },
+      "seconds": 15.64919951
+    },
+    {
+      "asset": "Ottoman_01",
+      "source_faces": 4240,
+      "target_faces": 2118,
+      "reference_sha256": "0202a83cf4d1de06f044e72fb96098d19b59085d1e70ddeddbcb4bf54dd45277",
+      "frame_receipt_sha256": "58b5de9a69c7af09199ff7aace11e7ec4b3c737190bbce84c8b95b38f64e0e59",
+      "eligible_source_faces": 4240,
+      "paired_nodes": 22,
+      "paired_merges": 6,
+      "roots": [
+        {
+          "node": 60,
+          "target_faces": 80,
+          "source_faces": 92,
+          "status": "paired"
+        },
+        {
+          "node": 51,
+          "target_faces": 72,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 42,
+          "target_faces": 62,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 103,
+          "target_faces": 178,
+          "source_faces": 512,
+          "status": "paired"
+        },
+        {
+          "node": 104,
+          "target_faces": 102,
+          "source_faces": 256,
+          "status": "paired"
+        },
+        {
+          "node": 105,
+          "target_faces": 194,
+          "source_faces": 512,
+          "status": "paired"
+        },
+        {
+          "node": 106,
+          "target_faces": 238,
+          "source_faces": 512,
+          "status": "paired"
+        },
+        {
+          "node": 99,
+          "target_faces": 102,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 108,
+          "target_faces": 248,
+          "source_faces": 512,
+          "status": "paired"
+        },
+        {
+          "node": 71,
+          "target_faces": 98,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 72,
+          "target_faces": 88,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 109,
+          "target_faces": 208,
+          "source_faces": 512,
+          "status": "paired"
+        },
+        {
+          "node": 34,
+          "target_faces": 12,
+          "source_faces": 12,
+          "status": "paired"
+        },
+        {
+          "node": 35,
+          "target_faces": 12,
+          "source_faces": 12,
+          "status": "paired"
+        },
+        {
+          "node": 36,
+          "target_faces": 12,
+          "source_faces": 12,
+          "status": "paired"
+        },
+        {
+          "node": 37,
+          "target_faces": 12,
+          "source_faces": 12,
+          "status": "paired"
+        },
+        {
+          "node": 94,
+          "target_faces": 70,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 33,
+          "target_faces": 4,
+          "source_faces": 4,
+          "status": "paired"
+        },
+        {
+          "node": 75,
+          "target_faces": 88,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 95,
+          "target_faces": 88,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 73,
+          "target_faces": 88,
+          "source_faces": 128,
+          "status": "paired"
+        },
+        {
+          "node": 39,
+          "target_faces": 62,
+          "source_faces": 128,
+          "status": "paired"
+        }
+      ],
+      "stages": {
+        "60": {
+          "input_count": 92,
+          "expected_count": 80,
+          "children": 1,
+          "status": "eligible",
+          "faces": 80
+        },
+        "50": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "51": {
+          "input_count": 88,
+          "expected_count": 72,
+          "children": 1,
+          "status": "eligible",
+          "faces": 72
+        },
+        "41": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "42": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "43": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "44": {
+          "input_count": 88,
+          "expected_count": 70,
+          "children": 1,
+          "status": "eligible",
+          "faces": 70
+        },
+        "45": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "46": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "47": {
+          "input_count": 62,
+          "expected_count": 60,
+          "children": 1,
+          "status": "eligible",
+          "faces": 60
+        },
+        "48": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "49": {
+          "input_count": 88,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "52": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "53": {
+          "input_count": 88,
+          "expected_count": 84,
+          "children": 1,
+          "status": "eligible",
+          "faces": 84
+        },
+        "54": {
+          "input_count": 84,
+          "expected_count": 70,
+          "children": 1,
+          "status": "eligible",
+          "faces": 70
+        },
+        "103": {
+          "input_count": 268,
+          "expected_count": 178,
+          "children": 4,
+          "status": "eligible",
+          "faces": 178
+        },
+        "55": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "56": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        },
+        "57": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "58": {
+          "input_count": 88,
+          "expected_count": 84,
+          "children": 1,
+          "status": "eligible",
+          "faces": 84
+        },
+        "59": {
+          "input_count": 84,
+          "expected_count": 70,
+          "children": 1,
+          "status": "eligible",
+          "faces": 70
+        },
+        "104": {
+          "input_count": 132,
+          "expected_count": 102,
+          "children": 2,
+          "status": "eligible",
+          "faces": 102
+        },
+        "61": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "62": {
+          "input_count": 88,
+          "expected_count": 72,
+          "children": 1,
+          "status": "eligible",
+          "faces": 72
+        },
+        "63": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "64": {
+          "input_count": 88,
+          "expected_count": 66,
+          "children": 1,
+          "status": "eligible",
+          "faces": 66
+        },
+        "81": {
+          "input_count": 128,
+          "expected_count": 104,
+          "children": 1,
+          "status": "eligible",
+          "faces": 104
+        },
+        "79": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "80": {
+          "input_count": 88,
+          "expected_count": 64,
+          "children": 1,
+          "status": "eligible",
+          "faces": 64
+        },
+        "105": {
+          "input_count": 306,
+          "expected_count": 194,
+          "children": 4,
+          "status": "eligible",
+          "faces": 194
+        },
+        "65": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "66": {
+          "input_count": 88,
+          "expected_count": 76,
+          "children": 1,
+          "status": "eligible",
+          "faces": 76
+        },
+        "67": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "68": {
+          "input_count": 88,
+          "expected_count": 82,
+          "children": 1,
+          "status": "eligible",
+          "faces": 82
+        },
+        "69": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "70": {
+          "input_count": 88,
+          "expected_count": 76,
+          "children": 1,
+          "status": "eligible",
+          "faces": 76
+        },
+        "77": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "78": {
+          "input_count": 88,
+          "expected_count": 72,
+          "children": 1,
+          "status": "eligible",
+          "faces": 72
+        },
+        "106": {
+          "input_count": 306,
+          "expected_count": 238,
+          "children": 4,
+          "status": "eligible",
+          "faces": 238
+        },
+        "99": {
+          "input_count": 128,
+          "expected_count": 102,
+          "children": 1,
+          "status": "eligible",
+          "faces": 102
+        },
+        "82": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "83": {
+          "input_count": 88,
+          "expected_count": 84,
+          "children": 1,
+          "status": "eligible",
+          "faces": 84
+        },
+        "84": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "85": {
+          "input_count": 88,
+          "expected_count": 82,
+          "children": 1,
+          "status": "eligible",
+          "faces": 82
+        },
+        "97": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "98": {
+          "input_count": 88,
+          "expected_count": 70,
+          "children": 1,
+          "status": "eligible",
+          "faces": 70
+        },
+        "88": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "89": {
+          "input_count": 88,
+          "expected_count": 84,
+          "children": 1,
+          "status": "eligible",
+          "faces": 84
+        },
+        "108": {
+          "input_count": 320,
+          "expected_count": 248,
+          "children": 4,
+          "status": "eligible",
+          "faces": 248
+        },
+        "71": {
+          "input_count": 128,
+          "expected_count": 98,
+          "children": 1,
+          "status": "eligible",
+          "faces": 98
+        },
+        "72": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "86": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "87": {
+          "input_count": 88,
+          "expected_count": 68,
+          "children": 1,
+          "status": "eligible",
+          "faces": 68
+        },
+        "90": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "91": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "92": {
+          "input_count": 88,
+          "expected_count": 72,
+          "children": 1,
+          "status": "eligible",
+          "faces": 72
+        },
+        "100": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "101": {
+          "input_count": 88,
+          "expected_count": 84,
+          "children": 1,
+          "status": "eligible",
+          "faces": 84
+        },
+        "109": {
+          "input_count": 312,
+          "expected_count": 208,
+          "children": 4,
+          "status": "eligible",
+          "faces": 208
+        },
+        "93": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "94": {
+          "input_count": 88,
+          "expected_count": 70,
+          "children": 1,
+          "status": "eligible",
+          "faces": 70
+        },
+        "75": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "95": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "73": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "38": {
+          "input_count": 128,
+          "expected_count": 88,
+          "children": 1,
+          "status": "eligible",
+          "faces": 88
+        },
+        "39": {
+          "input_count": 88,
+          "expected_count": 62,
+          "children": 1,
+          "status": "eligible",
+          "faces": 62
+        }
+      },
+      "status": "eligible",
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "linux_native.obj": "6e79f5b29675b25f48f6fa885f161890bbc3739d9fc71278820459a67d6de2a9",
+        "direct.obj": "c7f19d4c47de67891f6c176fed584c3b612841cfc72664754c5c48baf95a0859",
+        "staged.obj": "0b22504e50552e2da6154fdce474d23ec6398e6fc86f856228900a748c058a1f"
+      },
+      "seconds": 5.9854539660000015
+    }
+  ]
+}

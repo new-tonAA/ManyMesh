@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "score_sha256": "163a6495c0c115ef41b8b28e018fc6f692e87b5ded49c3a2790cefc3a0d78caa",
+  "script_sha256": "97f8c4042ad51f9420216ce1db5e0cbee5bd76e14547d70c1dac6a361733e148",
+  "checked_pairs": 288,
+  "max_abs_psnr_error_db": 1.4210854715202004e-14,
+  "source_groups": 10,
+  "stock_minus_endpoint_db": 0.3356306516233113,
+  "ci95_db": [
+    -0.03380098726018191,
+    0.8206862302481238
+  ]
+}

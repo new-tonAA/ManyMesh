@@ -628,6 +628,26 @@ on newly captured hierarchies.
 See the [BC-4 result](tools/mmtrain/BASE_CUT_BC4_RESULT_20261202.md)
 and [lineage preflight](tools/mmtrain/LINUX_DAG_LINEAGE_PREFLIGHT_20261202.md).
 
+BC-5 replayed the actual intermediate budgets at the same final node
+quotas on the two verified Linux DAGs. Staging improved PSNR by 0.543 dB
+on Iceplant and reduced it by 0.562 dB on Ottoman. Both simpler QEM
+replays trail the equal-total-face stock meshoptimizer result. This
+development screen finds mixed effects and motivates matching the stock
+simplifier to the same final partition and node quotas before interpreting
+the remaining gap. See the [BC-5 result](tools/mmtrain/BASE_CUT_BC5_RESULT_20261203.md).
+
+BC-6 held every original node quota and source partition fixed. Stock
+meshoptimizer met all 683 face quotas but no model met the original
+strict seam contract. BC-7 checked composability of source and simplified
+patch states and recovered 12/16 eligible outputs without changing
+the meshes. At equal node quotas it had no clear PSNR advantage over
+endpoint QEM (+0.336 dB, interval [−0.034, +0.821]) and worsened mean
+LDR-FLIP. The global equal-total-face stock arm led constrained stock
+by 3.244 dB. This motivates a controlled change to actual boundary
+collapses or grouping. The two-state compatibility check is limited to
+the fixed partition. See the [BC-6 result](tools/mmtrain/BASE_CUT_BC6_RESULT_20261203.md)
+and [BC-7 result](tools/mmtrain/BASE_CUT_BC7_RESULT_20261203.md).
+
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view
 sets. PSNR changed by +0.0429 dB for the candle holder and -0.0920 dB for the

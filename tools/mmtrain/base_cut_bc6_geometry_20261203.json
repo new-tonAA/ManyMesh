@@ -1,0 +1,5763 @@
+{
+  "status": "complete",
+  "bc3_geometry_sha256": "953caf4b7ab4dc5e3ee020405ab8c26d78afff3d5fbdd1bd00b29adca4e4aab7",
+  "script_sha256": "3fe4275ea964ec1008d457b2a15583793c8ef8aed8be7d46deded325b7cfb9a8",
+  "helper_sha256": "da5ec99f20a19b0a1975a867850a167658283f499561fda87449b155eecbc874",
+  "wasm_module_sha256": "5f63c97b83c248d5056c8e67b2464d248cf02b018a3410c5f6cd091938b5428c",
+  "node_version": "v22.22.1",
+  "assets": [
+    {
+      "asset": "rock_09",
+      "group": "collection:rock_09",
+      "target_faces": 6208,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/rock_09/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/rock_09/response.json"
+      ],
+      "request_sha256": "5c437f50e28898745bcfe801deb9e07a26173eb3984f2d92371ceb6f55d28e5d",
+      "response_sha256": "1fc45927d11af3fc97ad4fe03d70a3bd7a3be646efd91d55db3fcde614cd3339",
+      "node_worker_wall_ms": 420.81395599999996,
+      "nodes": [
+        {
+          "node": 289,
+          "source_faces": 512,
+          "faces": 180,
+          "target_faces": 180,
+          "simplifier_error": 0.006448991596698761,
+          "status": "eligible"
+        },
+        {
+          "node": 106,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.010228479281067848,
+          "status": "eligible"
+        },
+        {
+          "node": 285,
+          "source_faces": 128,
+          "faces": 90,
+          "target_faces": 90,
+          "simplifier_error": 0.008944164961576462,
+          "status": "eligible"
+        },
+        {
+          "node": 110,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.008877045474946499,
+          "status": "eligible"
+        },
+        {
+          "node": 155,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.009847940877079964,
+          "status": "eligible"
+        },
+        {
+          "node": 293,
+          "source_faces": 512,
+          "faces": 192,
+          "target_faces": 192,
+          "simplifier_error": 0.007477735634893179,
+          "status": "eligible"
+        },
+        {
+          "node": 108,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.011814102530479431,
+          "status": "eligible"
+        },
+        {
+          "node": 205,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.008583704940974712,
+          "status": "eligible"
+        },
+        {
+          "node": 203,
+          "source_faces": 128,
+          "faces": 82,
+          "target_faces": 82,
+          "simplifier_error": 0.006399881560355425,
+          "status": "eligible"
+        },
+        {
+          "node": 208,
+          "source_faces": 128,
+          "faces": 92,
+          "target_faces": 92,
+          "simplifier_error": 0.0056533049792051315,
+          "status": "eligible"
+        },
+        {
+          "node": 299,
+          "source_faces": 512,
+          "faces": 174,
+          "target_faces": 174,
+          "simplifier_error": 0.00729224132373929,
+          "status": "eligible"
+        },
+        {
+          "node": 149,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.007623445242643356,
+          "status": "eligible"
+        },
+        {
+          "node": 201,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.005073740147054195,
+          "status": "eligible"
+        },
+        {
+          "node": 153,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.00954353529959917,
+          "status": "eligible"
+        },
+        {
+          "node": 151,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.012164727784693241,
+          "status": "eligible"
+        },
+        {
+          "node": 312,
+          "source_faces": 256,
+          "faces": 166,
+          "target_faces": 166,
+          "simplifier_error": 0.0021585049107670784,
+          "status": "eligible"
+        },
+        {
+          "node": 212,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.002017047256231308,
+          "status": "eligible"
+        },
+        {
+          "node": 214,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.0018769947346299887,
+          "status": "eligible"
+        },
+        {
+          "node": 274,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.0012193064903840423,
+          "status": "eligible"
+        },
+        {
+          "node": 272,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.002215441083535552,
+          "status": "eligible"
+        },
+        {
+          "node": 133,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.003127205651253462,
+          "status": "eligible"
+        },
+        {
+          "node": 136,
+          "source_faces": 128,
+          "faces": 60,
+          "target_faces": 60,
+          "simplifier_error": 0.0032456687185913324,
+          "status": "eligible"
+        },
+        {
+          "node": 138,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.0022675651125609875,
+          "status": "eligible"
+        },
+        {
+          "node": 266,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.004314892925322056,
+          "status": "eligible"
+        },
+        {
+          "node": 264,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.004220202565193176,
+          "status": "eligible"
+        },
+        {
+          "node": 301,
+          "source_faces": 512,
+          "faces": 230,
+          "target_faces": 230,
+          "simplifier_error": 0.006447289139032364,
+          "status": "eligible"
+        },
+        {
+          "node": 302,
+          "source_faces": 512,
+          "faces": 188,
+          "target_faces": 188,
+          "simplifier_error": 0.006830159574747086,
+          "status": "eligible"
+        },
+        {
+          "node": 298,
+          "source_faces": 512,
+          "faces": 166,
+          "target_faces": 166,
+          "simplifier_error": 0.0050381445325911045,
+          "status": "eligible"
+        },
+        {
+          "node": 305,
+          "source_faces": 512,
+          "faces": 196,
+          "target_faces": 196,
+          "simplifier_error": 0.005314098671078682,
+          "status": "eligible"
+        },
+        {
+          "node": 304,
+          "source_faces": 512,
+          "faces": 176,
+          "target_faces": 176,
+          "simplifier_error": 0.00615972513332963,
+          "status": "eligible"
+        },
+        {
+          "node": 303,
+          "source_faces": 512,
+          "faces": 226,
+          "target_faces": 226,
+          "simplifier_error": 0.005773256067186594,
+          "status": "eligible"
+        },
+        {
+          "node": 104,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.01608576439321041,
+          "status": "eligible"
+        },
+        {
+          "node": 223,
+          "source_faces": 128,
+          "faces": 92,
+          "target_faces": 92,
+          "simplifier_error": 0.008008449338376522,
+          "status": "eligible"
+        },
+        {
+          "node": 222,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.012197448872029781,
+          "status": "eligible"
+        },
+        {
+          "node": 217,
+          "source_faces": 128,
+          "faces": 54,
+          "target_faces": 54,
+          "simplifier_error": 0.0047173998318612576,
+          "status": "eligible"
+        },
+        {
+          "node": 225,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.007551640272140503,
+          "status": "eligible"
+        },
+        {
+          "node": 284,
+          "source_faces": 128,
+          "faces": 92,
+          "target_faces": 92,
+          "simplifier_error": 0.004580568987876177,
+          "status": "eligible"
+        },
+        {
+          "node": 227,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.008703121915459633,
+          "status": "eligible"
+        },
+        {
+          "node": 236,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.007183617912232876,
+          "status": "eligible"
+        },
+        {
+          "node": 232,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.007095955312252045,
+          "status": "eligible"
+        },
+        {
+          "node": 230,
+          "source_faces": 128,
+          "faces": 60,
+          "target_faces": 60,
+          "simplifier_error": 0.00900791771709919,
+          "status": "eligible"
+        },
+        {
+          "node": 242,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.006553385406732559,
+          "status": "eligible"
+        },
+        {
+          "node": 245,
+          "source_faces": 128,
+          "faces": 56,
+          "target_faces": 56,
+          "simplifier_error": 0.005968808196485043,
+          "status": "eligible"
+        },
+        {
+          "node": 247,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.005520911421626806,
+          "status": "eligible"
+        },
+        {
+          "node": 220,
+          "source_faces": 128,
+          "faces": 56,
+          "target_faces": 56,
+          "simplifier_error": 0.00715939374640584,
+          "status": "eligible"
+        },
+        {
+          "node": 238,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.004778491798788309,
+          "status": "eligible"
+        },
+        {
+          "node": 283,
+          "source_faces": 128,
+          "faces": 108,
+          "target_faces": 108,
+          "simplifier_error": 0.0018280601361766458,
+          "status": "eligible"
+        },
+        {
+          "node": 234,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.006322616245597601,
+          "status": "eligible"
+        },
+        {
+          "node": 281,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0023563343565911055,
+          "status": "eligible"
+        },
+        {
+          "node": 240,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.004044561646878719,
+          "status": "eligible"
+        },
+        {
+          "node": 277,
+          "source_faces": 128,
+          "faces": 86,
+          "target_faces": 86,
+          "simplifier_error": 0.0037280141841620207,
+          "status": "eligible"
+        },
+        {
+          "node": 275,
+          "source_faces": 128,
+          "faces": 90,
+          "target_faces": 90,
+          "simplifier_error": 0.00227880897000432,
+          "status": "eligible"
+        },
+        {
+          "node": 278,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0037141141947358847,
+          "status": "eligible"
+        },
+        {
+          "node": 117,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.004778324160724878,
+          "status": "eligible"
+        },
+        {
+          "node": 248,
+          "source_faces": 128,
+          "faces": 96,
+          "target_faces": 96,
+          "simplifier_error": 0.0029636183753609657,
+          "status": "eligible"
+        },
+        {
+          "node": 256,
+          "source_faces": 128,
+          "faces": 94,
+          "target_faces": 94,
+          "simplifier_error": 0.0025253244675695896,
+          "status": "eligible"
+        },
+        {
+          "node": 250,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.004255711566656828,
+          "status": "eligible"
+        },
+        {
+          "node": 252,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.003391170408576727,
+          "status": "eligible"
+        },
+        {
+          "node": 255,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.003340889932587743,
+          "status": "eligible"
+        },
+        {
+          "node": 262,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.002357447287067771,
+          "status": "eligible"
+        },
+        {
+          "node": 128,
+          "source_faces": 128,
+          "faces": 60,
+          "target_faces": 60,
+          "simplifier_error": 0.006403740961104631,
+          "status": "eligible"
+        },
+        {
+          "node": 268,
+          "source_faces": 128,
+          "faces": 116,
+          "target_faces": 116,
+          "simplifier_error": 0.0019418834708631039,
+          "status": "eligible"
+        },
+        {
+          "node": 253,
+          "source_faces": 128,
+          "faces": 96,
+          "target_faces": 96,
+          "simplifier_error": 0.004745272919535637,
+          "status": "eligible"
+        },
+        {
+          "node": 131,
+          "source_faces": 128,
+          "faces": 60,
+          "target_faces": 60,
+          "simplifier_error": 0.009869829751551151,
+          "status": "eligible"
+        },
+        {
+          "node": 121,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.006361620966345072,
+          "status": "eligible"
+        },
+        {
+          "node": 270,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.005627450533211231,
+          "status": "eligible"
+        },
+        {
+          "node": 123,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.00639288080856204,
+          "status": "eligible"
+        },
+        {
+          "node": 125,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.0060254367999732494,
+          "status": "eligible"
+        },
+        {
+          "node": 118,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0037465861532837152,
+          "status": "eligible"
+        }
+      ],
+      "status": "assembly_ineligible",
+      "reason": "Introduced a new edge between locked positions"
+    },
+    {
+      "asset": "food_apple_01",
+      "group": "collection:food_apple_01",
+      "target_faces": 3506,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/food_apple_01/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/food_apple_01/response.json"
+      ],
+      "request_sha256": "b3bd8b07f30fa58fe300f1f8affa398eea473af1b18a1046d0a5128ca9c058cc",
+      "response_sha256": "7765f16653709c0fe720e99c31a7b7245e064e8929105ea016daf1194d9071b7",
+      "node_worker_wall_ms": 186.28953900000056,
+      "nodes": [
+        {
+          "node": 169,
+          "source_faces": 512,
+          "faces": 156,
+          "target_faces": 156,
+          "simplifier_error": 0.006989419460296631,
+          "status": "eligible"
+        },
+        {
+          "node": 69,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.003788470523431897,
+          "status": "eligible"
+        },
+        {
+          "node": 71,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.004002551548182964,
+          "status": "eligible"
+        },
+        {
+          "node": 73,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.005809339694678783,
+          "status": "eligible"
+        },
+        {
+          "node": 77,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.004061926156282425,
+          "status": "eligible"
+        },
+        {
+          "node": 170,
+          "source_faces": 512,
+          "faces": 166,
+          "target_faces": 166,
+          "simplifier_error": 0,
+          "status": "patch_ineligible",
+          "reason": "Nonmanifold or inconsistently oriented edge"
+        },
+        {
+          "node": 148,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.004720305558294058,
+          "status": "eligible"
+        },
+        {
+          "node": 149,
+          "source_faces": 128,
+          "faces": 102,
+          "target_faces": 102,
+          "simplifier_error": 0.0022855126298964024,
+          "status": "eligible"
+        },
+        {
+          "node": 98,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.0013298685662448406,
+          "status": "eligible"
+        },
+        {
+          "node": 103,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.0019818239379674196,
+          "status": "eligible"
+        },
+        {
+          "node": 105,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.002939824713394046,
+          "status": "eligible"
+        },
+        {
+          "node": 115,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.0031895895954221487,
+          "status": "eligible"
+        },
+        {
+          "node": 144,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.003203815780580044,
+          "status": "eligible"
+        },
+        {
+          "node": 117,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.002501791575923562,
+          "status": "eligible"
+        },
+        {
+          "node": 140,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.0026545447763055563,
+          "status": "eligible"
+        },
+        {
+          "node": 142,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.001921944203786552,
+          "status": "eligible"
+        },
+        {
+          "node": 151,
+          "source_faces": 128,
+          "faces": 74,
+          "target_faces": 74,
+          "simplifier_error": 0.00304524227976799,
+          "status": "eligible"
+        },
+        {
+          "node": 154,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.00406669033691287,
+          "status": "eligible"
+        },
+        {
+          "node": 146,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.0029511209577322006,
+          "status": "eligible"
+        },
+        {
+          "node": 132,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.0020183674059808254,
+          "status": "eligible"
+        },
+        {
+          "node": 126,
+          "source_faces": 128,
+          "faces": 98,
+          "target_faces": 98,
+          "simplifier_error": 0.0019314358942210674,
+          "status": "eligible"
+        },
+        {
+          "node": 168,
+          "source_faces": 100,
+          "faces": 78,
+          "target_faces": 78,
+          "simplifier_error": 0.0017110256012529135,
+          "status": "eligible"
+        },
+        {
+          "node": 119,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.0027371810283511877,
+          "status": "eligible"
+        },
+        {
+          "node": 121,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.0044084517285227776,
+          "status": "eligible"
+        },
+        {
+          "node": 125,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.004539323505014181,
+          "status": "eligible"
+        },
+        {
+          "node": 176,
+          "source_faces": 512,
+          "faces": 152,
+          "target_faces": 152,
+          "simplifier_error": 0.008536765351891518,
+          "status": "eligible"
+        },
+        {
+          "node": 181,
+          "source_faces": 512,
+          "faces": 116,
+          "target_faces": 116,
+          "simplifier_error": 0.006706097163259983,
+          "status": "eligible"
+        },
+        {
+          "node": 75,
+          "source_faces": 128,
+          "faces": 80,
+          "target_faces": 80,
+          "simplifier_error": 0.003106266027316451,
+          "status": "eligible"
+        },
+        {
+          "node": 80,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.006120393984019756,
+          "status": "eligible"
+        },
+        {
+          "node": 83,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.0032310737296938896,
+          "status": "eligible"
+        },
+        {
+          "node": 155,
+          "source_faces": 128,
+          "faces": 102,
+          "target_faces": 102,
+          "simplifier_error": 0.0023888794239610434,
+          "status": "eligible"
+        },
+        {
+          "node": 138,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.0029282623436301947,
+          "status": "eligible"
+        },
+        {
+          "node": 85,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.003312229411676526,
+          "status": "eligible"
+        },
+        {
+          "node": 136,
+          "source_faces": 128,
+          "faces": 122,
+          "target_faces": 122,
+          "simplifier_error": 0.00122677197214216,
+          "status": "eligible"
+        },
+        {
+          "node": 122,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0024193900171667337,
+          "status": "eligible"
+        },
+        {
+          "node": 129,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0015229132259264588,
+          "status": "eligible"
+        },
+        {
+          "node": 127,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0012917898129671812,
+          "status": "eligible"
+        },
+        {
+          "node": 86,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.001993308076635003,
+          "status": "eligible"
+        },
+        {
+          "node": 89,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.0029649839270859957,
+          "status": "eligible"
+        },
+        {
+          "node": 92,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.0020925661083310843,
+          "status": "eligible"
+        },
+        {
+          "node": 134,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.0036139118019491434,
+          "status": "eligible"
+        },
+        {
+          "node": 100,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.0014906579162925482,
+          "status": "eligible"
+        },
+        {
+          "node": 95,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.0012668007984757423,
+          "status": "eligible"
+        }
+      ],
+      "status": "node_ineligible"
+    },
+    {
+      "asset": "Ottoman_01",
+      "group": "collection:Ottoman_01",
+      "target_faces": 2120,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/Ottoman_01/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/Ottoman_01/response.json"
+      ],
+      "request_sha256": "d6ff9ce6a3a13df7fd4d736d689c2269cd7e85b994a9db1b80c73d62c9b7a800",
+      "response_sha256": "a365fdcd584f7b2e526269f792dce36653171aa1ca264d5128923e7422ba724a",
+      "node_worker_wall_ms": 175.92292600000013,
+      "nodes": [
+        {
+          "node": 102,
+          "source_faces": 476,
+          "faces": 174,
+          "target_faces": 174,
+          "simplifier_error": 0.004307810217142105,
+          "status": "eligible"
+        },
+        {
+          "node": 103,
+          "source_faces": 512,
+          "faces": 174,
+          "target_faces": 174,
+          "simplifier_error": 0.0036540671717375517,
+          "status": "eligible"
+        },
+        {
+          "node": 104,
+          "source_faces": 256,
+          "faces": 82,
+          "target_faces": 82,
+          "simplifier_error": 0.00459635816514492,
+          "status": "eligible"
+        },
+        {
+          "node": 105,
+          "source_faces": 512,
+          "faces": 238,
+          "target_faces": 238,
+          "simplifier_error": 0.004426183644682169,
+          "status": "eligible"
+        },
+        {
+          "node": 106,
+          "source_faces": 512,
+          "faces": 238,
+          "target_faces": 238,
+          "simplifier_error": 0.004075206816196442,
+          "status": "eligible"
+        },
+        {
+          "node": 99,
+          "source_faces": 128,
+          "faces": 102,
+          "target_faces": 102,
+          "simplifier_error": 0.00031230220338329673,
+          "status": "eligible"
+        },
+        {
+          "node": 108,
+          "source_faces": 512,
+          "faces": 248,
+          "target_faces": 248,
+          "simplifier_error": 0.0036017759703099728,
+          "status": "eligible"
+        },
+        {
+          "node": 73,
+          "source_faces": 128,
+          "faces": 82,
+          "target_faces": 82,
+          "simplifier_error": 0.002659060526639223,
+          "status": "eligible"
+        },
+        {
+          "node": 76,
+          "source_faces": 128,
+          "faces": 60,
+          "target_faces": 60,
+          "simplifier_error": 0.003688357537612319,
+          "status": "eligible"
+        },
+        {
+          "node": 71,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.003033001208677888,
+          "status": "eligible"
+        },
+        {
+          "node": 87,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.0032585877925157547,
+          "status": "eligible"
+        },
+        {
+          "node": 90,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.003693695878610015,
+          "status": "eligible"
+        },
+        {
+          "node": 92,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.006828543730080128,
+          "status": "eligible"
+        },
+        {
+          "node": 101,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.004632442258298397,
+          "status": "eligible"
+        },
+        {
+          "node": 34,
+          "source_faces": 12,
+          "faces": 12,
+          "target_faces": 12,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 35,
+          "source_faces": 12,
+          "faces": 12,
+          "target_faces": 12,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 36,
+          "source_faces": 12,
+          "faces": 12,
+          "target_faces": 12,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 37,
+          "source_faces": 12,
+          "faces": 12,
+          "target_faces": 12,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 94,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.007151903584599495,
+          "status": "eligible"
+        },
+        {
+          "node": 33,
+          "source_faces": 4,
+          "faces": 4,
+          "target_faces": 4,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 96,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.00323797226883471,
+          "status": "eligible"
+        },
+        {
+          "node": 15,
+          "source_faces": 128,
+          "faces": 128,
+          "target_faces": 128,
+          "simplifier_error": 0,
+          "status": "eligible"
+        }
+      ],
+      "status": "assembly_ineligible",
+      "reason": "Introduced a new edge between locked positions"
+    },
+    {
+      "asset": "moon_rock_02",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "target_faces": 1652,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/moon_rock_02/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/moon_rock_02/response.json"
+      ],
+      "request_sha256": "04ffe030b37c93a219b872747f84acae1e4ab64ed11fcc64dc637e91956a181a",
+      "response_sha256": "e3fd88ef2cbc386a4d5579b67ccfb4db02e0c0bd62f97cc4277b3ef376282a8a",
+      "node_worker_wall_ms": 147.14282399999945,
+      "nodes": [
+        {
+          "node": 82,
+          "source_faces": 512,
+          "faces": 230,
+          "target_faces": 230,
+          "simplifier_error": 0.007744423113763332,
+          "status": "eligible"
+        },
+        {
+          "node": 83,
+          "source_faces": 512,
+          "faces": 252,
+          "target_faces": 252,
+          "simplifier_error": 0.0064637307077646255,
+          "status": "patch_ineligible",
+          "reason": "Nonmanifold or inconsistently oriented edge"
+        },
+        {
+          "node": 81,
+          "source_faces": 488,
+          "faces": 256,
+          "target_faces": 256,
+          "simplifier_error": 0.006172325927764177,
+          "status": "eligible"
+        },
+        {
+          "node": 84,
+          "source_faces": 512,
+          "faces": 188,
+          "target_faces": 188,
+          "simplifier_error": 0.007681229617446661,
+          "status": "eligible"
+        },
+        {
+          "node": 85,
+          "source_faces": 512,
+          "faces": 274,
+          "target_faces": 274,
+          "simplifier_error": 0.005854157730937004,
+          "status": "eligible"
+        },
+        {
+          "node": 27,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.007299524266272783,
+          "status": "eligible"
+        },
+        {
+          "node": 29,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.010822501964867115,
+          "status": "eligible"
+        },
+        {
+          "node": 32,
+          "source_faces": 128,
+          "faces": 60,
+          "target_faces": 60,
+          "simplifier_error": 0.0121846292167902,
+          "status": "eligible"
+        },
+        {
+          "node": 35,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.01203250978142023,
+          "status": "eligible"
+        },
+        {
+          "node": 78,
+          "source_faces": 128,
+          "faces": 110,
+          "target_faces": 110,
+          "simplifier_error": 0.004029472824186087,
+          "status": "eligible"
+        },
+        {
+          "node": 72,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.007658595684915781,
+          "status": "eligible"
+        }
+      ],
+      "status": "node_ineligible"
+    },
+    {
+      "asset": "moon_rock_03",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "target_faces": 2798,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/moon_rock_03/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/moon_rock_03/response.json"
+      ],
+      "request_sha256": "39f0ff73710d586670d750978a78afc4b2f92f805e7e7d7393fe1b6643925876",
+      "response_sha256": "f2b8fc603b33d6d350dabecbbf7744d3774bebe1dea5d1c1430f024ea442d769",
+      "node_worker_wall_ms": 194.65021199999998,
+      "nodes": [
+        {
+          "node": 142,
+          "source_faces": 512,
+          "faces": 192,
+          "target_faces": 192,
+          "simplifier_error": 0.00828179344534874,
+          "status": "eligible"
+        },
+        {
+          "node": 88,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.0071127889677882195,
+          "status": "eligible"
+        },
+        {
+          "node": 112,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.0077363671734929085,
+          "status": "eligible"
+        },
+        {
+          "node": 108,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.008672332391142845,
+          "status": "eligible"
+        },
+        {
+          "node": 141,
+          "source_faces": 94,
+          "faces": 78,
+          "target_faces": 78,
+          "simplifier_error": 0.0015190840931609273,
+          "status": "eligible"
+        },
+        {
+          "node": 122,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.014876057393848896,
+          "status": "eligible"
+        },
+        {
+          "node": 69,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.005532801151275635,
+          "status": "eligible"
+        },
+        {
+          "node": 119,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.007741502020508051,
+          "status": "eligible"
+        },
+        {
+          "node": 86,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.006454365327954292,
+          "status": "eligible"
+        },
+        {
+          "node": 84,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.0048013851046562195,
+          "status": "eligible"
+        },
+        {
+          "node": 144,
+          "source_faces": 512,
+          "faces": 210,
+          "target_faces": 210,
+          "simplifier_error": 0.01040398608893156,
+          "status": "eligible"
+        },
+        {
+          "node": 148,
+          "source_faces": 384,
+          "faces": 148,
+          "target_faces": 148,
+          "simplifier_error": 0.009547501802444458,
+          "status": "eligible"
+        },
+        {
+          "node": 145,
+          "source_faces": 512,
+          "faces": 200,
+          "target_faces": 200,
+          "simplifier_error": 0.010961097665131092,
+          "status": "eligible"
+        },
+        {
+          "node": 146,
+          "source_faces": 512,
+          "faces": 202,
+          "target_faces": 202,
+          "simplifier_error": 0.008928108029067516,
+          "status": "eligible"
+        },
+        {
+          "node": 48,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.011424018070101738,
+          "status": "eligible"
+        },
+        {
+          "node": 135,
+          "source_faces": 128,
+          "faces": 102,
+          "target_faces": 102,
+          "simplifier_error": 0.002594387624412775,
+          "status": "eligible"
+        },
+        {
+          "node": 134,
+          "source_faces": 128,
+          "faces": 78,
+          "target_faces": 78,
+          "simplifier_error": 0.005064408294856548,
+          "status": "eligible"
+        },
+        {
+          "node": 101,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.006596578285098076,
+          "status": "eligible"
+        },
+        {
+          "node": 127,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.006712951697409153,
+          "status": "eligible"
+        },
+        {
+          "node": 129,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.0058342586271464825,
+          "status": "eligible"
+        },
+        {
+          "node": 132,
+          "source_faces": 128,
+          "faces": 56,
+          "target_faces": 56,
+          "simplifier_error": 0.008698977530002594,
+          "status": "eligible"
+        },
+        {
+          "node": 98,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.008657045662403107,
+          "status": "eligible"
+        },
+        {
+          "node": 103,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.010320443660020828,
+          "status": "eligible"
+        },
+        {
+          "node": 106,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.009592823684215546,
+          "status": "eligible"
+        },
+        {
+          "node": 110,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.008693363517522812,
+          "status": "eligible"
+        },
+        {
+          "node": 138,
+          "source_faces": 128,
+          "faces": 56,
+          "target_faces": 56,
+          "simplifier_error": 0.0077299135737121105,
+          "status": "eligible"
+        },
+        {
+          "node": 42,
+          "source_faces": 128,
+          "faces": 128,
+          "target_faces": 128,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 33,
+          "source_faces": 128,
+          "faces": 128,
+          "target_faces": 128,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 94,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.00537074776366353,
+          "status": "eligible"
+        },
+        {
+          "node": 124,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.006465815473347902,
+          "status": "eligible"
+        }
+      ],
+      "status": "assembly_ineligible",
+      "reason": "Introduced a new edge between locked positions"
+    },
+    {
+      "asset": "moon_rock_05",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "target_faces": 4924,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/moon_rock_05/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/moon_rock_05/response.json"
+      ],
+      "request_sha256": "f7029262e91d6d9fd4f3ebf0b44574b6dbf2761fbe64f2e55ed67c327fb5b814",
+      "response_sha256": "da389d12f35c041c839fbf816ce43d9e33945a3c8b0e6d40a3c2b09ec291cf14",
+      "node_worker_wall_ms": 173.78524200000012,
+      "nodes": [
+        {
+          "node": 249,
+          "source_faces": 512,
+          "faces": 204,
+          "target_faces": 204,
+          "simplifier_error": 0.0066123721189796925,
+          "status": "eligible"
+        },
+        {
+          "node": 265,
+          "source_faces": 512,
+          "faces": 202,
+          "target_faces": 202,
+          "simplifier_error": 0.008573796600103378,
+          "status": "eligible"
+        },
+        {
+          "node": 261,
+          "source_faces": 512,
+          "faces": 210,
+          "target_faces": 210,
+          "simplifier_error": 0.008763166144490242,
+          "status": "eligible"
+        },
+        {
+          "node": 262,
+          "source_faces": 512,
+          "faces": 186,
+          "target_faces": 186,
+          "simplifier_error": 0.011982619762420654,
+          "status": "patch_ineligible",
+          "reason": "Nonmanifold or inconsistently oriented edge"
+        },
+        {
+          "node": 149,
+          "source_faces": 128,
+          "faces": 56,
+          "target_faces": 56,
+          "simplifier_error": 0.010132421739399433,
+          "status": "eligible"
+        },
+        {
+          "node": 247,
+          "source_faces": 128,
+          "faces": 86,
+          "target_faces": 86,
+          "simplifier_error": 0.0056044552475214005,
+          "status": "eligible"
+        },
+        {
+          "node": 204,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.00809408351778984,
+          "status": "eligible"
+        },
+        {
+          "node": 206,
+          "source_faces": 128,
+          "faces": 78,
+          "target_faces": 78,
+          "simplifier_error": 0.0074879322201013565,
+          "status": "eligible"
+        },
+        {
+          "node": 213,
+          "source_faces": 128,
+          "faces": 54,
+          "target_faces": 54,
+          "simplifier_error": 0.005663929041475058,
+          "status": "eligible"
+        },
+        {
+          "node": 225,
+          "source_faces": 128,
+          "faces": 78,
+          "target_faces": 78,
+          "simplifier_error": 0.006866259966045618,
+          "status": "eligible"
+        },
+        {
+          "node": 234,
+          "source_faces": 128,
+          "faces": 74,
+          "target_faces": 74,
+          "simplifier_error": 0.0060216584242880344,
+          "status": "eligible"
+        },
+        {
+          "node": 264,
+          "source_faces": 512,
+          "faces": 170,
+          "target_faces": 170,
+          "simplifier_error": 0.011513578705489635,
+          "status": "eligible"
+        },
+        {
+          "node": 263,
+          "source_faces": 512,
+          "faces": 188,
+          "target_faces": 188,
+          "simplifier_error": 0.009363445453345776,
+          "status": "patch_ineligible",
+          "reason": "Nonmanifold or inconsistently oriented edge"
+        },
+        {
+          "node": 98,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.00792001187801361,
+          "status": "eligible"
+        },
+        {
+          "node": 139,
+          "source_faces": 128,
+          "faces": 90,
+          "target_faces": 90,
+          "simplifier_error": 0.00558826420456171,
+          "status": "eligible"
+        },
+        {
+          "node": 101,
+          "source_faces": 128,
+          "faces": 58,
+          "target_faces": 58,
+          "simplifier_error": 0.011089705862104893,
+          "status": "eligible"
+        },
+        {
+          "node": 103,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.005825132597237825,
+          "status": "eligible"
+        },
+        {
+          "node": 116,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.0061726560816168785,
+          "status": "eligible"
+        },
+        {
+          "node": 126,
+          "source_faces": 128,
+          "faces": 60,
+          "target_faces": 60,
+          "simplifier_error": 0.008096659556031227,
+          "status": "eligible"
+        },
+        {
+          "node": 141,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.003826333209872246,
+          "status": "eligible"
+        },
+        {
+          "node": 131,
+          "source_faces": 128,
+          "faces": 52,
+          "target_faces": 52,
+          "simplifier_error": 0.00896945409476757,
+          "status": "eligible"
+        },
+        {
+          "node": 134,
+          "source_faces": 128,
+          "faces": 56,
+          "target_faces": 56,
+          "simplifier_error": 0.008402190171182156,
+          "status": "eligible"
+        },
+        {
+          "node": 136,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.008878059685230255,
+          "status": "eligible"
+        },
+        {
+          "node": 138,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.009523359127342701,
+          "status": "eligible"
+        },
+        {
+          "node": 236,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.009368006139993668,
+          "status": "eligible"
+        },
+        {
+          "node": 240,
+          "source_faces": 128,
+          "faces": 90,
+          "target_faces": 90,
+          "simplifier_error": 0.004143354948610067,
+          "status": "eligible"
+        },
+        {
+          "node": 242,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.005771095864474773,
+          "status": "eligible"
+        },
+        {
+          "node": 244,
+          "source_faces": 128,
+          "faces": 82,
+          "target_faces": 82,
+          "simplifier_error": 0.003799182130023837,
+          "status": "eligible"
+        },
+        {
+          "node": 118,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.0054291230626404285,
+          "status": "eligible"
+        },
+        {
+          "node": 120,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.004119179677218199,
+          "status": "eligible"
+        },
+        {
+          "node": 160,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.004656054079532623,
+          "status": "eligible"
+        },
+        {
+          "node": 158,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.004104805178940296,
+          "status": "eligible"
+        },
+        {
+          "node": 123,
+          "source_faces": 128,
+          "faces": 60,
+          "target_faces": 60,
+          "simplifier_error": 0.005143215414136648,
+          "status": "eligible"
+        },
+        {
+          "node": 164,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.005517865996807814,
+          "status": "eligible"
+        },
+        {
+          "node": 162,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.004831985104829073,
+          "status": "eligible"
+        },
+        {
+          "node": 128,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.005269653629511595,
+          "status": "eligible"
+        },
+        {
+          "node": 258,
+          "source_faces": 512,
+          "faces": 206,
+          "target_faces": 206,
+          "simplifier_error": 0.008112105540931225,
+          "status": "eligible"
+        },
+        {
+          "node": 166,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.008269294165074825,
+          "status": "eligible"
+        },
+        {
+          "node": 245,
+          "source_faces": 128,
+          "faces": 94,
+          "target_faces": 94,
+          "simplifier_error": 0.003802241524681449,
+          "status": "eligible"
+        },
+        {
+          "node": 201,
+          "source_faces": 128,
+          "faces": 60,
+          "target_faces": 60,
+          "simplifier_error": 0.005213484633713961,
+          "status": "eligible"
+        },
+        {
+          "node": 84,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.0033052859362214804,
+          "status": "eligible"
+        },
+        {
+          "node": 215,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.004040170926600695,
+          "status": "eligible"
+        },
+        {
+          "node": 86,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.004454578272998333,
+          "status": "eligible"
+        },
+        {
+          "node": 232,
+          "source_faces": 128,
+          "faces": 104,
+          "target_faces": 104,
+          "simplifier_error": 0.003728370415046811,
+          "status": "eligible"
+        },
+        {
+          "node": 89,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.009085068479180336,
+          "status": "eligible"
+        },
+        {
+          "node": 92,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.009266633540391922,
+          "status": "eligible"
+        },
+        {
+          "node": 112,
+          "source_faces": 128,
+          "faces": 104,
+          "target_faces": 104,
+          "simplifier_error": 0.00505064707249403,
+          "status": "eligible"
+        },
+        {
+          "node": 95,
+          "source_faces": 128,
+          "faces": 54,
+          "target_faces": 54,
+          "simplifier_error": 0.010486611165106297,
+          "status": "eligible"
+        },
+        {
+          "node": 106,
+          "source_faces": 128,
+          "faces": 56,
+          "target_faces": 56,
+          "simplifier_error": 0.012315485626459122,
+          "status": "eligible"
+        },
+        {
+          "node": 111,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.00749853253364563,
+          "status": "eligible"
+        },
+        {
+          "node": 108,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.009510635398328304,
+          "status": "eligible"
+        },
+        {
+          "node": 114,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.005356402602046728,
+          "status": "eligible"
+        },
+        {
+          "node": 231,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.006127344444394112,
+          "status": "eligible"
+        },
+        {
+          "node": 27,
+          "source_faces": 128,
+          "faces": 128,
+          "target_faces": 128,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 51,
+          "source_faces": 128,
+          "faces": 128,
+          "target_faces": 128,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 76,
+          "source_faces": 122,
+          "faces": 122,
+          "target_faces": 122,
+          "simplifier_error": 0,
+          "status": "eligible"
+        }
+      ],
+      "status": "node_ineligible"
+    },
+    {
+      "asset": "moon_rock_06",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "target_faces": 3460,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/moon_rock_06/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/moon_rock_06/response.json"
+      ],
+      "request_sha256": "535e5a17bb5031d2a4a45d0723856cfd57179587caf1248b4fd35d4ca35eb12c",
+      "response_sha256": "ebb92e63ce8424a714aaf59785285792158eee69882c660977067e838cabc739",
+      "node_worker_wall_ms": 172.28492299999942,
+      "nodes": [
+        {
+          "node": 172,
+          "source_faces": 512,
+          "faces": 176,
+          "target_faces": 176,
+          "simplifier_error": 0.007261164486408234,
+          "status": "eligible"
+        },
+        {
+          "node": 93,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.007371022365987301,
+          "status": "eligible"
+        },
+        {
+          "node": 163,
+          "source_faces": 128,
+          "faces": 94,
+          "target_faces": 94,
+          "simplifier_error": 0.0023135209921747446,
+          "status": "eligible"
+        },
+        {
+          "node": 162,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.00729109812527895,
+          "status": "eligible"
+        },
+        {
+          "node": 96,
+          "source_faces": 128,
+          "faces": 54,
+          "target_faces": 54,
+          "simplifier_error": 0.0065056816674768925,
+          "status": "eligible"
+        },
+        {
+          "node": 158,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.004804987460374832,
+          "status": "eligible"
+        },
+        {
+          "node": 169,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.007632835768163204,
+          "status": "eligible"
+        },
+        {
+          "node": 160,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.007278492208570242,
+          "status": "eligible"
+        },
+        {
+          "node": 115,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.007662325166165829,
+          "status": "eligible"
+        },
+        {
+          "node": 117,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.007076088339090347,
+          "status": "eligible"
+        },
+        {
+          "node": 142,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.005236720200628042,
+          "status": "eligible"
+        },
+        {
+          "node": 155,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.0067772106267511845,
+          "status": "eligible"
+        },
+        {
+          "node": 152,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.009946915321052074,
+          "status": "eligible"
+        },
+        {
+          "node": 150,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.006425167433917522,
+          "status": "eligible"
+        },
+        {
+          "node": 100,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.004194560460746288,
+          "status": "eligible"
+        },
+        {
+          "node": 147,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.005918219219893217,
+          "status": "eligible"
+        },
+        {
+          "node": 120,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.009444573894143105,
+          "status": "eligible"
+        },
+        {
+          "node": 121,
+          "source_faces": 128,
+          "faces": 90,
+          "target_faces": 90,
+          "simplifier_error": 0.004746486432850361,
+          "status": "eligible"
+        },
+        {
+          "node": 145,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.0047745672054588795,
+          "status": "eligible"
+        },
+        {
+          "node": 109,
+          "source_faces": 128,
+          "faces": 58,
+          "target_faces": 58,
+          "simplifier_error": 0.007460698485374451,
+          "status": "eligible"
+        },
+        {
+          "node": 165,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.0026129567995667458,
+          "status": "eligible"
+        },
+        {
+          "node": 112,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.008410589769482613,
+          "status": "eligible"
+        },
+        {
+          "node": 175,
+          "source_faces": 512,
+          "faces": 176,
+          "target_faces": 176,
+          "simplifier_error": 0.008993453346192837,
+          "status": "eligible"
+        },
+        {
+          "node": 176,
+          "source_faces": 512,
+          "faces": 212,
+          "target_faces": 212,
+          "simplifier_error": 0.0066976845264434814,
+          "status": "eligible"
+        },
+        {
+          "node": 87,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.008962863124907017,
+          "status": "eligible"
+        },
+        {
+          "node": 104,
+          "source_faces": 128,
+          "faces": 90,
+          "target_faces": 90,
+          "simplifier_error": 0.001984325936064124,
+          "status": "eligible"
+        },
+        {
+          "node": 106,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.005851663649082184,
+          "status": "eligible"
+        },
+        {
+          "node": 140,
+          "source_faces": 128,
+          "faces": 92,
+          "target_faces": 92,
+          "simplifier_error": 0.0033239908516407013,
+          "status": "eligible"
+        },
+        {
+          "node": 139,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.0099417669698596,
+          "status": "eligible"
+        },
+        {
+          "node": 173,
+          "source_faces": 512,
+          "faces": 220,
+          "target_faces": 220,
+          "simplifier_error": 0.006708015687763691,
+          "status": "eligible"
+        },
+        {
+          "node": 174,
+          "source_faces": 392,
+          "faces": 148,
+          "target_faces": 148,
+          "simplifier_error": 0.008349820040166378,
+          "status": "eligible"
+        },
+        {
+          "node": 171,
+          "source_faces": 128,
+          "faces": 102,
+          "target_faces": 102,
+          "simplifier_error": 0.0030265389941632748,
+          "status": "eligible"
+        },
+        {
+          "node": 136,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.007011725567281246,
+          "status": "eligible"
+        },
+        {
+          "node": 183,
+          "source_faces": 512,
+          "faces": 180,
+          "target_faces": 180,
+          "simplifier_error": 0.006699522491544485,
+          "status": "eligible"
+        },
+        {
+          "node": 52,
+          "source_faces": 128,
+          "faces": 128,
+          "target_faces": 128,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 166,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0038366366643458605,
+          "status": "eligible"
+        },
+        {
+          "node": 97,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.004045275971293449,
+          "status": "eligible"
+        }
+      ],
+      "status": "assembly_ineligible",
+      "reason": "Introduced a new edge between locked positions"
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "group": "collection:food_pears_asian_01",
+      "target_faces": 6286,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/food_pears_asian_01/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/food_pears_asian_01/response.json"
+      ],
+      "request_sha256": "9339fe75eed6c26f2c48c202ae4f4c057c9fb47e685ede8ff23093cf5f151061",
+      "response_sha256": "eb8b7621d426e7e9624787d56f2afe0cab1fe1af6a0c1dbbe2289bd4efe08673",
+      "node_worker_wall_ms": 176.87420199999872,
+      "nodes": [
+        {
+          "node": 104,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.011406086385250092,
+          "status": "eligible"
+        },
+        {
+          "node": 125,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.015880273655056953,
+          "status": "eligible"
+        },
+        {
+          "node": 133,
+          "source_faces": 108,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.007475503254681826,
+          "status": "eligible"
+        },
+        {
+          "node": 127,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.009454457089304924,
+          "status": "eligible"
+        },
+        {
+          "node": 123,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0035806915257126093,
+          "status": "eligible"
+        },
+        {
+          "node": 132,
+          "source_faces": 128,
+          "faces": 110,
+          "target_faces": 110,
+          "simplifier_error": 0.0009224099921993911,
+          "status": "eligible"
+        },
+        {
+          "node": 131,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.009004633873701096,
+          "status": "eligible"
+        },
+        {
+          "node": 129,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.009934253059327602,
+          "status": "eligible"
+        },
+        {
+          "node": 106,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.006986003369092941,
+          "status": "eligible"
+        },
+        {
+          "node": 108,
+          "source_faces": 128,
+          "faces": 74,
+          "target_faces": 74,
+          "simplifier_error": 0.002179284580051899,
+          "status": "eligible"
+        },
+        {
+          "node": 110,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.0023815587628632784,
+          "status": "eligible"
+        },
+        {
+          "node": 111,
+          "source_faces": 128,
+          "faces": 90,
+          "target_faces": 90,
+          "simplifier_error": 0.0007408978417515755,
+          "status": "eligible"
+        },
+        {
+          "node": 282,
+          "source_faces": 512,
+          "faces": 184,
+          "target_faces": 184,
+          "simplifier_error": 0.0010260900016874075,
+          "status": "eligible"
+        },
+        {
+          "node": 283,
+          "source_faces": 512,
+          "faces": 158,
+          "target_faces": 158,
+          "simplifier_error": 0.0015034825773909688,
+          "status": "eligible"
+        },
+        {
+          "node": 137,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.004441884346306324,
+          "status": "eligible"
+        },
+        {
+          "node": 139,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.004693998489528894,
+          "status": "eligible"
+        },
+        {
+          "node": 40,
+          "source_faces": 108,
+          "faces": 108,
+          "target_faces": 108,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 142,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.005440572742372751,
+          "status": "eligible"
+        },
+        {
+          "node": 144,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0053604221902787685,
+          "status": "eligible"
+        },
+        {
+          "node": 147,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.005042371805757284,
+          "status": "eligible"
+        },
+        {
+          "node": 149,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.002547713229432702,
+          "status": "eligible"
+        },
+        {
+          "node": 163,
+          "source_faces": 128,
+          "faces": 96,
+          "target_faces": 96,
+          "simplifier_error": 0.0010175774805247784,
+          "status": "eligible"
+        },
+        {
+          "node": 168,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0032648039050400257,
+          "status": "eligible"
+        },
+        {
+          "node": 167,
+          "source_faces": 128,
+          "faces": 74,
+          "target_faces": 74,
+          "simplifier_error": 0.005817008204758167,
+          "status": "eligible"
+        },
+        {
+          "node": 165,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.0030652445275336504,
+          "status": "eligible"
+        },
+        {
+          "node": 287,
+          "source_faces": 512,
+          "faces": 162,
+          "target_faces": 162,
+          "simplifier_error": 0.0024153245612978935,
+          "status": "eligible"
+        },
+        {
+          "node": 308,
+          "source_faces": 512,
+          "faces": 124,
+          "target_faces": 124,
+          "simplifier_error": 0.002474759938195348,
+          "status": "eligible"
+        },
+        {
+          "node": 172,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.005415605381131172,
+          "status": "eligible"
+        },
+        {
+          "node": 203,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.005810048896819353,
+          "status": "eligible"
+        },
+        {
+          "node": 56,
+          "source_faces": 128,
+          "faces": 128,
+          "target_faces": 128,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 199,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0016902568750083447,
+          "status": "eligible"
+        },
+        {
+          "node": 174,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.002970383269712329,
+          "status": "eligible"
+        },
+        {
+          "node": 180,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.004947389010339975,
+          "status": "eligible"
+        },
+        {
+          "node": 177,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.004246528726071119,
+          "status": "eligible"
+        },
+        {
+          "node": 204,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.003539687255397439,
+          "status": "eligible"
+        },
+        {
+          "node": 196,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.0010017640888690948,
+          "status": "eligible"
+        },
+        {
+          "node": 198,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.001674142200499773,
+          "status": "eligible"
+        },
+        {
+          "node": 206,
+          "source_faces": 44,
+          "faces": 38,
+          "target_faces": 38,
+          "simplifier_error": 0.002862523542717099,
+          "status": "eligible"
+        },
+        {
+          "node": 183,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.0018063447205349803,
+          "status": "eligible"
+        },
+        {
+          "node": 185,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.0015698098577558994,
+          "status": "eligible"
+        },
+        {
+          "node": 186,
+          "source_faces": 128,
+          "faces": 90,
+          "target_faces": 90,
+          "simplifier_error": 0.0008262742776423693,
+          "status": "eligible"
+        },
+        {
+          "node": 194,
+          "source_faces": 128,
+          "faces": 112,
+          "target_faces": 112,
+          "simplifier_error": 0.0004699425771832466,
+          "status": "eligible"
+        },
+        {
+          "node": 310,
+          "source_faces": 512,
+          "faces": 122,
+          "target_faces": 122,
+          "simplifier_error": 0.0021895223762840033,
+          "status": "eligible"
+        },
+        {
+          "node": 233,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.006975995376706123,
+          "status": "eligible"
+        },
+        {
+          "node": 231,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.009771947748959064,
+          "status": "eligible"
+        },
+        {
+          "node": 215,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.002792596584185958,
+          "status": "eligible"
+        },
+        {
+          "node": 211,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.004750529769808054,
+          "status": "eligible"
+        },
+        {
+          "node": 213,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.007760604843497276,
+          "status": "eligible"
+        },
+        {
+          "node": 241,
+          "source_faces": 108,
+          "faces": 102,
+          "target_faces": 102,
+          "simplifier_error": 0.0018132858676835895,
+          "status": "eligible"
+        },
+        {
+          "node": 240,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.007026292849332094,
+          "status": "eligible"
+        },
+        {
+          "node": 229,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.0014477323275059462,
+          "status": "eligible"
+        },
+        {
+          "node": 238,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.0016807965002954006,
+          "status": "eligible"
+        },
+        {
+          "node": 236,
+          "source_faces": 128,
+          "faces": 60,
+          "target_faces": 60,
+          "simplifier_error": 0.007377249654382467,
+          "status": "eligible"
+        },
+        {
+          "node": 297,
+          "source_faces": 512,
+          "faces": 164,
+          "target_faces": 164,
+          "simplifier_error": 0.0020628799684345722,
+          "status": "eligible"
+        },
+        {
+          "node": 312,
+          "source_faces": 512,
+          "faces": 132,
+          "target_faces": 132,
+          "simplifier_error": 0.0015139897586777806,
+          "status": "eligible"
+        },
+        {
+          "node": 244,
+          "source_faces": 128,
+          "faces": 54,
+          "target_faces": 54,
+          "simplifier_error": 0.01176425814628601,
+          "status": "eligible"
+        },
+        {
+          "node": 247,
+          "source_faces": 128,
+          "faces": 58,
+          "target_faces": 58,
+          "simplifier_error": 0.012260470539331436,
+          "status": "eligible"
+        },
+        {
+          "node": 278,
+          "source_faces": 128,
+          "faces": 92,
+          "target_faces": 92,
+          "simplifier_error": 0.008386574685573578,
+          "status": "eligible"
+        },
+        {
+          "node": 277,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.012888483703136444,
+          "status": "eligible"
+        },
+        {
+          "node": 250,
+          "source_faces": 128,
+          "faces": 58,
+          "target_faces": 58,
+          "simplifier_error": 0.009019217453897,
+          "status": "eligible"
+        },
+        {
+          "node": 253,
+          "source_faces": 128,
+          "faces": 60,
+          "target_faces": 60,
+          "simplifier_error": 0.012249162420630455,
+          "status": "eligible"
+        },
+        {
+          "node": 255,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.010199942626059055,
+          "status": "eligible"
+        },
+        {
+          "node": 279,
+          "source_faces": 44,
+          "faces": 42,
+          "target_faces": 42,
+          "simplifier_error": 0.0016286477912217379,
+          "status": "eligible"
+        },
+        {
+          "node": 273,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.006115070544183254,
+          "status": "eligible"
+        },
+        {
+          "node": 304,
+          "source_faces": 512,
+          "faces": 156,
+          "target_faces": 156,
+          "simplifier_error": 0.002143827499821782,
+          "status": "eligible"
+        },
+        {
+          "node": 257,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.0027238286565989256,
+          "status": "eligible"
+        },
+        {
+          "node": 259,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.0020477473735809326,
+          "status": "eligible"
+        },
+        {
+          "node": 260,
+          "source_faces": 128,
+          "faces": 98,
+          "target_faces": 98,
+          "simplifier_error": 0.0006339078536257148,
+          "status": "eligible"
+        },
+        {
+          "node": 275,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.002566116861999035,
+          "status": "eligible"
+        },
+        {
+          "node": 303,
+          "source_faces": 512,
+          "faces": 182,
+          "target_faces": 182,
+          "simplifier_error": 0.0015315937343984842,
+          "status": "eligible"
+        },
+        {
+          "node": 101,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.008565148338675499,
+          "status": "eligible"
+        },
+        {
+          "node": 208,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.009835886768996716,
+          "status": "eligible"
+        },
+        {
+          "node": 135,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.00532532436773181,
+          "status": "eligible"
+        }
+      ],
+      "status": "assembly_ineligible",
+      "reason": "Introduced a new edge between locked positions"
+    },
+    {
+      "asset": "lemon",
+      "group": "collection:lemon",
+      "target_faces": 2006,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/lemon/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/lemon/response.json"
+      ],
+      "request_sha256": "ecd8f26d6869771f2bd59891627b8822487510525ae848430138777d33eab7b3",
+      "response_sha256": "8f75e8f4b5fdc2597dbaa6fc41caac10211cca18812cdcf4b943f8a1f9fa04ca",
+      "node_worker_wall_ms": 149.68225800000033,
+      "nodes": [
+        {
+          "node": 33,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.0064178272150456905,
+          "status": "eligible"
+        },
+        {
+          "node": 104,
+          "source_faces": 44,
+          "faces": 40,
+          "target_faces": 40,
+          "simplifier_error": 0.0013683371944352984,
+          "status": "eligible"
+        },
+        {
+          "node": 91,
+          "source_faces": 128,
+          "faces": 58,
+          "target_faces": 58,
+          "simplifier_error": 0.007227678317576647,
+          "status": "eligible"
+        },
+        {
+          "node": 88,
+          "source_faces": 128,
+          "faces": 58,
+          "target_faces": 58,
+          "simplifier_error": 0.00738627091050148,
+          "status": "eligible"
+        },
+        {
+          "node": 112,
+          "source_faces": 256,
+          "faces": 130,
+          "target_faces": 130,
+          "simplifier_error": 0.005176465958356857,
+          "status": "eligible"
+        },
+        {
+          "node": 111,
+          "source_faces": 512,
+          "faces": 204,
+          "target_faces": 204,
+          "simplifier_error": 0.0054699392057955265,
+          "status": "eligible"
+        },
+        {
+          "node": 62,
+          "source_faces": 128,
+          "faces": 60,
+          "target_faces": 60,
+          "simplifier_error": 0.010974644683301449,
+          "status": "eligible"
+        },
+        {
+          "node": 80,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.0030983430333435535,
+          "status": "eligible"
+        },
+        {
+          "node": 78,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.004041567910462618,
+          "status": "eligible"
+        },
+        {
+          "node": 97,
+          "source_faces": 128,
+          "faces": 86,
+          "target_faces": 86,
+          "simplifier_error": 0.0029462622478604317,
+          "status": "eligible"
+        },
+        {
+          "node": 106,
+          "source_faces": 512,
+          "faces": 126,
+          "target_faces": 126,
+          "simplifier_error": 0.0077139707282185555,
+          "status": "eligible"
+        },
+        {
+          "node": 45,
+          "source_faces": 128,
+          "faces": 56,
+          "target_faces": 56,
+          "simplifier_error": 0.006339444313198328,
+          "status": "eligible"
+        },
+        {
+          "node": 47,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.006599795538932085,
+          "status": "eligible"
+        },
+        {
+          "node": 65,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.005128975957632065,
+          "status": "eligible"
+        },
+        {
+          "node": 102,
+          "source_faces": 128,
+          "faces": 58,
+          "target_faces": 58,
+          "simplifier_error": 0.005270432215183973,
+          "status": "eligible"
+        },
+        {
+          "node": 49,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.0057253181003034115,
+          "status": "eligible"
+        },
+        {
+          "node": 103,
+          "source_faces": 128,
+          "faces": 108,
+          "target_faces": 108,
+          "simplifier_error": 0.0026235051918774843,
+          "status": "eligible"
+        },
+        {
+          "node": 51,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.00491428654640913,
+          "status": "eligible"
+        },
+        {
+          "node": 57,
+          "source_faces": 128,
+          "faces": 60,
+          "target_faces": 60,
+          "simplifier_error": 0.005178723484277725,
+          "status": "eligible"
+        },
+        {
+          "node": 85,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.004747601691633463,
+          "status": "eligible"
+        },
+        {
+          "node": 59,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.005794170778244734,
+          "status": "eligible"
+        },
+        {
+          "node": 82,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.00263138092122972,
+          "status": "eligible"
+        },
+        {
+          "node": 94,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.00203413562849164,
+          "status": "eligible"
+        },
+        {
+          "node": 98,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0023029197473078966,
+          "status": "eligible"
+        },
+        {
+          "node": 53,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.003309725783765316,
+          "status": "eligible"
+        }
+      ],
+      "status": "assembly_ineligible",
+      "reason": "Introduced a new edge between locked positions"
+    },
+    {
+      "asset": "drain_cleaner",
+      "group": "collection:drain_cleaner",
+      "target_faces": 2168,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/drain_cleaner/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/drain_cleaner/response.json"
+      ],
+      "request_sha256": "0b0ee6c5107a6a702866b9ab1cbb0d9c00c3b502298f1031ab117d1f77d4b830",
+      "response_sha256": "1cba2626b74d96df741103d9278c7102c7c9ab16c52dd52f3832cb87a5df65cb",
+      "node_worker_wall_ms": 155.18186700000138,
+      "nodes": [
+        {
+          "node": 103,
+          "source_faces": 512,
+          "faces": 180,
+          "target_faces": 180,
+          "simplifier_error": 0.0053418781608343124,
+          "status": "eligible"
+        },
+        {
+          "node": 88,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0007426810916513205,
+          "status": "eligible"
+        },
+        {
+          "node": 108,
+          "source_faces": 512,
+          "faces": 270,
+          "target_faces": 270,
+          "simplifier_error": 0.0014209226937964559,
+          "status": "eligible"
+        },
+        {
+          "node": 81,
+          "source_faces": 128,
+          "faces": 110,
+          "target_faces": 110,
+          "simplifier_error": 0.0008420724770985544,
+          "status": "eligible"
+        },
+        {
+          "node": 85,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.0043305205181241035,
+          "status": "eligible"
+        },
+        {
+          "node": 87,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.003048630664125085,
+          "status": "eligible"
+        },
+        {
+          "node": 104,
+          "source_faces": 512,
+          "faces": 218,
+          "target_faces": 218,
+          "simplifier_error": 0.002281372668221593,
+          "status": "eligible"
+        },
+        {
+          "node": 107,
+          "source_faces": 466,
+          "faces": 238,
+          "target_faces": 238,
+          "simplifier_error": 0.0011441591195762157,
+          "status": "eligible"
+        },
+        {
+          "node": 54,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.002595501486212015,
+          "status": "eligible"
+        },
+        {
+          "node": 56,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.0027745466213673353,
+          "status": "eligible"
+        },
+        {
+          "node": 58,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.0031466525979340076,
+          "status": "eligible"
+        },
+        {
+          "node": 80,
+          "source_faces": 128,
+          "faces": 108,
+          "target_faces": 108,
+          "simplifier_error": 0.0014933011261746287,
+          "status": "eligible"
+        },
+        {
+          "node": 106,
+          "source_faces": 512,
+          "faces": 196,
+          "target_faces": 196,
+          "simplifier_error": 0.003667788580060005,
+          "status": "eligible"
+        },
+        {
+          "node": 110,
+          "source_faces": 512,
+          "faces": 216,
+          "target_faces": 216,
+          "simplifier_error": 0.005927328951656818,
+          "status": "eligible"
+        },
+        {
+          "node": 96,
+          "source_faces": 128,
+          "faces": 58,
+          "target_faces": 58,
+          "simplifier_error": 0.006264631170779467,
+          "status": "eligible"
+        },
+        {
+          "node": 34,
+          "source_faces": 32,
+          "faces": 32,
+          "target_faces": 32,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 82,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.003026613499969244,
+          "status": "eligible"
+        }
+      ],
+      "status": "assembly_ineligible",
+      "reason": "Introduced a new edge between locked positions"
+    },
+    {
+      "asset": "dustpan",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "target_faces": 2164,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/dustpan/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/dustpan/response.json"
+      ],
+      "request_sha256": "b0377a68430acfdde77ae6ed4a1dc133adda0589464509e7e8c87bca3c5bd5b8",
+      "response_sha256": "8d85087b85ec274dffa44b6f28b39b50ac1198a3d6d6fdcaff54afbd48e60b65",
+      "node_worker_wall_ms": 174.03077799999878,
+      "nodes": [
+        {
+          "node": 59,
+          "source_faces": 128,
+          "faces": 82,
+          "target_faces": 82,
+          "simplifier_error": 0.0051802960224449635,
+          "status": "eligible"
+        },
+        {
+          "node": 61,
+          "source_faces": 128,
+          "faces": 74,
+          "target_faces": 74,
+          "simplifier_error": 0.0034133819863200188,
+          "status": "eligible"
+        },
+        {
+          "node": 63,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.004071890376508236,
+          "status": "eligible"
+        },
+        {
+          "node": 43,
+          "source_faces": 128,
+          "faces": 74,
+          "target_faces": 74,
+          "simplifier_error": 0.0014176088152453303,
+          "status": "eligible"
+        },
+        {
+          "node": 45,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.0009923563338816166,
+          "status": "eligible"
+        },
+        {
+          "node": 49,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.0012401846470311284,
+          "status": "eligible"
+        },
+        {
+          "node": 96,
+          "source_faces": 512,
+          "faces": 274,
+          "target_faces": 274,
+          "simplifier_error": 0.0020397864282131195,
+          "status": "eligible"
+        },
+        {
+          "node": 105,
+          "source_faces": 1664,
+          "faces": 434,
+          "target_faces": 434,
+          "simplifier_error": 0.0029035997577011585,
+          "status": "eligible"
+        },
+        {
+          "node": 90,
+          "source_faces": 128,
+          "faces": 98,
+          "target_faces": 98,
+          "simplifier_error": 0.0001600871910341084,
+          "status": "eligible"
+        },
+        {
+          "node": 33,
+          "source_faces": 108,
+          "faces": 108,
+          "target_faces": 108,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 35,
+          "source_faces": 128,
+          "faces": 78,
+          "target_faces": 78,
+          "simplifier_error": 0.00015309099399019033,
+          "status": "eligible"
+        },
+        {
+          "node": 57,
+          "source_faces": 128,
+          "faces": 78,
+          "target_faces": 78,
+          "simplifier_error": 0.001568719046190381,
+          "status": "eligible"
+        },
+        {
+          "node": 38,
+          "source_faces": 128,
+          "faces": 50,
+          "target_faces": 50,
+          "simplifier_error": 0.0018599990289658308,
+          "status": "eligible"
+        },
+        {
+          "node": 41,
+          "source_faces": 128,
+          "faces": 58,
+          "target_faces": 58,
+          "simplifier_error": 0.0027283593080937862,
+          "status": "eligible"
+        },
+        {
+          "node": 32,
+          "source_faces": 128,
+          "faces": 128,
+          "target_faces": 128,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 30,
+          "source_faces": 128,
+          "faces": 128,
+          "target_faces": 128,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 13,
+          "source_faces": 128,
+          "faces": 128,
+          "target_faces": 128,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 46,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0009506408241577446,
+          "status": "eligible"
+        },
+        {
+          "node": 65,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.001609941478818655,
+          "status": "eligible"
+        }
+      ],
+      "status": "assembly_ineligible",
+      "reason": "Introduced a new edge between locked positions"
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "group": "collection:antique_ceramic_vase_01",
+      "target_faces": 4704,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/antique_ceramic_vase_01/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/antique_ceramic_vase_01/response.json"
+      ],
+      "request_sha256": "218b1854ef9c9cddafd4614e94662812d8c4e4faf3a59375f1bd47a600b1db6b",
+      "response_sha256": "75717c3adabbc99e930fd635f3e0460e121b3722b0c106b11b52b33f21acede1",
+      "node_worker_wall_ms": 164.6983759999987,
+      "nodes": [
+        {
+          "node": 204,
+          "source_faces": 2048,
+          "faces": 620,
+          "target_faces": 620,
+          "simplifier_error": 0.0025684835854917765,
+          "status": "eligible"
+        },
+        {
+          "node": 187,
+          "source_faces": 512,
+          "faces": 224,
+          "target_faces": 224,
+          "simplifier_error": 0.0019463258795440197,
+          "status": "eligible"
+        },
+        {
+          "node": 188,
+          "source_faces": 512,
+          "faces": 200,
+          "target_faces": 200,
+          "simplifier_error": 0.002474243752658367,
+          "status": "eligible"
+        },
+        {
+          "node": 152,
+          "source_faces": 128,
+          "faces": 92,
+          "target_faces": 92,
+          "simplifier_error": 0.0023760502226650715,
+          "status": "eligible"
+        },
+        {
+          "node": 153,
+          "source_faces": 128,
+          "faces": 98,
+          "target_faces": 98,
+          "simplifier_error": 0.0025305335875600576,
+          "status": "eligible"
+        },
+        {
+          "node": 155,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.0028871975373476744,
+          "status": "eligible"
+        },
+        {
+          "node": 159,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.0023713496048003435,
+          "status": "eligible"
+        },
+        {
+          "node": 192,
+          "source_faces": 512,
+          "faces": 294,
+          "target_faces": 294,
+          "simplifier_error": 0.0015957949217408895,
+          "status": "eligible"
+        },
+        {
+          "node": 193,
+          "source_faces": 512,
+          "faces": 206,
+          "target_faces": 206,
+          "simplifier_error": 0.004948418587446213,
+          "status": "eligible"
+        },
+        {
+          "node": 116,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.0023874666076153517,
+          "status": "eligible"
+        },
+        {
+          "node": 118,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.0023937667720019817,
+          "status": "eligible"
+        },
+        {
+          "node": 149,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.005819778423756361,
+          "status": "eligible"
+        },
+        {
+          "node": 147,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.006132322829216719,
+          "status": "eligible"
+        },
+        {
+          "node": 162,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.004383096005767584,
+          "status": "eligible"
+        },
+        {
+          "node": 145,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.006112771574407816,
+          "status": "eligible"
+        },
+        {
+          "node": 183,
+          "source_faces": 128,
+          "faces": 120,
+          "target_faces": 120,
+          "simplifier_error": 0.0009884843602776527,
+          "status": "eligible"
+        },
+        {
+          "node": 182,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.0023560398258268833,
+          "status": "eligible"
+        },
+        {
+          "node": 180,
+          "source_faces": 128,
+          "faces": 74,
+          "target_faces": 74,
+          "simplifier_error": 0.002912231022492051,
+          "status": "eligible"
+        },
+        {
+          "node": 124,
+          "source_faces": 128,
+          "faces": 78,
+          "target_faces": 78,
+          "simplifier_error": 0.0056744725443422794,
+          "status": "eligible"
+        },
+        {
+          "node": 126,
+          "source_faces": 128,
+          "faces": 82,
+          "target_faces": 82,
+          "simplifier_error": 0.006746705621480942,
+          "status": "eligible"
+        },
+        {
+          "node": 184,
+          "source_faces": 128,
+          "faces": 124,
+          "target_faces": 124,
+          "simplifier_error": 5.679567402694374e-05,
+          "status": "eligible"
+        },
+        {
+          "node": 128,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.003640230279415846,
+          "status": "eligible"
+        },
+        {
+          "node": 167,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.001569066895172,
+          "status": "eligible"
+        },
+        {
+          "node": 178,
+          "source_faces": 128,
+          "faces": 110,
+          "target_faces": 110,
+          "simplifier_error": 0.0012304647825658321,
+          "status": "eligible"
+        },
+        {
+          "node": 177,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.001983524300158024,
+          "status": "eligible"
+        },
+        {
+          "node": 174,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.0019103479571640491,
+          "status": "eligible"
+        },
+        {
+          "node": 143,
+          "source_faces": 128,
+          "faces": 82,
+          "target_faces": 82,
+          "simplifier_error": 0.0012320814421400428,
+          "status": "eligible"
+        },
+        {
+          "node": 170,
+          "source_faces": 128,
+          "faces": 96,
+          "target_faces": 96,
+          "simplifier_error": 0.0012244641548022628,
+          "status": "eligible"
+        },
+        {
+          "node": 169,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.0011461201356723905,
+          "status": "eligible"
+        },
+        {
+          "node": 171,
+          "source_faces": 128,
+          "faces": 102,
+          "target_faces": 102,
+          "simplifier_error": 0.0009082394535653293,
+          "status": "eligible"
+        },
+        {
+          "node": 198,
+          "source_faces": 512,
+          "faces": 204,
+          "target_faces": 204,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 196,
+          "source_faces": 448,
+          "faces": 184,
+          "target_faces": 184,
+          "simplifier_error": 0.003644784912467003,
+          "status": "eligible"
+        },
+        {
+          "node": 197,
+          "source_faces": 512,
+          "faces": 196,
+          "target_faces": 196,
+          "simplifier_error": 0.0036498878616839647,
+          "status": "eligible"
+        },
+        {
+          "node": 138,
+          "source_faces": 128,
+          "faces": 86,
+          "target_faces": 86,
+          "simplifier_error": 0.0013286190805956721,
+          "status": "eligible"
+        },
+        {
+          "node": 165,
+          "source_faces": 128,
+          "faces": 98,
+          "target_faces": 98,
+          "simplifier_error": 0.0027994487900286913,
+          "status": "eligible"
+        },
+        {
+          "node": 157,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.0038683379534631968,
+          "status": "eligible"
+        },
+        {
+          "node": 163,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.002611082047224045,
+          "status": "eligible"
+        },
+        {
+          "node": 65,
+          "source_faces": 128,
+          "faces": 128,
+          "target_faces": 128,
+          "simplifier_error": 0,
+          "status": "eligible"
+        }
+      ],
+      "status": "assembly_ineligible",
+      "reason": "Introduced a new edge between locked positions"
+    },
+    {
+      "asset": "brass_vase_01",
+      "group": "collection:brass_vase_01",
+      "target_faces": 10720,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/brass_vase_01/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/brass_vase_01/response.json"
+      ],
+      "request_sha256": "f41ae8e084431b8341728cc0b38584ac108e95ae9adf9c14024c5c1757a1e9cd",
+      "response_sha256": "d788975c6ec3eb2247e079f326aeaea62ff7c2b0e16e0327101dc1adb8bad0e8",
+      "node_worker_wall_ms": 217.17641599999916,
+      "nodes": [
+        {
+          "node": 439,
+          "source_faces": 512,
+          "faces": 164,
+          "target_faces": 164,
+          "simplifier_error": 0.002283836016431451,
+          "status": "eligible"
+        },
+        {
+          "node": 440,
+          "source_faces": 512,
+          "faces": 160,
+          "target_faces": 160,
+          "simplifier_error": 0.002478161361068487,
+          "status": "eligible"
+        },
+        {
+          "node": 187,
+          "source_faces": 128,
+          "faces": 80,
+          "target_faces": 80,
+          "simplifier_error": 0.005388216115534306,
+          "status": "eligible"
+        },
+        {
+          "node": 257,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.0017578330589458346,
+          "status": "eligible"
+        },
+        {
+          "node": 259,
+          "source_faces": 128,
+          "faces": 86,
+          "target_faces": 86,
+          "simplifier_error": 0.001989053562283516,
+          "status": "eligible"
+        },
+        {
+          "node": 260,
+          "source_faces": 128,
+          "faces": 116,
+          "target_faces": 116,
+          "simplifier_error": 0.0021624695509672165,
+          "status": "eligible"
+        },
+        {
+          "node": 225,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.0010351103264838457,
+          "status": "eligible"
+        },
+        {
+          "node": 223,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.0009137948509305716,
+          "status": "eligible"
+        },
+        {
+          "node": 185,
+          "source_faces": 128,
+          "faces": 86,
+          "target_faces": 86,
+          "simplifier_error": 0.0015477557899430394,
+          "status": "eligible"
+        },
+        {
+          "node": 192,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.001582037890329957,
+          "status": "eligible"
+        },
+        {
+          "node": 191,
+          "source_faces": 128,
+          "faces": 74,
+          "target_faces": 74,
+          "simplifier_error": 0.0010662456043064594,
+          "status": "eligible"
+        },
+        {
+          "node": 194,
+          "source_faces": 128,
+          "faces": 74,
+          "target_faces": 74,
+          "simplifier_error": 0.001485972199589014,
+          "status": "eligible"
+        },
+        {
+          "node": 261,
+          "source_faces": 128,
+          "faces": 122,
+          "target_faces": 122,
+          "simplifier_error": 0.0004862964851781726,
+          "status": "eligible"
+        },
+        {
+          "node": 255,
+          "source_faces": 128,
+          "faces": 126,
+          "target_faces": 126,
+          "simplifier_error": 0.0003177692706231028,
+          "status": "eligible"
+        },
+        {
+          "node": 217,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.000613950367551297,
+          "status": "eligible"
+        },
+        {
+          "node": 446,
+          "source_faces": 512,
+          "faces": 172,
+          "target_faces": 172,
+          "simplifier_error": 0.0029493155889213085,
+          "status": "eligible"
+        },
+        {
+          "node": 447,
+          "source_faces": 512,
+          "faces": 236,
+          "target_faces": 236,
+          "simplifier_error": 0.0014452154282480478,
+          "status": "eligible"
+        },
+        {
+          "node": 448,
+          "source_faces": 512,
+          "faces": 194,
+          "target_faces": 194,
+          "simplifier_error": 0.0023527825251221657,
+          "status": "eligible"
+        },
+        {
+          "node": 452,
+          "source_faces": 512,
+          "faces": 192,
+          "target_faces": 192,
+          "simplifier_error": 0.0010664260480552912,
+          "status": "eligible"
+        },
+        {
+          "node": 453,
+          "source_faces": 384,
+          "faces": 196,
+          "target_faces": 196,
+          "simplifier_error": 0.0010320533765479922,
+          "status": "eligible"
+        },
+        {
+          "node": 196,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.0030812444165349007,
+          "status": "eligible"
+        },
+        {
+          "node": 197,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0008656032150611281,
+          "status": "eligible"
+        },
+        {
+          "node": 203,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.0025275906082242727,
+          "status": "eligible"
+        },
+        {
+          "node": 205,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.0015452657826244831,
+          "status": "eligible"
+        },
+        {
+          "node": 449,
+          "source_faces": 512,
+          "faces": 258,
+          "target_faces": 258,
+          "simplifier_error": 0.0005716674495488405,
+          "status": "eligible"
+        },
+        {
+          "node": 450,
+          "source_faces": 512,
+          "faces": 196,
+          "target_faces": 196,
+          "simplifier_error": 0.0011016720673069358,
+          "status": "eligible"
+        },
+        {
+          "node": 451,
+          "source_faces": 512,
+          "faces": 182,
+          "target_faces": 182,
+          "simplifier_error": 0.0012824422447010875,
+          "status": "eligible"
+        },
+        {
+          "node": 264,
+          "source_faces": 128,
+          "faces": 58,
+          "target_faces": 58,
+          "simplifier_error": 0.00043587246909737587,
+          "status": "eligible"
+        },
+        {
+          "node": 364,
+          "source_faces": 128,
+          "faces": 92,
+          "target_faces": 92,
+          "simplifier_error": 0.0005490108160302043,
+          "status": "eligible"
+        },
+        {
+          "node": 266,
+          "source_faces": 128,
+          "faces": 74,
+          "target_faces": 74,
+          "simplifier_error": 0.0006722102407366037,
+          "status": "eligible"
+        },
+        {
+          "node": 365,
+          "source_faces": 64,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.0001501380029367283,
+          "status": "eligible"
+        },
+        {
+          "node": 457,
+          "source_faces": 512,
+          "faces": 180,
+          "target_faces": 180,
+          "simplifier_error": 0.0004973238683305681,
+          "status": "eligible"
+        },
+        {
+          "node": 469,
+          "source_faces": 256,
+          "faces": 140,
+          "target_faces": 140,
+          "simplifier_error": 0.0005039326497353613,
+          "status": "eligible"
+        },
+        {
+          "node": 458,
+          "source_faces": 512,
+          "faces": 170,
+          "target_faces": 170,
+          "simplifier_error": 0.000981321558356285,
+          "status": "eligible"
+        },
+        {
+          "node": 268,
+          "source_faces": 128,
+          "faces": 86,
+          "target_faces": 86,
+          "simplifier_error": 0.00045718494220636785,
+          "status": "eligible"
+        },
+        {
+          "node": 269,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.00032906667911447585,
+          "status": "eligible"
+        },
+        {
+          "node": 271,
+          "source_faces": 128,
+          "faces": 100,
+          "target_faces": 100,
+          "simplifier_error": 0.00028865208150818944,
+          "status": "eligible"
+        },
+        {
+          "node": 270,
+          "source_faces": 128,
+          "faces": 92,
+          "target_faces": 92,
+          "simplifier_error": 0.0003994501894339919,
+          "status": "eligible"
+        },
+        {
+          "node": 467,
+          "source_faces": 512,
+          "faces": 226,
+          "target_faces": 226,
+          "simplifier_error": 0.0008049512398429215,
+          "status": "eligible"
+        },
+        {
+          "node": 273,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.0003159891639370471,
+          "status": "eligible"
+        },
+        {
+          "node": 275,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.00038994353963062167,
+          "status": "eligible"
+        },
+        {
+          "node": 277,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.0003816924581769854,
+          "status": "eligible"
+        },
+        {
+          "node": 362,
+          "source_faces": 128,
+          "faces": 112,
+          "target_faces": 112,
+          "simplifier_error": 0.0003855566028505564,
+          "status": "eligible"
+        },
+        {
+          "node": 460,
+          "source_faces": 512,
+          "faces": 230,
+          "target_faces": 230,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 459,
+          "source_faces": 512,
+          "faces": 256,
+          "target_faces": 256,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 466,
+          "source_faces": 384,
+          "faces": 242,
+          "target_faces": 242,
+          "simplifier_error": 0.0003412687801755965,
+          "status": "eligible"
+        },
+        {
+          "node": 463,
+          "source_faces": 512,
+          "faces": 156,
+          "target_faces": 156,
+          "simplifier_error": 0.0003445178153924644,
+          "status": "eligible"
+        },
+        {
+          "node": 464,
+          "source_faces": 512,
+          "faces": 140,
+          "target_faces": 140,
+          "simplifier_error": 0.00042166802450083196,
+          "status": "eligible"
+        },
+        {
+          "node": 489,
+          "source_faces": 1536,
+          "faces": 362,
+          "target_faces": 362,
+          "simplifier_error": 0.0006101385806687176,
+          "status": "eligible"
+        },
+        {
+          "node": 353,
+          "source_faces": 128,
+          "faces": 90,
+          "target_faces": 90,
+          "simplifier_error": 0.0003278107906226069,
+          "status": "eligible"
+        },
+        {
+          "node": 354,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.000367122411262244,
+          "status": "eligible"
+        },
+        {
+          "node": 357,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0004545980482362211,
+          "status": "eligible"
+        },
+        {
+          "node": 470,
+          "source_faces": 512,
+          "faces": 260,
+          "target_faces": 260,
+          "simplifier_error": 0.0008936107624322176,
+          "status": "eligible"
+        },
+        {
+          "node": 370,
+          "source_faces": 128,
+          "faces": 116,
+          "target_faces": 116,
+          "simplifier_error": 0.0006848137127235532,
+          "status": "eligible"
+        },
+        {
+          "node": 371,
+          "source_faces": 128,
+          "faces": 108,
+          "target_faces": 108,
+          "simplifier_error": 0.0007895361632108688,
+          "status": "eligible"
+        },
+        {
+          "node": 400,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.0010852039558812976,
+          "status": "eligible"
+        },
+        {
+          "node": 404,
+          "source_faces": 128,
+          "faces": 86,
+          "target_faces": 86,
+          "simplifier_error": 0.001031228806823492,
+          "status": "eligible"
+        },
+        {
+          "node": 477,
+          "source_faces": 256,
+          "faces": 144,
+          "target_faces": 144,
+          "simplifier_error": 0.0010136658092960715,
+          "status": "eligible"
+        },
+        {
+          "node": 375,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.0009349841275252402,
+          "status": "eligible"
+        },
+        {
+          "node": 377,
+          "source_faces": 128,
+          "faces": 74,
+          "target_faces": 74,
+          "simplifier_error": 0.0009770626202225685,
+          "status": "eligible"
+        },
+        {
+          "node": 405,
+          "source_faces": 128,
+          "faces": 124,
+          "target_faces": 124,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 392,
+          "source_faces": 128,
+          "faces": 98,
+          "target_faces": 98,
+          "simplifier_error": 0.0007125426782295108,
+          "status": "eligible"
+        },
+        {
+          "node": 472,
+          "source_faces": 512,
+          "faces": 246,
+          "target_faces": 246,
+          "simplifier_error": 0.0010788372019305825,
+          "status": "eligible"
+        },
+        {
+          "node": 474,
+          "source_faces": 512,
+          "faces": 240,
+          "target_faces": 240,
+          "simplifier_error": 0.001064515789039433,
+          "status": "eligible"
+        },
+        {
+          "node": 475,
+          "source_faces": 512,
+          "faces": 268,
+          "target_faces": 268,
+          "simplifier_error": 0.0010323571041226387,
+          "status": "eligible"
+        },
+        {
+          "node": 388,
+          "source_faces": 128,
+          "faces": 102,
+          "target_faces": 102,
+          "simplifier_error": 0.0008631396340206265,
+          "status": "eligible"
+        },
+        {
+          "node": 391,
+          "source_faces": 128,
+          "faces": 110,
+          "target_faces": 110,
+          "simplifier_error": 0.000715774018317461,
+          "status": "eligible"
+        },
+        {
+          "node": 390,
+          "source_faces": 128,
+          "faces": 108,
+          "target_faces": 108,
+          "simplifier_error": 0.0007701880531385541,
+          "status": "eligible"
+        },
+        {
+          "node": 407,
+          "source_faces": 128,
+          "faces": 110,
+          "target_faces": 110,
+          "simplifier_error": 0.00015416770474985242,
+          "status": "eligible"
+        },
+        {
+          "node": 408,
+          "source_faces": 128,
+          "faces": 122,
+          "target_faces": 122,
+          "simplifier_error": 0.0007064214441925287,
+          "status": "eligible"
+        },
+        {
+          "node": 478,
+          "source_faces": 512,
+          "faces": 144,
+          "target_faces": 144,
+          "simplifier_error": 0.0015122182667255402,
+          "status": "eligible"
+        },
+        {
+          "node": 418,
+          "source_faces": 128,
+          "faces": 122,
+          "target_faces": 122,
+          "simplifier_error": 0.0008034270140342414,
+          "status": "eligible"
+        },
+        {
+          "node": 419,
+          "source_faces": 128,
+          "faces": 106,
+          "target_faces": 106,
+          "simplifier_error": 0.0011584777384996414,
+          "status": "eligible"
+        },
+        {
+          "node": 438,
+          "source_faces": 128,
+          "faces": 116,
+          "target_faces": 116,
+          "simplifier_error": 0.0010338443098589778,
+          "status": "eligible"
+        },
+        {
+          "node": 430,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.0013087642146274447,
+          "status": "eligible"
+        },
+        {
+          "node": 421,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.0030587883666157722,
+          "status": "eligible"
+        },
+        {
+          "node": 437,
+          "source_faces": 128,
+          "faces": 110,
+          "target_faces": 110,
+          "simplifier_error": 0.0007122306851670146,
+          "status": "eligible"
+        },
+        {
+          "node": 436,
+          "source_faces": 128,
+          "faces": 80,
+          "target_faces": 80,
+          "simplifier_error": 0.0008252436527982354,
+          "status": "eligible"
+        },
+        {
+          "node": 434,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.000602657615672797,
+          "status": "eligible"
+        },
+        {
+          "node": 481,
+          "source_faces": 512,
+          "faces": 156,
+          "target_faces": 156,
+          "simplifier_error": 0.0035392234567552805,
+          "status": "eligible"
+        },
+        {
+          "node": 432,
+          "source_faces": 128,
+          "faces": 78,
+          "target_faces": 78,
+          "simplifier_error": 0.0011760862544178963,
+          "status": "eligible"
+        },
+        {
+          "node": 188,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.00072606245521456,
+          "status": "eligible"
+        },
+        {
+          "node": 16,
+          "source_faces": 128,
+          "faces": 128,
+          "target_faces": 128,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 200,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0006637437036260962,
+          "status": "eligible"
+        },
+        {
+          "node": 355,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0003298560914117843,
+          "status": "eligible"
+        }
+      ],
+      "status": "assembly_ineligible",
+      "reason": "Nonmanifold or inconsistently oriented edge"
+    },
+    {
+      "asset": "bronze_whale_statue",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "target_faces": 1908,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/bronze_whale_statue/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/bronze_whale_statue/response.json"
+      ],
+      "request_sha256": "77107a691bb7c59cb128b1a84190eb423e4764b8525e4bbc787affd044fa3891",
+      "response_sha256": "8f6af8c6e70458da23c41de70d44abdf88181abd2c4559f5d8b1fb00afec5b06",
+      "node_worker_wall_ms": 161.81201800000088,
+      "nodes": [
+        {
+          "node": 32,
+          "source_faces": 128,
+          "faces": 74,
+          "target_faces": 74,
+          "simplifier_error": 0.012148545123636723,
+          "status": "eligible"
+        },
+        {
+          "node": 41,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.01156898494809866,
+          "status": "eligible"
+        },
+        {
+          "node": 50,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.005523242987692356,
+          "status": "eligible"
+        },
+        {
+          "node": 35,
+          "source_faces": 128,
+          "faces": 42,
+          "target_faces": 42,
+          "simplifier_error": 0.015172326005995274,
+          "status": "eligible"
+        },
+        {
+          "node": 37,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.005646020174026489,
+          "status": "eligible"
+        },
+        {
+          "node": 51,
+          "source_faces": 128,
+          "faces": 98,
+          "target_faces": 98,
+          "simplifier_error": 0.002271472243592143,
+          "status": "eligible"
+        },
+        {
+          "node": 39,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.0028694216161966324,
+          "status": "eligible"
+        },
+        {
+          "node": 52,
+          "source_faces": 128,
+          "faces": 92,
+          "target_faces": 92,
+          "simplifier_error": 0.003771368879824877,
+          "status": "eligible"
+        },
+        {
+          "node": 43,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.004255286883562803,
+          "status": "eligible"
+        },
+        {
+          "node": 48,
+          "source_faces": 128,
+          "faces": 90,
+          "target_faces": 90,
+          "simplifier_error": 0.0028627081774175167,
+          "status": "eligible"
+        },
+        {
+          "node": 47,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.0032573395874351263,
+          "status": "eligible"
+        },
+        {
+          "node": 95,
+          "source_faces": 504,
+          "faces": 120,
+          "target_faces": 120,
+          "simplifier_error": 0.005783392116427422,
+          "status": "eligible"
+        },
+        {
+          "node": 82,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.007503391243517399,
+          "status": "eligible"
+        },
+        {
+          "node": 80,
+          "source_faces": 128,
+          "faces": 58,
+          "target_faces": 58,
+          "simplifier_error": 0.008505533449351788,
+          "status": "eligible"
+        },
+        {
+          "node": 99,
+          "source_faces": 256,
+          "faces": 104,
+          "target_faces": 104,
+          "simplifier_error": 0.010660282336175442,
+          "status": "eligible"
+        },
+        {
+          "node": 67,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.006702456623315811,
+          "status": "eligible"
+        },
+        {
+          "node": 69,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.006144080311059952,
+          "status": "eligible"
+        },
+        {
+          "node": 73,
+          "source_faces": 128,
+          "faces": 96,
+          "target_faces": 96,
+          "simplifier_error": 0.004466665908694267,
+          "status": "eligible"
+        },
+        {
+          "node": 98,
+          "source_faces": 256,
+          "faces": 74,
+          "target_faces": 74,
+          "simplifier_error": 0.025462497025728226,
+          "status": "eligible"
+        },
+        {
+          "node": 100,
+          "source_faces": 324,
+          "faces": 112,
+          "target_faces": 112,
+          "simplifier_error": 0.013077168725430965,
+          "status": "eligible"
+        },
+        {
+          "node": 44,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0013255897210910916,
+          "status": "eligible"
+        },
+        {
+          "node": 64,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.003417933126911521,
+          "status": "eligible"
+        },
+        {
+          "node": 27,
+          "source_faces": 44,
+          "faces": 44,
+          "target_faces": 44,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 74,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0025964484084397554,
+          "status": "eligible"
+        }
+      ],
+      "status": "assembly_ineligible",
+      "reason": "Introduced a new edge between locked positions"
+    },
+    {
+      "asset": "bull_head",
+      "group": "collection:bull_head",
+      "target_faces": 8574,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/bull_head/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/bull_head/response.json"
+      ],
+      "request_sha256": "32464889088f56f367c7a69faf3ef8d0868118a6f22b7c05fe94e41aa2b61567",
+      "response_sha256": "937acd34af445214acc42040b440e283e5ed026d91187b6b49cf0632f36c080e",
+      "node_worker_wall_ms": 192.07323999999915,
+      "nodes": [
+        {
+          "node": 367,
+          "source_faces": 512,
+          "faces": 162,
+          "target_faces": 162,
+          "simplifier_error": 0.002617968013510108,
+          "status": "eligible"
+        },
+        {
+          "node": 139,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.0014136199606582522,
+          "status": "eligible"
+        },
+        {
+          "node": 141,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.0013799064327031374,
+          "status": "eligible"
+        },
+        {
+          "node": 143,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.0021948928479105234,
+          "status": "eligible"
+        },
+        {
+          "node": 145,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.0047596292570233345,
+          "status": "eligible"
+        },
+        {
+          "node": 330,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.00248601078055799,
+          "status": "eligible"
+        },
+        {
+          "node": 376,
+          "source_faces": 512,
+          "faces": 270,
+          "target_faces": 270,
+          "simplifier_error": 0.0045664492063224316,
+          "status": "eligible"
+        },
+        {
+          "node": 188,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.006789845880120993,
+          "status": "eligible"
+        },
+        {
+          "node": 190,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.005316678434610367,
+          "status": "eligible"
+        },
+        {
+          "node": 320,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.005554185248911381,
+          "status": "eligible"
+        },
+        {
+          "node": 318,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.005325877107679844,
+          "status": "eligible"
+        },
+        {
+          "node": 314,
+          "source_faces": 128,
+          "faces": 96,
+          "target_faces": 96,
+          "simplifier_error": 0.0013393466360867023,
+          "status": "eligible"
+        },
+        {
+          "node": 366,
+          "source_faces": 124,
+          "faces": 114,
+          "target_faces": 114,
+          "simplifier_error": 0.0006570435944013298,
+          "status": "eligible"
+        },
+        {
+          "node": 324,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.004048600792884827,
+          "status": "eligible"
+        },
+        {
+          "node": 326,
+          "source_faces": 128,
+          "faces": 82,
+          "target_faces": 82,
+          "simplifier_error": 0.0019239018438383937,
+          "status": "eligible"
+        },
+        {
+          "node": 291,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.0034207201097160578,
+          "status": "eligible"
+        },
+        {
+          "node": 294,
+          "source_faces": 128,
+          "faces": 60,
+          "target_faces": 60,
+          "simplifier_error": 0.0022940821945667267,
+          "status": "eligible"
+        },
+        {
+          "node": 296,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.002470076084136963,
+          "status": "eligible"
+        },
+        {
+          "node": 301,
+          "source_faces": 128,
+          "faces": 60,
+          "target_faces": 60,
+          "simplifier_error": 0.0025103234220296144,
+          "status": "eligible"
+        },
+        {
+          "node": 313,
+          "source_faces": 128,
+          "faces": 106,
+          "target_faces": 106,
+          "simplifier_error": 0.0006199803901836276,
+          "status": "eligible"
+        },
+        {
+          "node": 312,
+          "source_faces": 128,
+          "faces": 80,
+          "target_faces": 80,
+          "simplifier_error": 0.002307578455656767,
+          "status": "eligible"
+        },
+        {
+          "node": 370,
+          "source_faces": 512,
+          "faces": 310,
+          "target_faces": 310,
+          "simplifier_error": 0.001447334885597229,
+          "status": "eligible"
+        },
+        {
+          "node": 373,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.007707645185291767,
+          "status": "eligible"
+        },
+        {
+          "node": 374,
+          "source_faces": 512,
+          "faces": 192,
+          "target_faces": 192,
+          "simplifier_error": 0.006716393865644932,
+          "status": "eligible"
+        },
+        {
+          "node": 321,
+          "source_faces": 128,
+          "faces": 108,
+          "target_faces": 108,
+          "simplifier_error": 0.0025143905077129602,
+          "status": "eligible"
+        },
+        {
+          "node": 147,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.002548906719312072,
+          "status": "eligible"
+        },
+        {
+          "node": 162,
+          "source_faces": 128,
+          "faces": 116,
+          "target_faces": 116,
+          "simplifier_error": 0.0011214580154046416,
+          "status": "eligible"
+        },
+        {
+          "node": 149,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.0037487857043743134,
+          "status": "eligible"
+        },
+        {
+          "node": 150,
+          "source_faces": 128,
+          "faces": 96,
+          "target_faces": 96,
+          "simplifier_error": 0.0013902150094509125,
+          "status": "eligible"
+        },
+        {
+          "node": 371,
+          "source_faces": 512,
+          "faces": 206,
+          "target_faces": 206,
+          "simplifier_error": 0,
+          "status": "eligible"
+        },
+        {
+          "node": 171,
+          "source_faces": 128,
+          "faces": 116,
+          "target_faces": 116,
+          "simplifier_error": 0.00014237999857869,
+          "status": "eligible"
+        },
+        {
+          "node": 166,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.0016830220120027661,
+          "status": "eligible"
+        },
+        {
+          "node": 168,
+          "source_faces": 128,
+          "faces": 74,
+          "target_faces": 74,
+          "simplifier_error": 0.00024773049517534673,
+          "status": "eligible"
+        },
+        {
+          "node": 170,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.0016019406029954553,
+          "status": "eligible"
+        },
+        {
+          "node": 262,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.002255344996228814,
+          "status": "eligible"
+        },
+        {
+          "node": 306,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.0016218189848586917,
+          "status": "eligible"
+        },
+        {
+          "node": 308,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.002763396129012108,
+          "status": "eligible"
+        },
+        {
+          "node": 310,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.0023809061385691166,
+          "status": "eligible"
+        },
+        {
+          "node": 303,
+          "source_faces": 128,
+          "faces": 80,
+          "target_faces": 80,
+          "simplifier_error": 0.0022198320366442204,
+          "status": "eligible"
+        },
+        {
+          "node": 304,
+          "source_faces": 128,
+          "faces": 96,
+          "target_faces": 96,
+          "simplifier_error": 0.0014221847523003817,
+          "status": "eligible"
+        },
+        {
+          "node": 279,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.001598627888597548,
+          "status": "eligible"
+        },
+        {
+          "node": 285,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.0021342604886740446,
+          "status": "eligible"
+        },
+        {
+          "node": 287,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.0029591170605272055,
+          "status": "eligible"
+        },
+        {
+          "node": 289,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.0015099644660949707,
+          "status": "eligible"
+        },
+        {
+          "node": 392,
+          "source_faces": 512,
+          "faces": 220,
+          "target_faces": 220,
+          "simplifier_error": 0.004544778261333704,
+          "status": "eligible"
+        },
+        {
+          "node": 194,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.008671065792441368,
+          "status": "eligible"
+        },
+        {
+          "node": 196,
+          "source_faces": 128,
+          "faces": 74,
+          "target_faces": 74,
+          "simplifier_error": 0.005691978614777327,
+          "status": "eligible"
+        },
+        {
+          "node": 198,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.004314835648983717,
+          "status": "eligible"
+        },
+        {
+          "node": 200,
+          "source_faces": 128,
+          "faces": 78,
+          "target_faces": 78,
+          "simplifier_error": 0.0037718936800956726,
+          "status": "eligible"
+        },
+        {
+          "node": 399,
+          "source_faces": 256,
+          "faces": 122,
+          "target_faces": 122,
+          "simplifier_error": 0.005279965698719025,
+          "status": "eligible"
+        },
+        {
+          "node": 379,
+          "source_faces": 512,
+          "faces": 264,
+          "target_faces": 264,
+          "simplifier_error": 0.002511525060981512,
+          "status": "eligible"
+        },
+        {
+          "node": 393,
+          "source_faces": 512,
+          "faces": 238,
+          "target_faces": 238,
+          "simplifier_error": 0.003900910262018442,
+          "status": "eligible"
+        },
+        {
+          "node": 378,
+          "source_faces": 512,
+          "faces": 194,
+          "target_faces": 194,
+          "simplifier_error": 0.002713099354878068,
+          "status": "eligible"
+        },
+        {
+          "node": 380,
+          "source_faces": 512,
+          "faces": 200,
+          "target_faces": 200,
+          "simplifier_error": 0.004565179347991943,
+          "status": "eligible"
+        },
+        {
+          "node": 389,
+          "source_faces": 512,
+          "faces": 234,
+          "target_faces": 234,
+          "simplifier_error": 0.0039699021726846695,
+          "status": "eligible"
+        },
+        {
+          "node": 390,
+          "source_faces": 512,
+          "faces": 230,
+          "target_faces": 230,
+          "simplifier_error": 0.0033445877488702536,
+          "status": "eligible"
+        },
+        {
+          "node": 220,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.004739405587315559,
+          "status": "eligible"
+        },
+        {
+          "node": 274,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.005231866147369146,
+          "status": "eligible"
+        },
+        {
+          "node": 272,
+          "source_faces": 128,
+          "faces": 54,
+          "target_faces": 54,
+          "simplifier_error": 0.003735128790140152,
+          "status": "eligible"
+        },
+        {
+          "node": 266,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.002851872006431222,
+          "status": "eligible"
+        },
+        {
+          "node": 222,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.007591550704091787,
+          "status": "eligible"
+        },
+        {
+          "node": 264,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.0035775953438133,
+          "status": "eligible"
+        },
+        {
+          "node": 226,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.002576089696958661,
+          "status": "eligible"
+        },
+        {
+          "node": 240,
+          "source_faces": 128,
+          "faces": 84,
+          "target_faces": 84,
+          "simplifier_error": 0.0033657068852335215,
+          "status": "eligible"
+        },
+        {
+          "node": 242,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.003954111598432064,
+          "status": "eligible"
+        },
+        {
+          "node": 258,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.006862664129585028,
+          "status": "eligible"
+        },
+        {
+          "node": 244,
+          "source_faces": 128,
+          "faces": 82,
+          "target_faces": 82,
+          "simplifier_error": 0.0022247398737818003,
+          "status": "eligible"
+        },
+        {
+          "node": 383,
+          "source_faces": 512,
+          "faces": 224,
+          "target_faces": 224,
+          "simplifier_error": 0.0028661976102739573,
+          "status": "eligible"
+        },
+        {
+          "node": 384,
+          "source_faces": 512,
+          "faces": 182,
+          "target_faces": 182,
+          "simplifier_error": 0.0031841991003602743,
+          "status": "eligible"
+        },
+        {
+          "node": 412,
+          "source_faces": 1024,
+          "faces": 216,
+          "target_faces": 216,
+          "simplifier_error": 0.0021452836226671934,
+          "status": "eligible"
+        },
+        {
+          "node": 386,
+          "source_faces": 512,
+          "faces": 250,
+          "target_faces": 250,
+          "simplifier_error": 0.0016912063583731651,
+          "status": "eligible"
+        },
+        {
+          "node": 387,
+          "source_faces": 512,
+          "faces": 224,
+          "target_faces": 224,
+          "simplifier_error": 0.0008869596640579402,
+          "status": "eligible"
+        },
+        {
+          "node": 388,
+          "source_faces": 256,
+          "faces": 156,
+          "target_faces": 156,
+          "simplifier_error": 0.0002551761281210929,
+          "status": "eligible"
+        },
+        {
+          "node": 223,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0017082986887544394,
+          "status": "eligible"
+        },
+        {
+          "node": 297,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0018779700621962547,
+          "status": "eligible"
+        },
+        {
+          "node": 163,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0005944707081653178,
+          "status": "eligible"
+        },
+        {
+          "node": 315,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.002170644933357835,
+          "status": "eligible"
+        }
+      ],
+      "status": "assembly_ineligible",
+      "reason": "Introduced a new edge between locked positions"
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "group": "collection:concrete_cat_statue",
+      "target_faces": 5974,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/concrete_cat_statue/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc6-partition-meshopt-20261203/concrete_cat_statue/response.json"
+      ],
+      "request_sha256": "a083be30e66dcf9649d2f8858d451bb3952db1671e600d64969bbd78d988478e",
+      "response_sha256": "5997796d26b19d1392236c48662752becfdbc29555629a9e7f5039cca29c58a1",
+      "node_worker_wall_ms": 174.7086530000015,
+      "nodes": [
+        {
+          "node": 95,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.0001607319718459621,
+          "status": "eligible"
+        },
+        {
+          "node": 97,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.0017421676311641932,
+          "status": "eligible"
+        },
+        {
+          "node": 102,
+          "source_faces": 128,
+          "faces": 56,
+          "target_faces": 56,
+          "simplifier_error": 0.0024507464841008186,
+          "status": "eligible"
+        },
+        {
+          "node": 104,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.002592372475191951,
+          "status": "eligible"
+        },
+        {
+          "node": 98,
+          "source_faces": 128,
+          "faces": 96,
+          "target_faces": 96,
+          "simplifier_error": 0.0012373855570331216,
+          "status": "eligible"
+        },
+        {
+          "node": 257,
+          "source_faces": 128,
+          "faces": 108,
+          "target_faces": 108,
+          "simplifier_error": 2.4865346858859994e-05,
+          "status": "eligible"
+        },
+        {
+          "node": 254,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.002795672044157982,
+          "status": "eligible"
+        },
+        {
+          "node": 256,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.003072274150326848,
+          "status": "eligible"
+        },
+        {
+          "node": 292,
+          "source_faces": 512,
+          "faces": 272,
+          "target_faces": 272,
+          "simplifier_error": 0.0013318113051354885,
+          "status": "eligible"
+        },
+        {
+          "node": 274,
+          "source_faces": 512,
+          "faces": 190,
+          "target_faces": 190,
+          "simplifier_error": 0.00217552506364882,
+          "status": "eligible"
+        },
+        {
+          "node": 271,
+          "source_faces": 512,
+          "faces": 180,
+          "target_faces": 180,
+          "simplifier_error": 0.0025523612275719643,
+          "status": "eligible"
+        },
+        {
+          "node": 293,
+          "source_faces": 256,
+          "faces": 164,
+          "target_faces": 164,
+          "simplifier_error": 0.0022324698511511087,
+          "status": "eligible"
+        },
+        {
+          "node": 276,
+          "source_faces": 512,
+          "faces": 288,
+          "target_faces": 288,
+          "simplifier_error": 0.0019298867555335164,
+          "status": "eligible"
+        },
+        {
+          "node": 275,
+          "source_faces": 512,
+          "faces": 174,
+          "target_faces": 174,
+          "simplifier_error": 0.003862521378323436,
+          "status": "eligible"
+        },
+        {
+          "node": 265,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.001508207293227315,
+          "status": "eligible"
+        },
+        {
+          "node": 203,
+          "source_faces": 128,
+          "faces": 82,
+          "target_faces": 82,
+          "simplifier_error": 0.0027198202442377806,
+          "status": "eligible"
+        },
+        {
+          "node": 205,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.0030975935515016317,
+          "status": "eligible"
+        },
+        {
+          "node": 207,
+          "source_faces": 128,
+          "faces": 82,
+          "target_faces": 82,
+          "simplifier_error": 0.0017927426379173994,
+          "status": "eligible"
+        },
+        {
+          "node": 252,
+          "source_faces": 128,
+          "faces": 112,
+          "target_faces": 112,
+          "simplifier_error": 0.0007982328534126282,
+          "status": "eligible"
+        },
+        {
+          "node": 272,
+          "source_faces": 512,
+          "faces": 216,
+          "target_faces": 216,
+          "simplifier_error": 0.0027489648200571537,
+          "status": "eligible"
+        },
+        {
+          "node": 291,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.0021650504786521196,
+          "status": "eligible"
+        },
+        {
+          "node": 279,
+          "source_faces": 512,
+          "faces": 216,
+          "target_faces": 216,
+          "simplifier_error": 0.0028065384831279516,
+          "status": "eligible"
+        },
+        {
+          "node": 278,
+          "source_faces": 512,
+          "faces": 208,
+          "target_faces": 208,
+          "simplifier_error": 0.0033286556135863066,
+          "status": "eligible"
+        },
+        {
+          "node": 157,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.0025620197411626577,
+          "status": "eligible"
+        },
+        {
+          "node": 227,
+          "source_faces": 128,
+          "faces": 80,
+          "target_faces": 80,
+          "simplifier_error": 0.0020707324147224426,
+          "status": "eligible"
+        },
+        {
+          "node": 225,
+          "source_faces": 128,
+          "faces": 78,
+          "target_faces": 78,
+          "simplifier_error": 0.007290772628039122,
+          "status": "eligible"
+        },
+        {
+          "node": 159,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.0041928947903215885,
+          "status": "eligible"
+        },
+        {
+          "node": 281,
+          "source_faces": 512,
+          "faces": 164,
+          "target_faces": 164,
+          "simplifier_error": 0.0036528713535517454,
+          "status": "eligible"
+        },
+        {
+          "node": 273,
+          "source_faces": 512,
+          "faces": 206,
+          "target_faces": 206,
+          "simplifier_error": 0.0017943416023626924,
+          "status": "eligible"
+        },
+        {
+          "node": 277,
+          "source_faces": 512,
+          "faces": 168,
+          "target_faces": 168,
+          "simplifier_error": 0.004028593190014362,
+          "status": "eligible"
+        },
+        {
+          "node": 165,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.009834746830165386,
+          "status": "eligible"
+        },
+        {
+          "node": 167,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.004492794629186392,
+          "status": "eligible"
+        },
+        {
+          "node": 210,
+          "source_faces": 128,
+          "faces": 106,
+          "target_faces": 106,
+          "simplifier_error": 0.0014597614062950015,
+          "status": "eligible"
+        },
+        {
+          "node": 171,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.0038560787215828896,
+          "status": "eligible"
+        },
+        {
+          "node": 221,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.003140399930998683,
+          "status": "eligible"
+        },
+        {
+          "node": 223,
+          "source_faces": 128,
+          "faces": 76,
+          "target_faces": 76,
+          "simplifier_error": 0.004467472899705172,
+          "status": "eligible"
+        },
+        {
+          "node": 201,
+          "source_faces": 128,
+          "faces": 86,
+          "target_faces": 86,
+          "simplifier_error": 0.0029235139954835176,
+          "status": "eligible"
+        },
+        {
+          "node": 214,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.005099037662148476,
+          "status": "eligible"
+        },
+        {
+          "node": 216,
+          "source_faces": 128,
+          "faces": 68,
+          "target_faces": 68,
+          "simplifier_error": 0.002147458493709564,
+          "status": "eligible"
+        },
+        {
+          "node": 212,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.003287225728854537,
+          "status": "eligible"
+        },
+        {
+          "node": 169,
+          "source_faces": 128,
+          "faces": 62,
+          "target_faces": 62,
+          "simplifier_error": 0.0044454229064285755,
+          "status": "eligible"
+        },
+        {
+          "node": 183,
+          "source_faces": 128,
+          "faces": 64,
+          "target_faces": 64,
+          "simplifier_error": 0.0022702738642692566,
+          "status": "eligible"
+        },
+        {
+          "node": 187,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.0035557085648179054,
+          "status": "eligible"
+        },
+        {
+          "node": 185,
+          "source_faces": 128,
+          "faces": 70,
+          "target_faces": 70,
+          "simplifier_error": 0.0021761595271527767,
+          "status": "eligible"
+        },
+        {
+          "node": 181,
+          "source_faces": 128,
+          "faces": 74,
+          "target_faces": 74,
+          "simplifier_error": 0.002785725286230445,
+          "status": "eligible"
+        },
+        {
+          "node": 268,
+          "source_faces": 46,
+          "faces": 42,
+          "target_faces": 42,
+          "simplifier_error": 0.0011309380643069744,
+          "status": "eligible"
+        },
+        {
+          "node": 267,
+          "source_faces": 128,
+          "faces": 110,
+          "target_faces": 110,
+          "simplifier_error": 0.0008946577436290681,
+          "status": "eligible"
+        },
+        {
+          "node": 191,
+          "source_faces": 128,
+          "faces": 78,
+          "target_faces": 78,
+          "simplifier_error": 0.0023601683788001537,
+          "status": "eligible"
+        },
+        {
+          "node": 287,
+          "source_faces": 512,
+          "faces": 186,
+          "target_faces": 186,
+          "simplifier_error": 0.0035126209259033203,
+          "status": "eligible"
+        },
+        {
+          "node": 173,
+          "source_faces": 128,
+          "faces": 82,
+          "target_faces": 82,
+          "simplifier_error": 0.002833049278706312,
+          "status": "eligible"
+        },
+        {
+          "node": 179,
+          "source_faces": 128,
+          "faces": 72,
+          "target_faces": 72,
+          "simplifier_error": 0.0027804304845631123,
+          "status": "eligible"
+        },
+        {
+          "node": 177,
+          "source_faces": 128,
+          "faces": 66,
+          "target_faces": 66,
+          "simplifier_error": 0.0028962516225874424,
+          "status": "eligible"
+        },
+        {
+          "node": 189,
+          "source_faces": 128,
+          "faces": 74,
+          "target_faces": 74,
+          "simplifier_error": 0.004034081008285284,
+          "status": "eligible"
+        },
+        {
+          "node": 266,
+          "source_faces": 128,
+          "faces": 110,
+          "target_faces": 110,
+          "simplifier_error": 0.0006148936809040606,
+          "status": "eligible"
+        },
+        {
+          "node": 240,
+          "source_faces": 128,
+          "faces": 82,
+          "target_faces": 82,
+          "simplifier_error": 0.0012961983447894454,
+          "status": "eligible"
+        },
+        {
+          "node": 238,
+          "source_faces": 128,
+          "faces": 100,
+          "target_faces": 100,
+          "simplifier_error": 0.00048090118798427284,
+          "status": "eligible"
+        },
+        {
+          "node": 174,
+          "source_faces": 128,
+          "faces": 88,
+          "target_faces": 88,
+          "simplifier_error": 0.0011551445350050926,
+          "status": "eligible"
+        }
+      ],
+      "status": "assembly_ineligible",
+      "reason": "Introduced a new edge between locked positions"
+    }
+  ]
+}
