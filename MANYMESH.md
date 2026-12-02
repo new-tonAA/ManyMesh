@@ -9,6 +9,12 @@ standard per-asset ranking matched native sampling in five of 21 assets.
 
 ## What the evidence says
 
+- **Pair-local face allocation:** on all 12 BC-8 development models, at
+  matched total faces, reallocating faces with locked seams added 0.124 dB
+  PSNR [0.015, 0.241] with no clear LDR-FLIP gain. With synchronized
+  seams it added 0.073 dB [−0.029, 0.198]. Both missed the quality gate.
+  Union and compatible stock led the best split by 0.339 and 3.300 dB.
+  See the [result and independent audit](tools/mmtrain/BASE_CUT_BC9_RESULT_20261203.md).
 - **Synchronized seam collapses at exact quotas:** all 12 admitted
   development models matched the face budgets and passed fixed-block
   topology checks. At 640×360 with 4× MSAA on Iris Xe, the paired result

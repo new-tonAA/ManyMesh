@@ -105,9 +105,19 @@ model. At 640×360 with 4× MSAA on Iris Xe, synchronized endpoint collapses
 at the same node quotas changed PSNR by −0.149 dB [−0.483, +0.162] and
 LDR-FLIP by +0.000020 [−0.000018, +0.000069] versus locked endpoint QEM.
 Union QEM led by 0.612 dB and compatible stock by 3.573 dB. Close the
-bounded seam prepass. A subsequent change to partitioning or collapse
-ranking needs its own frozen comparison against compatible stock before
-scoring reserved assets. See the [BC-8 result](tools/mmtrain/BASE_CUT_BC8_RESULT_20261203.md).
+bounded seam prepass. See the [BC-8 result](tools/mmtrain/BASE_CUT_BC8_RESULT_20261203.md).
+
+## BC-9. Pair-local face allocation recovers little of the union gap
+
+The two reallocation controls reproduced the BC-8 baselines and admitted
+all 12 assets. At 640×360 with 4× MSAA on Iris Xe, reallocating under locked
+seams added 0.124 dB [0.015, 0.241] and the FLIP interval crossed zero.
+Reallocating under synchronized seams added 0.073 dB [−0.029, 0.198].
+Union still leads the locked reallocation by 0.339 dB. Compatible stock
+leads by 3.300 dB. Close the tested cumulative-queue-cost allocator. The
+remaining gap motivates a distinct intervention in collapse ranking or
+partition design, with compatible stock as the development gate.
+See the [BC-9 result](tools/mmtrain/BASE_CUT_BC9_RESULT_20261203.md).
 
 ## FSR interaction replicated on local Iris Xe: transfer gate passed
 

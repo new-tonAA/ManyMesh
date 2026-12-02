@@ -1,6 +1,12 @@
 # SIGGRAPH 2027 research direction
 
-Updated 2026-11-29. This is a research plan, not a paper draft or novelty claim.
+Updated 2026-12-03. The technical paper still needs a method that wins
+against a strong baseline and transfers to untouched assets. The official
+2027 Technical Papers deadlines are 21 January for the submission form,
+28 January for the paper and supplements, and 29 January for checksum
+uploads and author requirements. All three are at 22:00 UTC.
+[SIGGRAPH 2027 Technical Papers](https://s2027.siggraph.org/program/technical-papers/#timeline)
+
 The frozen same-child parent-choice screen also failed: substituting one
 already-built legal parent left all eight final FSR1 images byte-identical at
 the same face count and boundary. This closes that specific pair and gives no
@@ -655,6 +661,13 @@ relative to locked endpoint QEM. Mean LDR-FLIP rose by 0.000020. Union
 QEM and compatible stock meshoptimizer scored better at the same total
 faces. Close this seam prepass before scoring reserved assets. See the
 [BC-8 result and raw-frame audit](tools/mmtrain/BASE_CUT_BC8_RESULT_20261203.md).
+
+BC-9 kept the seams and pair budgets fixed and separately chose the face
+split inside each pair. The gains were +0.124 dB with locked seams and
++0.073 dB with synchronized seams, with FLIP intervals crossing zero.
+Union still led locked reallocation by 0.339 dB, and compatible stock
+led by 3.300 dB. This closes the tested allocator and leaves the
+confirmation pool unused. See the [BC-9 result](tools/mmtrain/BASE_CUT_BC9_RESULT_20261203.md).
 
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view

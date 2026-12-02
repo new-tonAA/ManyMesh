@@ -87,10 +87,13 @@ worsened. The global stock model still leads the constrained one by
 [Same partition comparison](tools/mmtrain/BASE_CUT_BC7_RESULT_20261203.md)
 
 On the 12 admitted models, synchronizing internal seam collapses at the
-same node quotas changed PSNR by **−0.15 dB** [−0.48, +0.16] and raised
-mean LDR-FLIP. This used the full source, 24 views per model and 4× MSAA
-at 640×360 on Iris Xe. The approach missed both quality thresholds.
-[Synchronized seam experiment](tools/mmtrain/BASE_CUT_BC8_RESULT_20261203.md)
+same node quotas changed PSNR by **−0.15 dB** [−0.48, +0.16]. Reallocating
+faces within locked pairs recovered **+0.12 dB** [+0.01, +0.24], with
+no clear FLIP improvement. Compatible stock still led by **3.30 dB**.
+Both comparisons used the full source, 24 views per model and 4× MSAA at
+640×360 on Iris Xe.
+[Seam edits](tools/mmtrain/BASE_CUT_BC8_RESULT_20261203.md) ·
+[Face allocation](tools/mmtrain/BASE_CUT_BC9_RESULT_20261203.md)
 
 ## Status
 

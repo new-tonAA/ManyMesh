@@ -1,0 +1,44 @@
+{
+  "status": "pass",
+  "score_sha256": "baf7c4a4f2215c96450fbfbe92f04c1c24e819e835b73c2d4345e9cf86bb91aa",
+  "script_sha256": "acb2c4bb4380e02a311cab074464f5fd996b06858f596c0a583af0f6238e5d25",
+  "frames": 576,
+  "max_abs_psnr_error_db": 1.4210854715202004e-14,
+  "contrast_psnr_db": {
+    "locked_allocation": {
+      "mean": 0.12370720243220426,
+      "ci95_db": [
+        0.014508245915390357,
+        0.24068279960047564
+      ]
+    },
+    "synchronized_allocation": {
+      "mean": 0.0730686180872329,
+      "ci95_db": [
+        -0.028508248259863363,
+        0.19756730873624087
+      ]
+    },
+    "seam_with_reallocation": {
+      "mean": -0.1993149268713296,
+      "ci95_db": [
+        -0.5622437509516351,
+        0.15339055315061292
+      ]
+    },
+    "union_minus_locked_reallocated": {
+      "mean": 0.3393515607068142,
+      "ci95_db": [
+        0.22157052755855433,
+        0.47013228664753837
+      ]
+    },
+    "allocation_interaction": {
+      "mean": -0.05063858434497135,
+      "ci95_db": [
+        -0.14664274665485025,
+        0.03839722003862005
+      ]
+    }
+  }
+}
