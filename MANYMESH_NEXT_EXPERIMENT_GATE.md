@@ -1,8 +1,8 @@
 # ManyMesh experiment gates
 
 Updated 2026-12-02. **The base cut deficit remains the open research question.**
-BC-1 measured the cost of the static seam contract. The remaining gap motivates
-a matched triangle allocation control before further fitting.
+BC-1 measured the cost of the static seam contract. BC-2 measured a separate
+node quota penalty. The remaining equal-face gap motivates a placement control.
 The published SIGGRAPH 2027 schedule lists the submission form for 21 January,
 the paper for 28 January, and checksum upload/conflicts/review commitment for
 29 January 2027, all at 22:00 UTC. Peer-reviewed papers published after 14
@@ -48,11 +48,16 @@ by 6.159 dB [5.113, 7.228] with lower LDR-FLIP on all 21 models. See the
 [protocol](tools/mmtrain/BASE_CUT_BC1_PROTOCOL_20261202.md) and
 [result](tools/mmtrain/BASE_CUT_BC1_RESULT_20261202.md).
 
-Next, recover immutable source face ownership for the archived cut. Hold
-that partition and seams fixed, and compare the same QEM solver given the
-original node face quotas versus a global face quota. Exact per-node
-feasibility and seam incidence are required before scoring. Any remaining
-gap to the DAG then motivates a matched simplification or placement control.
+## BC-2. Node quota penalty measured on the eligible subset
+
+The archive's directed interfaces recover source ownership for 19 models.
+Sixteen also meet every node quota and topology check. Relative to global
+allocation under the same seam contract, the original quotas cost 0.983 dB
+PSNR [0.549, 1.425]. The quota-matched control still led ManyMesh by 5.489 dB
+[4.557, 6.547] on the eligible subset. Leave the whole-cohort decision open.
+The ManyMesh output uses original source positions much more often, so a
+QEM control restricted to current endpoints is the next ablation. See
+[BC-2 result](tools/mmtrain/BASE_CUT_BC2_RESULT_20261202.md).
 
 ## FSR interaction replicated on local Iris Xe: transfer gate passed
 

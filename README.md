@@ -65,8 +65,11 @@ What makes the current cluster cut lose fidelity at equal triangle counts?
 On 21 reused models rendered at 640×360 with 4× MSAA on Iris Xe, fixing the
 cluster interfaces cost QEM **1.54 dB PSNR**. The seam-locked control still
 beat ManyMesh by **6.16 dB PSNR** and lowered LDR-FLIP on every model.
-The next question is how much of the remaining gap comes from the
-triangle quotas assigned to each group. [BC-1 result](tools/mmtrain/BASE_CUT_BC1_RESULT_20261202.md)
+On the 16 models that also matched every node's face quota, enforcing the
+original quotas cost another **0.98 dB** in the paired QEM control. That
+control still led ManyMesh by **5.49 dB**. The next test isolates vertex
+placement. [BC-1 result](tools/mmtrain/BASE_CUT_BC1_RESULT_20261202.md) ·
+[BC-2 result](tools/mmtrain/BASE_CUT_BC2_RESULT_20261202.md)
 
 ## Status
 

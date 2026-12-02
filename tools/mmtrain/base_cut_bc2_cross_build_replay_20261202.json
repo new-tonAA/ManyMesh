@@ -1,0 +1,27 @@
+{
+  "status": "existing_linux_binary_does_not_reproduce_archived_cuts",
+  "binary_sha256": "f524503d70f80e0c81e7b327872be51c4b6a18f8bb629ec1b800f061269d2840",
+  "command_script_sha256": "74d82b5a3afbaff4acc0b8423068735e05c261fc78fa42f40e67fb49ec6d6a40",
+  "assets": [
+    {
+      "asset": "crystalline_iceplant",
+      "archive_faces": 6546,
+      "replay_faces": 6546,
+      "archived_cut_sha256": "1f00743e99d468a20af89cc68b9e1132a9a75515ae3e39aaf4ba3ad5f9a3e514",
+      "replay_cut_sha256": "2b49d2146475f5e0e915e0649475d8b1eaa621bb4e2c6298a847036a2a8709ef",
+      "shared_exact_oriented_faces": 5897,
+      "same_graph_structure": false,
+      "same_selected_node_ids": false
+    },
+    {
+      "asset": "Ottoman_01",
+      "archive_faces": 2120,
+      "replay_faces": 2118,
+      "archived_cut_sha256": "3301034eb16be2a8b2f7ed28afbea8653088682091bd1fed01bb1f6c5e1d7b38",
+      "replay_cut_sha256": "3c54a534e4f405cee9aab444b7c727d5a106ec20d453400ad8e94223be7efe37",
+      "shared_exact_oriented_faces": 1168,
+      "same_graph_structure": false,
+      "same_selected_node_ids": false
+    }
+  ]
+}

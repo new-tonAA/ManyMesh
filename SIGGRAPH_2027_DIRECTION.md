@@ -598,6 +598,15 @@ seam penalty and motivates a separate test of the per-node face quotas.
 The confirmation pool remains reserved.
 See the [BC-1 result](tools/mmtrain/BASE_CUT_BC1_RESULT_20261202.md).
 
+BC-2 compared those same locks and the same solver with exact archived
+node quotas versus a global face target. At 640×360 full-resolution 4× MSAA
+on Iris Xe, 16 of 21 reused models passed eligibility and the quota penalty
+was 0.983 dB [0.549, 1.425]. The quota-matched solver still led ManyMesh by
+5.489 dB [4.557, 6.547] and lost to archived meshoptimizer by 2.373 dB
+[1.509, 3.179]. ManyMesh reuses source vertex positions at a higher rate
+(94.74% versus 58.46%). A matched endpoint-only control is the next test.
+See the [BC-2 result](tools/mmtrain/BASE_CUT_BC2_RESULT_20261202.md).
+
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view
 sets. PSNR changed by +0.0429 dB for the candle holder and -0.0920 dB for the

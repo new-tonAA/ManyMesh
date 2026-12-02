@@ -1,0 +1,394 @@
+{
+  "status": "complete",
+  "geometry_receipt_sha256": "c2df7b5bfb425bee099eb6060584dad8a3a34a47a3b13d5ad3db5c593bb00787",
+  "archive_sha256": "1cf240ee44adc0118f0bed85736cb617daa108e282f653fc4675bb1fec82f885",
+  "script_sha256": "ee1a4e7d058a4cb4f12239f053a69297a10472336ae0ce4e47532f7b96ab8fd7",
+  "normalized_distance_epsilon": 1.1920928955078125e-07,
+  "scope": "nearest source vertex, independent of collapse history",
+  "assets": [
+    {
+      "asset": "rock_09",
+      "group": "collection:rock_09",
+      "arms": {
+        "manymesh": {
+          "unique_positions": 3106,
+          "within_epsilon": 3054,
+          "fraction_within_epsilon": 0.9832582099162911,
+          "nearest_source_p95": 3.725290298461914e-09
+        },
+        "locked_qem": {
+          "unique_positions": 3106,
+          "within_epsilon": 1626,
+          "fraction_within_epsilon": 0.5235028976175145,
+          "nearest_source_p95": 0.012265370858003308
+        },
+        "quota_qem": {
+          "unique_positions": 3106,
+          "within_epsilon": 1747,
+          "fraction_within_epsilon": 0.5624597553122987,
+          "nearest_source_p95": 0.011992628634351144
+        }
+      }
+    },
+    {
+      "asset": "food_apple_01",
+      "group": "collection:food_apple_01",
+      "arms": {
+        "manymesh": {
+          "unique_positions": 1751,
+          "within_epsilon": 1660,
+          "fraction_within_epsilon": 0.9480296973158195,
+          "nearest_source_p95": 0.012057592974626056
+        },
+        "locked_qem": {
+          "unique_positions": 1751,
+          "within_epsilon": 1007,
+          "fraction_within_epsilon": 0.5750999428897773,
+          "nearest_source_p95": 0.026586924305830442
+        },
+        "quota_qem": {
+          "unique_positions": 1751,
+          "within_epsilon": 993,
+          "fraction_within_epsilon": 0.5671045117075957,
+          "nearest_source_p95": 0.0287869880542578
+        }
+      }
+    },
+    {
+      "asset": "Ottoman_01",
+      "group": "collection:Ottoman_01",
+      "arms": {
+        "manymesh": {
+          "unique_positions": 1143,
+          "within_epsilon": 989,
+          "fraction_within_epsilon": 0.8652668416447944,
+          "nearest_source_p95": 0.021187841329990176
+        },
+        "locked_qem": {
+          "unique_positions": 1143,
+          "within_epsilon": 670,
+          "fraction_within_epsilon": 0.5861767279090113,
+          "nearest_source_p95": 0.0336746204014493
+        },
+        "quota_qem": {
+          "unique_positions": 1143,
+          "within_epsilon": 720,
+          "fraction_within_epsilon": 0.6299212598425197,
+          "nearest_source_p95": 0.03147867164838388
+        }
+      }
+    },
+    {
+      "asset": "moon_rock_02",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "arms": {
+        "manymesh": {
+          "unique_positions": 828,
+          "within_epsilon": 736,
+          "fraction_within_epsilon": 0.8888888888888888,
+          "nearest_source_p95": 0.028533282144699745
+        },
+        "locked_qem": {
+          "unique_positions": 828,
+          "within_epsilon": 340,
+          "fraction_within_epsilon": 0.4106280193236715,
+          "nearest_source_p95": 0.03195373378041523
+        },
+        "quota_qem": {
+          "unique_positions": 828,
+          "within_epsilon": 376,
+          "fraction_within_epsilon": 0.45410628019323673,
+          "nearest_source_p95": 0.03220477679636317
+        }
+      }
+    },
+    {
+      "asset": "moon_rock_03",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "arms": {
+        "manymesh": {
+          "unique_positions": 1401,
+          "within_epsilon": 1318,
+          "fraction_within_epsilon": 0.940756602426838,
+          "nearest_source_p95": 0.009620153552509543
+        },
+        "locked_qem": {
+          "unique_positions": 1401,
+          "within_epsilon": 723,
+          "fraction_within_epsilon": 0.5160599571734475,
+          "nearest_source_p95": 0.022261386959767454
+        },
+        "quota_qem": {
+          "unique_positions": 1401,
+          "within_epsilon": 807,
+          "fraction_within_epsilon": 0.576017130620985,
+          "nearest_source_p95": 0.022109390085445817
+        }
+      }
+    },
+    {
+      "asset": "moon_rock_05",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "arms": {
+        "manymesh": {
+          "unique_positions": 2464,
+          "within_epsilon": 2339,
+          "fraction_within_epsilon": 0.9492694805194806,
+          "nearest_source_p95": 0.002852621270140064
+        },
+        "locked_qem": {
+          "unique_positions": 2464,
+          "within_epsilon": 1249,
+          "fraction_within_epsilon": 0.5068993506493507,
+          "nearest_source_p95": 0.016140890495696156
+        },
+        "quota_qem": {
+          "unique_positions": 2464,
+          "within_epsilon": 1383,
+          "fraction_within_epsilon": 0.5612824675324676,
+          "nearest_source_p95": 0.015944579230179178
+        }
+      }
+    },
+    {
+      "asset": "moon_rock_06",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "arms": {
+        "manymesh": {
+          "unique_positions": 1732,
+          "within_epsilon": 1643,
+          "fraction_within_epsilon": 0.9486143187066974,
+          "nearest_source_p95": 0.0050865734771929055
+        },
+        "locked_qem": {
+          "unique_positions": 1732,
+          "within_epsilon": 871,
+          "fraction_within_epsilon": 0.5028868360277137,
+          "nearest_source_p95": 0.01928729226508178
+        },
+        "quota_qem": {
+          "unique_positions": 1732,
+          "within_epsilon": 965,
+          "fraction_within_epsilon": 0.5571593533487298,
+          "nearest_source_p95": 0.01896262220181374
+        }
+      }
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "group": "collection:food_pears_asian_01",
+      "arms": {
+        "manymesh": {
+          "unique_positions": 3153,
+          "within_epsilon": 3019,
+          "fraction_within_epsilon": 0.9575007928956549,
+          "nearest_source_p95": 6.365778852490731e-08
+        },
+        "locked_qem": {
+          "unique_positions": 3153,
+          "within_epsilon": 2377,
+          "fraction_within_epsilon": 0.7538851887091659,
+          "nearest_source_p95": 0.011205267959468888
+        },
+        "quota_qem": {
+          "unique_positions": 3153,
+          "within_epsilon": 1796,
+          "fraction_within_epsilon": 0.569616238503013,
+          "nearest_source_p95": 0.016728215304452485
+        }
+      }
+    },
+    {
+      "asset": "lemon",
+      "group": "collection:lemon",
+      "arms": {
+        "manymesh": {
+          "unique_positions": 1005,
+          "within_epsilon": 910,
+          "fraction_within_epsilon": 0.9054726368159204,
+          "nearest_source_p95": 0.029154959256242813
+        },
+        "locked_qem": {
+          "unique_positions": 1005,
+          "within_epsilon": 514,
+          "fraction_within_epsilon": 0.5114427860696518,
+          "nearest_source_p95": 0.03059652440730544
+        },
+        "quota_qem": {
+          "unique_positions": 1005,
+          "within_epsilon": 545,
+          "fraction_within_epsilon": 0.5422885572139303,
+          "nearest_source_p95": 0.030423103505521517
+        }
+      }
+    },
+    {
+      "asset": "drain_cleaner",
+      "group": "collection:drain_cleaner",
+      "arms": {
+        "manymesh": {
+          "unique_positions": 1112,
+          "within_epsilon": 1060,
+          "fraction_within_epsilon": 0.9532374100719424,
+          "nearest_source_p95": 5.960464477539063e-08
+        },
+        "locked_qem": {
+          "unique_positions": 1112,
+          "within_epsilon": 684,
+          "fraction_within_epsilon": 0.6151079136690647,
+          "nearest_source_p95": 0.017399575925401985
+        },
+        "quota_qem": {
+          "unique_positions": 1112,
+          "within_epsilon": 694,
+          "fraction_within_epsilon": 0.6241007194244604,
+          "nearest_source_p95": 0.0190313176020667
+        }
+      }
+    },
+    {
+      "asset": "dustpan",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "arms": {
+        "manymesh": {
+          "unique_positions": 1082,
+          "within_epsilon": 1045,
+          "fraction_within_epsilon": 0.9658040665434381,
+          "nearest_source_p95": 7.264316082000902e-09
+        },
+        "locked_qem": {
+          "unique_positions": 1082,
+          "within_epsilon": 613,
+          "fraction_within_epsilon": 0.566543438077634,
+          "nearest_source_p95": 0.019187330604201552
+        },
+        "quota_qem": {
+          "unique_positions": 1082,
+          "within_epsilon": 730,
+          "fraction_within_epsilon": 0.6746765249537893,
+          "nearest_source_p95": 0.017769201718659703
+        }
+      }
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "group": "collection:antique_ceramic_vase_01",
+      "arms": {
+        "manymesh": {
+          "unique_positions": 2354,
+          "within_epsilon": 2184,
+          "fraction_within_epsilon": 0.9277824978759558,
+          "nearest_source_p95": 0.01879649284526097
+        },
+        "locked_qem": {
+          "unique_positions": 2354,
+          "within_epsilon": 1418,
+          "fraction_within_epsilon": 0.6023789294817332,
+          "nearest_source_p95": 0.03362375948999883
+        },
+        "quota_qem": {
+          "unique_positions": 2354,
+          "within_epsilon": 1280,
+          "fraction_within_epsilon": 0.5437553101104503,
+          "nearest_source_p95": 0.03178724038841329
+        }
+      }
+    },
+    {
+      "asset": "brass_vase_01",
+      "group": "collection:brass_vase_01",
+      "arms": {
+        "manymesh": {
+          "unique_positions": 5553,
+          "within_epsilon": 5537,
+          "fraction_within_epsilon": 0.9971186745903116,
+          "nearest_source_p95": 1.4210854715202004e-14
+        },
+        "locked_qem": {
+          "unique_positions": 5553,
+          "within_epsilon": 4079,
+          "fraction_within_epsilon": 0.734557896632451,
+          "nearest_source_p95": 0.005639531758940603
+        },
+        "quota_qem": {
+          "unique_positions": 5553,
+          "within_epsilon": 3500,
+          "fraction_within_epsilon": 0.6302899333693499,
+          "nearest_source_p95": 0.009047005180271057
+        }
+      }
+    },
+    {
+      "asset": "bronze_whale_statue",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "arms": {
+        "manymesh": {
+          "unique_positions": 994,
+          "within_epsilon": 907,
+          "fraction_within_epsilon": 0.9124748490945674,
+          "nearest_source_p95": 0.010635622921289625
+        },
+        "locked_qem": {
+          "unique_positions": 994,
+          "within_epsilon": 601,
+          "fraction_within_epsilon": 0.6046277665995976,
+          "nearest_source_p95": 0.01671365689435103
+        },
+        "quota_qem": {
+          "unique_positions": 994,
+          "within_epsilon": 592,
+          "fraction_within_epsilon": 0.5955734406438632,
+          "nearest_source_p95": 0.016611965378294957
+        }
+      }
+    },
+    {
+      "asset": "bull_head",
+      "group": "collection:bull_head",
+      "arms": {
+        "manymesh": {
+          "unique_positions": 4289,
+          "within_epsilon": 4225,
+          "fraction_within_epsilon": 0.9850781067847983,
+          "nearest_source_p95": 7.450580596923828e-09
+        },
+        "locked_qem": {
+          "unique_positions": 4289,
+          "within_epsilon": 2604,
+          "fraction_within_epsilon": 0.6071345301935183,
+          "nearest_source_p95": 0.01194159630512011
+        },
+        "quota_qem": {
+          "unique_positions": 4289,
+          "within_epsilon": 2491,
+          "fraction_within_epsilon": 0.5807880624854278,
+          "nearest_source_p95": 0.012902052105616818
+        }
+      }
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "group": "collection:concrete_cat_statue",
+      "arms": {
+        "manymesh": {
+          "unique_positions": 2989,
+          "within_epsilon": 2914,
+          "fraction_within_epsilon": 0.9749079959852793,
+          "nearest_source_p95": 1.4901161193847656e-08
+        },
+        "locked_qem": {
+          "unique_positions": 2989,
+          "within_epsilon": 1758,
+          "fraction_within_epsilon": 0.5881565741050518,
+          "nearest_source_p95": 0.016317419400867193
+        },
+        "quota_qem": {
+          "unique_positions": 2989,
+          "within_epsilon": 1771,
+          "fraction_within_epsilon": 0.5925058548009368,
+          "nearest_source_p95": 0.016934804365042074
+        }
+      }
+    }
+  ]
+}

@@ -9,6 +9,14 @@ standard per-asset ranking matched native sampling in five of 21 assets.
 
 ## What the evidence says
 
+- **Node quotas on Iris Xe:** on 16 of the same 21 development models,
+  exact per-node quotas cost seam-locked QEM 0.983 dB PSNR [0.549, 1.425].
+  The quota-matched QEM output still led ManyMesh by 5.489 dB [4.557, 6.547].
+  Two assets lacked unique source ownership evidence and three quota solves
+  stalled above target. A post-hoc geometry check found source-vertex
+  reuse of 94.74% for ManyMesh and 58.46% for the quota-matched QEM, motivating
+  a placement control on the same node quotas.
+  See the [BC-2 result and receipts](tools/mmtrain/BASE_CUT_BC2_RESULT_20261202.md).
 - **Base cut attribution on Iris Xe:** fixing the archived cluster seams in
   the same global QEM solver cost 1.539 dB PSNR [1.261, 1.849] at equal faces.
   This is an intermediate penalty under the frozen BC-1 gate. The locked
