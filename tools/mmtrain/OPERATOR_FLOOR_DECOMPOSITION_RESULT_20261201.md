@@ -137,11 +137,13 @@ cohort.
    the operator erasing LOD differences. This closes the reading that the operator
    attenuates LOD signal beyond use.
 3. **The standard full-resolution reference is the wrong target.** It compares a
-   reconstructed image with a non-reconstructed one, so 97.9% to 99.99% of the
-   measured MSE is operator floor (median 99.99%), the residual LOD term is
-   anti-correlated with that floor, and per-view ranking is chance-level. Any
-   conclusion of the form "geometry A beats geometry B under FSR/DLSS at PSNR X"
-   inherits this defect unless it subtracts the operator.
+   reconstructed image with a non-reconstructed one. Across the 63 asset and
+   simplifier pairs, the ratio of summed floor MSE to summed total MSE
+   ranges from 97.87% to 101.16% (median 99.99%). The negative cross term
+   can make the ratio exceed 100%. The ranking matches the native order in
+   five of 21 assets. Report the full-resolution-reference score as end-to-end
+   output fidelity and the operator-consistent score as a separate measure of
+   LOD fidelity.
 
 This also reframes the closed optimizer line. Those studies trained and scored
 against the standard total, whose LOD term is a small, negatively-signed
@@ -165,7 +167,12 @@ The next open question is therefore whether the cluster-boundary-locked cut can 
 brought to parity or better at equal faces, not whether its LOD error can be
 re-weighted through the upscaler.
 
-### Next gate BC-1: attribute the base-cut deficit (planned, not run)
+### Follow-up gate BC-1
+
+The [executed BC-1 protocol](BASE_CUT_BC1_PROTOCOL_20261202.md) adds a paired
+same-solver global control, and the [result](BASE_CUT_BC1_RESULT_20261202.md)
+reports the measured static seam penalty. The design below records the
+original gate proposal.
 
 The 4.23 dB gap survives an operator-consistent reference, and both the ManyMesh
 cut and the QEM control already preserve the source boundary, so boundary

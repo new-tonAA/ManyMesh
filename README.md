@@ -18,7 +18,7 @@ coverage. This is a development figure, not a benchmark result. See the
 | Finding | Scope and conditions |
 |---|---|
 | **-2.27 dB PSNR** for ManyMesh versus meshoptimizer | Mean paired difference; 95% source-family bootstrap interval [-2.69, -1.83]. 21 Poly Haven models, matched at 50% face retention, 24 view-distance pairs per model, native sampling, 640x360, Intel Iris Xe / D3D12. Reference: full source mesh. |
-| **FSR erases the geometry ranking on Iris Xe** | On 21 reused models / 16 source groups, switching from full-resolution 4x MSAA to half-resolution MSAA plus FSR1 changed the 640x360 PSNR ranking by +3.989 dB vs QEM (95% CI [+2.969, +4.968]) and +6.849 dB vs meshoptimizer ([+5.606, +8.119]). Under FSR, PSNR is near-tied, FLIP favors ManyMesh, SSIM is lower, and silhouette results are mixed. 24 views/model; full-source 4x-MSAA reference; Iris Xe via WSLg D3D12; image quality only, no timing claim. A later exact decomposition showed the interaction is the negation of the native delta: the upscaler's own error is 22-406x the LOD-induced error and at least 97.9% of the standard MSE, so the post-FSR ranking carries no usable geometry signal. See the [hardware replication](tools/mmtrain/FILAMENT_FSR1_IRIS_XE_REPLICATION_RESULT_20261129.md) and [operator-floor result](tools/mmtrain/OPERATOR_FLOOR_DECOMPOSITION_RESULT_20261201.md). |
+| **The reference choice changes the FSR1 ranking** | On Iris Xe via WSLg D3D12, the upscaler's own error was 22–406 times the LOD residual on 21 reused models at 640×360. Comparing simplified and full source meshes after the same half-resolution 4× MSAA plus FSR1 pipeline recovered the native three-way PSNR ranking on 18/21 models. Comparing the same simplified renders against a full-resolution MSAA reference recovered it on 5/21. Both comparisons use 24 view and distance pairs per model. See the [operator-floor result](tools/mmtrain/OPERATOR_FLOOR_DECOMPOSITION_RESULT_20261201.md). |
 | **FSR1 swap oracle: +0.003 dB PSNR** | Per-view best-of-17 upper bound over geometry-ranked legal DAG cuts; four reused fixtures, 32 views, exact face budget. 95% asset-bootstrap CI [+0.00062, +0.00613] misses the pre-set +0.25 dB practical margin. CPU llvmpipe; this closes the tested selector screen, not a method result. |
 | **0.171% of pixels; 31.0% of error** at silhouette XOR | Median native-sampling contour-mask pixel share and group-mean share of squared grayscale error across the same 21-model cohort. With 4x MSAA, the error share falls to 16.3%. This is a post-hoc geometric diagnostic, not a perceptual score. |
 | **MSAA vs TAA: +1.019 dB PSNR, -0.000997 LDR-FLIP** | Mean paired cut-to-source differences over eight repository fixtures and 32 frames each; MSAA had lower FLIP and slightly lower SSIM. Captures were 320x180 on Vulkan llvmpipe CPU software. Not an equal-frame-time result. |
@@ -28,7 +28,7 @@ The image-quality studies report PSNR, SSIM, LDR-FLIP, and task-specific
 geometry diagnostics; the multi-frame screen also reports CGVQM-5. They do not
 agree on one universal ranking. ManyMesh loses to matched-face QEM and
 meshoptimizer under native and full-resolution MSAA; the FSR screen shows an
-operator-dependent ranking change, not an optimized-method win. Read the
+reference-dependent ranking change. Read the
 [21-model quality report](tools/mmtrain/POLYHAVEN_QUALITY_SCREEN_20261124.md),
 [FSR1 follow-up](tools/mmtrain/FILAMENT_FSR1_GEOMETRY_RANKING_640X360_RESULT_20261128.md),
 [silhouette analysis](tools/mmtrain/POLYHAVEN_SILHOUETTE_ATTRIBUTION_20261125.md),
@@ -59,11 +59,20 @@ and failed its frozen practical-effect margin; see the
 [protocol](tools/mmtrain/FILAMENT_FSR1_DAG_SWAP_ORACLE_PROTOCOL_20261129.md)
 and [result](tools/mmtrain/FILAMENT_FSR1_DAG_SWAP_ORACLE_RESULT_20261129.md).
 
+## Research question
+
+What makes the current cluster cut lose fidelity at equal triangle counts?
+On 21 reused models rendered at 640×360 with 4× MSAA on Iris Xe, fixing the
+cluster interfaces cost QEM **1.54 dB PSNR**. The seam-locked control still
+beat ManyMesh by **6.16 dB PSNR** and lowered LDR-FLIP on every model.
+The next question is how much of the remaining gap comes from the
+triangle quotas assigned to each group. [BC-1 result](tools/mmtrain/BASE_CUT_BC1_RESULT_20261202.md)
+
 ## Status
 
 | Works in measured scope | Does not work in tested scope | Not measured |
 |---|---|---|
-| Reproducible CPU geometry and image-quality evaluation; fixed-view desktop comparisons; Vulkan and OpenGL compute tests under CPU llvmpipe. | Current ManyMesh cuts lose to matched-face QEM and meshoptimizer under native/full-resolution MSAA. FSR changes the ranking but no geometry optimization has passed its quality gate. The filtered-boundary proxy found perfect ranking on 10 informative views, but only 4/18 models supplied enough signal; no final-image gain was measured. | Equal-complete-frame-time quality, physical-phone performance and power, an untouched asset-held-out optimization win, user preference, and a validated custom temporal-method gain. |
+| Reproducible CPU geometry and image-quality evaluation; fixed-view desktop comparisons; Vulkan and OpenGL compute tests under CPU llvmpipe. | Current ManyMesh cuts lose to matched-face QEM and meshoptimizer under native/full-resolution MSAA. The filtered-boundary proxy supplied enough ranking signal on only 4/18 models. | Equal-complete-frame-time quality, physical-phone performance and power, an untouched asset-held-out optimization win, user preference, and a validated custom temporal-method gain. |
 
 On this laptop, the latest D-drive WSL run of `test_manymesh` passed 94 tests
 and skipped one HTTP integration test; `test_utils` passed 336/336. Vulkan

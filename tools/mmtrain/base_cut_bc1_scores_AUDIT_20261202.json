@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "score_sha256": "370ec902fd60f86e7bfb6d2bdb57202f1702f980c95b9330023466047893331e",
+  "audit_script_sha256": "4814a3ecdcca8e114bd0aef427310a9a038d99f3c403625bf14e0d58f278043e",
+  "checked_control_frames": 1008,
+  "max_abs_psnr_difference_db": 1.84297022087776e-14,
+  "source_group_count": 16,
+  "seam_penalty_db": 1.5387677696574964,
+  "ci95_percentile": [
+    1.261225930106257,
+    1.8485478194799296
+  ]
+}

@@ -1,0 +1,579 @@
+{
+  "status": "complete",
+  "preflight_sha256": "1a9544f9a78c0d5bdb6eaac30148ebf0e92b263b659a81a4261dfa0c157fcf44",
+  "script_sha256": "bb56d225c4fdb7a0e75d697c34aa2cdf964141e26b954c72ae98f62d328c5528",
+  "solver_sha256": {
+    "progressive_geometry_baseline.py": "db49999d8bb74a1c35e00897618f1a5ad3c55f631380184838b38ae2ef8ddd39",
+    "fixed_boundary_qem_control.py": "42204f707c730c5466ff77a11794dab6b8f0423b75e6998c15314d9786f659df",
+    "seam_contract_qem_control.py": "f0ed8c16dd7deaf2be26a61f6b6140f9b71c37df8c1cdecd68833dfd5c565f5b"
+  },
+  "assets": [
+    {
+      "asset": "crystalline_iceplant",
+      "group": "collection:crystalline_iceplant",
+      "target_faces": 6546,
+      "arms": {
+        "global_qem": {
+          "faces": 6546,
+          "seconds": 15.117404156,
+          "accepted_collapses": 3274,
+          "rejected_candidates": 27,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 6546,
+          "seconds": 21.525969987999996,
+          "accepted_collapses": 3274,
+          "rejected_candidates": 255,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "2c9149bd4a37e5070c5e0957c766849428735e01fc78e752d1780a6dbcc5d19e",
+        "locked_qem.obj": "2f9b6e2fdd00502e8de22fab315762dd9f6024534431b980e904ccfeb52a61b2"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "rock_09",
+      "group": "collection:rock_09",
+      "target_faces": 6208,
+      "arms": {
+        "global_qem": {
+          "faces": 6208,
+          "seconds": 9.653812903999999,
+          "accepted_collapses": 3104,
+          "rejected_candidates": 89,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 6208,
+          "seconds": 26.201454083999998,
+          "accepted_collapses": 3104,
+          "rejected_candidates": 1069,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "c7ae9d780c4b00135f8a138ace84fd0e96fcd2bb90651379234749eeec59a87c",
+        "locked_qem.obj": "c2eb552d189ccff00486f312178629b26e80fbe6cc762f8f6c32fb0575200bce"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "food_apple_01",
+      "group": "collection:food_apple_01",
+      "target_faces": 3506,
+      "arms": {
+        "global_qem": {
+          "faces": 3506,
+          "seconds": 5.4903916330000015,
+          "accepted_collapses": 1753,
+          "rejected_candidates": 7,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 3506,
+          "seconds": 12.740438136999998,
+          "accepted_collapses": 1753,
+          "rejected_candidates": 312,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "ea01f57617dfc1d23230f208e6adbdb5e5c9205abe8bd40b59213b6026fa541a",
+        "locked_qem.obj": "77c6e60e6c4eb78e50cffa1ff7c7c9955655dca585d0ade3c7d0061566bf113e"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "Ottoman_01",
+      "group": "collection:Ottoman_01",
+      "target_faces": 2120,
+      "arms": {
+        "global_qem": {
+          "faces": 2120,
+          "seconds": 3.3004119949999975,
+          "accepted_collapses": 1060,
+          "rejected_candidates": 175,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 2120,
+          "seconds": 4.519878751,
+          "accepted_collapses": 1060,
+          "rejected_candidates": 356,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "448eefc9f0691fc9f1c06626a7007ecde53eee27dc53a13f4cea69cebb128211",
+        "locked_qem.obj": "be336ad0c3d0f7cf0ca6bc8699011f4f95668c406c4d7eefb7eff9a6c7586c1f"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "SchoolChair_01",
+      "group": "collection:SchoolChair_01",
+      "target_faces": 2536,
+      "arms": {
+        "global_qem": {
+          "faces": 2536,
+          "seconds": 5.845247650000005,
+          "accepted_collapses": 1268,
+          "rejected_candidates": 53,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 2536,
+          "seconds": 8.977808608999993,
+          "accepted_collapses": 1268,
+          "rejected_candidates": 218,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "2e3e4875a6e963ed5a71d60454aca32320b1a1ef26b4a1ac2c92616d0f80f877",
+        "locked_qem.obj": "cca8c6733e4cd4b01226f450d1fc5ec1c6ad2531671721a814c7d9189cf43e87"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "Sofa_01",
+      "group": "collection:Sofa_01",
+      "target_faces": 2051,
+      "arms": {
+        "global_qem": {
+          "faces": 2051,
+          "seconds": 4.354095950999998,
+          "accepted_collapses": 1025,
+          "rejected_candidates": 194,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 2051,
+          "seconds": 4.593698404999998,
+          "accepted_collapses": 1025,
+          "rejected_candidates": 154,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "b0b79da752b9cec134be905970da1abf3b552c9f1eed55a61d052f0c3d51cf29",
+        "locked_qem.obj": "19a07ac03e8325b693ad04eec52d8cbefe372428375646b0616f8ce352339ec7"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "moon_rock_02",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "target_faces": 1652,
+      "arms": {
+        "global_qem": {
+          "faces": 1652,
+          "seconds": 3.183616865999994,
+          "accepted_collapses": 826,
+          "rejected_candidates": 5,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 1652,
+          "seconds": 4.251416156999994,
+          "accepted_collapses": 826,
+          "rejected_candidates": 131,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "404a7cf32284cea20be7f0c7f8e6509490b16984b53be671dd2cb08feb2301c1",
+        "locked_qem.obj": "29602413fc369ad39eb21d5e3aeadf94287561f3e5a999ea07e07e780fa35f84"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "moon_rock_03",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "target_faces": 2798,
+      "arms": {
+        "global_qem": {
+          "faces": 2798,
+          "seconds": 5.668174209,
+          "accepted_collapses": 1400,
+          "rejected_candidates": 34,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 2798,
+          "seconds": 9.068129459000005,
+          "accepted_collapses": 1400,
+          "rejected_candidates": 363,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "f2e1558db4011ec32d453d6393047946cee8df1b5d5fe91f0472d741b9b052a2",
+        "locked_qem.obj": "31f1e69c4bf81d5e810ac570065bc5ea57daa34a192c32759e080aca7da97016"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "moon_rock_05",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "target_faces": 4924,
+      "arms": {
+        "global_qem": {
+          "faces": 4924,
+          "seconds": 10.366437212000008,
+          "accepted_collapses": 2463,
+          "rejected_candidates": 64,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 4924,
+          "seconds": 20.157212817,
+          "accepted_collapses": 2463,
+          "rejected_candidates": 610,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "b2eed805c7a2cb375e0ad965857fe44045022a7e5d39c5a6fa362cca987c0705",
+        "locked_qem.obj": "b497296afaa1d4b6853e41bbc4f813c3d03ca47adfbe5e5895d315772cd42cdd"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "moon_rock_06",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "target_faces": 3460,
+      "arms": {
+        "global_qem": {
+          "faces": 3460,
+          "seconds": 7.215432256,
+          "accepted_collapses": 1730,
+          "rejected_candidates": 20,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 3460,
+          "seconds": 12.034599693999994,
+          "accepted_collapses": 1730,
+          "rejected_candidates": 425,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "fa87a14b202be71f2e886bf63e4db521022f0ecceac572ad98a2782318af274a",
+        "locked_qem.obj": "68e1df4f318650af484bd0e6bec1d2382bddb0cd2abff5a98b0b1cc99d8b8d6a"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "group": "collection:food_pears_asian_01",
+      "target_faces": 6286,
+      "arms": {
+        "global_qem": {
+          "faces": 6286,
+          "seconds": 15.225261375000002,
+          "accepted_collapses": 3143,
+          "rejected_candidates": 7,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 6286,
+          "seconds": 27.99471249300001,
+          "accepted_collapses": 3143,
+          "rejected_candidates": 729,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "264e2f89dde9e30c55623aabf1c4aa368c90f37aecb7ce511c006776e35f67e5",
+        "locked_qem.obj": "edd6490183e5434264ec284534e0c996fc722fd01e2d9a809c0da7f05714cf12"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "lemon",
+      "group": "collection:lemon",
+      "target_faces": 2006,
+      "arms": {
+        "global_qem": {
+          "faces": 2006,
+          "seconds": 4.606072264000005,
+          "accepted_collapses": 1003,
+          "rejected_candidates": 2,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 2006,
+          "seconds": 5.630938504000014,
+          "accepted_collapses": 1003,
+          "rejected_candidates": 175,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "52964d0664776214f8b91274c70bf4b1db1f5274dffedc794a1f06eebdc0cbdb",
+        "locked_qem.obj": "6891ebe2149a45b747a5bbf7e67840f6e9b1a15caaf212ab29f131f2f73f68fe"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "Megaphone_01",
+      "group": "collection:Megaphone_01",
+      "target_faces": 7906,
+      "arms": {
+        "global_qem": {
+          "faces": 7906,
+          "seconds": 16.511587332999994,
+          "accepted_collapses": 3954,
+          "rejected_candidates": 66,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 7906,
+          "seconds": 199.931284716,
+          "accepted_collapses": 3954,
+          "rejected_candidates": 418,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "aeaf570d6fd09125fb01c36a74f959403d63774057b07cb608cc6069ff3eb554",
+        "locked_qem.obj": "e3311101dbe9e11f187f7e3be67736ec3405d901e4f364d3343a0723c677fb79"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "drain_cleaner",
+      "group": "collection:drain_cleaner",
+      "target_faces": 2168,
+      "arms": {
+        "global_qem": {
+          "faces": 2168,
+          "seconds": 7.761421463999994,
+          "accepted_collapses": 1085,
+          "rejected_candidates": 49,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 2168,
+          "seconds": 113.29056760100002,
+          "accepted_collapses": 1085,
+          "rejected_candidates": 136,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "534a8dfefda5bf0552328278dcb06861381428500f5ee277b55a6ea5204516d3",
+        "locked_qem.obj": "b2e07cc1621b0e1519c1df5cc7345c0864e08fe32f0b58339f00880756115208"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "dustpan",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "target_faces": 2164,
+      "arms": {
+        "global_qem": {
+          "faces": 2164,
+          "seconds": 107.226176914,
+          "accepted_collapses": 1084,
+          "rejected_candidates": 1146,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 2164,
+          "seconds": 117.221662805,
+          "accepted_collapses": 1084,
+          "rejected_candidates": 639,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "a4bd161dc48a2d63e2514f3a477c4496cb0209048d88df0726bd35285bd5df5a",
+        "locked_qem.obj": "b92b76e77943f9a0f447fa505b9f056b30214d4f074da7f3aa349451d668c8fa"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "group": "collection:antique_ceramic_vase_01",
+      "target_faces": 4704,
+      "arms": {
+        "global_qem": {
+          "faces": 4704,
+          "seconds": 204.37083434799996,
+          "accepted_collapses": 2352,
+          "rejected_candidates": 48,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 4704,
+          "seconds": 201.13873060100002,
+          "accepted_collapses": 2352,
+          "rejected_candidates": 405,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "86585be2274c0a7c1cab28fabbc65fb7fbdc953d85026cb2188dca10964faae9",
+        "locked_qem.obj": "a6c08bc3583416a3866ec0bae0d648897ed79a74b3b99f1dc014fc7902e9b6ac"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "brass_vase_01",
+      "group": "collection:brass_vase_01",
+      "target_faces": 10720,
+      "arms": {
+        "global_qem": {
+          "faces": 10720,
+          "seconds": 416.427957625,
+          "accepted_collapses": 5360,
+          "rejected_candidates": 19,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 10720,
+          "seconds": 265.606684945,
+          "accepted_collapses": 5360,
+          "rejected_candidates": 681,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "613068ceb35ab106ecb963124b70a93a0a5deb445a59f70f2cc668ae1ddbd20a",
+        "locked_qem.obj": "56c0e67668e878f9f5694b0afa2dba37e8690604f55e909449704ec936cccd9d"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "bronze_shark_statue",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "target_faces": 3666,
+      "arms": {
+        "global_qem": {
+          "faces": 3666,
+          "seconds": 139.859268079,
+          "accepted_collapses": 1834,
+          "rejected_candidates": 22,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 3666,
+          "seconds": 154.6382019120001,
+          "accepted_collapses": 1834,
+          "rejected_candidates": 466,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "0dbcda7913187607f65786e38eefb929c5f819be81cdf3870e6acc4bcd735c19",
+        "locked_qem.obj": "b2786e417aa41e09b288307da6396bf9728dcb49f7e13291ed8d8eb2a616252c"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "bronze_whale_statue",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "target_faces": 1908,
+      "arms": {
+        "global_qem": {
+          "faces": 1908,
+          "seconds": 34.17556450300003,
+          "accepted_collapses": 954,
+          "rejected_candidates": 3,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 1908,
+          "seconds": 41.349503196000114,
+          "accepted_collapses": 954,
+          "rejected_candidates": 127,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "b8ac241ca5c7579f8e82f0971e6548ced0a7004dcc96ea15dc9476fe26623ed6",
+        "locked_qem.obj": "f50cf2cd4cf3d944f43bb236c1e170edba237705f25b944f7a293a8d76b3ac42"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "bull_head",
+      "group": "collection:bull_head",
+      "target_faces": 8574,
+      "arms": {
+        "global_qem": {
+          "faces": 8574,
+          "seconds": 41.57288448600002,
+          "accepted_collapses": 4287,
+          "rejected_candidates": 54,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 8574,
+          "seconds": 33.30039204499985,
+          "accepted_collapses": 4287,
+          "rejected_candidates": 1021,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "cc7f7b4b2c64ace5bafca5f6a18c90aa8d8be29edabb2fa8019a2f52a6398bc4",
+        "locked_qem.obj": "10d0308bc39b2b068789c52c2332c5a037e4f69d4e8042f4d9586bbbc0c70766"
+      },
+      "status": "eligible"
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "group": "collection:concrete_cat_statue",
+      "target_faces": 5974,
+      "arms": {
+        "global_qem": {
+          "faces": 5974,
+          "seconds": 8.30370546800009,
+          "accepted_collapses": 2988,
+          "rejected_candidates": 19,
+          "eligible": true
+        },
+        "locked_qem": {
+          "faces": 5974,
+          "seconds": 18.27619814800005,
+          "accepted_collapses": 2988,
+          "rejected_candidates": 1111,
+          "eligible": true
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "global_qem.obj": "79c2e69eeae1ff17605cf58bbe3ba7f9ee2a531245e5403ad5946ec3490d8696",
+        "locked_qem.obj": "6aa6b422b81c33ea2674ebc40ade307890d4b025776c66423303952347174da4"
+      },
+      "status": "eligible"
+    }
+  ]
+}

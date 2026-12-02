@@ -1,15 +1,21 @@
 # ManyMesh research status
 
-Updated 2026-12-01. **No SIGGRAPH-ready contribution is established.** The
+Updated 2026-12-02. **No SIGGRAPH-ready contribution is established.** The
 current cluster cuts lose to matched-face QEM and meshoptimizer controls, and
 no tested optimization has passed its strongest-baseline gate. The FSR1
-comparison metric that framed the last phase is itself operator-dominated: on the
-same cohort at least 97.9% of the standard post-FSR1 MSE is the upscaler's own
-error (median 99.99%), and its per-asset ranking of the three simplifiers matches
-the native ranking in only 5 of 21 assets.
+comparison that framed the last phase used a full-resolution reference. On the
+same cohort the upscaler's own MSE was 22 to 406 times the LOD residual. The
+standard per-asset ranking matched native sampling in five of 21 assets.
 
 ## What the evidence says
 
+- **Base cut attribution on Iris Xe:** fixing the archived cluster seams in
+  the same global QEM solver cost 1.539 dB PSNR [1.261, 1.849] at equal faces.
+  This is an intermediate penalty under the frozen BC-1 gate. The locked
+  solver still improved PSNR by 6.159 dB [5.113, 7.228] and reduced LDR-FLIP
+  on all 21 reused models relative to the ManyMesh cut. The next control
+  needs the original per-node source ownership and face quotas. See the
+  [BC-1 result and receipts](tools/mmtrain/BASE_CUT_BC1_RESULT_20261202.md).
 - **Static geometry quality:** the frozen 21-model Poly Haven screen used full
   source references, exact 50% face retention, 24 view-distance pairs per
   model, and native/4x-MSAA rendering. ManyMesh trails both QEM and
@@ -97,8 +103,8 @@ the native ranking in only 5 of 21 assets.
   exact decomposition on the same 21-model cohort separated the operator floor
   (`FSR1(full detail)` against the full-resolution reference) from the
   LOD-induced term (`candidate` against `FSR1(full detail)`). The floor is 22x to
-  406x the LOD term (median 113x; 21 of 21 assets above 10x) and 97.9% to 99.99%
-  of the standard MSE (median 99.99%). Against an operator-consistent reference the operator keeps
+  406x the LOD term (median 113x; 21 of 21 assets above 10x).
+  Against an operator-consistent reference the operator keeps
   68%-91% of the native cross-method magnitude, keeps the native sign in 19-21 of
   21 asset-level pair checks, and reproduces the full 3-way order in 18 of 21
   assets, where the standard metric matches that order in only 5 of 21. The

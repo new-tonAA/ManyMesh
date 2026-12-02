@@ -1,0 +1,1003 @@
+{
+  "status": "complete",
+  "geometry_receipt_sha256": "e36d08fb3be59cb7be0587b2025e0d8218d7e9f0160cbd3be2ae6b72a04c8da9",
+  "archive_sha256": "1cf240ee44adc0118f0bed85736cb617daa108e282f653fc4675bb1fec82f885",
+  "script_sha256": "0ace8eff8a7da44c587b84d03e33e9575e21d1f95fc497fb4a8a07d268d05fc0",
+  "metric_source_sha256": "92ca22b23031679641f835d4bf4fd4e740ad020507af4ed5d659b1cda844e1bb",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "samples_per_direction": 100000,
+  "seed": 20261202,
+  "scope": "sample-to-sample distances in normalized source units and absolute normal dot",
+  "assets": [
+    {
+      "asset": "crystalline_iceplant",
+      "status": "measured",
+      "group": "collection:crystalline_iceplant",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0007659876629647985,
+          "chamfer_l2_squared_mean": 7.383481155107739e-07,
+          "bidirectional_distance_p95": 0.0014798780841337312,
+          "bidirectional_distance_max_sampled": 0.0037641254642413738,
+          "normal_consistency_absdot": 0.9717636298894959
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0007743571095608049,
+          "chamfer_l2_squared_mean": 7.514244348070734e-07,
+          "bidirectional_distance_p95": 0.0014882082198290664,
+          "bidirectional_distance_max_sampled": 0.003852264529939421,
+          "normal_consistency_absdot": 0.9699420049612674
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0008888026753579449,
+          "chamfer_l2_squared_mean": 9.987919863562316e-07,
+          "bidirectional_distance_p95": 0.0017227028863332167,
+          "bidirectional_distance_max_sampled": 0.004114183456414958,
+          "normal_consistency_absdot": 0.9541836596415791
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0008346069417917435,
+          "chamfer_l2_squared_mean": 8.545465914494517e-07,
+          "bidirectional_distance_p95": 0.0015569537901856522,
+          "bidirectional_distance_max_sampled": 0.00400235560956413,
+          "normal_consistency_absdot": 0.9595532419710815
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0007816290819449047,
+          "chamfer_l2_squared_mean": 7.621608445485968e-07,
+          "bidirectional_distance_p95": 0.001491235840431733,
+          "bidirectional_distance_max_sampled": 0.0036363228588783677,
+          "normal_consistency_absdot": 0.9699831230215274
+        }
+      }
+    },
+    {
+      "asset": "rock_09",
+      "status": "measured",
+      "group": "collection:rock_09",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003133672834558118,
+          "chamfer_l2_squared_mean": 1.2272777690413973e-05,
+          "bidirectional_distance_p95": 0.00599235535846022,
+          "bidirectional_distance_max_sampled": 0.013341308817598936,
+          "normal_consistency_absdot": 0.9705558974941025
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003174008286339753,
+          "chamfer_l2_squared_mean": 1.2498979219991268e-05,
+          "bidirectional_distance_p95": 0.006015104535732606,
+          "bidirectional_distance_max_sampled": 0.01191849372238747,
+          "normal_consistency_absdot": 0.9679732271578607
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0037159767080608168,
+          "chamfer_l2_squared_mean": 1.8094343563768614e-05,
+          "bidirectional_distance_p95": 0.007414468731654151,
+          "bidirectional_distance_max_sampled": 0.021320782275313716,
+          "normal_consistency_absdot": 0.9516700183136857
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003197422044224781,
+          "chamfer_l2_squared_mean": 1.2636011197632076e-05,
+          "bidirectional_distance_p95": 0.006038125959068973,
+          "bidirectional_distance_max_sampled": 0.01176613975363233,
+          "normal_consistency_absdot": 0.9671282221269115
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0032043375089578453,
+          "chamfer_l2_squared_mean": 1.2660333873000363e-05,
+          "bidirectional_distance_p95": 0.006036532638350662,
+          "bidirectional_distance_max_sampled": 0.01225728636363852,
+          "normal_consistency_absdot": 0.9672010603280345
+        }
+      }
+    },
+    {
+      "asset": "food_apple_01",
+      "status": "measured",
+      "group": "collection:food_apple_01",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.005298835710385482,
+          "chamfer_l2_squared_mean": 3.557339994359366e-05,
+          "bidirectional_distance_p95": 0.010284099694304102,
+          "bidirectional_distance_max_sampled": 0.022973523078941953,
+          "normal_consistency_absdot": 0.9967409713383778
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.005308111379293335,
+          "chamfer_l2_squared_mean": 3.561731994104111e-05,
+          "bidirectional_distance_p95": 0.010285178358592615,
+          "bidirectional_distance_max_sampled": 0.020076781968827936,
+          "normal_consistency_absdot": 0.9963005854927611
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.006335249013822673,
+          "chamfer_l2_squared_mean": 5.0578149623366054e-05,
+          "bidirectional_distance_p95": 0.012330353070542276,
+          "bidirectional_distance_max_sampled": 0.022918876267481406,
+          "normal_consistency_absdot": 0.9937830541943073
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.005372418111885692,
+          "chamfer_l2_squared_mean": 3.616974649055355e-05,
+          "bidirectional_distance_p95": 0.01031849819524525,
+          "bidirectional_distance_max_sampled": 0.02050236115165086,
+          "normal_consistency_absdot": 0.9958685380436498
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.005420127164663957,
+          "chamfer_l2_squared_mean": 3.667992548532099e-05,
+          "bidirectional_distance_p95": 0.010383507501916956,
+          "bidirectional_distance_max_sampled": 0.0211552630960205,
+          "normal_consistency_absdot": 0.9963512374310237
+        }
+      }
+    },
+    {
+      "asset": "Ottoman_01",
+      "status": "measured",
+      "group": "collection:Ottoman_01",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0048273291746763446,
+          "chamfer_l2_squared_mean": 2.9584646020356106e-05,
+          "bidirectional_distance_p95": 0.009441112958760888,
+          "bidirectional_distance_max_sampled": 0.020817509126631644,
+          "normal_consistency_absdot": 0.9910494215749208
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.004860217349037127,
+          "chamfer_l2_squared_mean": 2.987095996779011e-05,
+          "bidirectional_distance_p95": 0.009449963755420015,
+          "bidirectional_distance_max_sampled": 0.018595553492001923,
+          "normal_consistency_absdot": 0.9905553646402079
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.005214622853204251,
+          "chamfer_l2_squared_mean": 3.393681789121394e-05,
+          "bidirectional_distance_p95": 0.009981318874594318,
+          "bidirectional_distance_max_sampled": 0.021321982899886155,
+          "normal_consistency_absdot": 0.986830931006617
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0049090935837957875,
+          "chamfer_l2_squared_mean": 3.024572650698839e-05,
+          "bidirectional_distance_p95": 0.009450044772942952,
+          "bidirectional_distance_max_sampled": 0.02036970073523635,
+          "normal_consistency_absdot": 0.9897729635617438
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.004882771513501532,
+          "chamfer_l2_squared_mean": 3.00256457600002e-05,
+          "bidirectional_distance_p95": 0.009462462585721405,
+          "bidirectional_distance_max_sampled": 0.018788915706531167,
+          "normal_consistency_absdot": 0.9908923594545168
+        }
+      }
+    },
+    {
+      "asset": "SchoolChair_01",
+      "status": "measured",
+      "group": "collection:SchoolChair_01",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0028804669098813733,
+          "chamfer_l2_squared_mean": 1.0494139975830631e-05,
+          "bidirectional_distance_p95": 0.005590302702489245,
+          "bidirectional_distance_max_sampled": 0.012130312828051737,
+          "normal_consistency_absdot": 0.9775981114166378
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0028882711028684572,
+          "chamfer_l2_squared_mean": 1.0513490899349788e-05,
+          "bidirectional_distance_p95": 0.005573426893981907,
+          "bidirectional_distance_max_sampled": 0.011066457587194595,
+          "normal_consistency_absdot": 0.9766260112765057
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0033289014299921465,
+          "chamfer_l2_squared_mean": 1.458297347329541e-05,
+          "bidirectional_distance_p95": 0.006592153326246837,
+          "bidirectional_distance_max_sampled": 0.03299308472750343,
+          "normal_consistency_absdot": 0.9580058836912351
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003079875585450093,
+          "chamfer_l2_squared_mean": 1.1589316766146046e-05,
+          "bidirectional_distance_p95": 0.00570759860821332,
+          "bidirectional_distance_max_sampled": 0.011917207830749491,
+          "normal_consistency_absdot": 0.9722162262346954
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.002999636743563751,
+          "chamfer_l2_squared_mean": 1.1114014225004101e-05,
+          "bidirectional_distance_p95": 0.005663249198346556,
+          "bidirectional_distance_max_sampled": 0.01105240206771106,
+          "normal_consistency_absdot": 0.9731680286267343
+        }
+      }
+    },
+    {
+      "asset": "Sofa_01",
+      "status": "measured",
+      "group": "collection:Sofa_01",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0035423953732098504,
+          "chamfer_l2_squared_mean": 1.5914630997329132e-05,
+          "bidirectional_distance_p95": 0.006900371366908633,
+          "bidirectional_distance_max_sampled": 0.015913122030534507,
+          "normal_consistency_absdot": 0.9720008519386154
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003565224459246788,
+          "chamfer_l2_squared_mean": 1.605667136044783e-05,
+          "bidirectional_distance_p95": 0.006893238359348498,
+          "bidirectional_distance_max_sampled": 0.013756069936932352,
+          "normal_consistency_absdot": 0.9715890712442423
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003802615242577534,
+          "chamfer_l2_squared_mean": 1.8669810434522616e-05,
+          "bidirectional_distance_p95": 0.007467563086589076,
+          "bidirectional_distance_max_sampled": 0.023324282098594922,
+          "normal_consistency_absdot": 0.960072815459548
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.004273401628984177,
+          "chamfer_l2_squared_mean": 2.3721396801280648e-05,
+          "bidirectional_distance_p95": 0.009132406682358698,
+          "bidirectional_distance_max_sampled": 0.016142553933391868,
+          "normal_consistency_absdot": 0.9646584439962158
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003671764573878505,
+          "chamfer_l2_squared_mean": 1.6766309478771513e-05,
+          "bidirectional_distance_p95": 0.006971143280811284,
+          "bidirectional_distance_max_sampled": 0.014142854459700536,
+          "normal_consistency_absdot": 0.9705391589414275
+        }
+      }
+    },
+    {
+      "asset": "moon_rock_02",
+      "status": "measured",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.004303386939793144,
+          "chamfer_l2_squared_mean": 2.2751445614808104e-05,
+          "bidirectional_distance_p95": 0.008059495748347177,
+          "bidirectional_distance_max_sampled": 0.016309296463746882,
+          "normal_consistency_absdot": 0.9873709889538402
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.004387493564942382,
+          "chamfer_l2_squared_mean": 2.3515600979730673e-05,
+          "bidirectional_distance_p95": 0.008128302651826375,
+          "bidirectional_distance_max_sampled": 0.017426675475529313,
+          "normal_consistency_absdot": 0.9855950911988508
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.004987582931149609,
+          "chamfer_l2_squared_mean": 3.140314134745976e-05,
+          "bidirectional_distance_p95": 0.009583177713146828,
+          "bidirectional_distance_max_sampled": 0.02296530912765793,
+          "normal_consistency_absdot": 0.9807852913939259
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.004407592564003444,
+          "chamfer_l2_squared_mean": 2.3665554440356092e-05,
+          "bidirectional_distance_p95": 0.008159333199428104,
+          "bidirectional_distance_max_sampled": 0.016797412593008237,
+          "normal_consistency_absdot": 0.9861275187835217
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.004535449262044614,
+          "chamfer_l2_squared_mean": 2.4962738502886603e-05,
+          "bidirectional_distance_p95": 0.00830750442793177,
+          "bidirectional_distance_max_sampled": 0.01789462750817374,
+          "normal_consistency_absdot": 0.9866971168411576
+        }
+      }
+    },
+    {
+      "asset": "moon_rock_03",
+      "status": "measured",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003849271668857174,
+          "chamfer_l2_squared_mean": 1.838682574975881e-05,
+          "bidirectional_distance_p95": 0.007308512903685413,
+          "bidirectional_distance_max_sampled": 0.014360169481136031,
+          "normal_consistency_absdot": 0.9850111267263895
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0039153916052865785,
+          "chamfer_l2_squared_mean": 1.8907448466449286e-05,
+          "bidirectional_distance_p95": 0.007376383033288626,
+          "bidirectional_distance_max_sampled": 0.014660518881246887,
+          "normal_consistency_absdot": 0.9828305853412254
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.004664714057473626,
+          "chamfer_l2_squared_mean": 2.7882274497690984e-05,
+          "bidirectional_distance_p95": 0.009140213053832173,
+          "bidirectional_distance_max_sampled": 0.024422713044256358,
+          "normal_consistency_absdot": 0.9738388825773117
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003943781153801788,
+          "chamfer_l2_squared_mean": 1.909628032412415e-05,
+          "bidirectional_distance_p95": 0.00738281870617099,
+          "bidirectional_distance_max_sampled": 0.013923332174633922,
+          "normal_consistency_absdot": 0.983034280939838
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003971836516517932,
+          "chamfer_l2_squared_mean": 1.9363589146537607e-05,
+          "bidirectional_distance_p95": 0.007405950748666111,
+          "bidirectional_distance_max_sampled": 0.01449948821559495,
+          "normal_consistency_absdot": 0.9840235397163871
+        }
+      }
+    },
+    {
+      "asset": "moon_rock_05",
+      "status": "measured",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003701578599107806,
+          "chamfer_l2_squared_mean": 1.7078364250434863e-05,
+          "bidirectional_distance_p95": 0.007063570551368825,
+          "bidirectional_distance_max_sampled": 0.015767274091372865,
+          "normal_consistency_absdot": 0.9812737287758936
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0037500108074497327,
+          "chamfer_l2_squared_mean": 1.744350312965443e-05,
+          "bidirectional_distance_p95": 0.00710760880100128,
+          "bidirectional_distance_max_sampled": 0.015053105557691236,
+          "normal_consistency_absdot": 0.9798871239900832
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.004232869981969476,
+          "chamfer_l2_squared_mean": 2.2457317983051405e-05,
+          "bidirectional_distance_p95": 0.008086281568871815,
+          "bidirectional_distance_max_sampled": 0.019334883598122944,
+          "normal_consistency_absdot": 0.9704496159163838
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0037785747230905473,
+          "chamfer_l2_squared_mean": 1.7592790101341547e-05,
+          "bidirectional_distance_p95": 0.007104049465906351,
+          "bidirectional_distance_max_sampled": 0.015572325285722352,
+          "normal_consistency_absdot": 0.9795984090752694
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0037955803751921193,
+          "chamfer_l2_squared_mean": 1.7770562354998906e-05,
+          "bidirectional_distance_p95": 0.007141302756107192,
+          "bidirectional_distance_max_sampled": 0.013580423006363574,
+          "normal_consistency_absdot": 0.9792792991278022
+        }
+      }
+    },
+    {
+      "asset": "moon_rock_06",
+      "status": "measured",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0038193757602483095,
+          "chamfer_l2_squared_mean": 1.8257673940516276e-05,
+          "bidirectional_distance_p95": 0.007333268955201643,
+          "bidirectional_distance_max_sampled": 0.014042979472547722,
+          "normal_consistency_absdot": 0.9827243810352042
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003870796134315988,
+          "chamfer_l2_squared_mean": 1.861578076795853e-05,
+          "bidirectional_distance_p95": 0.007332216690168673,
+          "bidirectional_distance_max_sampled": 0.019024763134164065,
+          "normal_consistency_absdot": 0.9804098234713885
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.004420795527092491,
+          "chamfer_l2_squared_mean": 2.4796006641408395e-05,
+          "bidirectional_distance_p95": 0.008599900837848904,
+          "bidirectional_distance_max_sampled": 0.022739213547501753,
+          "normal_consistency_absdot": 0.9719848528231125
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003916805375281661,
+          "chamfer_l2_squared_mean": 1.8949812997212396e-05,
+          "bidirectional_distance_p95": 0.007391018334018572,
+          "bidirectional_distance_max_sampled": 0.015934443383984673,
+          "normal_consistency_absdot": 0.981516498060728
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003952006615832964,
+          "chamfer_l2_squared_mean": 1.9226860494710834e-05,
+          "bidirectional_distance_p95": 0.007418880761758825,
+          "bidirectional_distance_max_sampled": 0.015104944368338964,
+          "normal_consistency_absdot": 0.9818212790148563
+        }
+      }
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "status": "measured",
+      "group": "collection:food_pears_asian_01",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0030361942770956805,
+          "chamfer_l2_squared_mean": 1.1717548864578166e-05,
+          "bidirectional_distance_p95": 0.005924443503827232,
+          "bidirectional_distance_max_sampled": 0.012474996314391107,
+          "normal_consistency_absdot": 0.9955493227042487
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0030435947225974256,
+          "chamfer_l2_squared_mean": 1.1741228467699672e-05,
+          "bidirectional_distance_p95": 0.005911758060344574,
+          "bidirectional_distance_max_sampled": 0.012170374612803151,
+          "normal_consistency_absdot": 0.994760236911166
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.004018104511914637,
+          "chamfer_l2_squared_mean": 2.1936922773266003e-05,
+          "bidirectional_distance_p95": 0.008588476632756449,
+          "bidirectional_distance_max_sampled": 0.018356134085524726,
+          "normal_consistency_absdot": 0.9880468538217151
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003129648846991954,
+          "chamfer_l2_squared_mean": 1.2193183589834785e-05,
+          "bidirectional_distance_p95": 0.005978412726082967,
+          "bidirectional_distance_max_sampled": 0.011910066954532894,
+          "normal_consistency_absdot": 0.9927529477699286
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003051796237432505,
+          "chamfer_l2_squared_mean": 1.1793675355341465e-05,
+          "bidirectional_distance_p95": 0.005926077325660883,
+          "bidirectional_distance_max_sampled": 0.01197212406212127,
+          "normal_consistency_absdot": 0.9952856472543483
+        }
+      }
+    },
+    {
+      "asset": "lemon",
+      "status": "measured",
+      "group": "collection:lemon",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0044006841968350745,
+          "chamfer_l2_squared_mean": 2.4333165551188e-05,
+          "bidirectional_distance_p95": 0.008493557705184219,
+          "bidirectional_distance_max_sampled": 0.017855023263193805,
+          "normal_consistency_absdot": 0.9971878078486979
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.004452949054383086,
+          "chamfer_l2_squared_mean": 2.477797478617114e-05,
+          "bidirectional_distance_p95": 0.00850917167636806,
+          "bidirectional_distance_max_sampled": 0.017361591536135354,
+          "normal_consistency_absdot": 0.9964049973797624
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.005763345453226945,
+          "chamfer_l2_squared_mean": 4.379828905951897e-05,
+          "bidirectional_distance_p95": 0.012403516272438521,
+          "bidirectional_distance_max_sampled": 0.02268883510835772,
+          "normal_consistency_absdot": 0.992800731787288
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.004453095907742281,
+          "chamfer_l2_squared_mean": 2.4745559004258052e-05,
+          "bidirectional_distance_p95": 0.008517609978852005,
+          "bidirectional_distance_max_sampled": 0.01756878986275216,
+          "normal_consistency_absdot": 0.9966387693584515
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.004458080272961786,
+          "chamfer_l2_squared_mean": 2.4790484476148914e-05,
+          "bidirectional_distance_p95": 0.008504352120919583,
+          "bidirectional_distance_max_sampled": 0.017134390424784558,
+          "normal_consistency_absdot": 0.9970770339396255
+        }
+      }
+    },
+    {
+      "asset": "Megaphone_01",
+      "status": "measured",
+      "group": "collection:Megaphone_01",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003988386948431958,
+          "chamfer_l2_squared_mean": 2.0043174219304796e-05,
+          "bidirectional_distance_p95": 0.007718716547179186,
+          "bidirectional_distance_max_sampled": 0.014867027161599962,
+          "normal_consistency_absdot": 0.9512366435890137
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003993900402730641,
+          "chamfer_l2_squared_mean": 2.0063441190306125e-05,
+          "bidirectional_distance_p95": 0.007700265777899215,
+          "bidirectional_distance_max_sampled": 0.015714078046683774,
+          "normal_consistency_absdot": 0.9503059073904094
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.004679749410101644,
+          "chamfer_l2_squared_mean": 2.843896153405041e-05,
+          "bidirectional_distance_p95": 0.009313320838281361,
+          "bidirectional_distance_max_sampled": 0.025449437841484325,
+          "normal_consistency_absdot": 0.9298279408174115
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.004297514404626623,
+          "chamfer_l2_squared_mean": 2.251988647152396e-05,
+          "bidirectional_distance_p95": 0.007935385853162252,
+          "bidirectional_distance_max_sampled": 0.0178012585443174,
+          "normal_consistency_absdot": 0.9393160117787345
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0041368563236340306,
+          "chamfer_l2_squared_mean": 2.1145342267463424e-05,
+          "bidirectional_distance_p95": 0.007785800289232543,
+          "bidirectional_distance_max_sampled": 0.016022388613192926,
+          "normal_consistency_absdot": 0.9461896053896588
+        }
+      }
+    },
+    {
+      "asset": "drain_cleaner",
+      "status": "measured",
+      "group": "collection:drain_cleaner",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003635005019181913,
+          "chamfer_l2_squared_mean": 1.6799013129072783e-05,
+          "bidirectional_distance_p95": 0.007089666336940854,
+          "bidirectional_distance_max_sampled": 0.014640379429569013,
+          "normal_consistency_absdot": 0.9925648458478502
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0036423137665268683,
+          "chamfer_l2_squared_mean": 1.684935436632895e-05,
+          "bidirectional_distance_p95": 0.0071030023181915414,
+          "bidirectional_distance_max_sampled": 0.014604608154714887,
+          "normal_consistency_absdot": 0.9922250426794712
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003974502123390406,
+          "chamfer_l2_squared_mean": 1.9916504924332028e-05,
+          "bidirectional_distance_p95": 0.007679329674852837,
+          "bidirectional_distance_max_sampled": 0.015681974266908188,
+          "normal_consistency_absdot": 0.9883684603075602
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0037815837134224455,
+          "chamfer_l2_squared_mean": 1.7783852753732363e-05,
+          "bidirectional_distance_p95": 0.007175002920189703,
+          "bidirectional_distance_max_sampled": 0.014232964079224893,
+          "normal_consistency_absdot": 0.9901413156697472
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0036942989817806944,
+          "chamfer_l2_squared_mean": 1.7116620756695663e-05,
+          "bidirectional_distance_p95": 0.007091113110131257,
+          "bidirectional_distance_max_sampled": 0.014706749776785327,
+          "normal_consistency_absdot": 0.9923535681985352
+        }
+      }
+    },
+    {
+      "asset": "dustpan",
+      "status": "measured",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.002661054269314631,
+          "chamfer_l2_squared_mean": 8.693310435181868e-06,
+          "bidirectional_distance_p95": 0.0047326210901606665,
+          "bidirectional_distance_max_sampled": 0.0089997572866785,
+          "normal_consistency_absdot": 0.9865141548327888
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0026544628503070346,
+          "chamfer_l2_squared_mean": 8.654485314166115e-06,
+          "bidirectional_distance_p95": 0.00473650227066879,
+          "bidirectional_distance_max_sampled": 0.008850604970357315,
+          "normal_consistency_absdot": 0.9863141851216821
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0027785029234174913,
+          "chamfer_l2_squared_mean": 9.560100800174902e-06,
+          "bidirectional_distance_p95": 0.004919550804607348,
+          "bidirectional_distance_max_sampled": 0.021688320613239866,
+          "normal_consistency_absdot": 0.9821116454504968
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0026934682174294027,
+          "chamfer_l2_squared_mean": 8.806025574677331e-06,
+          "bidirectional_distance_p95": 0.004770284363388694,
+          "bidirectional_distance_max_sampled": 0.008374080858010344,
+          "normal_consistency_absdot": 0.9852718209074931
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0026604178021501735,
+          "chamfer_l2_squared_mean": 8.668992384702974e-06,
+          "bidirectional_distance_p95": 0.004741177178638123,
+          "bidirectional_distance_max_sampled": 0.008352704781510775,
+          "normal_consistency_absdot": 0.9859242907386905
+        }
+      }
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "status": "measured",
+      "group": "collection:antique_ceramic_vase_01",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.005212558695711893,
+          "chamfer_l2_squared_mean": 3.4532081354761206e-05,
+          "bidirectional_distance_p95": 0.0101823088206687,
+          "bidirectional_distance_max_sampled": 0.02090920707920468,
+          "normal_consistency_absdot": 0.9960156937438196
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.005225021753618036,
+          "chamfer_l2_squared_mean": 3.462466260297226e-05,
+          "bidirectional_distance_p95": 0.010164749660788543,
+          "bidirectional_distance_max_sampled": 0.019732349576862738,
+          "normal_consistency_absdot": 0.9960676456144718
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.006153916273080516,
+          "chamfer_l2_squared_mean": 4.784793247427602e-05,
+          "bidirectional_distance_p95": 0.012097139042765114,
+          "bidirectional_distance_max_sampled": 0.022364740975852043,
+          "normal_consistency_absdot": 0.9916890295672376
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.005273897789822922,
+          "chamfer_l2_squared_mean": 3.498271530019369e-05,
+          "bidirectional_distance_p95": 0.010171145147528423,
+          "bidirectional_distance_max_sampled": 0.02059508658061901,
+          "normal_consistency_absdot": 0.9959130278498114
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.00527542985248354,
+          "chamfer_l2_squared_mean": 3.506207341640441e-05,
+          "bidirectional_distance_p95": 0.010190330359635923,
+          "bidirectional_distance_max_sampled": 0.02032284967065189,
+          "normal_consistency_absdot": 0.9961278259793828
+        }
+      }
+    },
+    {
+      "asset": "brass_vase_01",
+      "status": "measured",
+      "group": "collection:brass_vase_01",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.002623100231715153,
+          "chamfer_l2_squared_mean": 8.713196907715688e-06,
+          "bidirectional_distance_p95": 0.00510128144186706,
+          "bidirectional_distance_max_sampled": 0.010195518359462757,
+          "normal_consistency_absdot": 0.9922634727219344
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0026244153454288857,
+          "chamfer_l2_squared_mean": 8.73027813398882e-06,
+          "bidirectional_distance_p95": 0.00511000686343013,
+          "bidirectional_distance_max_sampled": 0.010707730299709273,
+          "normal_consistency_absdot": 0.9918760377800779
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.002827210027545446,
+          "chamfer_l2_squared_mean": 1.0299947288520843e-05,
+          "bidirectional_distance_p95": 0.005473644887202725,
+          "bidirectional_distance_max_sampled": 0.014140171005882399,
+          "normal_consistency_absdot": 0.9869812339683112
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0026297412295897713,
+          "chamfer_l2_squared_mean": 8.720464595259197e-06,
+          "bidirectional_distance_p95": 0.0050843840786832925,
+          "bidirectional_distance_max_sampled": 0.010234065365347114,
+          "normal_consistency_absdot": 0.9911380645164671
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0026281700787228164,
+          "chamfer_l2_squared_mean": 8.732431987631895e-06,
+          "bidirectional_distance_p95": 0.005101665269998524,
+          "bidirectional_distance_max_sampled": 0.010281111312197545,
+          "normal_consistency_absdot": 0.9918389410229635
+        }
+      }
+    },
+    {
+      "asset": "bronze_shark_statue",
+      "status": "measured",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.002160741018179024,
+          "chamfer_l2_squared_mean": 5.928570588695858e-06,
+          "bidirectional_distance_p95": 0.00420995079828195,
+          "bidirectional_distance_max_sampled": 0.00845708604132813,
+          "normal_consistency_absdot": 0.980734698327957
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0021663207164770645,
+          "chamfer_l2_squared_mean": 5.946583714127313e-06,
+          "bidirectional_distance_p95": 0.004214639785588345,
+          "bidirectional_distance_max_sampled": 0.00845708604132813,
+          "normal_consistency_absdot": 0.9805291117852097
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.002748429256123691,
+          "chamfer_l2_squared_mean": 1.0253789832654326e-05,
+          "bidirectional_distance_p95": 0.005806615718350853,
+          "bidirectional_distance_max_sampled": 0.016455133656852992,
+          "normal_consistency_absdot": 0.9665315053550412
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0021858799456864458,
+          "chamfer_l2_squared_mean": 6.015213366667258e-06,
+          "bidirectional_distance_p95": 0.004221942862538538,
+          "bidirectional_distance_max_sampled": 0.00845708604132813,
+          "normal_consistency_absdot": 0.9797924364379764
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0021730642523784625,
+          "chamfer_l2_squared_mean": 5.969485045692616e-06,
+          "bidirectional_distance_p95": 0.004213753902985676,
+          "bidirectional_distance_max_sampled": 0.00845708604132813,
+          "normal_consistency_absdot": 0.9806549450641686
+        }
+      }
+    },
+    {
+      "asset": "bronze_whale_statue",
+      "status": "measured",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0024057199088446646,
+          "chamfer_l2_squared_mean": 7.2611955009e-06,
+          "bidirectional_distance_p95": 0.00463323293904042,
+          "bidirectional_distance_max_sampled": 0.009187451411499764,
+          "normal_consistency_absdot": 0.9861279361697795
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0024368055750966966,
+          "chamfer_l2_squared_mean": 7.415570378522276e-06,
+          "bidirectional_distance_p95": 0.004650353522311807,
+          "bidirectional_distance_max_sampled": 0.009833731433569762,
+          "normal_consistency_absdot": 0.98399107234613
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0029608074616147406,
+          "chamfer_l2_squared_mean": 1.1567747239153264e-05,
+          "bidirectional_distance_p95": 0.0059719434922833395,
+          "bidirectional_distance_max_sampled": 0.019632627366465483,
+          "normal_consistency_absdot": 0.9738552098808324
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0025913747150302577,
+          "chamfer_l2_squared_mean": 8.178771453839212e-06,
+          "bidirectional_distance_p95": 0.0047911475773194144,
+          "bidirectional_distance_max_sampled": 0.009939078640325633,
+          "normal_consistency_absdot": 0.9818531234409984
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.002510100029915598,
+          "chamfer_l2_squared_mean": 7.76388806231907e-06,
+          "bidirectional_distance_p95": 0.004707123462685653,
+          "bidirectional_distance_max_sampled": 0.009484385224890094,
+          "normal_consistency_absdot": 0.985702091081659
+        }
+      }
+    },
+    {
+      "asset": "bull_head",
+      "status": "measured",
+      "group": "collection:bull_head",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003427653806088323,
+          "chamfer_l2_squared_mean": 1.4930606970702723e-05,
+          "bidirectional_distance_p95": 0.0066817928490844085,
+          "bidirectional_distance_max_sampled": 0.013715440078106628,
+          "normal_consistency_absdot": 0.9883915352313088
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0034399915155359957,
+          "chamfer_l2_squared_mean": 1.497344745261338e-05,
+          "bidirectional_distance_p95": 0.0066801074618397,
+          "bidirectional_distance_max_sampled": 0.012640575599647926,
+          "normal_consistency_absdot": 0.9874922120203371
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003926436947931754,
+          "chamfer_l2_squared_mean": 1.9832513545949407e-05,
+          "bidirectional_distance_p95": 0.007695791441495965,
+          "bidirectional_distance_max_sampled": 0.019282675778359452,
+          "normal_consistency_absdot": 0.9754053786900225
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003474312293621126,
+          "chamfer_l2_squared_mean": 1.5182062044365769e-05,
+          "bidirectional_distance_p95": 0.0066975880804154815,
+          "bidirectional_distance_max_sampled": 0.013353738229865682,
+          "normal_consistency_absdot": 0.9861858853380304
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0034761437856104358,
+          "chamfer_l2_squared_mean": 1.5209126742496772e-05,
+          "bidirectional_distance_p95": 0.006720087213981946,
+          "bidirectional_distance_max_sampled": 0.013859418731088747,
+          "normal_consistency_absdot": 0.9880726288354906
+        }
+      }
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "status": "measured",
+      "group": "collection:concrete_cat_statue",
+      "scores": {
+        "global_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003356029895397733,
+          "chamfer_l2_squared_mean": 1.4319698423451653e-05,
+          "bidirectional_distance_p95": 0.006542634572371519,
+          "bidirectional_distance_max_sampled": 0.012496171283573174,
+          "normal_consistency_absdot": 0.9968206566201961
+        },
+        "locked_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0033754791798315652,
+          "chamfer_l2_squared_mean": 1.4393260837322659e-05,
+          "bidirectional_distance_p95": 0.006522972710355216,
+          "bidirectional_distance_max_sampled": 0.015433008934016492,
+          "normal_consistency_absdot": 0.9961474365555556
+        },
+        "archive_manymesh": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.004183987042609886,
+          "chamfer_l2_squared_mean": 2.349395541489218e-05,
+          "bidirectional_distance_p95": 0.008632097268906512,
+          "bidirectional_distance_max_sampled": 0.02544035588727983,
+          "normal_consistency_absdot": 0.9874661041821282
+        },
+        "archive_qem": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.003401534087559121,
+          "chamfer_l2_squared_mean": 1.4554052086480103e-05,
+          "bidirectional_distance_p95": 0.006553634112934248,
+          "bidirectional_distance_max_sampled": 0.013725405106028031,
+          "normal_consistency_absdot": 0.9951294870150724
+        },
+        "archive_meshoptimizer": {
+          "samples_per_direction": 100000,
+          "chamfer_l1_mean": 0.0033821481288931568,
+          "chamfer_l2_squared_mean": 1.4426261162443048e-05,
+          "bidirectional_distance_p95": 0.006543533997215472,
+          "bidirectional_distance_max_sampled": 0.013202088013685317,
+          "normal_consistency_absdot": 0.9963855863512221
+        }
+      }
+    }
+  ]
+}

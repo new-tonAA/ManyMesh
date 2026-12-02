@@ -573,7 +573,7 @@ reference is a valid target for LOD comparison through the operator. On the same
 21 reused assets, the error of FSR1 applied to the full-detail source against the
 full-resolution reference (the operator floor) is 22x to 406x the error of any
 candidate against that same operator-applied source (the LOD term), with a median
-of 113x and 97.9% to 99.99% of the standard MSE (median 99.99%). The floor and LOD errors are
+of 113x. The floor and LOD errors are
 slightly anti-aligned, so a 50%-face mesh scores a higher standard PSNR than the
 full-detail source itself in roughly half of 504 views. Against the
 operator-consistent reference the operator retains 68%-91% of the native
@@ -588,6 +588,15 @@ open question toward the base cut deficit (4.23 dB behind QEM and 6.76 dB behind
 meshoptimizer at exact face count natively, 3.83 and 5.51 dB operator-consistent).
 See the [protocol](tools/mmtrain/OPERATOR_FLOOR_DECOMPOSITION_PROTOCOL_20261201.md)
 and [result](tools/mmtrain/OPERATOR_FLOOR_DECOMPOSITION_RESULT_20261201.md).
+
+The subsequent BC-1 test verified all 21 archived cut seam mappings and
+compared the same QEM solver with those seams fixed and free at equal faces.
+Static seam locks cost 1.539 dB PSNR [1.261, 1.849] under full-resolution
+4× MSAA on Iris Xe. The locked solver still beat the ManyMesh cut by 6.159 dB
+[5.113, 7.228], with lower LDR-FLIP on every asset. BC-1 supports a partial
+seam penalty and motivates a separate test of the per-node face quotas.
+The confirmation pool remains reserved.
+See the [BC-1 result](tools/mmtrain/BASE_CUT_BC1_RESULT_20261202.md).
 
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view

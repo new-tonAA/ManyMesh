@@ -1,8 +1,8 @@
 # ManyMesh experiment gates
 
-Updated 2026-12-01. **This is a falsification plan, not a contribution claim.**
-The current open question is the base cut deficit at equal face count; the
-standard post-FSR1 target is recorded below as invalid at this sample size.
+Updated 2026-12-02. **The base cut deficit remains the open research question.**
+BC-1 measured the cost of the static seam contract. The remaining gap motivates
+a matched triangle allocation control before further fitting.
 The published SIGGRAPH 2027 schedule lists the submission form for 21 January,
 the paper for 28 January, and checksum upload/conflicts/review commitment for
 29 January 2027, all at 22:00 UTC. Peer-reviewed papers published after 14
@@ -23,8 +23,7 @@ full-resolution reference) from the LOD-induced error (candidate against
 Iris Xe adapter with one camera manifest per asset/distance, the algebra closes
 to a 5.7e-16 relative residual, and 1,512 view/arm pairs reproduce the bound
 prior receipt to 0.0021 dB mean / 0.215 dB max. The floor is 22x to 406x the LOD
-term (median 113x, all 21 assets above 10x) and 97.9%-99.99% of the standard MSE
-(median 99.99%). Against an operator-consistent reference the operator keeps
+term (median 113x, all 21 assets above 10x). Against an operator-consistent reference the operator keeps
 68%-91% of the native cross-method magnitude and restores the native asset-level
 ordering in 18 of 21 assets; the standard metric matches in 5 of 21 with 50.8%
 pairwise agreement. The previously reported +3.989 dB / +6.849 dB interaction
@@ -40,12 +39,20 @@ result; it establishes no method and revives no closed configuration. See the
 [receipt](tools/mmtrain/operator_floor_decomposition_20261201.json), and
 [derived statistics](tools/mmtrain/operator_floor_decomposition_20261201_DERIVED.json).
 
-The next gate is BC-1: attribute the base-cut deficit with a constraint factorial
-(current DAG cut, global border-preserving QEM, QEM with the same cluster seams
-locked) at equal faces on the same assets. It is specified in the result above
-and has not been run. If the locked control closes at least half of the 4.23 dB
-gap, the partition is the bottleneck; if it matches global QEM to within 0.5 dB,
-the cut's error metric or placement is. No fitting reopens before BC-1 resolves.
+## BC-1. Static seam penalty measured
+
+On the 21-model Iris Xe development cohort, static seam locks cost the same
+QEM solver 1.539 dB PSNR [1.261, 1.849]. This falls between the frozen small
+and large penalty regions. The locked solver still leads the ManyMesh cut
+by 6.159 dB [5.113, 7.228] with lower LDR-FLIP on all 21 models. See the
+[protocol](tools/mmtrain/BASE_CUT_BC1_PROTOCOL_20261202.md) and
+[result](tools/mmtrain/BASE_CUT_BC1_RESULT_20261202.md).
+
+Next, recover immutable source face ownership for the archived cut. Hold
+that partition and seams fixed, and compare the same QEM solver given the
+original node face quotas versus a global face quota. Exact per-node
+feasibility and seam incidence are required before scoring. Any remaining
+gap to the DAG then motivates a matched simplification or placement control.
 
 ## FSR interaction replicated on local Iris Xe: transfer gate passed
 
