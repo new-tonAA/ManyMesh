@@ -162,6 +162,20 @@ faces with matched normals. It remained 5.8005 dB below meshoptimizer and was
 1.60% slower, so cone weighting is closed as a baseline rather than a method.
 See the [cone-weight control](tools/mmgeo/MULTIVIEW_HARDWARE_CONE_WEIGHT_CHINESE_ARMCHAIR_20261206.md).
 
+A frozen parent-grouping screen on the same armchair then tested
+`dag-group=2,4,8,16` with the 128/128 cluster limits unchanged. Every variant
+exported the same normalized 1,337-face geometry as the saved `dag-group=8`
+cut, so the static quality result is unchanged and the serialized MMB byte
+difference is not a GPU or mobile measurement. This closes grouping-only
+construction for the asset; see the [grouping screen](tools/mmgeo/DAG_GROUPING_ARMCHAIR_SCREEN_20261205.md).
+
+A contour-aware exact-budget selector was then screened on the same saved DAG.
+It improved the weak ManyMesh cut by about 5.22 dB PSNR and lowered FLIP, but
+still lost 0.6556 dB to meshoptimizer, worsened silhouette XOR by 0.000392,
+and was 5.30–6.88% slower in two offscreen GPU runs. Close this fixed
+grazing-normal proxy configuration; it is a signal for future construction
+work, not a passed method. See the [contour-aware screen](tools/mmgeo/CONTOUR_AWARE_DAG_ARMCHAIR_SCREEN_20261205.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched

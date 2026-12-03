@@ -108,6 +108,20 @@ matched faces: it remained 5.8005 dB below meshoptimizer and 1.60% slower.
 This closes cone weighting as a baseline, not a new method; see the
 [cone-weight control](tools/mmgeo/MULTIVIEW_HARDWARE_CONE_WEIGHT_CHINESE_ARMCHAIR_20261206.md).
 
+A preregistered parent-grouping screen on the same armchair tested
+`dag-group=2,4,8,16` with all cluster limits and budgets fixed. Every variant
+produced the byte-identical normalized 1,337-face cut used by the default
+screen; the only differences were intermediate DAG metadata and an unmeasured
+MMB-size change. Close grouping-only construction rather than presenting it as
+a performance result. See the [grouping screen](tools/mmgeo/DAG_GROUPING_ARMCHAIR_SCREEN_20261205.md).
+
+A contour-aware exact-budget DP over the saved DAG recovered about 5.22 dB
+against the weak ManyMesh cut and reduced FLIP, but remained 0.6556 dB below
+meshoptimizer, worsened silhouette XOR by 0.000392, and was 5.30% slower in
+two offscreen GPU runs (5.30–6.88%). Close this fixed grazing-normal proxy configuration;
+the signal does not pass the all-metric quality/cost gate or establish a new
+method. See the [contour-aware screen](tools/mmgeo/CONTOUR_AWARE_DAG_ARMCHAIR_SCREEN_20261205.md).
+
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face
 meshoptimizer control; ratio 0.65 was still 0.3982 dB lower in mean PSNR and

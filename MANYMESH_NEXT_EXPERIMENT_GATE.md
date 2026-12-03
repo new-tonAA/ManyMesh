@@ -82,6 +82,16 @@ The stock normal-cone clustering option also failed at 1,335 matched faces:
 5.8005 dB below meshoptimizer and 1.60% slower. Close this as a baseline;
 the next candidate must change the construction objective or geometry. See the
 [cone-weight screen](tools/mmgeo/MULTIVIEW_HARDWARE_CONE_WEIGHT_CHINESE_ARMCHAIR_20261206.md).
+A frozen `dag-group=2,4,8,16` screen on the same armchair then produced the
+same normalized 1,337-face geometry for every grouping. It therefore changes
+neither static quality nor raster geometry cost; MMB byte differences were not
+measured as a complete streaming or frame-time result. Close grouping-only
+construction and do not count it as a new method. See the [grouping screen](tools/mmgeo/DAG_GROUPING_ARMCHAIR_SCREEN_20261205.md).
+A contour-aware exact-budget DP over the saved DAG then improved FLIP against
+the weak ManyMesh cut but remained 0.6556 dB below meshoptimizer, worsened
+silhouette XOR by 0.000392, and was 5.30–6.88% slower in two runs. Close this fixed proxy
+configuration; the signal does not pass the all-metric quality/cost gate. See
+the [contour-aware screen](tools/mmgeo/CONTOUR_AWARE_DAG_ARMCHAIR_SCREEN_20261205.md).
 A multi-budget armchair extension then tested uniform ratios 0.55, 0.60, and
 0.65; all were slower than the 1,337-face meshoptimizer control, and ratio
 0.65 still lost 0.3982 dB mean PSNR while being 5.63% slower. Close this
