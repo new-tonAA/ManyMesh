@@ -3,7 +3,7 @@
 Some older references are listed as repository paths. Their supporting files
 were retained in development archives.
 
-Updated 2026-12-07. The SIGGRAPH-level goal is **not achieved**: no candidate
+Updated 2026-12-10. The SIGGRAPH-level goal is **not achieved**: no candidate
 has shown both a defensible novelty boundary and repeatable gains over strong
 baselines. SIGGRAPH 2027 lists the submissions form/conflicts deadline as 21
 January 2027 at 22:00 UTC and the paper deadline as 28 January at 22:00 UTC.
@@ -77,6 +77,14 @@ An overdraw-aware reorder before greedy meshlet construction was byte-identical
 to the unsplit-chart result on both assets and therefore supplied no new cost
 or quality point. Close it as a no-op; see the [overdraw transfer screen]
 (tools/mmgeo/OVERDRAW_CLUSTER_TRANSFER_SCREEN_20261209.md).
+
+The next frozen test made the comparison explicitly multi-budget instead of
+single-cut: four actual face counts on both development assets, with the
+original mesh as reference and stock meshoptimizer at the same faces. ManyMesh
+was 2.10--11.40 dB lower in mean PSNR at all eight pairs, never 5% faster, and
+slower in five pairs. The nearest point was still 2.10 dB lower and 4.65%
+slower. This closes the default construction as a performance-quality
+candidate; see the [multi-budget hardware frontier](tools/mmgeo/MULTI_BUDGET_HARDWARE_FRONTIER_20261210.md).
 
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over

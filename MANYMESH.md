@@ -1,6 +1,6 @@
 # ManyMesh research status
 
-Updated 2026-12-05. **No SIGGRAPH-ready contribution is established.** The
+Updated 2026-12-10. **No SIGGRAPH-ready contribution is established.** The
 current cluster cuts lose to matched-face QEM and meshoptimizer controls, and
 no tested optimization has passed its strongest-baseline gate. The FSR1
 comparison that framed the last phase used a full-resolution reference. On the
@@ -233,6 +233,15 @@ construction on both assets. It produced byte-identical DAGs and selected PLYs
 to the already-closed unsplit-chart construction, so its quality/cost receipts
 were unchanged and both gates remained 0/1. Close it as a no-op; the research
 flag remains off by default. See the [overdraw screen](tools/mmgeo/OVERDRAW_CLUSTER_TRANSFER_SCREEN_20261209.md).
+
+A frozen multi-budget frontier now compares the default DAG against stock
+meshoptimizer at four actual face counts on both development assets. Across
+eight matched pairs, ManyMesh is 2.10--11.40 dB lower in mean PSNR; it is never
+5% faster, and it is slower in five of eight pairs. The closest point (the
+1,737-face armchair cut) is still 2.10 dB lower and 4.65% slower. This closes
+the current default construction as a performance-quality candidate rather
+than just a single-budget failure. See the [multi-budget hardware frontier](tools/mmgeo/MULTI_BUDGET_HARDWARE_FRONTIER_20261210.md)
+and its raw receipts.
 
 ## Current verdict
 

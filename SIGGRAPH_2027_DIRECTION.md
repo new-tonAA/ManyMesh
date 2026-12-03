@@ -1,6 +1,6 @@
 # SIGGRAPH 2027 research direction
 
-Updated 2026-12-05. The technical paper still needs a method that wins
+Updated 2026-12-10. The technical paper still needs a method that wins
 against a strong baseline and transfers to untouched assets. The official
 2027 Technical Papers deadlines are 21 January for the submission form,
 28 January for the paper and supplements, and 29 January for checksum
@@ -179,6 +179,14 @@ An overdraw-aware triangle reorder before greedy meshlet construction was
 tested on both assets. It produced byte-identical DAGs and selected geometry
 to the unsplit-chart controls, so no quality or cost changed; close it as a
 no-op rather than a contribution. See the [overdraw screen](tools/mmgeo/OVERDRAW_CLUSTER_TRANSFER_SCREEN_20261209.md).
+
+A frozen four-budget frontier then compared the default DAG with same-face
+meshoptimizer on both `bronze_ray_statue` and `chinese_armchair`. ManyMesh was
+2.10--11.40 dB lower in mean PSNR at all eight matched budgets. It never met
+the 5% cost reduction gate; five pairs were slower, and the closest armchair
+point was still 2.10 dB lower and 4.65% slower. This closes the default
+construction as a performance-quality candidate. It is desktop development
+evidence, not held-out or phone evidence; see the [frontier receipt](tools/mmgeo/MULTI_BUDGET_HARDWARE_FRONTIER_20261210.md).
 
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face
