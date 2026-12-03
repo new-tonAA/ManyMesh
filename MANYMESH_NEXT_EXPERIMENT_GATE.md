@@ -59,6 +59,12 @@ is admitted. Its executable contract and smoke test are recorded in the
 [multi-view selector report](tools/mmgeo/MULTIVIEW_QUALITY_FLOOR_SELECTOR_20261204.md);
 the three-view Iris Xe calibration rejects the old ratio cut but does not yet
 exercise the new selector on untouched assets; see the [hardware calibration](tools/mmgeo/MULTIVIEW_HARDWARE_QUALITY_FLOOR_CALIBRATION_20261204.md).
+Two frozen PolyHaven entries now extend the matched-face screen: `bronze_ray_statue`
+loses 39.17 dB mean PSNR at a 0.43% offscreen speedup, and `chinese_armchair`
+loses 33.17 dB while being 2.86% slower. These close the current DAG/ratio
+implementation on two new assets, but they do not supply per-node receipts for
+the still-unvalidated worst-view selector. See the [bronze-ray report](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_BRONZE_RAY_20261205.md)
+and [armchair report](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_CHINESE_ARMCHAIR_20261205.md).
 The same protocol on the CC-BY GlassBrokenWindow development asset also loses
 to same-face meshoptimizer by 2.48 dB mean PSNR and is 2.15% slower after
 matched normals; see
