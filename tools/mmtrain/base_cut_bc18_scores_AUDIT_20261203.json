@@ -1,0 +1,151 @@
+{
+  "status": "pass",
+  "score_sha256": "b32b4fc0582491194e721177028e7cf5ba202313f4e239f760ead59fb2ad7453",
+  "script_sha256": "50005c4fbeaf47c55cdc46b86ec5e2a1e61b25e470ebe662f53d5f0c8ad5196e",
+  "verified_wasm_requests": 81,
+  "rehashed_candidate_frames": 960,
+  "max_psnr_error_db": 1.4210854715202004e-14,
+  "effects": {
+    "v13_group_quota_minus_retargeted_group_8": {
+      "mean": -0.0537108899449823,
+      "ci95_percentile": [
+        -0.22020078644436136,
+        0.050998930801264386
+      ]
+    },
+    "v13_global_locked_minus_v13_group_quota": {
+      "mean": 1.108984075052323,
+      "ci95_percentile": [
+        0.45119371956777843,
+        1.9498194345471385
+      ]
+    },
+    "v13_global_released_minus_v13_global_locked": {
+      "mean": 0.7428829201450986,
+      "ci95_percentile": [
+        0.45059454626551876,
+        1.178109231332214
+      ]
+    },
+    "v13_group_quota_minus_clusterlod_v13": {
+      "mean": -0.9678090335375149,
+      "ci95_percentile": [
+        -1.6005423675020642,
+        -0.34858870619963817
+      ]
+    },
+    "v13_global_released_minus_clusterlod_v13": {
+      "mean": 0.8840579616599067,
+      "ci95_percentile": [
+        0.3147504652356227,
+        1.6655120327348034
+      ]
+    }
+  },
+  "assets": [
+    {
+      "asset": "rock_09",
+      "group": "collection:rock_09",
+      "rehashed_candidate_frames": 120,
+      "max_psnr_error_db": 1.4210854715202004e-14,
+      "psnr_db": {
+        "v13_group_quota": 51.42144016371501,
+        "v13_global_locked": 51.46471066295396,
+        "v13_global_released": 51.91507175244549,
+        "clusterlod_v13": 51.48993074977894,
+        "retargeted_group_8": 51.38206951164208
+      }
+    },
+    {
+      "asset": "moon_rock_03",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "rehashed_candidate_frames": 120,
+      "max_psnr_error_db": 1.4210854715202004e-14,
+      "psnr_db": {
+        "v13_group_quota": 52.97158244456096,
+        "v13_global_locked": 53.087756315931834,
+        "v13_global_released": 53.324653567468744,
+        "clusterlod_v13": 53.29217953130089,
+        "retargeted_group_8": 52.9861523401517
+      }
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "group": "collection:food_pears_asian_01",
+      "rehashed_candidate_frames": 120,
+      "max_psnr_error_db": 1.4210854715202004e-14,
+      "psnr_db": {
+        "v13_group_quota": 60.27789370032687,
+        "v13_global_locked": 62.019457601681076,
+        "v13_global_released": 62.38832713554413,
+        "clusterlod_v13": 62.07441063468915,
+        "retargeted_group_8": 60.20068032926878
+      }
+    },
+    {
+      "asset": "lemon",
+      "group": "collection:lemon",
+      "rehashed_candidate_frames": 120,
+      "max_psnr_error_db": 1.4210854715202004e-14,
+      "psnr_db": {
+        "v13_group_quota": 56.86828777745033,
+        "v13_global_locked": 57.56813813721089,
+        "v13_global_released": 58.28960444226667,
+        "clusterlod_v13": 57.789696908509484,
+        "retargeted_group_8": 56.93403059945292
+      }
+    },
+    {
+      "asset": "drain_cleaner",
+      "group": "collection:drain_cleaner",
+      "rehashed_candidate_frames": 120,
+      "max_psnr_error_db": 1.4210854715202004e-14,
+      "psnr_db": {
+        "v13_group_quota": 57.44132924415219,
+        "v13_global_locked": 61.05307457892234,
+        "v13_global_released": 63.143709767977015,
+        "clusterlod_v13": 59.9543731387625,
+        "retargeted_group_8": 58.02928831024432
+      }
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "group": "collection:antique_ceramic_vase_01",
+      "rehashed_candidate_frames": 120,
+      "max_psnr_error_db": 7.105427357601002e-15,
+      "psnr_db": {
+        "v13_group_quota": 57.41246653695473,
+        "v13_global_locked": 58.14304997173135,
+        "v13_global_released": 58.98825723194451,
+        "clusterlod_v13": 58.88511678885882,
+        "retargeted_group_8": 57.33873858446884
+      }
+    },
+    {
+      "asset": "bull_head",
+      "group": "collection:bull_head",
+      "rehashed_candidate_frames": 120,
+      "max_psnr_error_db": 1.4210854715202004e-14,
+      "psnr_db": {
+        "v13_group_quota": 56.50680886116413,
+        "v13_global_locked": 57.97132662208454,
+        "v13_global_released": 58.53315820616886,
+        "clusterlod_v13": 57.58470939574247,
+        "retargeted_group_8": 56.54080925998034
+      }
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "group": "collection:concrete_cat_statue",
+      "rehashed_candidate_frames": 120,
+      "max_psnr_error_db": 1.4210854715202004e-14,
+      "psnr_db": {
+        "v13_group_quota": 60.555704298211616,
+        "v13_global_locked": 61.01987173643843,
+        "v13_global_released": 61.687666884299794,
+        "clusterlod_v13": 60.127568147193706,
+        "retargeted_group_8": 60.47343121088672
+      }
+    }
+  ]
+}

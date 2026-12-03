@@ -9,6 +9,15 @@ standard per-asset ranking matched native sampling in five of 21 assets.
 
 ## What the evidence says
 
+- **Face allocation with fixed group interfaces:** on the eight BC-16
+  matches, replacing the legacy solver with v1.3 at fixed quotas changed
+  PSNR by −0.054 dB [−0.220, +0.051]. Pooling with the interfaces pinned
+  gained +1.109 dB. Replaying its quotas with independent solves retained
+  +1.043 dB [0.368, 1.868], and left only +0.066 dB [−0.014, +0.123] to
+  the global locked solve. The replay was +0.075 dB [−0.258, +0.452]
+  against official cluster LOD, with an unresolved FLIP difference. See the
+  [boundary controls](tools/mmtrain/BASE_CUT_BC18_RESULT_20261203.md) and
+  [quota replay](tools/mmtrain/BASE_CUT_BC19_RESULT_20261203.md).
 - **Vendored WASM vertex count:** the old JavaScript wrapper passed the
   float count instead of the vertex count to WASM. The archived grouped
   meshes and scores still reproduce from saved outputs and image bytes.

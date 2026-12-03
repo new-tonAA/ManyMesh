@@ -1,0 +1,1228 @@
+{
+  "status": "complete",
+  "assets": [
+    {
+      "asset": "rock_09",
+      "group": "collection:rock_09",
+      "faces": 6204,
+      "source_sha256": "36c462629961d37637046ac93c7ec5027d1dc9e1e6aa23239f94ecf2c2d2c0ba",
+      "groups": [
+        [
+          289,
+          205,
+          203,
+          299,
+          201,
+          298,
+          305,
+          304
+        ],
+        [
+          106,
+          110,
+          108,
+          208,
+          149,
+          151,
+          104
+        ],
+        [
+          285,
+          225,
+          284,
+          236,
+          232,
+          230,
+          238,
+          234
+        ],
+        [
+          155,
+          293,
+          266,
+          301,
+          302,
+          303,
+          256,
+          255
+        ],
+        [
+          153,
+          312,
+          227,
+          245,
+          247,
+          117,
+          248,
+          118
+        ],
+        [
+          212,
+          214,
+          138,
+          250,
+          252,
+          268,
+          253
+        ],
+        [
+          274,
+          272,
+          277,
+          275,
+          121,
+          270,
+          123
+        ],
+        [
+          133,
+          136,
+          264,
+          262,
+          128,
+          131,
+          125
+        ],
+        [
+          223,
+          222,
+          217,
+          220,
+          283,
+          281,
+          278
+        ],
+        [
+          242,
+          240
+        ]
+      ],
+      "fixed_quotas": [
+        1120,
+        494,
+        572,
+        1144,
+        672,
+        542,
+        542,
+        438,
+        548,
+        132
+      ],
+      "shared_pins": 705,
+      "extra_pins": 0,
+      "worker": [
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/rock_09/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/rock_09/forward_response.json"
+          ],
+          "request_sha256": "488f888daa7f95ed518eb8a14cef5a5c09ea6603194472c71f6f630fae207729",
+          "response_sha256": "8513b1c117f806c3b493dfac3866666982a9c64dee1869f7e4eb96ff07500747",
+          "wall_seconds": 0.6442427630000012
+        },
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/rock_09/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/rock_09/reverse_response.json"
+          ],
+          "request_sha256": "3f6e183d1801ccf9822305fffa063898bd4a06603f4375fb4df67dece3f70c04",
+          "response_sha256": "17df3d561a3816a8830dc9d970b76a3225a478cefc469a448d4f08d9d1d5202c",
+          "wall_seconds": 0.599061699
+        }
+      ],
+      "arms": {
+        "v13_group_quota": {
+          "output_faces": 6204,
+          "group_quotas": [
+            1120,
+            494,
+            572,
+            1144,
+            672,
+            542,
+            542,
+            438,
+            548,
+            132
+          ],
+          "status": "eligible"
+        },
+        "v13_global_locked": {
+          "output_faces": 6204,
+          "group_quotas": [
+            1304,
+            468,
+            552,
+            1372,
+            612,
+            410,
+            434,
+            472,
+            452,
+            128
+          ],
+          "status": "eligible"
+        },
+        "v13_global_released": {
+          "output_faces": 6204,
+          "status": "eligible"
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "v13_group_quota.obj": "430f8934c61be6643cd35458a9e0bf47c847a0703d7c1031ec1c9826c436d928",
+        "v13_global_locked.obj": "35ce1c87586163819ee8a74c837bc5f7eab2069658a798fceb11e4127fc222ff",
+        "v13_global_released.obj": "c16b3d3dd96c696817ab5657689b87a1b6ecd0a41c0d73dfab3602d2498be43a"
+      },
+      "preparation_seconds": 3.1789164869999995
+    },
+    {
+      "asset": "moon_rock_03",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "faces": 2796,
+      "source_sha256": "2779fd1f5acaefcdff7eb1747af94faf734687b3ccc4ff83b5c592d8e532c1fd",
+      "groups": [
+        [
+          142,
+          69,
+          119,
+          48,
+          135,
+          134,
+          132,
+          94
+        ],
+        [
+          88,
+          112,
+          108,
+          84,
+          106,
+          110,
+          138,
+          42
+        ],
+        [
+          141,
+          122,
+          86,
+          144,
+          148,
+          145,
+          146,
+          33
+        ],
+        [
+          101,
+          127,
+          129,
+          98,
+          103,
+          124
+        ]
+      ],
+      "fixed_quotas": [
+        702,
+        592,
+        1090,
+        412
+      ],
+      "shared_pins": 250,
+      "extra_pins": 0,
+      "worker": [
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/moon_rock_03/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/moon_rock_03/forward_response.json"
+          ],
+          "request_sha256": "5480ad14872e4a12ad18d29133b21283e2401f6851f32d9ad2cc8d8f7684681b",
+          "response_sha256": "c1b365372a7bbc69ec6c82a36795fa6ed47072c1cf447f87d4a6c78e641dfd82",
+          "wall_seconds": 0.34413646600000014
+        },
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/moon_rock_03/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/moon_rock_03/reverse_response.json"
+          ],
+          "request_sha256": "ff33343d76ae21df1822199b30e0d6f87fac4866611b0f694b80bcf01eb566ff",
+          "response_sha256": "c62d6c1433c054c8a81345a54122abe4a14c5828e52dfc126b3158ee143846b5",
+          "wall_seconds": 0.4407849800000001
+        }
+      ],
+      "arms": {
+        "v13_group_quota": {
+          "output_faces": 2796,
+          "group_quotas": [
+            702,
+            592,
+            1090,
+            412
+          ],
+          "status": "eligible"
+        },
+        "v13_global_locked": {
+          "output_faces": 2796,
+          "group_quotas": [
+            650,
+            480,
+            1250,
+            416
+          ],
+          "status": "eligible"
+        },
+        "v13_global_released": {
+          "output_faces": 2796,
+          "status": "eligible"
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "v13_group_quota.obj": "6801451f3006ac2baf894ccc607728809c64cc82463cf8aec2d351b3d0af0728",
+        "v13_global_locked.obj": "5ffa9fe2c2bc69031e0180ab077f6d30e52cd36ebfbaae57f72d77188995a329",
+        "v13_global_released.obj": "c449ef65fc04beb9a2bf5acf6f00767e8acdcc98afabf54798d8d2df22257452"
+      },
+      "preparation_seconds": 1.7393148709999995
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "group": "collection:food_pears_asian_01",
+      "faces": 6284,
+      "source_sha256": "acbc5591e237a9cf5d48768d9cfea303fc2398fd11dda11b41dadcc49927c50f",
+      "groups": [
+        [
+          104,
+          125,
+          133,
+          127,
+          129,
+          106,
+          101
+        ],
+        [
+          123,
+          132,
+          131,
+          108,
+          110,
+          111,
+          282,
+          283
+        ],
+        [
+          137,
+          139,
+          147,
+          167,
+          165,
+          135
+        ],
+        [
+          40,
+          142,
+          144,
+          149,
+          163,
+          168,
+          287,
+          308
+        ],
+        [
+          172,
+          56,
+          199,
+          174,
+          180,
+          204,
+          183
+        ],
+        [
+          203,
+          177,
+          206
+        ],
+        [
+          196,
+          198,
+          185,
+          186,
+          194,
+          310
+        ],
+        [
+          233,
+          231,
+          215,
+          211,
+          213,
+          241,
+          240,
+          208
+        ],
+        [
+          229,
+          238,
+          236,
+          297,
+          312
+        ],
+        [
+          244,
+          247,
+          278,
+          250,
+          253,
+          255,
+          279
+        ],
+        [
+          277,
+          273,
+          304,
+          257,
+          259,
+          260,
+          275,
+          303
+        ]
+      ],
+      "fixed_quotas": [
+        510,
+        838,
+        454,
+        800,
+        602,
+        184,
+        550,
+        614,
+        508,
+        430,
+        794
+      ],
+      "shared_pins": 323,
+      "extra_pins": 0,
+      "worker": [
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/food_pears_asian_01/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/food_pears_asian_01/forward_response.json"
+          ],
+          "request_sha256": "5f39e8d0da795b71392293d6a2a9eb4f41d46ec0554e04f679c2918199eb0398",
+          "response_sha256": "0f38110814666a9ae57a7c62ba660ad7b6a09a60d49746dd013ab3a1053d6802",
+          "wall_seconds": 0.5124297020000004
+        },
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/food_pears_asian_01/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/food_pears_asian_01/reverse_response.json"
+          ],
+          "request_sha256": "73cc52e0a8d0d2e52de510585c4e5e762781e44c3c90e6a40ba883f3937629b8",
+          "response_sha256": "48f19388cc558494d064f5bd18287bf13aa80c894e4746503228ab2196d46adc",
+          "wall_seconds": 0.7515774079999993
+        }
+      ],
+      "arms": {
+        "v13_group_quota": {
+          "output_faces": 6284,
+          "group_quotas": [
+            510,
+            838,
+            454,
+            800,
+            602,
+            184,
+            550,
+            614,
+            508,
+            430,
+            794
+          ],
+          "status": "eligible"
+        },
+        "v13_global_locked": {
+          "output_faces": 6284,
+          "group_quotas": [
+            736,
+            528,
+            602,
+            686,
+            702,
+            266,
+            278,
+            810,
+            384,
+            710,
+            582
+          ],
+          "status": "eligible"
+        },
+        "v13_global_released": {
+          "output_faces": 6284,
+          "status": "eligible"
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "v13_group_quota.obj": "2e48ca5edc5797f67b97c0578298afa0da7389693d569b2c553bc7cf8f2c401d",
+        "v13_global_locked.obj": "4495656e712eb8e5e5df3248535a504b13e07760b15c831c93d6b9cd14d97dd3",
+        "v13_global_released.obj": "24a6fbf242aafab7e0be20c305579bc017c471ade24d125e72936a1a28afcde4"
+      },
+      "preparation_seconds": 2.945002293
+    },
+    {
+      "asset": "lemon",
+      "group": "collection:lemon",
+      "faces": 2004,
+      "source_sha256": "a672fb2473321456b9f6bdc0dcb64c4d6e73c4d7986d1270ca2d56e08c16fcdd",
+      "groups": [
+        [
+          33,
+          104,
+          106,
+          45,
+          47,
+          98
+        ],
+        [
+          91,
+          112,
+          111,
+          78,
+          97,
+          82,
+          94
+        ],
+        [
+          88,
+          102,
+          49,
+          103,
+          51,
+          57,
+          85,
+          53
+        ],
+        [
+          62,
+          80,
+          65,
+          59
+        ]
+      ],
+      "fixed_quotas": [
+        448,
+        732,
+        548,
+        276
+      ],
+      "shared_pins": 190,
+      "extra_pins": 0,
+      "worker": [
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/lemon/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/lemon/forward_response.json"
+          ],
+          "request_sha256": "1965899b9a58862ac69c9ac7bffaa94dab545d2ed1bb3755a37855cbf659e90e",
+          "response_sha256": "ca2e806ea3940cc46b156aef6ef93ca37410212211d0f9b4781df7bb5b14ff90",
+          "wall_seconds": 0.5026311420000003
+        },
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/lemon/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/lemon/reverse_response.json"
+          ],
+          "request_sha256": "b8602ad53bff65046286c88a31b647a3fec9be9c416a9afdd7787d55aa2be194",
+          "response_sha256": "9f325bc01139e0d5bb13102d0990224d15f9464909af5bbe10023e675da24ec1",
+          "wall_seconds": 0.6332586320000004
+        }
+      ],
+      "arms": {
+        "v13_group_quota": {
+          "output_faces": 2004,
+          "group_quotas": [
+            448,
+            732,
+            548,
+            276
+          ],
+          "status": "eligible"
+        },
+        "v13_global_locked": {
+          "output_faces": 2004,
+          "group_quotas": [
+            496,
+            718,
+            482,
+            308
+          ],
+          "status": "eligible"
+        },
+        "v13_global_released": {
+          "output_faces": 2004,
+          "status": "eligible"
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "v13_group_quota.obj": "958bab947fbf8c155db398473ddcf70292b7de781080693b9c136354b44c69e9",
+        "v13_global_locked.obj": "f6a94da582b543305f2fbae4b98589ac6db7f579b8fa0fc7f43b5fb72c23d523",
+        "v13_global_released.obj": "02375abda69d20e8b093826831d47910ad3c6894784a31b80d7554e72b76e8a5"
+      },
+      "preparation_seconds": 1.8988558380000011
+    },
+    {
+      "asset": "drain_cleaner",
+      "group": "collection:drain_cleaner",
+      "faces": 2168,
+      "source_sha256": "fbc0f28a31964b5397dc40b49ba73ac4ba54145973ce4042c7dcd61e90f1e3f4",
+      "groups": [
+        [
+          103,
+          88,
+          108,
+          85,
+          104,
+          107,
+          106,
+          82
+        ],
+        [
+          81,
+          54,
+          56,
+          58,
+          80
+        ],
+        [
+          87
+        ],
+        [
+          110,
+          96,
+          34
+        ]
+      ],
+      "fixed_quotas": [
+        1362,
+        428,
+        72,
+        306
+      ],
+      "shared_pins": 136,
+      "extra_pins": 0,
+      "worker": [
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/drain_cleaner/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/drain_cleaner/forward_response.json"
+          ],
+          "request_sha256": "53fdf340412dfec3697f99dd4347a05535dabe5ba941a3bda20cfa87b5ee69c1",
+          "response_sha256": "ebae478af60a0a3153aa68116bf22a06e220a08f589a4e5779657748694029da",
+          "wall_seconds": 0.636920485000001
+        },
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/drain_cleaner/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/drain_cleaner/reverse_response.json"
+          ],
+          "request_sha256": "a0b434f9c89ffcba28d113c9938505bcd0e9c6d082c766ebabbd08715f3224e0",
+          "response_sha256": "62289171ed1f243f3810703d7ec5fa0b679caed2b83d05e99cb6c13ca85e1422",
+          "wall_seconds": 0.3861603020000004
+        }
+      ],
+      "arms": {
+        "v13_group_quota": {
+          "output_faces": 2168,
+          "group_quotas": [
+            1362,
+            428,
+            72,
+            306
+          ],
+          "status": "eligible"
+        },
+        "v13_global_locked": {
+          "output_faces": 2168,
+          "group_quotas": [
+            1192,
+            344,
+            86,
+            546
+          ],
+          "status": "eligible"
+        },
+        "v13_global_released": {
+          "output_faces": 2168,
+          "status": "eligible"
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "v13_group_quota.obj": "c6cb266b51e0afe7d83e4f7130c449fba4fdc891ad9156bf6b3bc5b25620a859",
+        "v13_global_locked.obj": "5f30bf8dee96b18e9a12e0dd28fd62e77816eb1381f80f64ce6b625570255e7c",
+        "v13_global_released.obj": "1378a76fe04b1c5068785128582f19c2dd46bfb63a82f7e0342fc335070c003f"
+      },
+      "preparation_seconds": 1.7944164280000017
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "group": "collection:antique_ceramic_vase_01",
+      "faces": 4704,
+      "source_sha256": "e2a53b7be60ec1c7a4e404ac9699029926d68b7601b32b771d86a307a900b944",
+      "groups": [
+        [
+          204,
+          187,
+          188,
+          152,
+          153,
+          192
+        ],
+        [
+          155,
+          159,
+          178,
+          177,
+          165,
+          157,
+          163
+        ],
+        [
+          193,
+          116,
+          118,
+          126,
+          184
+        ],
+        [
+          149,
+          147,
+          162,
+          145,
+          183,
+          182,
+          124,
+          128
+        ],
+        [
+          180,
+          167,
+          174,
+          143,
+          198,
+          196,
+          197,
+          138
+        ],
+        [
+          170,
+          169,
+          171,
+          65
+        ]
+      ],
+      "fixed_quotas": [
+        1528,
+        580,
+        566,
+        654,
+        978,
+        398
+      ],
+      "shared_pins": 390,
+      "extra_pins": 0,
+      "worker": [
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/antique_ceramic_vase_01/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/antique_ceramic_vase_01/forward_response.json"
+          ],
+          "request_sha256": "0475e552d5db90959307505edf6b231f37c17d39faaad5a0e41c069eafec64ee",
+          "response_sha256": "a905ae7d9cadd7590886c8ebd67643f196d878fd47529009b47ee22d50b0eb8d",
+          "wall_seconds": 0.7433353159999996
+        },
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/antique_ceramic_vase_01/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/antique_ceramic_vase_01/reverse_response.json"
+          ],
+          "request_sha256": "a22354a08d96fa72e9274489c79725efe08b43108f47de42d75c609615eefb24",
+          "response_sha256": "735f900d4d5f07a2b196fea21e112f78d4f8c10fd2abb946af4ad79f710ca4c3",
+          "wall_seconds": 0.5809397909999987
+        }
+      ],
+      "arms": {
+        "v13_group_quota": {
+          "output_faces": 4704,
+          "group_quotas": [
+            1528,
+            580,
+            566,
+            654,
+            978,
+            398
+          ],
+          "status": "eligible"
+        },
+        "v13_global_locked": {
+          "output_faces": 4704,
+          "group_quotas": [
+            1294,
+            538,
+            608,
+            844,
+            1144,
+            276
+          ],
+          "status": "eligible"
+        },
+        "v13_global_released": {
+          "output_faces": 4704,
+          "status": "eligible"
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "v13_group_quota.obj": "45bc3282cb012fae3f8e1cf182ca00a8f791fdb4f3043c324efb61a1733ddaf4",
+        "v13_global_locked.obj": "66613485021b52328e74079c44bd920c2d7c89ff5a591ebd2b33e0380e04548d",
+        "v13_global_released.obj": "19da09c2bfc3e4ce89e5224ce6ce054070fd2ccf9cf932fd835573b2411c1cd5"
+      },
+      "preparation_seconds": 2.89111475
+    },
+    {
+      "asset": "bull_head",
+      "group": "collection:bull_head",
+      "faces": 8570,
+      "source_sha256": "6f401a28ca37ed9f780a0b6cb918683eed0e67bb67f8c416eb353cfa805b4b13",
+      "groups": [
+        [
+          367,
+          370,
+          374,
+          321,
+          147,
+          162,
+          150,
+          371
+        ],
+        [
+          139,
+          141,
+          171,
+          166,
+          168,
+          170,
+          163
+        ],
+        [
+          143,
+          145,
+          149
+        ],
+        [
+          330,
+          376,
+          188,
+          190,
+          320,
+          366,
+          326
+        ],
+        [
+          318,
+          314,
+          313,
+          312,
+          310,
+          315
+        ],
+        [
+          324,
+          389,
+          390,
+          240,
+          242,
+          258,
+          383,
+          384
+        ],
+        [
+          291,
+          294,
+          296,
+          301,
+          308,
+          303,
+          297
+        ],
+        [
+          373
+        ],
+        [
+          262,
+          306,
+          304,
+          285,
+          287,
+          289,
+          392,
+          266
+        ],
+        [
+          279,
+          194,
+          196,
+          399,
+          379,
+          393,
+          378,
+          412
+        ],
+        [
+          198,
+          200,
+          380,
+          220
+        ],
+        [
+          274
+        ],
+        [
+          272
+        ],
+        [
+          222
+        ],
+        [
+          264
+        ],
+        [
+          226
+        ],
+        [
+          244,
+          386,
+          387,
+          388
+        ],
+        [
+          223
+        ]
+      ],
+      "fixed_quotas": [
+        1256,
+        566,
+        196,
+        784,
+        518,
+        1162,
+        492,
+        62,
+        738,
+        1260,
+        412,
+        66,
+        54,
+        72,
+        66,
+        66,
+        712,
+        88
+      ],
+      "shared_pins": 822,
+      "extra_pins": 0,
+      "worker": [
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/bull_head/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/bull_head/forward_response.json"
+          ],
+          "request_sha256": "951ab9e36440e80d085b2c5c73602009c5c912ea4d7c3fdaf4faf97d0e91c99e",
+          "response_sha256": "d2a57d8b6c1f2af0a57fd80981c0d1cf34aa9b20eebf266231408077b1fb3185",
+          "wall_seconds": 0.4536141789999988
+        },
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/bull_head/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/bull_head/reverse_response.json"
+          ],
+          "request_sha256": "135354af76145b4eb2d2809e5d43612536346e89c2a8db8b89cbe2b27b80275a",
+          "response_sha256": "bdd736e5c39946c1724b76480386cbf1bf55f493d61442aaa0e03d456ce43d5f",
+          "wall_seconds": 0.49310462000000044
+        }
+      ],
+      "arms": {
+        "v13_group_quota": {
+          "output_faces": 8570,
+          "group_quotas": [
+            1256,
+            566,
+            196,
+            784,
+            518,
+            1162,
+            492,
+            62,
+            738,
+            1260,
+            412,
+            66,
+            54,
+            72,
+            66,
+            66,
+            712,
+            88
+          ],
+          "status": "eligible"
+        },
+        "v13_global_locked": {
+          "output_faces": 8570,
+          "group_quotas": [
+            1230,
+            342,
+            262,
+            738,
+            452,
+            1330,
+            550,
+            112,
+            832,
+            1250,
+            552,
+            108,
+            72,
+            118,
+            78,
+            62,
+            398,
+            84
+          ],
+          "status": "eligible"
+        },
+        "v13_global_released": {
+          "output_faces": 8570,
+          "status": "eligible"
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "v13_group_quota.obj": "102d17b7c7370a05800466878323a10a3bf0b788acdda558629723df91ce938f",
+        "v13_global_locked.obj": "e9a156efe8e65ae7b32d3f545251fc409ce49c7cc3bac0ac4de3f402d93c6c4a",
+        "v13_global_released.obj": "e56a1ceaa0e0cc3861cb46d7e07fb57223aaec53f1c6ca5bffb3de1500fcbe09"
+      },
+      "preparation_seconds": 3.3885798800000018
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "group": "collection:concrete_cat_statue",
+      "faces": 5974,
+      "source_sha256": "0f936c57a3b397b47df0166bcd199c6b023f3d9b6a84eb1df47a2cd301b808d1",
+      "groups": [
+        [
+          95,
+          271,
+          293,
+          272,
+          279,
+          278,
+          225,
+          281
+        ],
+        [
+          97,
+          104,
+          98,
+          254,
+          256
+        ],
+        [
+          102,
+          257,
+          292,
+          276,
+          275,
+          207,
+          252,
+          216
+        ],
+        [
+          274,
+          265,
+          291,
+          273,
+          277,
+          240,
+          238
+        ],
+        [
+          203,
+          205,
+          171,
+          169,
+          173,
+          174
+        ],
+        [
+          157,
+          227,
+          159,
+          165,
+          167,
+          210,
+          221,
+          223
+        ],
+        [
+          201,
+          214,
+          212,
+          267,
+          191,
+          287,
+          189,
+          266
+        ],
+        [
+          183,
+          187,
+          185,
+          181,
+          268,
+          179,
+          177
+        ]
+      ],
+      "fixed_quotas": [
+        1288,
+        376,
+        1160,
+        880,
+        448,
+        590,
+        774,
+        458
+      ],
+      "shared_pins": 578,
+      "extra_pins": 0,
+      "worker": [
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/concrete_cat_statue/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/concrete_cat_statue/forward_response.json"
+          ],
+          "request_sha256": "f0fdc7d9a65ac4f299764a574286b193e5ab491e43a89bc8f3791b6e50cedfb0",
+          "response_sha256": "cd6a12904ad4661f77df1b702d73f56f80c60e1a6c6b46ef6ce13013ddeab56c",
+          "wall_seconds": 0.3433762989999991
+        },
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/concrete_cat_statue/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc18-modern-boundaries-20261203/concrete_cat_statue/reverse_response.json"
+          ],
+          "request_sha256": "d394426784128f02944129266259392aa268114f01850e92a4bdba00c9fe9c10",
+          "response_sha256": "431945ec14b03c65762440f65f864729850a4c0da2db7ac13e8334a73844e89b",
+          "wall_seconds": 0.38848480300000077
+        }
+      ],
+      "arms": {
+        "v13_group_quota": {
+          "output_faces": 5974,
+          "group_quotas": [
+            1288,
+            376,
+            1160,
+            880,
+            448,
+            590,
+            774,
+            458
+          ],
+          "status": "eligible"
+        },
+        "v13_global_locked": {
+          "output_faces": 5974,
+          "group_quotas": [
+            1382,
+            376,
+            1020,
+            860,
+            428,
+            606,
+            838,
+            464
+          ],
+          "status": "eligible"
+        },
+        "v13_global_released": {
+          "output_faces": 5974,
+          "status": "eligible"
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "v13_group_quota.obj": "fb9fc9d63b5a0ce881347c4a339999c47335db7189ffcf443605c29566512b4c",
+        "v13_global_locked.obj": "c6d00da8404a38a26751f4d9291dcb4924b99b4e0011b62b40514ddd15e0b77f",
+        "v13_global_released.obj": "f4335ab123a933301d8b72f36af7048eb70ce4ce9393f4181d500f98ff923634"
+      },
+      "preparation_seconds": 2.6474748659999996
+    }
+  ],
+  "upstream_commit": "9e1f07b159d3cb777f1c67ed31fc11fd117986f4",
+  "script_sha256": "8d020d47506c8577024ea202adc1f5276dd57936bcc02138008e303306c2fa1e",
+  "module_sha256": "87b13e0a2765973fce986ea5484ef2e31988615042ce4b825480dbb43ccf55ab",
+  "worker_sha256": "fd54cc0d0d8079719dcc7f24fd08fc2070223931d13d14e9a3f1acd36a0823d9",
+  "node_version": "v22.22.1",
+  "bc16_geometry_sha256": "52772bbae8d8b3c80263786d58a34f40e2d5b3bccd729b06308ed1796618870b",
+  "protocol_sha256": "0ac87180137975eec113af64b9c56b1d967c53920d4054dd2b64146f29611980",
+  "bc3_geometry_sha256": "953caf4b7ab4dc5e3ee020405ab8c26d78afff3d5fbdd1bd00b29adca4e4aab7"
+}

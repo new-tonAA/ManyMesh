@@ -216,6 +216,18 @@ clustered stock governs method selection. The effect on the older
 per-node control does not reopen that candidate.
 See the [BC-17 result](tools/mmtrain/BASE_CUT_BC17_RESULT_20261203.md).
 
+## BC-18 and BC-19. Replay the global budget with group interfaces fixed
+
+Updating the solver at fixed quotas had a small PSNR effect. With the
+interfaces pinned, pooling gained +1.109 dB. Removing only the internal
+locks gained a further +0.743 dB. Both lower PSNR limits fell below the
++0.5 dB criterion. Independently replaying the pooled quotas kept +1.043 dB
+of the gain and left +0.066 dB to the global locked solve. The replay
+had a small PSNR difference and an unresolved FLIP difference against
+official cluster LOD. A candidate allocation rule still needs to improve
+quality at matched total cost. See the [boundary controls](tools/mmtrain/BASE_CUT_BC18_RESULT_20261203.md)
+and [quota replay](tools/mmtrain/BASE_CUT_BC19_RESULT_20261203.md).
+
 ## FSR interaction replicated on local Iris Xe: transfer gate passed
 
 The 640x360 comparison was preregistered and repeated across all 21 reused

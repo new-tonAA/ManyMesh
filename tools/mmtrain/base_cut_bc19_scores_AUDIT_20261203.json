@@ -1,0 +1,145 @@
+{
+  "status": "pass",
+  "score_sha256": "9b3e5300d65f91238f4407a16c617bc886a718f68be586bfbfbf31667e7b9de4",
+  "script_sha256": "2d7cad12f34755a3a05798cb388836f12ae045b9e6bd974a9c19f6c0c79628bc",
+  "verified_wasm_requests": 65,
+  "rehashed_candidate_frames": 1152,
+  "max_psnr_error_db": 1.4210854715202004e-14,
+  "effects": {
+    "v13_replayed_pool_quota_minus_v13_group_quota": {
+      "mean": 1.0432672490918238,
+      "ci95_percentile": [
+        0.3676874401994539,
+        1.8677742538145885
+      ]
+    },
+    "v13_global_locked_minus_v13_replayed_pool_quota": {
+      "mean": 0.06571682596049921,
+      "ci95_percentile": [
+        -0.014434511434735953,
+        0.12349895237741497
+      ]
+    },
+    "v13_replayed_pool_quota_minus_clusterlod_v13": {
+      "mean": 0.07545821555430887,
+      "ci95_percentile": [
+        -0.25797344147126466,
+        0.4521033170410783
+      ]
+    }
+  },
+  "assets": [
+    {
+      "asset": "rock_09",
+      "group": "collection:rock_09",
+      "rehashed_candidate_frames": 144,
+      "max_psnr_error_db": 1.4210854715202004e-14,
+      "psnr_db": {
+        "v13_replayed_pool_quota": 51.31284748155095,
+        "v13_group_quota": 51.42144016371501,
+        "v13_global_locked": 51.46471066295396,
+        "v13_global_released": 51.91507175244549,
+        "clusterlod_v13": 51.48993074977894,
+        "retargeted_group_8": 51.38206951164208
+      }
+    },
+    {
+      "asset": "moon_rock_03",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "rehashed_candidate_frames": 144,
+      "max_psnr_error_db": 1.4210854715202004e-14,
+      "psnr_db": {
+        "v13_replayed_pool_quota": 53.041943471252885,
+        "v13_group_quota": 52.97158244456096,
+        "v13_global_locked": 53.087756315931834,
+        "v13_global_released": 53.324653567468744,
+        "clusterlod_v13": 53.29217953130089,
+        "retargeted_group_8": 52.9861523401517
+      }
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "group": "collection:food_pears_asian_01",
+      "rehashed_candidate_frames": 144,
+      "max_psnr_error_db": 1.4210854715202004e-14,
+      "psnr_db": {
+        "v13_replayed_pool_quota": 61.96051533519724,
+        "v13_group_quota": 60.27789370032687,
+        "v13_global_locked": 62.019457601681076,
+        "v13_global_released": 62.38832713554413,
+        "clusterlod_v13": 62.07441063468915,
+        "retargeted_group_8": 60.20068032926878
+      }
+    },
+    {
+      "asset": "lemon",
+      "group": "collection:lemon",
+      "rehashed_candidate_frames": 144,
+      "max_psnr_error_db": 1.4210854715202004e-14,
+      "psnr_db": {
+        "v13_replayed_pool_quota": 57.434458794033226,
+        "v13_group_quota": 56.86828777745033,
+        "v13_global_locked": 57.56813813721089,
+        "v13_global_released": 58.28960444226667,
+        "clusterlod_v13": 57.789696908509484,
+        "retargeted_group_8": 56.93403059945292
+      }
+    },
+    {
+      "asset": "drain_cleaner",
+      "group": "collection:drain_cleaner",
+      "rehashed_candidate_frames": 144,
+      "max_psnr_error_db": 1.4210854715202004e-14,
+      "psnr_db": {
+        "v13_replayed_pool_quota": 60.95499525970009,
+        "v13_group_quota": 57.44132924415219,
+        "v13_global_locked": 61.05307457892234,
+        "v13_global_released": 63.143709767977015,
+        "clusterlod_v13": 59.9543731387625,
+        "retargeted_group_8": 58.02928831024432
+      }
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "group": "collection:antique_ceramic_vase_01",
+      "rehashed_candidate_frames": 144,
+      "max_psnr_error_db": 7.105427357601002e-15,
+      "psnr_db": {
+        "v13_replayed_pool_quota": 58.32626727046361,
+        "v13_group_quota": 57.41246653695473,
+        "v13_global_locked": 58.14304997173135,
+        "v13_global_released": 58.98825723194451,
+        "clusterlod_v13": 58.88511678885882,
+        "retargeted_group_8": 57.33873858446884
+      }
+    },
+    {
+      "asset": "bull_head",
+      "group": "collection:bull_head",
+      "rehashed_candidate_frames": 144,
+      "max_psnr_error_db": 1.4210854715202004e-14,
+      "psnr_db": {
+        "v13_replayed_pool_quota": 57.907585040956555,
+        "v13_group_quota": 56.50680886116413,
+        "v13_global_locked": 57.97132662208454,
+        "v13_global_released": 58.53315820616886,
+        "clusterlod_v13": 57.58470939574247,
+        "retargeted_group_8": 56.54080925998034
+      }
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "group": "collection:concrete_cat_statue",
+      "rehashed_candidate_frames": 144,
+      "max_psnr_error_db": 1.4210854715202004e-14,
+      "psnr_db": {
+        "v13_replayed_pool_quota": 60.863038366115866,
+        "v13_group_quota": 60.555704298211616,
+        "v13_global_locked": 61.01987173643843,
+        "v13_global_released": 61.687666884299794,
+        "clusterlod_v13": 60.127568147193706,
+        "retargeted_group_8": 60.47343121088672
+      }
+    }
+  ]
+}

@@ -1,0 +1,599 @@
+{
+  "status": "complete",
+  "assets": [
+    {
+      "asset": "rock_09",
+      "group": "collection:rock_09",
+      "faces": 6204,
+      "source_sha256": "36c462629961d37637046ac93c7ec5027d1dc9e1e6aa23239f94ecf2c2d2c0ba",
+      "old_quotas": [
+        1120,
+        494,
+        572,
+        1144,
+        672,
+        542,
+        542,
+        438,
+        548,
+        132
+      ],
+      "replayed_quotas": [
+        1304,
+        468,
+        552,
+        1372,
+        612,
+        410,
+        434,
+        472,
+        452,
+        128
+      ],
+      "actual_quotas": [
+        1304,
+        468,
+        552,
+        1372,
+        612,
+        410,
+        434,
+        472,
+        452,
+        128
+      ],
+      "worker": [
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/rock_09/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/rock_09/forward_response.json"
+          ],
+          "request_sha256": "28f924695c063ffdaea8a486376d97d01bc03b0fb0d7db17e1d6f2770517d445",
+          "response_sha256": "1dd1943f8e7560256ec77c907f551673718cfbe959e6612081d9f5010f49fc5b",
+          "wall_seconds": 0.3830242469999998
+        },
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/rock_09/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/rock_09/reverse_response.json"
+          ],
+          "request_sha256": "bb9f1d231d6a635207a6ef9e4611ca02993d40e5d4ee167f042ddcbe565849ee",
+          "response_sha256": "525bef5ed825e5d8768903d9dbd6353fcb8b0a42f275280d6e7b3eee554a3c48",
+          "wall_seconds": 0.390459718999999
+        }
+      ],
+      "archived_request_sha256": "488f888daa7f95ed518eb8a14cef5a5c09ea6603194472c71f6f630fae207729",
+      "arms": {
+        "v13_replayed_pool_quota": {
+          "status": "eligible"
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "v13_replayed_pool_quota.obj": "28c0cfa52c5bcaa3887e875db98aecf3cad2cca0f80b50d6ad64b646811ff40f"
+      },
+      "preparation_seconds": 1.7029045479999994
+    },
+    {
+      "asset": "moon_rock_03",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "faces": 2796,
+      "source_sha256": "2779fd1f5acaefcdff7eb1747af94faf734687b3ccc4ff83b5c592d8e532c1fd",
+      "old_quotas": [
+        702,
+        592,
+        1090,
+        412
+      ],
+      "replayed_quotas": [
+        650,
+        480,
+        1250,
+        416
+      ],
+      "actual_quotas": [
+        650,
+        480,
+        1250,
+        416
+      ],
+      "worker": [
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/moon_rock_03/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/moon_rock_03/forward_response.json"
+          ],
+          "request_sha256": "34ce0e5f83c0a4df8ad67a82f9cfdf0b6a5bd6fa2a4494557f177a5af61a746d",
+          "response_sha256": "3e12488be62e9419be21b91b8ea158a6723fccee043fe6e3f78a039c2bcb4ce4",
+          "wall_seconds": 0.2813201100000011
+        },
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/moon_rock_03/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/moon_rock_03/reverse_response.json"
+          ],
+          "request_sha256": "3b127dbdf2b1915b12147730d70c86027dd7f36e459d95cd18dcd34b576a7732",
+          "response_sha256": "550e4aebe2418f43e67e8031b740e673b44dbd79c6da308848839e47899c4e40",
+          "wall_seconds": 0.28169642199999956
+        }
+      ],
+      "archived_request_sha256": "5480ad14872e4a12ad18d29133b21283e2401f6851f32d9ad2cc8d8f7684681b",
+      "arms": {
+        "v13_replayed_pool_quota": {
+          "status": "eligible"
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "v13_replayed_pool_quota.obj": "53fe0247018898fbad7478225ff85c279f9222126f5e4d436734fbd7f0bbc466"
+      },
+      "preparation_seconds": 1.0329736459999985
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "group": "collection:food_pears_asian_01",
+      "faces": 6284,
+      "source_sha256": "acbc5591e237a9cf5d48768d9cfea303fc2398fd11dda11b41dadcc49927c50f",
+      "old_quotas": [
+        510,
+        838,
+        454,
+        800,
+        602,
+        184,
+        550,
+        614,
+        508,
+        430,
+        794
+      ],
+      "replayed_quotas": [
+        736,
+        528,
+        602,
+        686,
+        702,
+        266,
+        278,
+        810,
+        384,
+        710,
+        582
+      ],
+      "actual_quotas": [
+        736,
+        528,
+        602,
+        686,
+        702,
+        266,
+        278,
+        810,
+        384,
+        710,
+        582
+      ],
+      "worker": [
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/food_pears_asian_01/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/food_pears_asian_01/forward_response.json"
+          ],
+          "request_sha256": "6f2e625a5734419c6ff2944752a9f982b22b00fe11ef0fce5e44ec63978e9206",
+          "response_sha256": "538e3461785d982dbc79c147f52f382f153c0ab844a7c5c8f54029627c9a4887",
+          "wall_seconds": 0.2879996810000005
+        },
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/food_pears_asian_01/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/food_pears_asian_01/reverse_response.json"
+          ],
+          "request_sha256": "6fc73e0fb82ed06814dce3d55172c734d5eb9c84452319b3f7ed79a3137bb16e",
+          "response_sha256": "140ff8aae61979b3ca0b66289928205b91b287e036845be3c1ec2a85d008637b",
+          "wall_seconds": 0.29701421300000064
+        }
+      ],
+      "archived_request_sha256": "5f39e8d0da795b71392293d6a2a9eb4f41d46ec0554e04f679c2918199eb0398",
+      "arms": {
+        "v13_replayed_pool_quota": {
+          "status": "eligible"
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "v13_replayed_pool_quota.obj": "43b078270ee60f06fe1db3fc4581568d7be0adb414e11ba679c2254458661218"
+      },
+      "preparation_seconds": 1.3883086379999998
+    },
+    {
+      "asset": "lemon",
+      "group": "collection:lemon",
+      "faces": 2004,
+      "source_sha256": "a672fb2473321456b9f6bdc0dcb64c4d6e73c4d7986d1270ca2d56e08c16fcdd",
+      "old_quotas": [
+        448,
+        732,
+        548,
+        276
+      ],
+      "replayed_quotas": [
+        496,
+        718,
+        482,
+        308
+      ],
+      "actual_quotas": [
+        496,
+        718,
+        482,
+        308
+      ],
+      "worker": [
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/lemon/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/lemon/forward_response.json"
+          ],
+          "request_sha256": "24589d4302486c29e79e341ff708b7884fae715cd5d92d010e59eb389d05b51a",
+          "response_sha256": "f1547e5bca4036a06dd2eaa01ffb53dab68707da60ceb553a9bf8faf448a7c5a",
+          "wall_seconds": 0.28237661500000044
+        },
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/lemon/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/lemon/reverse_response.json"
+          ],
+          "request_sha256": "16a3d45d781c8cd73fb857e35d42ab1ce99b209a405cce23ecdcb7b150dcb386",
+          "response_sha256": "de7c0aa4fc2bf40a50f8bed1c7694559b3b60e2672cc1e0d6c282c751baca140",
+          "wall_seconds": 0.28487510599999943
+        }
+      ],
+      "archived_request_sha256": "1965899b9a58862ac69c9ac7bffaa94dab545d2ed1bb3755a37855cbf659e90e",
+      "arms": {
+        "v13_replayed_pool_quota": {
+          "status": "eligible"
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "v13_replayed_pool_quota.obj": "65393ecc2881b1eb33c25426e98c01bb21eeb46d887477625af82afafc53f1e2"
+      },
+      "preparation_seconds": 0.9045194300000006
+    },
+    {
+      "asset": "drain_cleaner",
+      "group": "collection:drain_cleaner",
+      "faces": 2168,
+      "source_sha256": "fbc0f28a31964b5397dc40b49ba73ac4ba54145973ce4042c7dcd61e90f1e3f4",
+      "old_quotas": [
+        1362,
+        428,
+        72,
+        306
+      ],
+      "replayed_quotas": [
+        1192,
+        344,
+        86,
+        546
+      ],
+      "actual_quotas": [
+        1192,
+        344,
+        86,
+        546
+      ],
+      "worker": [
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/drain_cleaner/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/drain_cleaner/forward_response.json"
+          ],
+          "request_sha256": "dd6182ba89d4206db6e5be7b49a0d8dd34431a825406e6d3263010463a552650",
+          "response_sha256": "e7342ac7ceaa366629abf0fc6cc26a4fb12174a927a7b99406fa804ce3f2ce83",
+          "wall_seconds": 0.4048353450000004
+        },
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/drain_cleaner/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/drain_cleaner/reverse_response.json"
+          ],
+          "request_sha256": "f276065968f0402a5646cff03890e4e9f0783ce7e822e0e175f117b4da6787d1",
+          "response_sha256": "1d501f35521f991db6468a29c096e1949b7031a9f15c9de3ce9364c62d2105b2",
+          "wall_seconds": 0.28436755499999933
+        }
+      ],
+      "archived_request_sha256": "53fdf340412dfec3697f99dd4347a05535dabe5ba941a3bda20cfa87b5ee69c1",
+      "arms": {
+        "v13_replayed_pool_quota": {
+          "status": "eligible"
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "v13_replayed_pool_quota.obj": "1d76befa3a0d4c244f6f214c6baeb766c4921fa53bb084e18ffa3370df785de0"
+      },
+      "preparation_seconds": 1.060108314999999
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "group": "collection:antique_ceramic_vase_01",
+      "faces": 4704,
+      "source_sha256": "e2a53b7be60ec1c7a4e404ac9699029926d68b7601b32b771d86a307a900b944",
+      "old_quotas": [
+        1528,
+        580,
+        566,
+        654,
+        978,
+        398
+      ],
+      "replayed_quotas": [
+        1294,
+        538,
+        608,
+        844,
+        1144,
+        276
+      ],
+      "actual_quotas": [
+        1294,
+        538,
+        608,
+        844,
+        1144,
+        276
+      ],
+      "worker": [
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/antique_ceramic_vase_01/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/antique_ceramic_vase_01/forward_response.json"
+          ],
+          "request_sha256": "75d08af7f7233d1f1575aa01e5d3a1dca1d81872a1f3ff67c3c1ff3b0cf93f0a",
+          "response_sha256": "ca55380181a2723d0aa88a92a8f104bd8947f6beb7f6ae644ea11444d6844e55",
+          "wall_seconds": 0.2857992180000011
+        },
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/antique_ceramic_vase_01/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/antique_ceramic_vase_01/reverse_response.json"
+          ],
+          "request_sha256": "8513a54651ccd7391e864d87743da8fdb83344882d0a6fc6c5bc0af922342a16",
+          "response_sha256": "737971d0e728914331ed62680eb1aab7ff6a21d9f8f27c3c018ca278cd378f09",
+          "wall_seconds": 0.3347789360000011
+        }
+      ],
+      "archived_request_sha256": "0475e552d5db90959307505edf6b231f37c17d39faaad5a0e41c069eafec64ee",
+      "arms": {
+        "v13_replayed_pool_quota": {
+          "status": "eligible"
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "v13_replayed_pool_quota.obj": "24cf57f09edd36c2ddda3d45cabc2d60cb8a30f1d831cb2207431d954dd03289"
+      },
+      "preparation_seconds": 1.3099191580000014
+    },
+    {
+      "asset": "bull_head",
+      "group": "collection:bull_head",
+      "faces": 8570,
+      "source_sha256": "6f401a28ca37ed9f780a0b6cb918683eed0e67bb67f8c416eb353cfa805b4b13",
+      "old_quotas": [
+        1256,
+        566,
+        196,
+        784,
+        518,
+        1162,
+        492,
+        62,
+        738,
+        1260,
+        412,
+        66,
+        54,
+        72,
+        66,
+        66,
+        712,
+        88
+      ],
+      "replayed_quotas": [
+        1230,
+        342,
+        262,
+        738,
+        452,
+        1330,
+        550,
+        112,
+        832,
+        1250,
+        552,
+        108,
+        72,
+        118,
+        78,
+        62,
+        398,
+        84
+      ],
+      "actual_quotas": [
+        1230,
+        342,
+        262,
+        738,
+        452,
+        1330,
+        550,
+        112,
+        832,
+        1250,
+        552,
+        108,
+        72,
+        118,
+        78,
+        62,
+        398,
+        84
+      ],
+      "worker": [
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/bull_head/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/bull_head/forward_response.json"
+          ],
+          "request_sha256": "10122d257ab1e841aa7c5e635483c0021365cbbefcc7360cc8ec8084f573d515",
+          "response_sha256": "cd1e5be562a1419196b4f65f5eca07afd93f550b2d017bbd04e4e39870b9aec3",
+          "wall_seconds": 0.34357883500000064
+        },
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/bull_head/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/bull_head/reverse_response.json"
+          ],
+          "request_sha256": "da9d28642467cfce9782643fa42b5f2ca31fbe50ee6e20c20d0bcb9f06debaf4",
+          "response_sha256": "c40f32bfeb63f09c6c416738cbb5d44746e036094237a8edec957964a764fddf",
+          "wall_seconds": 0.28901003599999875
+        }
+      ],
+      "archived_request_sha256": "951ab9e36440e80d085b2c5c73602009c5c912ea4d7c3fdaf4faf97d0e91c99e",
+      "arms": {
+        "v13_replayed_pool_quota": {
+          "status": "eligible"
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "v13_replayed_pool_quota.obj": "fbbf5f2c3dd2e43bd26e2b1e2c297e77585162e7244ee3b698a6f5d126f708a0"
+      },
+      "preparation_seconds": 1.8306178529999997
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "group": "collection:concrete_cat_statue",
+      "faces": 5974,
+      "source_sha256": "0f936c57a3b397b47df0166bcd199c6b023f3d9b6a84eb1df47a2cd301b808d1",
+      "old_quotas": [
+        1288,
+        376,
+        1160,
+        880,
+        448,
+        590,
+        774,
+        458
+      ],
+      "replayed_quotas": [
+        1382,
+        376,
+        1020,
+        860,
+        428,
+        606,
+        838,
+        464
+      ],
+      "actual_quotas": [
+        1382,
+        376,
+        1020,
+        860,
+        428,
+        606,
+        838,
+        464
+      ],
+      "worker": [
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/concrete_cat_statue/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/concrete_cat_statue/forward_response.json"
+          ],
+          "request_sha256": "3fe0f8aec6f5bf78fbccf10fec701319de396f7ebc8cf5b00034c2623e6284cc",
+          "response_sha256": "4981766694d83e02a966edfce700f9489aac74b4f18f5c1eddd407993133b7b4",
+          "wall_seconds": 0.3805366690000014
+        },
+        {
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/tools/mmtrain/meshopt_v13_pinned_batch.mjs",
+            "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3/js/meshopt_simplifier.js",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/concrete_cat_statue/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc19-quota-replay-20261203/geometry/concrete_cat_statue/reverse_response.json"
+          ],
+          "request_sha256": "433ef9d58a18d21fbc1e89ac083dbf294bfbfb769219571426c6ff119ccae845",
+          "response_sha256": "eb2c6b7767cbdd5e444b84f80f1c5f9bb40986946c24ac02a83474ec039d8277",
+          "wall_seconds": 0.27794716200000025
+        }
+      ],
+      "archived_request_sha256": "f0fdc7d9a65ac4f299764a574286b193e5ab491e43a89bc8f3791b6e50cedfb0",
+      "arms": {
+        "v13_replayed_pool_quota": {
+          "status": "eligible"
+        }
+      },
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "v13_replayed_pool_quota.obj": "cb6df952fcc0e1b6bbd7c87bbbcd294b04b3b4c733a99a43c68262413a0030cb"
+      },
+      "preparation_seconds": 1.4968554539999985
+    }
+  ],
+  "prior_geometry_sha256": "6562cfd58ed29d806329bb4d9b0494a9ad0f3c71992d723a72b0dca686659280",
+  "prior_scores_sha256": "b32b4fc0582491194e721177028e7cf5ba202313f4e239f760ead59fb2ad7453",
+  "protocol_sha256": "ef012e15aecefc8136f3738c8b22c834a7c36d67a0f5916affea72addd803226",
+  "module_sha256": "87b13e0a2765973fce986ea5484ef2e31988615042ce4b825480dbb43ccf55ab",
+  "script_sha256": "df5abbdea86f3e83ad76453b2cc0c09d2cc640483df6b59305394a59f9577730",
+  "bench_sha256": "23276d04682183694f5e26a3e8edf8ad4aa757ca82f2e8901d64b35e620fbc14",
+  "device": "D3D12 (Intel(R) Iris(R) Xe Graphics)"
+}

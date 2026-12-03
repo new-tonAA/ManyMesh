@@ -742,6 +742,19 @@ domain-size effect over the older per-node control. The stronger
 official clustered control remains ahead in its separate exact-face
 comparison. See the [BC-17 result](tools/mmtrain/BASE_CUT_BC17_RESULT_20261203.md).
 
+BC-18 kept the solver version, group interfaces and total budget fixed.
+Global pooling recovered +1.109 dB over fixed separate quotas. Removing
+the internal pins in that same global simplifier recovered a further
++0.743 dB. The solver version change was −0.054 dB. BC-19 reproduced
++1.043 dB by replaying the global locked quotas in independent groups.
+Equal-quota global scheduling then gained +0.066 dB [−0.014, +0.123].
+The replay was close to the official cluster hierarchy on PSNR and its
+FLIP difference remained unresolved. The measured allocation effect
+supports a scoped analysis. A paper method still needs a rule that moves
+the quality-cost frontier on legal cuts and independent assets. See the
+[boundary controls](tools/mmtrain/BASE_CUT_BC18_RESULT_20261203.md) and
+[quota replay](tools/mmtrain/BASE_CUT_BC19_RESULT_20261203.md).
+
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view
 sets. PSNR changed by +0.0429 dB for the candle holder and -0.0920 dB for the
