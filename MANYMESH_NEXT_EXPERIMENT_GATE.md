@@ -70,6 +70,10 @@ produced 0/150 quality passes; its fastest candidate was 2.99% slower and its
 best PSNR candidate remained 32.99 dB behind meshoptimizer. This closes local
 cut selection changes, while preserving the distinction from a genuinely new
 hierarchy and from additive per-node receipts.
+A 64/64 cluster partition changed the graph to 178 nodes but still scored
+19.07 dB at 1,337 faces and was 4.35% slower than meshoptimizer. Cluster-size
+alone is therefore closed; a remaining candidate must change the construction
+objective rather than only the partition limits.
 The same protocol on the CC-BY GlassBrokenWindow development asset also loses
 to same-face meshoptimizer by 2.48 dB mean PSNR and is 2.15% slower after
 matched normals; see

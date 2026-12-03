@@ -79,7 +79,10 @@ An exhaustive forced-node neighborhood on the same 150-node armchair DAG
 found 0/150 quality passes; its fastest legal replacement was still 2.99%
 slower than meshoptimizer and its best PSNR candidate remained 32.99 dB
 behind. This closes local one-node selection changes, not a new hierarchy or
-context-aware construction.
+context-aware construction. A genuinely different 64/64 cluster partition
+also scored 19.07 dB at the same faces and was 4.35% slower than meshoptimizer,
+so cluster-size-only construction is closed as well; see the
+[64/64 control](tools/mmgeo/MULTIVIEW_HARDWARE_CLUSTER64_CHINESE_ARMCHAIR_20261205.md).
 
 The frozen same-child parent-choice screen also failed: substituting one
 already-built legal parent left all eight final FSR1 images byte-identical at

@@ -124,6 +124,12 @@ local selection changes around the current hierarchy, without pretending that
 whole-scene losses are additive per node. See the
 [forced-node neighborhood report](tools/mmgeo/FORCED_NODE_NEIGHBORHOOD_CHINESE_ARMCHAIR_20261205.md).
 
+A genuinely different 64/64 cluster partition also failed on the armchair:
+at the same 1,337 faces it scored 19.07 dB mean PSNR and was 4.35% slower than
+meshoptimizer, essentially unchanged from the default 128/128 cut. Cluster
+size alone is therefore closed as a rescue mechanism. See the
+[64/64 cluster control](tools/mmgeo/MULTIVIEW_HARDWARE_CLUSTER64_CHINESE_ARMCHAIR_20261205.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched
