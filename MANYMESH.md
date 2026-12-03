@@ -117,6 +117,15 @@ complete-cost comparison against meshoptimizer. If it does not produce a
 repeatable Pareto improvement, the defensible SIGGRAPH output is the benchmark
 and negative-result analysis rather than a claimed new decoder.
 
+## Verification boundary
+
+The Python selector tests and the Iris Xe/D3D12 hardware screens run on this
+machine. The prescribed native C++ test has not been re-run in this turn:
+`ManyMesh-Ubuntu-D` is registered and its D-drive VHDX remains 90.5 GB, but
+launching the distro still returns `Wsl/Service/E_ACCESSDENIED`. Windows
+executables remain intentionally unrun under Smart App Control, so this is an
+unverified test boundary, not a pass or a code failure.
+
 ## What the evidence says
 
 - **Face allocation with fixed group interfaces:** on the eight BC-16
