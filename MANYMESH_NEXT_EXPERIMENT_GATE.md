@@ -51,6 +51,8 @@ cost receipts; its triangle-proxy pilot is documented in the [selector pilot](to
 The first software-only metric plumbing is recorded in the [quality preflight](tools/mmgeo/QUALITY_PREFLIGHT_20261204.md)
 and carries no hardware-cost claim.
 The first multi-threshold image-quality curve is recorded in the [threshold-cut calibration](tools/mmgeo/QUALITY_CURVE_20261204.md).
+The first Iris Xe/D3D12 same-face hardware comparison closes the tested
+threshold/ratio variant against meshoptimizer; see the [hardware quality-cost curve](tools/mmgeo/HARDWARE_QUALITY_COST_CURVE_20261204.md).
 
 ## Operator floor dominates the standard FSR1 metric: measurement gate passed
 
