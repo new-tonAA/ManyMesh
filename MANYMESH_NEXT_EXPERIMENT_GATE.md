@@ -14,6 +14,33 @@ its owner and must not be linked in a double-blind submission. See the
 [anonymity policy](https://s2027.siggraph.org/anonymity-policy/). The schedule
 does not relax the evidence gate.
 
+## Quality-constrained cost-aware cut: the only active performance candidate
+
+The current direction is now performance-first. The candidate keeps the
+official meshoptimizer v1.3 hierarchy and every legal group boundary fixed,
+then chooses a runtime cut by the measured marginal cost of each refinement.
+The score is quality loss per cost unit, where cost will be reported separately
+for triangle/binning work, vertex work, bytes, CPU selection, and complete GPU
+frame time. A cut is eligible only when its held-out LDR-FLIP and silhouette
+error are no worse than the official cut by the predeclared margin. The
+controller may therefore spend geometry where it buys the most quality under a
+fixed quality floor, rather than claiming a PSNR gain.
+
+The development comparator is the unmodified meshoptimizer v1.3 cut at the
+same camera path and quality floor, with QEM and the current ManyMesh cut kept
+as additional controls. The first screen will use the existing eight BC-16
+assets for development only, then a frozen untouched asset set if the gate
+passes. The pass condition is a paired reduction in complete GPU frame time or
+vertex/triangle bandwidth with non-inferior FLIP, silhouette error, SSIM and
+topology/boundary validity. Equal static faces, an offline quota replay, or a
+software-renderer time result cannot pass this gate. A real hardware GPU is
+required for the performance claim, and a phone is required before making a
+mobile claim.
+
+This is a hypothesis, not a SIGGRAPH contribution yet. If the controller does
+not reduce measured cost at the fixed quality floor against official v1.3, the
+candidate closes and the project remains a benchmark/negative-result study.
+
 ## Operator floor dominates the standard FSR1 metric: measurement gate passed
 
 A frozen exact decomposition on the same 21 reused models / 16 source groups

@@ -83,3 +83,29 @@ To control D: usage, only the regenerable `/root/.cache/uv` (about 1.6 GiB),
 were removed. The VHDX host-level `Optimize-VHD` operation was attempted only
 after shutdown but rejected by the host authorization policy, so no security
 setting or disk policy was changed.
+
+## Current `main` source recheck
+
+The previous section used an older WSL checkout. To remove that ambiguity, the
+existing checkout was first stashed and then detached at current repository
+`main` commit `c6d935cf78ad0eda132cfb72eacf337c31f47bbc`. Its tracked C++ files
+matched the E-drive worktree. A sparse checkout supplied only the build paths;
+the pre-existing WSL edits remain recoverable as `stash@{0}` and were not
+discarded. No second build directory was created.
+
+The existing CMake build reconfigured successfully and the forced
+`test_manymesh` rebuild completed **48/48** Ninja steps. The resulting binary
+SHA-256 is
+`DC711127544D749CE8A2D15BDF4A271C96AD66E1B3D58E6F4F3FA60EB4AFEFC4`.
+The loopback Range fixture then ran the current binary and passed **95/95**
+tests with exit code 0. The current-suite log SHA-256 is
+`AB0D4B490B7028140490CDCDC34487F4107563774EE2D8C1D2856829AF9DC559`.
+
+The current `compute_test` was also forced from a clean target. Its rebuild
+completed **532/532** steps and produced binary SHA-256
+`30D2CE0D5D2429E859D99BA915807D4268D985690B9445C565BC23CE9995907A`.
+Vulkan passed **7/7** on Mesa llvmpipe. Default OpenGL passed **6/7**, with
+only `ComputeTest.graphicsConsumesComputeOutput` skipped because that case is
+Vulkan-only. These are CPU software-renderer checks, not hardware Iris Xe or
+mobile performance evidence. The current compute logs are retained outside
+Git under `out/wsl-current-main-compute-*.log`.
