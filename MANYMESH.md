@@ -117,6 +117,13 @@ parents passed. This is still new-asset development evidence, but it makes a
 single-model explanation less plausible. See the
 [armchair hardware screen](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_CHINESE_ARMCHAIR_20261205.md).
 
+A preregistered multi-budget extension then tested coarser legal cuts on the
+same armchair DAG. Ratios 0.55, 0.60, and 0.65 all remained slower than the
+1,337-face meshoptimizer control; the best image trade (ratio 0.65) was still
+0.3982 dB lower in mean PSNR and 5.63% slower. This closes the tested uniform
+ratio extension rather than just the matched 0.55 cut. See the
+[multi-budget ratio report](tools/mmgeo/MULTIVIEW_HARDWARE_RATIO_EXTENSION_CHINESE_ARMCHAIR_20261204.md).
+
 An exhaustive single-node neighborhood around that armchair cut then forced
 all 150 DAG nodes one at a time and measured each resulting legal whole-scene
 cut. None met the quality floor; the fastest was still 2.49% slower than

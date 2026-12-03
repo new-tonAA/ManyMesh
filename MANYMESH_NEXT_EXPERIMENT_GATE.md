@@ -82,6 +82,11 @@ The stock normal-cone clustering option also failed at 1,335 matched faces:
 5.8005 dB below meshoptimizer and 1.60% slower. Close this as a baseline;
 the next candidate must change the construction objective or geometry. See the
 [cone-weight screen](tools/mmgeo/MULTIVIEW_HARDWARE_CONE_WEIGHT_CHINESE_ARMCHAIR_20261206.md).
+A multi-budget armchair extension then tested uniform ratios 0.55, 0.60, and
+0.65; all were slower than the 1,337-face meshoptimizer control, and ratio
+0.65 still lost 0.3982 dB mean PSNR while being 5.63% slower. Close this
+uniform-ratio extension; it does not exercise the per-node worst-view selector.
+See the [ratio extension](tools/mmgeo/MULTIVIEW_HARDWARE_RATIO_EXTENSION_CHINESE_ARMCHAIR_20261204.md).
 The same protocol on the CC-BY GlassBrokenWindow development asset also loses
 to same-face meshoptimizer by 2.48 dB mean PSNR and is 2.15% slower after
 matched normals; see

@@ -38,6 +38,13 @@ another existing cluster switch. See the [normal-parity reports](tools/mmgeo/MUL
 [armchair screen](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_CHINESE_ARMCHAIR_20261205.md),
 and [cone-weight control](tools/mmgeo/MULTIVIEW_HARDWARE_CONE_WEIGHT_CHINESE_ARMCHAIR_20261206.md).
 
+A preregistered armchair multi-budget extension also failed: uniform ratios
+0.55, 0.60, and 0.65 were all slower than the 1,337-face meshoptimizer cut;
+ratio 0.65, the best image trade, remained 0.3982 dB lower in mean PSNR and
+5.63% slower. This closes the tested uniform-ratio extension and leaves a
+different hierarchy construction or measured cost model as the only open
+performance mechanism. See the [multi-budget ratio report](tools/mmgeo/MULTIVIEW_HARDWARE_RATIO_EXTENSION_CHINESE_ARMCHAIR_20261204.md).
+
 The next conventional performance control also failed: static batching reduced
 seven mixed-scene asset draws to one but raised median Iris Xe/D3D12 time by
 3.48% for source geometry and 2.22% for the depth-2 cut, with no meaningful

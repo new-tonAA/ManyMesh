@@ -95,6 +95,13 @@ matched faces: it remained 5.8005 dB below meshoptimizer and 1.60% slower.
 This closes cone weighting as a baseline, not a new method; see the
 [cone-weight control](tools/mmgeo/MULTIVIEW_HARDWARE_CONE_WEIGHT_CHINESE_ARMCHAIR_20261206.md).
 
+A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
+same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face
+meshoptimizer control; ratio 0.65 was still 0.3982 dB lower in mean PSNR and
+5.63% slower. Close this ratio extension as well. The remaining candidate must
+change hierarchy construction or the measured cost model, not add another
+ratio or threshold. See the [multi-budget report](tools/mmgeo/MULTIVIEW_HARDWARE_RATIO_EXTENSION_CHINESE_ARMCHAIR_20261204.md).
+
 The frozen same-child parent-choice screen also failed: substituting one
 already-built legal parent left all eight final FSR1 images byte-identical at
 the same face count and boundary. This closes that specific pair and gives no
