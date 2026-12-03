@@ -1,0 +1,6030 @@
+{
+  "status": "complete",
+  "bc12_geometry_sha256": "9067da435ca2c451cf210b746712d74252cba6b6e49668e9105284ba14d67946",
+  "script_sha256": "2d375e3b2eeb79226c8814feefe14e62496fe33295c436278ed81d45dafeb2df",
+  "assets": [
+    {
+      "asset": "Ottoman_01",
+      "group": "collection:Ottoman_01",
+      "target_faces": 2120,
+      "source_faces": 4240,
+      "covered_faces": 1920,
+      "pairs": [
+        {
+          "nodes": [
+            102,
+            103
+          ],
+          "seam_edges": 24,
+          "source_faces": 988,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            105,
+            106
+          ],
+          "seam_edges": 27,
+          "source_faces": 1024,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.13151546424925176,
+            "bound": -1.4276107735454642,
+            "changed_face_indices": [
+              51,
+              52,
+              53,
+              54,
+              61,
+              62,
+              63,
+              65,
+              66,
+              67,
+              68,
+              69,
+              125,
+              126,
+              132,
+              856,
+              866,
+              867,
+              876,
+              877,
+              878,
+              879,
+              880,
+              881,
+              882,
+              883,
+              884,
+              899,
+              900,
+              987
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.10478764998270679,
+            "bound": -4.060017747769748,
+            "changed_face_indices": [
+              51,
+              52,
+              65,
+              66,
+              67,
+              125,
+              126,
+              132,
+              324,
+              326,
+              327,
+              328,
+              866,
+              867,
+              876,
+              877,
+              878,
+              879,
+              880,
+              881,
+              882,
+              883,
+              884,
+              987
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            108,
+            87
+          ],
+          "seam_edges": 19,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.0951738810375086,
+            "bound": -1.061862243025218,
+            "changed_face_indices": [
+              336,
+              340,
+              341,
+              342,
+              343,
+              364,
+              365,
+              366,
+              367,
+              368,
+              369,
+              370,
+              385,
+              386,
+              387,
+              388,
+              389,
+              415,
+              416,
+              417,
+              418,
+              419,
+              420,
+              421,
+              422,
+              440,
+              441,
+              442,
+              443,
+              444,
+              445,
+              446,
+              449,
+              451,
+              452,
+              524,
+              525,
+              526,
+              527,
+              528,
+              529,
+              530,
+              531,
+              532,
+              533,
+              542,
+              543,
+              544,
+              545,
+              546,
+              547,
+              548,
+              549,
+              551,
+              575,
+              576,
+              577,
+              578,
+              579,
+              580,
+              581,
+              582,
+              593,
+              594,
+              595,
+              596,
+              615,
+              616,
+              617,
+              618
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.04216077229766702,
+            "bound": -2.3171606911996623,
+            "changed_face_indices": [
+              336,
+              340,
+              341,
+              342,
+              343,
+              364,
+              365,
+              366,
+              367,
+              368,
+              369,
+              370,
+              385,
+              386,
+              387,
+              388,
+              389,
+              390,
+              413,
+              414,
+              415,
+              416,
+              417,
+              418,
+              419,
+              420,
+              421,
+              422,
+              440,
+              441,
+              442,
+              443,
+              444,
+              445,
+              446,
+              524,
+              525,
+              526,
+              527,
+              528,
+              529,
+              530,
+              531,
+              532,
+              533,
+              542,
+              543,
+              544,
+              545,
+              546,
+              547,
+              548,
+              549,
+              551,
+              575,
+              576,
+              577,
+              578,
+              579,
+              580,
+              581,
+              582,
+              593,
+              594,
+              595,
+              596,
+              615,
+              616,
+              617,
+              618
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            92,
+            101
+          ],
+          "seam_edges": 16,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            73,
+            76
+          ],
+          "seam_edges": 11,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.040750964330148035,
+            "bound": -2.0396717209376365,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.026503392719272115,
+            "bound": -1.439030253382672,
+            "changed_face_indices": [
+              105,
+              184
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            71,
+            94
+          ],
+          "seam_edges": 10,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.000708907994978837,
+            "bound": -0.008076182527467946,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.000708907994978837,
+            "bound": -0.0507154651059456,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            99,
+            90
+          ],
+          "seam_edges": 4,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.0,
+            "bound": -1.1102230246251565e-16,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0,
+            "bound": -1.9735135747822596e-10,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        }
+      ],
+      "seconds": 12.024704587,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/Ottoman_01/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/Ottoman_01/response.json"
+      ],
+      "request_sha256": "d20b5acb7bc66c353f52b770841a28c8e6d98da51e06e727d49a83a7f85a5936",
+      "response_sha256": "33a4892876b533f597f2e3ba22edb00e5e4847af7c1f25ef207210860fa16fa7",
+      "node_seconds": 0.39562010899999933,
+      "status": "eligible",
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "facing_seam.obj": "deb574e654c90b371b55f44b85ea630a3eee6bfcfe8ea875783a847448018502",
+        "visible_seam.obj": "aa2f360606877e1c78355e260de908d99ecb08d4e9733c07cb3c6a7c7779388e"
+      }
+    },
+    {
+      "asset": "moon_rock_03",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "target_faces": 2798,
+      "source_faces": 5598,
+      "covered_faces": 256,
+      "pairs": [
+        {
+          "nodes": [
+            148,
+            145
+          ],
+          "seam_edges": 23,
+          "source_faces": 896,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.08385926690319691,
+            "bound": -3.5945375793142347,
+            "changed_face_indices": [
+              16,
+              17,
+              18,
+              19,
+              53,
+              54,
+              65,
+              71,
+              79,
+              81,
+              82,
+              84,
+              86,
+              88,
+              126,
+              127,
+              128,
+              133,
+              134,
+              380,
+              381,
+              382,
+              383,
+              638,
+              643,
+              658,
+              661,
+              707,
+              708,
+              709,
+              711,
+              713,
+              714,
+              715,
+              716,
+              717,
+              732,
+              757,
+              805,
+              806,
+              809,
+              812,
+              813,
+              817,
+              818,
+              820
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.04158288955106955,
+            "bound": -3.150741728320426,
+            "changed_face_indices": [
+              16,
+              17,
+              18,
+              19,
+              53,
+              54,
+              65,
+              71,
+              79,
+              81,
+              82,
+              84,
+              86,
+              88,
+              126,
+              127,
+              128,
+              133,
+              134,
+              380,
+              381,
+              382,
+              383,
+              638,
+              643,
+              658,
+              661,
+              707,
+              708,
+              709,
+              711,
+              713,
+              714,
+              715,
+              716,
+              717,
+              732,
+              757,
+              805,
+              806,
+              809,
+              812,
+              813,
+              817,
+              818,
+              820
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            142,
+            94
+          ],
+          "seam_edges": 13,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.042669369280852465,
+            "bound": -1.6134028670304885,
+            "changed_face_indices": [
+              51,
+              52,
+              335,
+              369,
+              370,
+              371,
+              372,
+              373,
+              374,
+              375,
+              376,
+              378,
+              380,
+              382,
+              383,
+              384,
+              387,
+              394,
+              402,
+              418,
+              420,
+              423,
+              424,
+              425,
+              426,
+              428,
+              429,
+              431,
+              436,
+              514,
+              517,
+              518,
+              519,
+              520,
+              521,
+              522,
+              523,
+              524,
+              525,
+              528,
+              529,
+              530,
+              531,
+              532,
+              533,
+              534,
+              535,
+              536,
+              537,
+              538,
+              539,
+              540,
+              541,
+              542,
+              593,
+              603,
+              606,
+              610
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.011316698771051011,
+            "bound": -0.8225326597648717,
+            "changed_face_indices": [
+              51,
+              52,
+              335,
+              369,
+              370,
+              371,
+              372,
+              373,
+              374,
+              375,
+              376,
+              378,
+              380,
+              382,
+              383,
+              384,
+              387,
+              394,
+              402,
+              418,
+              420,
+              423,
+              424,
+              425,
+              426,
+              428,
+              429,
+              431,
+              436,
+              514,
+              517,
+              518,
+              519,
+              520,
+              521,
+              522,
+              523,
+              524,
+              525,
+              528,
+              529,
+              530,
+              531,
+              532,
+              533,
+              534,
+              535,
+              536,
+              537,
+              538,
+              539,
+              540,
+              541,
+              542,
+              593,
+              603,
+              606,
+              610
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            135,
+            134
+          ],
+          "seam_edges": 13,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.029691389932972267,
+            "bound": -1.7351732619300146,
+            "changed_face_indices": [
+              62,
+              69,
+              70,
+              72,
+              73,
+              74,
+              177,
+              181,
+              182,
+              183,
+              184,
+              185
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            86,
+            146
+          ],
+          "seam_edges": 12,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.04753408968789645,
+            "bound": -1.630370778393024,
+            "changed_face_indices": [
+              36,
+              84,
+              86,
+              90,
+              118,
+              119,
+              123,
+              125,
+              127,
+              364,
+              403,
+              420,
+              421,
+              422,
+              424,
+              425,
+              494,
+              495
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            141,
+            144
+          ],
+          "seam_edges": 12,
+          "source_faces": 606,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.036237686874038895,
+            "bound": -1.5564292034002314,
+            "changed_face_indices": [
+              17,
+              32,
+              33,
+              34,
+              511,
+              512,
+              518,
+              519
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.021461987601437277,
+            "bound": -1.0136031510194359,
+            "changed_face_indices": [
+              17,
+              32,
+              33,
+              34,
+              511,
+              512,
+              518,
+              519
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            108,
+            106
+          ],
+          "seam_edges": 11,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.07957710187487571,
+            "bound": -3.5425924791690804,
+            "changed_face_indices": [
+              23,
+              24,
+              25,
+              26,
+              170,
+              182,
+              183,
+              254
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.024535959406975574,
+            "bound": -1.8479606095223564,
+            "changed_face_indices": [
+              23,
+              24,
+              25,
+              26,
+              42,
+              170,
+              182,
+              183,
+              184,
+              254
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            127,
+            129
+          ],
+          "seam_edges": 8,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            88,
+            112
+          ],
+          "seam_edges": 7,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.019788559981765215,
+            "bound": -0.7024609330165936,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0089112231792628,
+            "bound": -0.4825414040757049,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            138,
+            124
+          ],
+          "seam_edges": 7,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.020654245903047423,
+            "bound": -1.2455484397549474,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.003717841259280641,
+            "bound": -0.2790206797434127,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            69,
+            119
+          ],
+          "seam_edges": 4,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.004114479922372307,
+            "bound": -0.1581556232049488,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0,
+            "bound": -7.112395117303549e-10,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        }
+      ],
+      "seconds": 14.207768267,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/moon_rock_03/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/moon_rock_03/response.json"
+      ],
+      "request_sha256": "4132a26289295d091ce3e848581775529e7b2de858e6b7b2fc95c90a889c669a",
+      "response_sha256": "22f2457ce387b324f1bd1aa2674189e37e58a4d63a74a39f3c8314a9aae1deae",
+      "node_seconds": 0.3346077780000023,
+      "status": "eligible",
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "facing_seam.obj": "2fc232c0bda9cdfc74262dce7f6d09c838749be78c746c01aa0b65f37f57a3c3",
+        "visible_seam.obj": "513e90bf263f63f2f95c9cd4424633adb900f3570521fb370e9b7f07e8e0b734"
+      }
+    },
+    {
+      "asset": "moon_rock_06",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "target_faces": 3460,
+      "source_faces": 6920,
+      "covered_faces": 768,
+      "pairs": [
+        {
+          "nodes": [
+            173,
+            183
+          ],
+          "seam_edges": 21,
+          "source_faces": 1024,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.06940556383657018,
+            "bound": -4.296106532693207,
+            "changed_face_indices": [
+              78,
+              82,
+              83,
+              85,
+              86,
+              87,
+              88,
+              507,
+              508,
+              509,
+              510,
+              713,
+              715,
+              718,
+              734,
+              817,
+              818,
+              819,
+              825,
+              826,
+              865,
+              873
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.00806938314645569,
+            "bound": -0.6113503610351368,
+            "changed_face_indices": [
+              78,
+              82,
+              83,
+              85,
+              86,
+              87,
+              88,
+              507,
+              508,
+              509,
+              510,
+              713,
+              715,
+              718,
+              734,
+              817,
+              818,
+              819,
+              825,
+              826,
+              865,
+              873
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            176,
+            87
+          ],
+          "seam_edges": 19,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.055275640128119904,
+            "bound": -1.6443232913250896,
+            "changed_face_indices": [
+              288,
+              289,
+              291,
+              346,
+              347,
+              348,
+              349,
+              351,
+              352,
+              353,
+              354,
+              357,
+              360,
+              367,
+              368,
+              369,
+              371,
+              372,
+              374,
+              516,
+              517,
+              518,
+              519,
+              526,
+              531,
+              533,
+              554,
+              555,
+              559,
+              560,
+              561,
+              562,
+              563,
+              564,
+              570,
+              597,
+              627,
+              628
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            140,
+            139
+          ],
+          "seam_edges": 14,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.05467575302137409,
+            "bound": -2.7881819694734333,
+            "changed_face_indices": [
+              54,
+              92,
+              99,
+              100,
+              101,
+              102,
+              103,
+              130,
+              134,
+              163,
+              165,
+              166,
+              167,
+              173
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.013422502046150982,
+            "bound": -1.5106805660198899,
+            "changed_face_indices": [
+              54,
+              92,
+              99,
+              100,
+              101,
+              102,
+              103,
+              154,
+              163,
+              166,
+              167,
+              168,
+              169,
+              175
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            120,
+            121
+          ],
+          "seam_edges": 12,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.053337732054098384,
+            "bound": -2.159631063107652,
+            "changed_face_indices": [
+              96,
+              102,
+              123,
+              124,
+              126,
+              127,
+              171,
+              172,
+              173,
+              174,
+              176,
+              186
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.00969507240508755,
+            "bound": -1.1127685346689447,
+            "changed_face_indices": [
+              96,
+              98,
+              102,
+              111,
+              126,
+              127,
+              171,
+              172,
+              173,
+              174,
+              176,
+              186
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            175,
+            174
+          ],
+          "seam_edges": 12,
+          "source_faces": 904,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            163,
+            162
+          ],
+          "seam_edges": 13,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.0690676215583598,
+            "bound": -4.509423588527506,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            172,
+            93
+          ],
+          "seam_edges": 10,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.03980427682839703,
+            "bound": -1.7142036655754773,
+            "changed_face_indices": [
+              361,
+              364,
+              622,
+              626
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            169,
+            166
+          ],
+          "seam_edges": 11,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            115,
+            142
+          ],
+          "seam_edges": 10,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            147,
+            145
+          ],
+          "seam_edges": 10,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.03685593961785996,
+            "bound": -1.471924072048878,
+            "changed_face_indices": [
+              38,
+              48,
+              131,
+              160
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0291067007644737,
+            "bound": -1.179036084864344,
+            "changed_face_indices": [
+              49,
+              56,
+              131,
+              160
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            109,
+            106
+          ],
+          "seam_edges": 10,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            155,
+            152
+          ],
+          "seam_edges": 9,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            150,
+            97
+          ],
+          "seam_edges": 9,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            158,
+            160
+          ],
+          "seam_edges": 8,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            96,
+            100
+          ],
+          "seam_edges": 7,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.0012957131134253167,
+            "bound": -0.06239968328164225,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 1.1222390687920457e-11,
+            "bound": -8.552019925556209e-10,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            117,
+            171
+          ],
+          "seam_edges": 6,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.03367126817045818,
+            "bound": -2.1126207077820176,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0,
+            "bound": 0.0,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            165,
+            104
+          ],
+          "seam_edges": 5,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.0,
+            "bound": 0.0,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0,
+            "bound": 0.0,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        }
+      ],
+      "seconds": 43.281222075,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/moon_rock_06/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/moon_rock_06/response.json"
+      ],
+      "request_sha256": "d4ad48bf7adb7fadf9685c106665f6824343a742aa25ddc3b81d9a148274e6ce",
+      "response_sha256": "25016e91cefd78ac35384be5de25fcc1c5734316b085b61ccbc0fdfb99be4c89",
+      "node_seconds": 0.28856615200000135,
+      "status": "eligible",
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "facing_seam.obj": "e3cff72b5a93ba9e04212f6f2af0182b0582885fdc3c6032a2f12e266aa6ec3e",
+        "visible_seam.obj": "66d895ed0fd2698e43282c324284ef9bced4b56fcaaedc3c1574a7c04b900e3f"
+      }
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "group": "collection:food_pears_asian_01",
+      "target_faces": 6286,
+      "source_faces": 12572,
+      "covered_faces": 512,
+      "pairs": [
+        {
+          "nodes": [
+            259,
+            260
+          ],
+          "seam_edges": 19,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.007668669210717462,
+            "bound": -2.415804386481425,
+            "changed_face_indices": [
+              58,
+              59,
+              64,
+              65,
+              66,
+              67,
+              146,
+              147,
+              148,
+              149,
+              150,
+              152
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0050087323346221235,
+            "bound": -1.5778640611829722,
+            "changed_face_indices": [
+              58,
+              59,
+              64,
+              65,
+              66,
+              67,
+              146,
+              147,
+              148,
+              149,
+              150,
+              152
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            111,
+            282
+          ],
+          "seam_edges": 18,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            132,
+            131
+          ],
+          "seam_edges": 15,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.02491022770349581,
+            "bound": -3.235829078178294,
+            "changed_face_indices": [
+              4,
+              6,
+              7,
+              9,
+              10,
+              11,
+              12,
+              13,
+              87,
+              89,
+              90,
+              91,
+              153,
+              155,
+              156,
+              157,
+              161,
+              184,
+              185,
+              186,
+              252,
+              253,
+              254,
+              255
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.021643042103428392,
+            "bound": -2.8114229156279,
+            "changed_face_indices": [
+              4,
+              6,
+              7,
+              10,
+              11,
+              12,
+              13,
+              89,
+              155,
+              161,
+              184,
+              185,
+              186,
+              252,
+              253,
+              254
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            233,
+            231
+          ],
+          "seam_edges": 15,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.017564927086107202,
+            "bound": -2.393060714523438,
+            "changed_face_indices": [
+              6,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              128,
+              129,
+              130,
+              138,
+              166,
+              251,
+              252,
+              254,
+              255
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.01579327579532163,
+            "bound": -2.443435281317174,
+            "changed_face_indices": [
+              6,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              128,
+              129,
+              130,
+              138,
+              166,
+              251,
+              252,
+              254,
+              255
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            123,
+            283
+          ],
+          "seam_edges": 14,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.01122031020083393,
+            "bound": -3.0688086961599454,
+            "changed_face_indices": [
+              103,
+              104,
+              105,
+              109,
+              150,
+              153,
+              154,
+              155
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.00661583250800776,
+            "bound": -1.809461946194999,
+            "changed_face_indices": [
+              103,
+              104,
+              105,
+              109,
+              150,
+              153,
+              154,
+              155
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            185,
+            186
+          ],
+          "seam_edges": 16,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.010328426480219872,
+            "bound": -2.323492228653614,
+            "changed_face_indices": [
+              86,
+              87,
+              92,
+              93,
+              128,
+              129,
+              131,
+              197
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            241,
+            240
+          ],
+          "seam_edges": 16,
+          "source_faces": 236,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.03228861176615965,
+            "bound": -4.379305008505639,
+            "changed_face_indices": [
+              23,
+              24,
+              25,
+              26,
+              31,
+              32,
+              186,
+              187,
+              188,
+              201,
+              202,
+              203
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.027022500503027888,
+            "bound": -5.045515574145329,
+            "changed_face_indices": [
+              23,
+              24,
+              25,
+              26,
+              31,
+              32,
+              186,
+              187,
+              188,
+              201,
+              202,
+              203
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            104,
+            101
+          ],
+          "seam_edges": 14,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            137,
+            139
+          ],
+          "seam_edges": 14,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.039487385492487675,
+            "bound": -5.625095761886543,
+            "changed_face_indices": [
+              44,
+              45,
+              46,
+              81,
+              82,
+              178,
+              179,
+              182,
+              188,
+              189
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.03383814240792265,
+            "bound": -4.820344246016198,
+            "changed_face_indices": [
+              44,
+              45,
+              46,
+              81,
+              82,
+              178,
+              179,
+              182,
+              188,
+              189
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            172,
+            174
+          ],
+          "seam_edges": 12,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.0130939444832407,
+            "bound": -2.2367512519130806,
+            "changed_face_indices": [
+              56,
+              73,
+              74,
+              239,
+              254,
+              255
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            247,
+            278
+          ],
+          "seam_edges": 13,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.022725678533004876,
+            "bound": -3.2876934475213018,
+            "changed_face_indices": [
+              50,
+              51,
+              54,
+              55,
+              215,
+              216,
+              224,
+              226
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.02125837357688256,
+            "bound": -3.2846088791783186,
+            "changed_face_indices": [
+              50,
+              51,
+              54,
+              55,
+              215,
+              216,
+              224,
+              226
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            125,
+            133
+          ],
+          "seam_edges": 12,
+          "source_faces": 236,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.04408782525383045,
+            "bound": -6.747921970706757,
+            "changed_face_indices": [
+              0,
+              1,
+              154,
+              155
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.041593382824074536,
+            "bound": -6.614733121624562,
+            "changed_face_indices": [
+              0,
+              1,
+              154,
+              155
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            149,
+            287
+          ],
+          "seam_edges": 11,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            167,
+            165
+          ],
+          "seam_edges": 11,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            203,
+            177
+          ],
+          "seam_edges": 11,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.024535037579995006,
+            "bound": -2.9094120479408634,
+            "changed_face_indices": [
+              69,
+              70,
+              250,
+              251
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.02133933204815805,
+            "bound": -2.5304591261985037,
+            "changed_face_indices": [
+              69,
+              70,
+              250,
+              251
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            199,
+            183
+          ],
+          "seam_edges": 11,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.009964375218105942,
+            "bound": -2.3608570648828207,
+            "changed_face_indices": [
+              16,
+              17,
+              217,
+              218
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.009591817205653264,
+            "bound": -2.3129244333019847,
+            "changed_face_indices": [
+              16,
+              17,
+              217,
+              218
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            215,
+            213
+          ],
+          "seam_edges": 11,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            180,
+            204
+          ],
+          "seam_edges": 10,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.020550944700047202,
+            "bound": -2.487298399099065,
+            "changed_face_indices": [
+              34,
+              35,
+              142,
+              143
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.020550944700047202,
+            "bound": -2.943848809888942,
+            "changed_face_indices": [
+              34,
+              35,
+              142,
+              143
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            277,
+            275
+          ],
+          "seam_edges": 10,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            253,
+            255
+          ],
+          "seam_edges": 10,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.022019997169245083,
+            "bound": -3.5273688030150296,
+            "changed_face_indices": [
+              0,
+              1,
+              2,
+              241,
+              242,
+              247
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            127,
+            129
+          ],
+          "seam_edges": 9,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.018381559774197715,
+            "bound": -1.8635192858317349,
+            "changed_face_indices": [
+              29,
+              30,
+              214,
+              215
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.011469670219011012,
+            "bound": -1.4679954478396522,
+            "changed_face_indices": [
+              2,
+              3,
+              214,
+              215
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            142,
+            144
+          ],
+          "seam_edges": 8,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.010445833615819692,
+            "bound": -1.3344606444743305,
+            "changed_face_indices": [
+              0,
+              1,
+              231,
+              232
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.006565828784094921,
+            "bound": -0.9652742171596672,
+            "changed_face_indices": [
+              0,
+              1,
+              231,
+              232
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            196,
+            198
+          ],
+          "seam_edges": 8,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.003031622953738106,
+            "bound": -0.5591672008799851,
+            "changed_face_indices": [
+              1,
+              2,
+              241,
+              243
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0004220536622992151,
+            "bound": -0.10569926561989718,
+            "changed_face_indices": [
+              1,
+              2,
+              241,
+              243
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            108,
+            110
+          ],
+          "seam_edges": 7,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.0017077111925737744,
+            "bound": -0.48581244520174094,
+            "changed_face_indices": [
+              82,
+              99,
+              202,
+              243
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.001046227877784975,
+            "bound": -0.2976431743107358,
+            "changed_face_indices": [
+              82,
+              99,
+              202,
+              243
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            238,
+            236
+          ],
+          "seam_edges": 7,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.001647469149895161,
+            "bound": -0.3144723306539534,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.001647469149895161,
+            "bound": -0.5060649192399076,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            147,
+            135
+          ],
+          "seam_edges": 5,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.008119233303929644,
+            "bound": -1.425892016011895,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.008119233303929644,
+            "bound": -2.2544470081999193,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            211,
+            208
+          ],
+          "seam_edges": 4,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.010760863462523189,
+            "bound": -1.277862087258919,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0,
+            "bound": -1.87969639853236e-10,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        }
+      ],
+      "seconds": 47.545603611999994,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/food_pears_asian_01/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/food_pears_asian_01/response.json"
+      ],
+      "request_sha256": "2edae63ad4452b07dc315b871db3e0e82fd5bb7c7178dadaada4f5d79b547a80",
+      "response_sha256": "7090c3e2c5d368cb1837109ce201d511e6ab97d79b243c84579aa573fdac5366",
+      "node_seconds": 0.423361989,
+      "status": "eligible",
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "facing_seam.obj": "d07247c5f08ca95cd8c5c0cd5bafe6cc8da53c9912fcdd5b3139a1ddc5fe2d70",
+        "visible_seam.obj": "b3a965bd6c67755bd3100ffedefc4b3109faeb6a72a113eecdd41f747764a7db"
+      }
+    },
+    {
+      "asset": "lemon",
+      "group": "collection:lemon",
+      "target_faces": 2006,
+      "source_faces": 4012,
+      "covered_faces": 512,
+      "pairs": [
+        {
+          "nodes": [
+            91,
+            112
+          ],
+          "seam_edges": 12,
+          "source_faces": 384,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.028625033037787784,
+            "bound": -1.8300733662399247,
+            "changed_face_indices": [
+              16,
+              50,
+              51,
+              184,
+              263,
+              267
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.020591363856619974,
+            "bound": -1.3689103825177185,
+            "changed_face_indices": [
+              16,
+              50,
+              51,
+              184,
+              263,
+              267
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            106,
+            45
+          ],
+          "seam_edges": 12,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            102,
+            103
+          ],
+          "seam_edges": 12,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.013974844622919771,
+            "bound": -0.966227859787061,
+            "changed_face_indices": [
+              3,
+              204
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.008154434138487245,
+            "bound": -0.5797684618184271,
+            "changed_face_indices": [
+              66,
+              119,
+              210,
+              211
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            57,
+            85
+          ],
+          "seam_edges": 11,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.009650181500575759,
+            "bound": -0.6731482939763174,
+            "changed_face_indices": [
+              93,
+              115,
+              118,
+              119,
+              200,
+              204,
+              205,
+              212
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0,
+            "bound": 0.0,
+            "changed_face_indices": [
+              15,
+              21,
+              200,
+              204
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            33,
+            104
+          ],
+          "seam_edges": 10,
+          "source_faces": 172,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.02085213114895902,
+            "bound": -2.3649251153263933,
+            "changed_face_indices": [
+              10,
+              14,
+              149,
+              150
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.02085213114895902,
+            "bound": -2.3649251153263933,
+            "changed_face_indices": [
+              10,
+              14,
+              149,
+              150
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            47,
+            98
+          ],
+          "seam_edges": 10,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.014693106247848985,
+            "bound": -1.1534513834623932,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.007720187488796484,
+            "bound": -0.7733602359811582,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            51,
+            53
+          ],
+          "seam_edges": 10,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.019185659281301906,
+            "bound": -1.9327107191683583,
+            "changed_face_indices": [
+              103,
+              104,
+              130,
+              133
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.015421271025868386,
+            "bound": -1.5534965662578317,
+            "changed_face_indices": [
+              103,
+              104,
+              130,
+              133
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            62,
+            59
+          ],
+          "seam_edges": 9,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            82,
+            94
+          ],
+          "seam_edges": 9,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            80,
+            65
+          ],
+          "seam_edges": 6,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.01443686010277523,
+            "bound": -1.124156880133786,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.012203774097201475,
+            "bound": -0.950272879095801,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        }
+      ],
+      "seconds": 18.535104828,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/lemon/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/lemon/response.json"
+      ],
+      "request_sha256": "792240c44dc5e8ca3d1a90be95240127064a793aa67a46f73dd486c9b65e1afd",
+      "response_sha256": "1f50151a9f1a8beee3411b2639ee129671794a7fadf1534c7a10ba4c0a02635c",
+      "node_seconds": 0.3009282640000066,
+      "status": "eligible",
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "facing_seam.obj": "18f04cfa26cc5c6a4d3fe3b47de19ac14206ded2861a971f642ade0bba3ae791",
+        "visible_seam.obj": "02fe7dc8e9cde904efff77fbaec57099e8ee2839285b206044054ce87911d4fe"
+      }
+    },
+    {
+      "asset": "drain_cleaner",
+      "group": "collection:drain_cleaner",
+      "target_faces": 2168,
+      "source_faces": 4338,
+      "covered_faces": 1280,
+      "pairs": [
+        {
+          "nodes": [
+            107,
+            106
+          ],
+          "seam_edges": 27,
+          "source_faces": 978,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            88,
+            108
+          ],
+          "seam_edges": 17,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.020203305455560795,
+            "bound": -0.6364696197299868,
+            "changed_face_indices": [
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              242,
+              243,
+              248,
+              249,
+              255,
+              256,
+              257,
+              267,
+              268,
+              272,
+              276,
+              277,
+              280,
+              281,
+              282,
+              320,
+              321,
+              331,
+              338,
+              339,
+              342,
+              343,
+              347,
+              349,
+              350,
+              370,
+              371,
+              372,
+              373,
+              374,
+              378,
+              379,
+              380,
+              381,
+              382,
+              383,
+              384,
+              385,
+              387,
+              388,
+              389
+            ]
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            103,
+            104
+          ],
+          "seam_edges": 19,
+          "source_faces": 1024,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.0020737868084351784,
+            "bound": -0.03376941871613748,
+            "changed_face_indices": [
+              24,
+              25,
+              32,
+              108,
+              110,
+              111,
+              227,
+              487,
+              825,
+              826,
+              853,
+              854,
+              910,
+              911,
+              912,
+              972
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0020737868084351784,
+            "bound": -0.03376941871613748,
+            "changed_face_indices": [
+              227,
+              487,
+              537,
+              667
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            81,
+            80
+          ],
+          "seam_edges": 17,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.07022133699135694,
+            "bound": -3.2310452371922462,
+            "changed_face_indices": [
+              28,
+              29,
+              44,
+              45,
+              229,
+              234,
+              243,
+              244
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.03299454699951925,
+            "bound": -2.80567686408957,
+            "changed_face_indices": [
+              28,
+              29,
+              203,
+              204
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            85,
+            82
+          ],
+          "seam_edges": 9,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            54,
+            56
+          ],
+          "seam_edges": 6,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.013927108259883995,
+            "bound": -1.4403785607871509,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.008535591435262684,
+            "bound": -2.20226631445057,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        }
+      ],
+      "seconds": 15.00923365300001,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/drain_cleaner/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/drain_cleaner/response.json"
+      ],
+      "request_sha256": "156f60a83bea4b8b30e86227a4c572a7f18b0c01b87ae8f20608b2ffb5cdbc07",
+      "response_sha256": "4e7406775a54c861eb956e7c824e25e59668c7082b7c440a3cfec64bce591952",
+      "node_seconds": 0.23184203799999636,
+      "status": "eligible",
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "facing_seam.obj": "ac62b6ef6492c123130323d53f196034d71e2b12d9855f99f429bc3ff1c6dcca",
+        "visible_seam.obj": "b9c1c4c77cfd961a379368b6b380586b96d86b70b17a1b25b529a84208d49f9f"
+      }
+    },
+    {
+      "asset": "dustpan",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "target_faces": 2164,
+      "source_faces": 4332,
+      "covered_faces": 768,
+      "pairs": [
+        {
+          "nodes": [
+            90,
+            41
+          ],
+          "seam_edges": 12,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.01053093725386324,
+            "bound": -0.06270831500890231,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0,
+            "bound": -3.745587173753506e-11,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            35,
+            38
+          ],
+          "seam_edges": 9,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.019032828469132648,
+            "bound": -1.4727208590994039,
+            "changed_face_indices": [
+              3,
+              8,
+              9,
+              17,
+              223,
+              237,
+              238,
+              243
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.00860899208930974,
+            "bound": -1.1749199752119015,
+            "changed_face_indices": [
+              8,
+              9,
+              17,
+              237,
+              238,
+              243
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            43,
+            45
+          ],
+          "seam_edges": 9,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.007714239416540839,
+            "bound": -0.4726069338844283,
+            "changed_face_indices": [
+              97,
+              111,
+              112,
+              138,
+              147,
+              211
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.003450019072969642,
+            "bound": -0.5986938755393294,
+            "changed_face_indices": [
+              97,
+              110,
+              111,
+              112,
+              138,
+              147,
+              211,
+              213
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            49,
+            46
+          ],
+          "seam_edges": 9,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.012671837167956121,
+            "bound": -0.13071318628510942,
+            "changed_face_indices": [
+              74,
+              164
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.005468666407950263,
+            "bound": -0.06056282477047789,
+            "changed_face_indices": [
+              73,
+              74,
+              87,
+              158,
+              171,
+              190
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            61,
+            63
+          ],
+          "seam_edges": 7,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.03339425097803819,
+            "bound": -1.259785557898798,
+            "changed_face_indices": [
+              4,
+              5,
+              199,
+              251
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.005946771793400474,
+            "bound": -0.31363974177219145,
+            "changed_face_indices": [
+              4,
+              5,
+              199,
+              251
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            57,
+            65
+          ],
+          "seam_edges": 6,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.033662013309086844,
+            "bound": -1.4960449416451098,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0198644911387923,
+            "bound": -1.0000000024595563,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        }
+      ],
+      "seconds": 4.392319252999997,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/dustpan/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/dustpan/response.json"
+      ],
+      "request_sha256": "3869249c57fbf40eb7d87c3fd57be8f6325908d6be4a381ec4b38c5ee791933c",
+      "response_sha256": "05a552d196cb05e2cf69579946dfdf71419173f867e4887b4f1fc0627c8e1851",
+      "node_seconds": 0.2508520650000037,
+      "status": "eligible",
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "facing_seam.obj": "6d4461fe0d19ceac3cee629899d337934c7798a61816434a4605c43da1cb20e4",
+        "visible_seam.obj": "dc310d1eae197ccd994be0cb63d68c7bcd4d24c18c98382d9033607e1a554bb5"
+      }
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "group": "collection:antique_ceramic_vase_01",
+      "target_faces": 4704,
+      "source_faces": 9408,
+      "covered_faces": 1152,
+      "pairs": [
+        {
+          "nodes": [
+            196,
+            197
+          ],
+          "seam_edges": 23,
+          "source_faces": 960,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.03613767724287079,
+            "bound": -2.852583607832912,
+            "changed_face_indices": [
+              145,
+              192,
+              193,
+              194,
+              195,
+              196,
+              197,
+              198,
+              199,
+              200,
+              201,
+              202,
+              203,
+              204,
+              205,
+              206,
+              207,
+              389,
+              393,
+              394,
+              395,
+              396,
+              397,
+              398,
+              399,
+              521,
+              522,
+              611,
+              612,
+              613,
+              614,
+              692,
+              826,
+              827,
+              828,
+              846,
+              851,
+              852,
+              853,
+              854,
+              855,
+              856,
+              941,
+              942,
+              943,
+              944,
+              947,
+              948,
+              949,
+              950
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.02150674406922437,
+            "bound": -1.7398891822533424,
+            "changed_face_indices": [
+              145,
+              192,
+              193,
+              194,
+              195,
+              196,
+              197,
+              198,
+              199,
+              200,
+              201,
+              202,
+              203,
+              204,
+              205,
+              206,
+              207,
+              389,
+              393,
+              394,
+              395,
+              396,
+              397,
+              398,
+              399,
+              521,
+              522,
+              611,
+              612,
+              613,
+              614,
+              692,
+              826,
+              827,
+              828,
+              846,
+              851,
+              852,
+              853,
+              854,
+              855,
+              856,
+              941,
+              942,
+              943,
+              944,
+              947,
+              948,
+              949,
+              950
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            188,
+            153
+          ],
+          "seam_edges": 21,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.00812714925730556,
+            "bound": -0.5150566743980336,
+            "changed_face_indices": [
+              98,
+              99,
+              100,
+              101,
+              175,
+              621,
+              622,
+              625,
+              626,
+              637
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.003310663246807364,
+            "bound": -0.2832828320110585,
+            "changed_face_indices": [
+              98,
+              99,
+              100,
+              101,
+              171,
+              172,
+              175,
+              621,
+              622,
+              625,
+              626,
+              632,
+              636,
+              637
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            178,
+            177
+          ],
+          "seam_edges": 19,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            198,
+            138
+          ],
+          "seam_edges": 13,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.029001259350990523,
+            "bound": -2.0717029326520815,
+            "changed_face_indices": [
+              118,
+              119,
+              120,
+              121,
+              122,
+              621,
+              622,
+              623,
+              624,
+              625
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.00011058322035788199,
+            "bound": -0.007899504609261476,
+            "changed_face_indices": [
+              118,
+              119,
+              120,
+              121,
+              122,
+              621,
+              622,
+              623,
+              624,
+              625
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            170,
+            169
+          ],
+          "seam_edges": 18,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.041187408482734986,
+            "bound": -3.9665228779849055,
+            "changed_face_indices": [
+              25,
+              26,
+              27,
+              64,
+              65,
+              66,
+              67,
+              226,
+              227,
+              228,
+              229,
+              230,
+              231,
+              233
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.012790830977121578,
+            "bound": -1.2574989156359753,
+            "changed_face_indices": [
+              25,
+              26,
+              27,
+              64,
+              65,
+              66,
+              67,
+              226,
+              227,
+              228,
+              229,
+              230,
+              231,
+              233
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            193,
+            116
+          ],
+          "seam_edges": 9,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.0,
+            "bound": 0.0,
+            "changed_face_indices": [
+              194,
+              304,
+              310,
+              311,
+              318,
+              319,
+              326,
+              327,
+              541,
+              584,
+              585,
+              588,
+              608,
+              617,
+              619,
+              620
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0,
+            "bound": 0.0,
+            "changed_face_indices": [
+              194,
+              304,
+              310,
+              311,
+              318,
+              319,
+              326,
+              327,
+              541,
+              584,
+              585,
+              588,
+              608,
+              617,
+              619,
+              620
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            187,
+            152
+          ],
+          "seam_edges": 16,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.018884803477050908,
+            "bound": -1.3432539464769668,
+            "changed_face_indices": [
+              107,
+              108,
+              109,
+              112,
+              469,
+              518,
+              519,
+              566,
+              567,
+              624
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            165,
+            163
+          ],
+          "seam_edges": 16,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.016051132834437435,
+            "bound": -1.3612600070397554,
+            "changed_face_indices": [
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              121,
+              141,
+              142,
+              172,
+              215,
+              221,
+              222,
+              223
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.016051132834437435,
+            "bound": -1.3612600070397554,
+            "changed_face_indices": [
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              121,
+              141,
+              142,
+              172,
+              215,
+              221,
+              222,
+              223
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            145,
+            124
+          ],
+          "seam_edges": 13,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.03291521707875156,
+            "bound": -1.9929838259258454,
+            "changed_face_indices": [
+              101,
+              102,
+              238,
+              239
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 1.1009226188851957e-18,
+            "bound": -0.00011009226188852037,
+            "changed_face_indices": [
+              101,
+              102,
+              238,
+              239
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            183,
+            182
+          ],
+          "seam_edges": 11,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.009500908844002714,
+            "bound": -0.6848785799482899,
+            "changed_face_indices": [
+              87,
+              238
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.009500908844002714,
+            "bound": -0.9103424656150017,
+            "changed_face_indices": [
+              87,
+              238
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            126,
+            184
+          ],
+          "seam_edges": 13,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.036559079121533326,
+            "bound": -1.93681565690557,
+            "changed_face_indices": [
+              42,
+              43,
+              175,
+              250
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0,
+            "bound": 0.0,
+            "changed_face_indices": [
+              42,
+              43,
+              48,
+              49,
+              175,
+              248,
+              250,
+              251
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            159,
+            157
+          ],
+          "seam_edges": 8,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.007265950240712137,
+            "bound": -0.8112691428295344,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.007265950240712137,
+            "bound": -0.8112691428295347,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            147,
+            128
+          ],
+          "seam_edges": 7,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.015851214026695235,
+            "bound": -0.545188230631777,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0,
+            "bound": 0.0,
+            "changed_face_indices": [
+              100,
+              101,
+              235,
+              236
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            149,
+            162
+          ],
+          "seam_edges": 5,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.0031007458789470955,
+            "bound": -0.3528031415163797,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0031007458789470955,
+            "bound": -0.3528031415163797,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            167,
+            171
+          ],
+          "seam_edges": 3,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.0008224105587048528,
+            "bound": -0.0766641873565459,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0,
+            "bound": -7.044825382773734e-10,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        }
+      ],
+      "seconds": 16.00955666099999,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/antique_ceramic_vase_01/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/antique_ceramic_vase_01/response.json"
+      ],
+      "request_sha256": "0c8876a3e6a2694ccb17090b73dcea8e619a86d34df76bc73e869a14e7f7a9fb",
+      "response_sha256": "f6db253ba6472e0ecda2ab3dca1a81b873f85d8fd41030e19f84e4ad88f4e933",
+      "node_seconds": 0.25741091899999446,
+      "status": "eligible",
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "facing_seam.obj": "70071ca955fbb1ec175cc00d3650a8aa26eae38b3a3afa40eb5237a5a373aa12",
+        "visible_seam.obj": "2d9b1f087619680f88035d566c836ac6fc6c230dd60eaa2ace57e0c573a7511f"
+      }
+    },
+    {
+      "asset": "bronze_whale_statue",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "target_faces": 1908,
+      "source_faces": 3816,
+      "covered_faces": 896,
+      "pairs": [
+        {
+          "nodes": [
+            73,
+            98
+          ],
+          "seam_edges": 22,
+          "source_faces": 384,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            82,
+            80
+          ],
+          "seam_edges": 16,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.030352788358860322,
+            "bound": -3.226982160455841,
+            "changed_face_indices": [
+              53,
+              85,
+              86,
+              88,
+              93,
+              118,
+              119,
+              121,
+              147,
+              148,
+              189,
+              190,
+              191,
+              214,
+              218,
+              219
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.012021686633423175,
+            "bound": -1.694680744823379,
+            "changed_face_indices": [
+              52,
+              53,
+              54,
+              85,
+              86,
+              88,
+              93,
+              118,
+              119,
+              120,
+              121,
+              142,
+              147,
+              148,
+              163,
+              165,
+              166,
+              189,
+              190,
+              191,
+              214,
+              219
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            67,
+            69
+          ],
+          "seam_edges": 16,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            51,
+            39
+          ],
+          "seam_edges": 17,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.05542924471531216,
+            "bound": -2.8446122020717945,
+            "changed_face_indices": [
+              15,
+              69,
+              70,
+              71,
+              72,
+              73,
+              104,
+              105,
+              107,
+              109,
+              113,
+              153,
+              156,
+              162,
+              184,
+              185,
+              186,
+              187,
+              224,
+              225,
+              226,
+              227
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.029817540883126242,
+            "bound": -1.7717630100527568,
+            "changed_face_indices": [
+              15,
+              61,
+              69,
+              70,
+              71,
+              72,
+              73,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              123,
+              134,
+              137,
+              138,
+              139,
+              153,
+              154,
+              155,
+              156,
+              160,
+              161,
+              162,
+              184,
+              185,
+              186,
+              187,
+              201,
+              202,
+              203,
+              204,
+              225,
+              226,
+              227
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            32,
+            35
+          ],
+          "seam_edges": 16,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            48,
+            44
+          ],
+          "seam_edges": 16,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.04833276306079961,
+            "bound": -3.4280228866167244,
+            "changed_face_indices": [
+              36,
+              235
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.04685212335141694,
+            "bound": -3.3230078514895487,
+            "changed_face_indices": [
+              36,
+              235
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            41,
+            50
+          ],
+          "seam_edges": 13,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.0424463540901387,
+            "bound": -1.0968747681795863,
+            "changed_face_indices": [
+              74,
+              75,
+              76,
+              85,
+              86,
+              87,
+              113,
+              118,
+              119,
+              140,
+              142,
+              145,
+              146,
+              226,
+              228,
+              229,
+              230,
+              231
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.02985930292371366,
+            "bound": -0.8232346040425964,
+            "changed_face_indices": [
+              74,
+              75,
+              76,
+              85,
+              86,
+              87,
+              113,
+              118,
+              119,
+              140,
+              142,
+              145,
+              146,
+              226,
+              228,
+              229,
+              230,
+              231
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            99,
+            74
+          ],
+          "seam_edges": 8,
+          "source_faces": 384,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.014691559770123024,
+            "bound": -1.2147238707917853,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.003705491491786891,
+            "bound": -0.5099893476096047,
+            "changed_face_indices": [
+              70,
+              235,
+              255,
+              256,
+              257,
+              281
+            ]
+          },
+          "status": "accepted"
+        }
+      ],
+      "seconds": 24.570611962,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/bronze_whale_statue/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/bronze_whale_statue/response.json"
+      ],
+      "request_sha256": "9310b2dc7c20b3ab020377fd27a391efa12b49e094efbd6a460974ccc0b25330",
+      "response_sha256": "7f33ab85806625975ebd7547efc4b3f6aec6d594d03408bac46911ac616531a0",
+      "node_seconds": 0.3008186650000084,
+      "status": "eligible",
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "facing_seam.obj": "6d1557f54de17d0ac083d93fcbd12f0850cf16833e5b1b59e6bd02f137d19138",
+        "visible_seam.obj": "a9db46d140ccde3359d678e52e3a646c6fbb1bee0bc2d89a9ee53906b5cd3072"
+      }
+    },
+    {
+      "asset": "bull_head",
+      "group": "collection:bull_head",
+      "target_faces": 8574,
+      "source_faces": 17148,
+      "covered_faces": 4096,
+      "pairs": [
+        {
+          "nodes": [
+            370,
+            150
+          ],
+          "seam_edges": 21,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.05745925571243274,
+            "bound": -3.4603705263747635,
+            "changed_face_indices": [
+              227,
+              308,
+              309,
+              310,
+              311,
+              312,
+              313,
+              314,
+              315,
+              316,
+              317,
+              318,
+              319,
+              320,
+              321,
+              322,
+              323,
+              324,
+              325,
+              430,
+              431,
+              432,
+              433,
+              434,
+              435,
+              436,
+              437,
+              438,
+              439,
+              440,
+              441,
+              442,
+              443,
+              444,
+              447,
+              448,
+              452,
+              516,
+              517,
+              518,
+              519,
+              520,
+              521,
+              548,
+              549,
+              550,
+              551,
+              552,
+              553,
+              554,
+              555,
+              556,
+              557,
+              558,
+              559,
+              560,
+              561,
+              562,
+              563,
+              564,
+              565,
+              566,
+              567,
+              568,
+              569,
+              572,
+              615,
+              616,
+              617,
+              618,
+              619,
+              620,
+              621,
+              622
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.030145297553316283,
+            "bound": -3.1418342316888124,
+            "changed_face_indices": [
+              227,
+              228,
+              309,
+              310,
+              311,
+              312,
+              313,
+              314,
+              315,
+              316,
+              317,
+              318,
+              319,
+              320,
+              321,
+              322,
+              323,
+              324,
+              325,
+              326,
+              331,
+              430,
+              431,
+              432,
+              433,
+              434,
+              435,
+              436,
+              437,
+              438,
+              439,
+              440,
+              441,
+              442,
+              443,
+              444,
+              447,
+              448,
+              451,
+              452,
+              455,
+              456,
+              516,
+              517,
+              518,
+              519,
+              520,
+              521,
+              548,
+              549,
+              550,
+              551,
+              552,
+              553,
+              554,
+              555,
+              556,
+              557,
+              558,
+              559,
+              560,
+              561,
+              562,
+              563,
+              564,
+              565,
+              566,
+              567,
+              568,
+              569,
+              570,
+              571,
+              572,
+              573,
+              615,
+              616,
+              617,
+              618,
+              619,
+              620,
+              621,
+              622,
+              623,
+              624
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            389,
+            390
+          ],
+          "seam_edges": 19,
+          "source_faces": 1024,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.03490245108253752,
+            "bound": -2.080075880293799,
+            "changed_face_indices": [
+              192,
+              193,
+              194,
+              195,
+              196,
+              289,
+              290,
+              291,
+              295,
+              296,
+              297,
+              518,
+              519,
+              667,
+              802,
+              803,
+              828,
+              830,
+              831,
+              832,
+              1022,
+              1023
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.010104378758678957,
+            "bound": -0.994655338040725,
+            "changed_face_indices": [
+              192,
+              193,
+              194,
+              195,
+              196,
+              289,
+              290,
+              291,
+              295,
+              296,
+              297,
+              518,
+              519,
+              667,
+              668,
+              768,
+              828,
+              830,
+              831,
+              832,
+              1022,
+              1023
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            367,
+            371
+          ],
+          "seam_edges": 15,
+          "source_faces": 1024,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.0005289168426566931,
+            "bound": -0.019106796279574123,
+            "changed_face_indices": [
+              26,
+              27,
+              66,
+              67,
+              69,
+              70,
+              71,
+              72,
+              73,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              172,
+              173,
+              174,
+              175,
+              229,
+              848,
+              874,
+              893,
+              894,
+              897,
+              898,
+              907,
+              908,
+              929,
+              930,
+              933,
+              934,
+              943,
+              944,
+              967,
+              968,
+              994,
+              995,
+              996,
+              999,
+              1000
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0005289168426566931,
+            "bound": -0.019106796279574012,
+            "changed_face_indices": [
+              26,
+              27,
+              66,
+              67,
+              69,
+              70,
+              71,
+              72,
+              73,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              172,
+              173,
+              174,
+              175,
+              229,
+              848,
+              874,
+              893,
+              894,
+              897,
+              898,
+              907,
+              908,
+              929,
+              930,
+              933,
+              934,
+              943,
+              944,
+              967,
+              968,
+              994,
+              995,
+              996,
+              999,
+              1000
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            376,
+            326
+          ],
+          "seam_edges": 21,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.02248986794768797,
+            "bound": -1.9228511711770728,
+            "changed_face_indices": [
+              181,
+              182,
+              297,
+              504,
+              505,
+              506,
+              552,
+              553,
+              554,
+              576,
+              577,
+              581
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.008593021542800422,
+            "bound": -1.1929492952383225,
+            "changed_face_indices": [
+              297,
+              504,
+              505,
+              506,
+              576,
+              581,
+              589,
+              590
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            314,
+            313
+          ],
+          "seam_edges": 19,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.015029347560799057,
+            "bound": -1.42913831490142,
+            "changed_face_indices": [
+              74,
+              80,
+              81,
+              84,
+              85,
+              88,
+              89,
+              92,
+              93,
+              96,
+              128,
+              129,
+              147,
+              148,
+              167,
+              168,
+              169,
+              198,
+              199,
+              203
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0011075125682775526,
+            "bound": -0.31122615401500864,
+            "changed_face_indices": [
+              25,
+              74,
+              75,
+              76,
+              77,
+              80,
+              81,
+              84,
+              128,
+              129,
+              147,
+              148,
+              167,
+              168,
+              169,
+              198
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            374,
+            321
+          ],
+          "seam_edges": 17,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            244,
+            386
+          ],
+          "seam_edges": 19,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.031373204757901875,
+            "bound": -2.5559764645892598,
+            "changed_face_indices": [
+              35,
+              36,
+              86,
+              91,
+              118,
+              121,
+              231,
+              236,
+              237,
+              241,
+              448,
+              454
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0170935194810733,
+            "bound": -2.0930983333298374,
+            "changed_face_indices": [
+              35,
+              36,
+              86,
+              91,
+              118,
+              121,
+              231,
+              236,
+              237,
+              241,
+              448,
+              454
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            147,
+            162
+          ],
+          "seam_edges": 17,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.010711475565382968,
+            "bound": -1.4548101498903625,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0026235274023314703,
+            "bound": -0.8495452579166136,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            392,
+            266
+          ],
+          "seam_edges": 17,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.02450123312222144,
+            "bound": -3.7209067468557118,
+            "changed_face_indices": [
+              30,
+              31,
+              32,
+              428,
+              429,
+              430,
+              431,
+              432,
+              433,
+              434,
+              435,
+              438,
+              533,
+              534,
+              535,
+              536,
+              537,
+              550,
+              578,
+              579,
+              581,
+              582,
+              583,
+              630
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            188,
+            190
+          ],
+          "seam_edges": 15,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.026848311318991232,
+            "bound": -4.235527150267313,
+            "changed_face_indices": [
+              48,
+              49,
+              52,
+              71,
+              72,
+              73,
+              77,
+              87,
+              154,
+              155,
+              186,
+              187,
+              237,
+              238,
+              239,
+              249
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.003989564900736454,
+            "bound": -1.0682130514682,
+            "changed_face_indices": [
+              1,
+              2,
+              24,
+              27,
+              28,
+              29,
+              33,
+              35,
+              51,
+              87,
+              215,
+              216,
+              217,
+              237,
+              238,
+              239,
+              240,
+              241,
+              242,
+              249
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            291,
+            294
+          ],
+          "seam_edges": 13,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.011094018089590228,
+            "bound": -1.807396297319613,
+            "changed_face_indices": [
+              6,
+              7,
+              116,
+              142,
+              144,
+              223
+            ]
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            168,
+            170
+          ],
+          "seam_edges": 15,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.024667573627267538,
+            "bound": -1.1418282645955589,
+            "changed_face_indices": [
+              34,
+              35,
+              56,
+              96,
+              103,
+              105,
+              110,
+              111,
+              139,
+              140,
+              142,
+              143,
+              144,
+              145,
+              163,
+              200
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0224240704976658,
+            "bound": -1.037979571416584,
+            "changed_face_indices": [
+              34,
+              35,
+              56,
+              111,
+              142,
+              143,
+              144,
+              163
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            312,
+            310
+          ],
+          "seam_edges": 13,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.008450659685439945,
+            "bound": -0.7587037967361794,
+            "changed_face_indices": [
+              0,
+              22,
+              220,
+              222
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.002891967554994136,
+            "bound": -0.5783556105087073,
+            "changed_face_indices": [
+              0,
+              16,
+              17,
+              22,
+              218,
+              220,
+              221,
+              222
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            304,
+            289
+          ],
+          "seam_edges": 11,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.013325492506793116,
+            "bound": -1.799265617489696,
+            "changed_face_indices": [
+              29,
+              30,
+              31,
+              32,
+              38,
+              39,
+              44,
+              45,
+              238,
+              239,
+              240,
+              242,
+              243,
+              244,
+              245,
+              248
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.006627263698332029,
+            "bound": -0.974478558961607,
+            "changed_face_indices": [
+              26,
+              30,
+              31,
+              32,
+              38,
+              39,
+              44,
+              238,
+              239,
+              242,
+              243,
+              244,
+              245,
+              248
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            166,
+            163
+          ],
+          "seam_edges": 12,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.020288679764759232,
+            "bound": -0.9621059433359489,
+            "changed_face_indices": [
+              25,
+              26,
+              28,
+              29,
+              50,
+              59,
+              60,
+              61,
+              62,
+              71,
+              138,
+              139,
+              140,
+              141,
+              170,
+              171,
+              172,
+              176,
+              177,
+              178
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.008541702272534974,
+            "bound": -0.40505457318551424,
+            "changed_face_indices": [
+              25,
+              26,
+              28,
+              29,
+              50,
+              59,
+              60,
+              61,
+              62,
+              71,
+              138,
+              139,
+              140,
+              141,
+              170,
+              171,
+              172,
+              176,
+              177,
+              178
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            285,
+            287
+          ],
+          "seam_edges": 12,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.030383964278130803,
+            "bound": -3.4850509869394104,
+            "changed_face_indices": [
+              80,
+              81,
+              112,
+              113,
+              114,
+              115,
+              117,
+              169,
+              170,
+              171,
+              172,
+              173,
+              204,
+              205
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.012787023912086531,
+            "bound": -1.7270576875597357,
+            "changed_face_indices": [
+              35,
+              80,
+              81,
+              112,
+              113,
+              114,
+              117,
+              169,
+              170,
+              171,
+              172,
+              173,
+              204,
+              205
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            380,
+            220
+          ],
+          "seam_edges": 12,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            139,
+            141
+          ],
+          "seam_edges": 11,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.001432683991716599,
+            "bound": -0.06338751562817158,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0,
+            "bound": -1.3322676295501878e-15,
+            "changed_face_indices": [
+              49,
+              70,
+              171,
+              172
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            301,
+            303
+          ],
+          "seam_edges": 11,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.024426844449277674,
+            "bound": -2.2221415833034426,
+            "changed_face_indices": [
+              18,
+              19,
+              20,
+              21,
+              50,
+              51,
+              52,
+              171,
+              172,
+              173,
+              177,
+              178,
+              179,
+              247
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            318,
+            315
+          ],
+          "seam_edges": 8,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.012958450190475026,
+            "bound": -1.352978360863123,
+            "changed_face_indices": [
+              26,
+              27,
+              189,
+              242
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.006221794810830881,
+            "bound": -1.0318120562455828,
+            "changed_face_indices": [
+              26,
+              27,
+              189,
+              242
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            222,
+            223
+          ],
+          "seam_edges": 10,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.021189859631344874,
+            "bound": -1.59160736786068,
+            "changed_face_indices": [
+              109,
+              110,
+              150,
+              151
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.011035577977283488,
+            "bound": -1.080484283395664,
+            "changed_face_indices": [
+              109,
+              110,
+              150,
+              151
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            240,
+            242
+          ],
+          "seam_edges": 10,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.013891010652726165,
+            "bound": -1.4296799373425104,
+            "changed_face_indices": [
+              32,
+              35,
+              36,
+              37,
+              128,
+              129,
+              130,
+              209
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.003550408305434564,
+            "bound": -0.9506737891119017,
+            "changed_face_indices": [
+              32,
+              35,
+              36,
+              37,
+              128,
+              129,
+              130,
+              209
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            320,
+            366
+          ],
+          "seam_edges": 9,
+          "source_faces": 252,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.008135557340741218,
+            "bound": -0.7304042399699169,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.001294400920291595,
+            "bound": -0.1976062091532673,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            198,
+            200
+          ],
+          "seam_edges": 7,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.005203259938385057,
+            "bound": -0.7596522418368967,
+            "changed_face_indices": [
+              0,
+              8,
+              171,
+              177
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0019086739794064154,
+            "bound": -0.8298012483203907,
+            "changed_face_indices": [
+              0,
+              8,
+              171,
+              177
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            143,
+            145
+          ],
+          "seam_edges": 6,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.014829187505248972,
+            "bound": -1.2809742996153322,
+            "changed_face_indices": [
+              42,
+              43,
+              155,
+              156
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0035960553087310246,
+            "bound": -0.9070140685475184,
+            "changed_face_indices": [
+              42,
+              43,
+              155,
+              156
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            274,
+            272
+          ],
+          "seam_edges": 8,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.013114393629960981,
+            "bound": -1.2621528529524921,
+            "changed_face_indices": [
+              10,
+              11,
+              12,
+              236,
+              237,
+              238
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.010635802015443754,
+            "bound": -1.3971914772346996,
+            "changed_face_indices": [
+              10,
+              11,
+              12,
+              236,
+              237,
+              238
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            262,
+            306
+          ],
+          "seam_edges": 7,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.015849436485951947,
+            "bound": -1.339211045027392,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0038634268488379883,
+            "bound": -0.4025477960235633,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            194,
+            399
+          ],
+          "seam_edges": 7,
+          "source_faces": 384,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.00802941671317818,
+            "bound": -0.5338234083465807,
+            "changed_face_indices": [
+              76,
+              77,
+              277,
+              278
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.003045952315134535,
+            "bound": -0.29273594777634315,
+            "changed_face_indices": [
+              76,
+              77,
+              277,
+              278
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            296,
+            297
+          ],
+          "seam_edges": 6,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.006414541961362791,
+            "bound": -0.8130924629654803,
+            "changed_face_indices": [
+              74,
+              198
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.002664091672738709,
+            "bound": -0.4699609856735041,
+            "changed_face_indices": [
+              74,
+              198
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            279,
+            196
+          ],
+          "seam_edges": 5,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.002288916672042135,
+            "bound": -0.32558931653934553,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0,
+            "bound": -1.7777280203468138e-09,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            264,
+            226
+          ],
+          "seam_edges": 3,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.00731414330611699,
+            "bound": -1.0701211021108281,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0,
+            "bound": -8.108207438795034e-10,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        }
+      ],
+      "seconds": 40.15637502100002,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/bull_head/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/bull_head/response.json"
+      ],
+      "request_sha256": "367912a91f22bf1673ab51cb2e25850b3a747bffb7d95712db14a3c2f5ec5ed1",
+      "response_sha256": "a596ea1c1001fd309dd0a18f03cc66e472237fa3127d7078a87577f6f3eaa26d",
+      "node_seconds": 0.4183770960000004,
+      "status": "eligible",
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "facing_seam.obj": "dbe909a849354222a1c5d5d1df51b33e8f1adcb3f27cc5394030917dfc2c6edd",
+        "visible_seam.obj": "7fae45ee8ce1feb945e3884c59713b24d74e5c46c95d9b94d481cb4c6009a26b"
+      }
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "group": "collection:concrete_cat_statue",
+      "target_faces": 5974,
+      "source_faces": 11950,
+      "covered_faces": 2734,
+      "pairs": [
+        {
+          "nodes": [
+            272,
+            279
+          ],
+          "seam_edges": 27,
+          "source_faces": 1024,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            276,
+            275
+          ],
+          "seam_edges": 26,
+          "source_faces": 1024,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            274,
+            273
+          ],
+          "seam_edges": 24,
+          "source_faces": 1024,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            257,
+            292
+          ],
+          "seam_edges": 24,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.00831374310366034,
+            "bound": -1.432184554448569,
+            "changed_face_indices": [
+              8,
+              9,
+              12,
+              44,
+              45,
+              87,
+              88,
+              92,
+              111,
+              122,
+              206,
+              275,
+              276,
+              277,
+              278,
+              441,
+              480,
+              484,
+              485,
+              613
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.000788701079230202,
+            "bound": -0.19396531131208583,
+            "changed_face_indices": [
+              7,
+              8,
+              9,
+              12,
+              87,
+              88,
+              92,
+              111,
+              121,
+              122,
+              275,
+              276,
+              277,
+              278,
+              441,
+              474,
+              479,
+              480,
+              484,
+              485
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            293,
+            281
+          ],
+          "seam_edges": 21,
+          "source_faces": 768,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            167,
+            210
+          ],
+          "seam_edges": 21,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.011928714679336557,
+            "bound": -2.0385716788791637,
+            "changed_face_indices": [
+              65,
+              66,
+              101,
+              126,
+              134,
+              135,
+              181,
+              218
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.004136669918410366,
+            "bound": -0.7714929926739582,
+            "changed_face_indices": [
+              65,
+              66,
+              101,
+              126,
+              134,
+              135,
+              181,
+              218
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            254,
+            256
+          ],
+          "seam_edges": 14,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.011029714269986073,
+            "bound": -1.953894552080671,
+            "changed_face_indices": [
+              85,
+              86,
+              87,
+              89,
+              90,
+              91,
+              139,
+              140,
+              179,
+              180,
+              185,
+              186
+            ]
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            277,
+            240
+          ],
+          "seam_edges": 14,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.021675623362779436,
+            "bound": -3.3366397326265775,
+            "changed_face_indices": [
+              29,
+              98,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              217,
+              454,
+              564,
+              567,
+              568,
+              619,
+              620,
+              621,
+              622,
+              623,
+              624,
+              625,
+              626
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            187,
+            185
+          ],
+          "seam_edges": 14,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.01879659470406829,
+            "bound": -2.369389539655545,
+            "changed_face_indices": [
+              54,
+              58,
+              59,
+              111,
+              114,
+              116,
+              117,
+              131,
+              135,
+              136,
+              210,
+              211,
+              212,
+              213
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.018459081672443697,
+            "bound": -2.7562168736935244,
+            "changed_face_indices": [
+              54,
+              58,
+              59,
+              111,
+              114,
+              116,
+              117,
+              131,
+              135,
+              136,
+              210,
+              211,
+              212,
+              213
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            97,
+            98
+          ],
+          "seam_edges": 13,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.009652456599910418,
+            "bound": -1.0333435972297231,
+            "changed_face_indices": [
+              66,
+              67,
+              68,
+              69,
+              72,
+              73,
+              98,
+              137,
+              138,
+              139,
+              177,
+              182,
+              187,
+              188
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.004732489425284885,
+            "bound": -0.7011167737960085,
+            "changed_face_indices": [
+              66,
+              67,
+              68,
+              69,
+              72,
+              73,
+              98,
+              137,
+              138,
+              139,
+              177,
+              182,
+              187,
+              188
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            171,
+            169
+          ],
+          "seam_edges": 12,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.023300202098765894,
+            "bound": -2.3929942308613605,
+            "changed_face_indices": [
+              13,
+              14,
+              15,
+              16,
+              17,
+              105,
+              106,
+              108,
+              116,
+              120,
+              136,
+              140,
+              141,
+              142,
+              146,
+              147,
+              249,
+              250,
+              251,
+              252
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.006333809997453958,
+            "bound": -1.7270055025030546,
+            "changed_face_indices": [
+              13,
+              14,
+              105,
+              106,
+              108,
+              120,
+              136,
+              140,
+              230,
+              250,
+              251,
+              252
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            291,
+            238
+          ],
+          "seam_edges": 11,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.012872291634231751,
+            "bound": -1.207987053125024,
+            "changed_face_indices": [
+              85,
+              87,
+              88,
+              89,
+              121,
+              122,
+              168,
+              210,
+              211,
+              214,
+              215,
+              219
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.0037178491646073413,
+            "bound": -0.3488977552663551,
+            "changed_face_indices": [
+              92,
+              93,
+              97,
+              98,
+              101,
+              159,
+              160,
+              168,
+              249,
+              250
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            278,
+            225
+          ],
+          "seam_edges": 11,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.011204109631739501,
+            "bound": -0.9205075784441465,
+            "changed_face_indices": [
+              261,
+              339,
+              340,
+              380,
+              573,
+              574,
+              580,
+              623
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.007209143692357891,
+            "bound": -0.5922890458077359,
+            "changed_face_indices": [
+              261,
+              339,
+              340,
+              380,
+              578,
+              579,
+              580,
+              623
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            173,
+            174
+          ],
+          "seam_edges": 13,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.018723457961040784,
+            "bound": -2.829983917668417,
+            "changed_face_indices": [
+              39,
+              105,
+              107,
+              108,
+              109,
+              131,
+              161,
+              162,
+              163,
+              191
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.006835511167463185,
+            "bound": -1.337719449499997,
+            "changed_face_indices": [
+              39,
+              68,
+              69,
+              70,
+              71,
+              104,
+              131,
+              132,
+              197,
+              200,
+              201,
+              205
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            95,
+            271
+          ],
+          "seam_edges": 12,
+          "source_faces": 640,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            203,
+            205
+          ],
+          "seam_edges": 12,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.012280222071304685,
+            "bound": -1.7903407467688632,
+            "changed_face_indices": [
+              127,
+              199
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.008408896826523186,
+            "bound": -1.6608716152859029,
+            "changed_face_indices": [
+              127,
+              201
+            ]
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            181,
+            179
+          ],
+          "seam_edges": 11,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.0046379401814180266,
+            "bound": -0.5392768826915684,
+            "changed_face_indices": [
+              6,
+              7,
+              8,
+              9,
+              95,
+              97,
+              145,
+              146,
+              149,
+              150,
+              227,
+              231
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            221,
+            223
+          ],
+          "seam_edges": 10,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            201,
+            214
+          ],
+          "seam_edges": 10,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 1
+          },
+          "visible_seam": {
+            "solver_status": 1
+          },
+          "status": "uncertified"
+        },
+        {
+          "nodes": [
+            268,
+            177
+          ],
+          "seam_edges": 10,
+          "source_faces": 174,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.009025291266666803,
+            "bound": -1.2105783385924354,
+            "changed_face_indices": [
+              2,
+              13,
+              34,
+              35,
+              38,
+              44,
+              93,
+              94,
+              98,
+              152,
+              153,
+              156
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.006693390890060292,
+            "bound": -0.8977964016701994,
+            "changed_face_indices": []
+          },
+          "status": "accepted"
+        },
+        {
+          "nodes": [
+            267,
+            189
+          ],
+          "seam_edges": 10,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.009655299431367802,
+            "bound": -1.1794595535808474,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.007122221964607086,
+            "bound": -0.8700271595501572,
+            "changed_face_indices": []
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            102,
+            252
+          ],
+          "seam_edges": 9,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.0033949920656607797,
+            "bound": -0.37998850440123855,
+            "changed_face_indices": [
+              108,
+              127,
+              178,
+              182
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 5.920576046858835e-20,
+            "bound": 0.0,
+            "changed_face_indices": [
+              108,
+              127,
+              178,
+              182
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            157,
+            227
+          ],
+          "seam_edges": 9,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.00819665798002086,
+            "bound": -1.0293152666660519,
+            "changed_face_indices": [
+              88,
+              203
+            ]
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.00819665798002086,
+            "bound": -1.3073660103219833,
+            "changed_face_indices": [
+              88,
+              203
+            ]
+          },
+          "status": "same_layout"
+        },
+        {
+          "nodes": [
+            212,
+            266
+          ],
+          "seam_edges": 8,
+          "source_faces": 256,
+          "facing_seam": {
+            "solver_status": 0,
+            "objective": 0.0048158154269254475,
+            "bound": -0.5436753103300127,
+            "changed_face_indices": []
+          },
+          "visible_seam": {
+            "solver_status": 0,
+            "objective": 0.004351471194271039,
+            "bound": -0.49125376332119686,
+            "changed_face_indices": [
+              58,
+              59,
+              60,
+              221,
+              222,
+              228
+            ]
+          },
+          "status": "accepted"
+        }
+      ],
+      "seconds": 56.394724004999986,
+      "command": [
+        "node",
+        "/mnt/e/ManyMesh/tools/mmtrain/meshopt_batch_patches.cjs",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/concrete_cat_statue/request.json",
+        "/mnt/e/ManyMesh/out/base-cut-bc13-visible-20261203/concrete_cat_statue/response.json"
+      ],
+      "request_sha256": "6f34b02eb599ce986eb6ddb60ff9136dafa67855ab726b899839db48e9b387a0",
+      "response_sha256": "78787169cf6c39ad4ea394ee51855a5b86f0cdd5c17e5bfeb40926847c6e2ed1",
+      "node_seconds": 0.5850030050000044,
+      "status": "eligible",
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "facing_seam.obj": "8cd47853f3e02979dfb31d635eb1866ebe3df83fe5e6431c485ec7e0e9609db5",
+        "visible_seam.obj": "38fbdc83201ccb9f0354e6de8aefd1dc1787f8fb7b5167ae87758ff9e956f5b4"
+      }
+    }
+  ]
+}

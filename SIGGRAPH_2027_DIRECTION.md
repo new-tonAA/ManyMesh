@@ -696,6 +696,13 @@ could create a nonmanifold edge. Exact search sharpened the geometry control
 and failed its image-quality gate. See the
 [BC-12 result and audit](tools/mmtrain/BASE_CUT_BC12_RESULT_20261203.md).
 
+BC-13 tested source occlusion while holding seam edge counts, stock
+simplification, and quotas fixed. The visibility-aware partition
+increased visible contour length by 37.6% on changed pairs, and PSNR
+changed by −0.003 dB [−0.035, +0.032] across 11 models. Only two met the
+coverage gate. This keeps direct post-AA edit impact as a separate
+question. See the [BC-13 result and audits](tools/mmtrain/BASE_CUT_BC13_RESULT_20261203.md).
+
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view
 sets. PSNR changed by +0.0429 dB for the candle holder and -0.0920 dB for the

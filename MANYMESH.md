@@ -9,6 +9,12 @@ standard per-asset ranking matched native sampling in five of 21 assets.
 
 ## What the evidence says
 
+- **Source occlusion at the same seam count:** the visibility-aware arm
+  increased unoccluded contour length by 37.6% across 40 changed pairs.
+  On 11 matched models its PSNR difference versus facing-only was
+  −0.003 dB [−0.035, +0.032], with the FLIP interval crossing zero.
+  Only two models met the frozen coverage threshold. See the
+  [visibility result and audits](tools/mmtrain/BASE_CUT_BC13_RESULT_20261203.md).
 - **Certified shorter seams:** 11 models passed all output quotas and
   topology checks, removing 180 seam edges from the greedy compact cut.
   The paired difference on Iris Xe was −0.039 dB PSNR [−0.303, +0.164]

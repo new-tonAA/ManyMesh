@@ -102,6 +102,11 @@ An exact cut search removed 180 more seam edges on 11 matched models.
 It changed PSNR by **−0.04 dB** [−0.30, +0.16] versus the greedy compact
 control under the same render settings. [Certified cut result](tools/mmtrain/BASE_CUT_BC12_RESULT_20261203.md)
 
+At the same seam edge counts, explicitly modeling source occlusion added
+visible contour length but changed PSNR by **−0.003 dB** [−0.035, +0.032]
+on 11 models in the same setup. Only two met the coverage rule.
+[Visibility comparison](tools/mmtrain/BASE_CUT_BC13_RESULT_20261203.md)
+
 ## Status
 
 | Works in measured scope | Does not work in tested scope | Not measured |

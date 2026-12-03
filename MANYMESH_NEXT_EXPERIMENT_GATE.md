@@ -155,6 +155,18 @@ count objective as a quality intervention. A subsequent objective must
 account for visibility and pass cross-patch composition before capture.
 See the [BC-12 result](tools/mmtrain/BASE_CUT_BC12_RESULT_20261203.md).
 
+## BC-13. Source visibility changes seam placement with limited coverage
+
+At equal seam counts and node quotas, the visibility-aware objective
+increased total visible contour length by 37.6% on 40 changed pairs.
+On the 11 admitted models at 640×360 and 4× MSAA on Iris Xe, the whole-model
+PSNR difference versus facing-only was −0.003 dB [−0.035, +0.032], and the
+FLIP interval crossed zero. Two models met the frozen rule for distinct
+geometry. Close this fixed-count configuration at the coverage gate.
+A later objective should measure the impact of an actual geometry edit
+through the final AA operator, with enough feasible changes to exercise
+the intervention. See the [BC-13 result](tools/mmtrain/BASE_CUT_BC13_RESULT_20261203.md).
+
 ## FSR interaction replicated on local Iris Xe: transfer gate passed
 
 The 640x360 comparison was preregistered and repeated across all 21 reused

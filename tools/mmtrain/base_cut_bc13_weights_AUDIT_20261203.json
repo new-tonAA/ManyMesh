@@ -1,0 +1,713 @@
+{
+  "status": "pass",
+  "geometry_sha256": "09019f824a83c4ba6190629985914afce489dfef3c1ede092ea66521825d465a",
+  "script_sha256": "9a1f5425349248e184a54668a912b68e842962c093d596f51d632017ef2885a6",
+  "assets": [
+    {
+      "asset": "Ottoman_01",
+      "pairs": [
+        {
+          "nodes": [
+            105,
+            106
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.13151546424925176,
+              0.10211378946896005
+            ],
+            [
+              0.11966588259048991,
+              0.10478764998270679
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            108,
+            87
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.0951738810375086,
+              0.015975669651226283
+            ],
+            [
+              0.07465271633705169,
+              0.04216077229766702
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            73,
+            76
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.040750964330148035,
+              0.022742739732783426
+            ],
+            [
+              0.03191193839385188,
+              0.026503392719272115
+            ]
+          ]
+        }
+      ],
+      "max_objective_error": 0.0
+    },
+    {
+      "asset": "moon_rock_03",
+      "pairs": [
+        {
+          "nodes": [
+            108,
+            106
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.07957710187487571,
+              0.01596874482732955
+            ],
+            [
+              0.06091157332791115,
+              0.024535959406975574
+            ]
+          ]
+        }
+      ],
+      "max_objective_error": 0.0
+    },
+    {
+      "asset": "moon_rock_06",
+      "pairs": [
+        {
+          "nodes": [
+            140,
+            139
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.05467575302137409,
+              0.006699657129459485
+            ],
+            [
+              0.05165137376799506,
+              0.013422502046150982
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            120,
+            121
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.053337732054098384,
+              0.007353919088281166
+            ],
+            [
+              0.04592210853509228,
+              0.00969507240508755
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            147,
+            145
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.03685593961785996,
+              0.02092903118172463
+            ],
+            [
+              0.03272591461381433,
+              0.0291067007644737
+            ]
+          ]
+        }
+      ],
+      "max_objective_error": 0.0
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "pairs": [
+        {
+          "nodes": [
+            132,
+            131
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.02491022770349581,
+              0.01916323966270583
+            ],
+            [
+              0.021643042103428392,
+              0.021643042103428392
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            127,
+            129
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.01838155977419771,
+              0.0091653436179371
+            ],
+            [
+              0.01732002644594911,
+              0.011469670219011012
+            ]
+          ]
+        }
+      ],
+      "max_objective_error": 3.469446951953614e-18
+    },
+    {
+      "asset": "lemon",
+      "pairs": [
+        {
+          "nodes": [
+            102,
+            103
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.013974844622919771,
+              0.001842476619096094
+            ],
+            [
+              0.012585911560697018,
+              0.008154434138487245
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            57,
+            85
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.009650181500575759,
+              0.0
+            ],
+            [
+              0.005040571088608298,
+              0.0
+            ]
+          ]
+        }
+      ],
+      "max_objective_error": 0.0
+    },
+    {
+      "asset": "drain_cleaner",
+      "pairs": [
+        {
+          "nodes": [
+            103,
+            104
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.0020737868084351784,
+              0.0020737868084351784
+            ],
+            [
+              0.0020737868084351784,
+              0.0020737868084351784
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            81,
+            80
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.07022133699135694,
+              0.031049545500889154
+            ],
+            [
+              0.03974097620285241,
+              0.032994546999519245
+            ]
+          ]
+        }
+      ],
+      "max_objective_error": 6.938893903907228e-18
+    },
+    {
+      "asset": "dustpan",
+      "pairs": [
+        {
+          "nodes": [
+            35,
+            38
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.019032828469132648,
+              0.007531804054577302
+            ],
+            [
+              0.018651600658900508,
+              0.00860899208930974
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            43,
+            45
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.007714239416540839,
+              0.0
+            ],
+            [
+              0.005960787775531291,
+              0.003450019072969642
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            49,
+            46
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.012671837167956121,
+              0.0
+            ],
+            [
+              0.007860944484489409,
+              0.005468666407950263
+            ]
+          ]
+        }
+      ],
+      "max_objective_error": 0.0
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "pairs": [
+        {
+          "nodes": [
+            188,
+            153
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.00812714925730556,
+              0.0033106632468073638
+            ],
+            [
+              0.006166938641022303,
+              0.0033106632468073638
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            126,
+            184
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.036559079121533326,
+              0.0
+            ],
+            [
+              0.024053727115449633,
+              0.0
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            147,
+            128
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.015851214026695235,
+              0.0
+            ],
+            [
+              0.010098632622341251,
+              0.0
+            ]
+          ]
+        }
+      ],
+      "max_objective_error": 4.336808689942018e-19
+    },
+    {
+      "asset": "bronze_whale_statue",
+      "pairs": [
+        {
+          "nodes": [
+            82,
+            80
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.03035278835886032,
+              0.004478961146927078
+            ],
+            [
+              0.02843275565396452,
+              0.012021686633423175
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            51,
+            39
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.055429244715312166,
+              0.019723377983764768
+            ],
+            [
+              0.04034274505894731,
+              0.029817540883126242
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            99,
+            74
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.014691559770123024,
+              0.0015913769566911692
+            ],
+            [
+              0.01047473581264521,
+              0.003705491491786891
+            ]
+          ]
+        }
+      ],
+      "max_objective_error": 6.938893903907228e-18
+    },
+    {
+      "asset": "bull_head",
+      "pairs": [
+        {
+          "nodes": [
+            370,
+            150
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.057459255712432745,
+              0.019224941731140796
+            ],
+            [
+              0.05548065109566151,
+              0.030145297553316283
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            389,
+            390
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.03490245108253752,
+              0.008965464170998963
+            ],
+            [
+              0.0277998722509515,
+              0.010104378758678955
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            376,
+            326
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.02248986794768797,
+              0.0046070920446092435
+            ],
+            [
+              0.009530763790676479,
+              0.008593021542800422
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            314,
+            313
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.015029347560799057,
+              0.0005006984587487783
+            ],
+            [
+              0.010248966980406697,
+              0.0011075125682775526
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            188,
+            190
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.026848311318991232,
+              0.0017721003997932736
+            ],
+            [
+              0.013405151677288632,
+              0.003989564900736454
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            168,
+            170
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.024667573627267538,
+              0.019712773519276798
+            ],
+            [
+              0.022424070497665802,
+              0.022424070497665802
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            312,
+            310
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.008450659685439945,
+              0.0022120806500468345
+            ],
+            [
+              0.006269645081541656,
+              0.002891967554994136
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            304,
+            289
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.013325492506793116,
+              0.005720132302728607
+            ],
+            [
+              0.011003696212522118,
+              0.006627263698332029
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            285,
+            287
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.030383964278130803,
+              0.0077270838379923275
+            ],
+            [
+              0.02969901070324589,
+              0.012787023912086531
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            139,
+            141
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.001432683991716599,
+              0.0
+            ],
+            [
+              0.0013536707628150058,
+              0.0
+            ]
+          ]
+        }
+      ],
+      "max_objective_error": 6.938893903907228e-18
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "pairs": [
+        {
+          "nodes": [
+            257,
+            292
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.00831374310366034,
+              0.00038992990707222496
+            ],
+            [
+              0.0072879638490919215,
+              0.000788701079230202
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            171,
+            169
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.02330020209876589,
+              0.002917279676923692
+            ],
+            [
+              0.014469157391665008,
+              0.006333809997453958
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            291,
+            238
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.012872291634231751,
+              0.0034696034816098682
+            ],
+            [
+              0.009564955752836132,
+              0.0037178491646073413
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            278,
+            225
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.011204109631739501,
+              0.0066049083054514745
+            ],
+            [
+              0.011192044416483098,
+              0.007209143692357891
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            173,
+            174
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.018723457961040784,
+              0.00309776128926376
+            ],
+            [
+              0.014890179490423658,
+              0.006835511167463185
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            203,
+            205
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.012280222071304685,
+              0.005247229484616147
+            ],
+            [
+              0.010894927768072061,
+              0.008408896826523186
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            268,
+            177
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.009025291266666803,
+              0.0031303262696474555
+            ],
+            [
+              0.008730720415423898,
+              0.006693390890060292
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            212,
+            266
+          ],
+          "rows_facing_then_visible_cols_gross_then_unoccluded": [
+            [
+              0.0048158154269254475,
+              0.002618874444055812
+            ],
+            [
+              0.004351471194271039,
+              0.004351471194271039
+            ]
+          ]
+        }
+      ],
+      "max_objective_error": 3.469446951953614e-18
+    }
+  ]
+}

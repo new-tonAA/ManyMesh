@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "frames": 528,
+  "covered_assets": 2,
+  "max_psnr_error_db": 1.4210854715202004e-14,
+  "paired_psnr_mean": -0.0033700964673416913,
+  "paired_psnr_ci95_db": [
+    -0.035249361621643355,
+    0.031763905600039756
+  ],
+  "score_sha256": "f3867419e2599be9a11a43979128fe97d4bfac73d397f25d38d67dc3c56183e1",
+  "script_sha256": "3a710e33eaa6c262aead431dd5e4c90bd2ddaf74260649ab1cbed060ad27d0de"
+}
