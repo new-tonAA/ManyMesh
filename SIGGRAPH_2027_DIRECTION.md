@@ -168,6 +168,13 @@ untouched `bronze_ray_statue`. It lost 7.8963 dB mean PSNR to meshoptimizer and
 the 5% cost gate. Close chart crossing as a transferable method. See the
 [bronze-ray transfer screen](tools/mmgeo/UNSPLIT_CHARTS_BRONZE_RAY_TRANSFER_20261208.md).
 
+The frozen projected-tile parent grouping was transferred as well. It lost
+7.6864 dB mean PSNR to meshoptimizer and was 1.92% slower at the matched
+922-face cut; the strict gate was 0/1. Close tile-aware grouping as a
+transferable method. A future cost model must be coupled to quality rather
+than use tile unions as a standalone objective. See the [bronze-ray tile
+transfer screen](tools/mmgeo/TILE_AWARE_GROUPING_BRONZE_RAY_TRANSFER_20261208.md).
+
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face
 meshoptimizer control; ratio 0.65 was still 0.3982 dB lower in mean PSNR and

@@ -69,6 +69,10 @@ without retuning: it lost 7.8963 dB to meshoptimizer and 0.5657 dB to the
 asset's default ManyMesh cut, while its 0.28% p50 speed advantage missed the
 5% gate. This closes chart crossing as a general method; see the [transfer
 screen](tools/mmgeo/UNSPLIT_CHARTS_BRONZE_RAY_TRANSFER_20261208.md).
+The frozen projected-tile parent grouping also transferred poorly: it lost
+7.6864 dB and was 1.92% slower at 922 faces. Close this standalone tile-cost
+proxy; a surviving candidate must jointly certify quality and complete cost.
+See the [tile transfer screen](tools/mmgeo/TILE_AWARE_GROUPING_BRONZE_RAY_TRANSFER_20261208.md).
 
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over

@@ -222,6 +222,12 @@ advantage was below the 5% gate. This closes chart crossing as a transferable
 method rather than a general performance contribution. See the [bronze-ray
 transfer screen](tools/mmgeo/UNSPLIT_CHARTS_BRONZE_RAY_TRANSFER_20261208.md).
 
+The frozen projected-tile parent grouping was also transferred to bronze ray.
+It changed the DAG but lost 7.6864 dB mean PSNR to meshoptimizer and was 1.92%
+slower on Iris Xe (0/1 quality-plus-cost passes). Close tile-aware grouping as
+a transferable method; projected tile unions alone are not a quality-preserving
+cost model. See the [tile-aware transfer screen](tools/mmgeo/TILE_AWARE_GROUPING_BRONZE_RAY_TRANSFER_20261208.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched
