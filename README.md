@@ -98,6 +98,10 @@ compact repartitioning was **+0.05 dB** [−0.02, +0.16] and missed the
 gate. This used 12 models, 24 views per model, full source references, and
 4× MSAA at 640×360 on Iris Xe. [Repartitioning result](tools/mmtrain/BASE_CUT_BC11_RESULT_20261203.md)
 
+An exact cut search removed 180 more seam edges on 11 matched models.
+It changed PSNR by **−0.04 dB** [−0.30, +0.16] versus the greedy compact
+control under the same render settings. [Certified cut result](tools/mmtrain/BASE_CUT_BC12_RESULT_20261203.md)
+
 ## Status
 
 | Works in measured scope | Does not work in tested scope | Not measured |

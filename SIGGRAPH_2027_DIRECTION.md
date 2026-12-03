@@ -688,6 +688,14 @@ screen. Two exact balance-constrained cut probes found further reductions
 in edge count and passed local geometry admission. The reserved assets
 remain untouched. See the [BC-11 result](tools/mmtrain/BASE_CUT_BC11_RESULT_20261203.md).
 
+BC-12 certified shorter unweighted seams at the same side sizes and quotas.
+On the 11 admitted models, 180 fewer seam edges changed PSNR by −0.039 dB
+[−0.303, +0.164] versus the greedy compact control. Local admission was
+insufficient on Rock, where independently selectable simplified patches
+could create a nonmanifold edge. Exact search sharpened the geometry control
+and failed its image-quality gate. See the
+[BC-12 result and audit](tools/mmtrain/BASE_CUT_BC12_RESULT_20261203.md).
+
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view
 sets. PSNR changed by +0.0429 dB for the candle holder and -0.0920 dB for the

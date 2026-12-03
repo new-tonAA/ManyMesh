@@ -144,6 +144,17 @@ pairs, with local topology and quotas preserved. That probe motivates
 a stronger search control before retesting any feature objective.
 See the [BC-11 result](tools/mmtrain/BASE_CUT_BC11_RESULT_20261203.md).
 
+## BC-12. Certified shorter seams do not improve the greedy control
+
+Fifty certified replacements reduced the seam count by 180 on 11 matched
+models, with eight models meeting the frozen coverage gate. At 640×360 and
+4× MSAA on Iris Xe, the PSNR difference was −0.039 dB [−0.303, +0.164]
+and both quality intervals crossed zero. Rock failed the cross-patch edge
+ownership audit despite local pair eligibility. Close the unweighted edge
+count objective as a quality intervention. A subsequent objective must
+account for visibility and pass cross-patch composition before capture.
+See the [BC-12 result](tools/mmtrain/BASE_CUT_BC12_RESULT_20261203.md).
+
 ## FSR interaction replicated on local Iris Xe: transfer gate passed
 
 The 640x360 comparison was preregistered and repeated across all 21 reused

@@ -9,6 +9,12 @@ standard per-asset ranking matched native sampling in five of 21 assets.
 
 ## What the evidence says
 
+- **Certified shorter seams:** 11 models passed all output quotas and
+  topology checks, removing 180 seam edges from the greedy compact cut.
+  The paired difference on Iris Xe was −0.039 dB PSNR [−0.303, +0.164]
+  with the FLIP interval crossing zero. One locally feasible model failed
+  independent patch composition. See the
+  [certified seam result and audit](tools/mmtrain/BASE_CUT_BC12_RESULT_20261203.md).
 - **Locked seam placement:** moving balanced patch boundaries before stock
   simplification improved mean PSNR by 0.244 dB [0.039, 0.494] and reduced
   LDR-FLIP with angular weighting versus the original partition. Against

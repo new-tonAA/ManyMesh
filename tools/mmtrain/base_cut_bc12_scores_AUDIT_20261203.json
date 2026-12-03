@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "frames": 264,
+  "covered_assets": 8,
+  "max_psnr_error_db": 1.4210854715202004e-14,
+  "removed_seam_edges": 180,
+  "excluded_local_edge_reduction": 36,
+  "paired_psnr_mean": -0.03926575208338355,
+  "paired_psnr_ci95_db": [
+    -0.3029926681433607,
+    0.16372207787788856
+  ],
+  "score_sha256": "3812c530af1451173946bd0a9b872364ab9fe7df079bba69678435274563f1ec",
+  "script_sha256": "519fe406065ea5d99599ff83180d6bf01dbb809c021aba8e57fdedfa6eb07d1c"
+}
