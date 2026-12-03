@@ -26,6 +26,13 @@ The current WSL CPU/software verification is recorded separately and does not
 change this algorithmic decision. See the [active direction](SIGGRAPH_2027_DIRECTION.md),
 [next gate](MANYMESH_NEXT_EXPERIMENT_GATE.md), and [hardware control](tools/mmgeo/HARDWARE_QUALITY_COST_CURVE_20261204.md).
 
+The next conventional performance control also failed: static batching reduced
+seven mixed-scene asset draws to one but raised median Iris Xe/D3D12 time by
+3.48% for source geometry and 2.22% for the depth-2 cut, with no meaningful
+quality change. This closes draw-count-only batching and leaves hierarchy
+construction or a measured tile-aware cost model as the only credible next
+mechanisms. See the [batching screen](tools/mmtrain/STATIC_BATCHING_SCREEN_20261204.md).
+
 No optimized fitting candidate has passed a development gate. The 21-model
 Filament FSR1 screen and its 640x360 follow-up did pass a preregistered
 operator-interaction gate: the relative geometry ranking changes between

@@ -37,6 +37,15 @@ longer Iris Xe screen, so it is not a method candidate. The next experiment
 must change hierarchy construction, batching, or the cost model rather than
 another local reorder.
 
+The first batching control is now closed as well. On nine frozen mixed-scene
+view/layout pairs, baking the existing instance transforms into one indexed
+buffer reduced seven draws to one but increased median GPU time by 3.48% for
+the source arm and 2.22% for the depth-2 cluster arm. PSNR, SSIM, and LDR-FLIP
+were unchanged to the reported precision. This is conventional engineering
+evidence, not a contribution; any remaining performance proposal must change
+meshlet/hierarchy construction or use a measured tile-aware cost model. See
+the [static batching screen](tools/mmtrain/STATIC_BATCHING_SCREEN_20261204.md).
+
 The frozen same-child parent-choice screen also failed: substituting one
 already-built legal parent left all eight final FSR1 images byte-identical at
 the same face count and boundary. This closes that specific pair and gives no

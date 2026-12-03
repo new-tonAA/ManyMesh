@@ -57,6 +57,13 @@ An index-cache reorder of the stock 491-face meshoptimizer cut preserved every
 quality metric but was 0.73% slower in the longer Iris Xe screen, so this local
 performance control is also closed. See the [reorder screen](tools/mmgeo/INDEX_CACHE_REORDER_SCREEN_20261204.md).
 
+Static batching was then tested on the existing three mixed-scene layouts with
+the geometry and transforms held fixed. It reduced seven asset-group draws to
+one, but median Iris Xe/D3D12 GPU time increased 3.48% for the source arm and
+2.22% for the depth-2 cluster arm; paired PSNR/SSIM/FLIP stayed numerically
+unchanged. This closes draw-count-only batching as a method. See the
+[static batching screen](tools/mmtrain/STATIC_BATCHING_SCREEN_20261204.md).
+
 ## What the evidence says
 
 - **Face allocation with fixed group interfaces:** on the eight BC-16
