@@ -3,7 +3,7 @@
 Some older references are listed as repository paths. Their supporting files
 were retained in development archives.
 
-Updated 2026-12-04. The SIGGRAPH-level goal is **not achieved**: no candidate
+Updated 2026-12-06. The SIGGRAPH-level goal is **not achieved**: no candidate
 has shown both a defensible novelty boundary and repeatable gains over strong
 baselines. SIGGRAPH 2027 lists the submissions form/conflicts deadline as 21
 January 2027 at 22:00 UTC and the paper deadline as 28 January at 22:00 UTC.
@@ -25,6 +25,18 @@ and must be tested on untouched assets before it can be called a contribution.
 The current WSL CPU/software verification is recorded separately and does not
 change this algorithmic decision. See the [active direction](SIGGRAPH_2027_DIRECTION.md),
 [next gate](MANYMESH_NEXT_EXPERIMENT_GATE.md), and [hardware control](tools/mmgeo/HARDWARE_QUALITY_COST_CURVE_20261204.md).
+
+The corrected December hardware screens now use identical area-weighted
+normals for source, meshoptimizer, and ManyMesh. On the untouched
+`bronze_ray_statue` and `chinese_armchair` assets, the current cuts remain
+5.87–7.33 dB below meshoptimizer and 1.66–4.16% slower. The finite 32/64/128/256
+cluster-limit grid, the stock normal-cone clustering option, and the armchair
+150-node local neighborhood all fail the quality/cost gate. These corrected
+receipts supersede the earlier zero-normal comparisons; the remaining active
+question must change the hierarchy construction objective or geometry, not
+another existing cluster switch. See the [normal-parity reports](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_BRONZE_RAY_20261205.md),
+[armchair screen](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_CHINESE_ARMCHAIR_20261205.md),
+and [cone-weight control](tools/mmgeo/MULTIVIEW_HARDWARE_CONE_WEIGHT_CHINESE_ARMCHAIR_20261206.md).
 
 The next conventional performance control also failed: static batching reduced
 seven mixed-scene asset draws to one but raised median Iris Xe/D3D12 time by
