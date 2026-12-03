@@ -7,6 +7,20 @@ against a strong baseline and transfers to untouched assets. The official
 uploads and author requirements. All three are at 22:00 UTC.
 [SIGGRAPH 2027 Technical Papers](https://s2027.siggraph.org/program/technical-papers/#timeline)
 
+## Single active candidate
+
+All earlier FSR1, differentiable image-fit, parent-choice, and fixed-topology
+fit variants are closed historical controls. The only active branch is a
+quality-constrained cost-aware cut: keep the official meshoptimizer v1.3
+hierarchy and legal boundaries fixed, measure each refinement's marginal
+quality and complete cost, and select the cheapest cut that stays above a
+held-out FLIP/silhouette/SSIM/topology floor. The strongest comparator is the
+unmodified v1.3 cut under the same camera path and hardware. The hypothesis is
+rejected unless it reduces complete GPU frame time or vertex/triangle
+bandwidth on untouched assets without a quality regression. This is not yet a
+SIGGRAPH contribution; no mobile claim is allowed before a hardware-phone
+measurement. See the [frozen experiment gate](MANYMESH_NEXT_EXPERIMENT_GATE.md).
+
 The frozen same-child parent-choice screen also failed: substituting one
 already-built legal parent left all eight final FSR1 images byte-identical at
 the same face count and boundary. This closes that specific pair and gives no

@@ -7,6 +7,24 @@ comparison that framed the last phase used a full-resolution reference. On the
 same cohort the upscaler's own MSE was 22 to 406 times the LOD residual. The
 standard per-asset ranking matched native sampling in five of 21 assets.
 
+## One active direction: quality-constrained cost-aware cuts
+
+The project has one remaining performance hypothesis, not two competing
+branches. Keep the official meshoptimizer v1.3 hierarchy and legal group
+boundaries fixed, then choose the runtime cut by measured marginal quality per
+cost. The controller must meet a held-out LDR-FLIP, silhouette, SSIM, and
+topology floor while reducing complete GPU time or vertex/triangle bandwidth
+against the unmodified v1.3 cut. CPU/software timing, equal static faces, and
+offline quota replays are development diagnostics only; they cannot pass the
+gate. A real hardware GPU is required for the performance claim, and a phone
+is required before making a mobile claim. If no cost reduction survives the
+floor on untouched assets, this candidate closes and the repository remains a
+benchmark/negative-result study.
+
+The earlier FSR1 final-image fitting and differentiable fixed-topology/DAG
+experiments remain in this document as dated negative controls. They are not
+parallel active directions and are not a SIGGRAPH contribution claim.
+
 ## What the evidence says
 
 - **Face allocation with fixed group interfaces:** on the eight BC-16
