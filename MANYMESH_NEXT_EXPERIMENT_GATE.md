@@ -40,6 +40,10 @@ mobile claim.
 This is a hypothesis, not a SIGGRAPH contribution yet. If the controller does
 not reduce measured cost at the fixed quality floor against official v1.3, the
 candidate closes and the project remains a benchmark/negative-result study.
+The fixed-tree rechecks already close the two cheapest proxy variants: the
+stored cut is the exact minimax projected-error cut, and a bounding-sphere tile
+fan-out proxy produces only a monotone trade. See the [tree optimum recheck](tools/mmgeo/TREE_CUT_OPTIMUM_RECHECK_20261203.md)
+and [cost-frontier recheck](tools/mmgeo/TREE_COST_FRONTIER_RECHECK_20261203.md).
 
 ## Operator floor dominates the standard FSR1 metric: measurement gate passed
 
