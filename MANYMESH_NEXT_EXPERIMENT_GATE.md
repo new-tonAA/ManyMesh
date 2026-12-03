@@ -1,6 +1,6 @@
 # ManyMesh experiment gates
 
-Updated 2026-12-04. **The base cut deficit remains the open research question.**
+Updated 2026-12-05. **The base cut deficit remains the open research question.**
 BC-1 measured the cost of the static seam contract. BC-2 measured a separate
 node quota penalty. The remaining equal-face gap motivates a placement control.
 The published SIGGRAPH 2027 schedule lists the submission form for 21 January,

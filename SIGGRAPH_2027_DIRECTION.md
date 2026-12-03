@@ -1,6 +1,6 @@
 # SIGGRAPH 2027 research direction
 
-Updated 2026-12-04. The technical paper still needs a method that wins
+Updated 2026-12-05. The technical paper still needs a method that wins
 against a strong baseline and transfers to untouched assets. The official
 2027 Technical Papers deadlines are 21 January for the submission form,
 28 January for the paper and supplements, and 29 January for checksum

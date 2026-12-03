@@ -1,6 +1,6 @@
 # ManyMesh research status
 
-Updated 2026-12-04. **No SIGGRAPH-ready contribution is established.** The
+Updated 2026-12-05. **No SIGGRAPH-ready contribution is established.** The
 current cluster cuts lose to matched-face QEM and meshoptimizer controls, and
 no tested optimization has passed its strongest-baseline gate. The FSR1
 comparison that framed the last phase used a full-resolution reference. On the
@@ -140,11 +140,14 @@ assets. Compression, batching, cache reorder, fixed group-size scheduling, and
 the earlier neural/image-fit controls are reproducible baselines, not active
 branches.
 
-The only remaining experiment that can change this verdict is a frozen
-per-node, worst-view quality/cost receipt on untouched assets, followed by a
-complete-cost comparison against meshoptimizer. If it does not produce a
-repeatable Pareto improvement, the defensible SIGGRAPH output is the benchmark
-and negative-result analysis rather than a claimed new decoder.
+The only remaining experiment that can change this verdict is a genuinely new
+hierarchy/cost construction with frozen per-node, worst-view quality receipts
+on untouched assets, followed by a complete-cost comparison against
+meshoptimizer. The existing DAG/ratio, cluster-size, parent, and one-node
+neighborhood controls have now been screened and closed. If the new
+construction does not produce a repeatable Pareto improvement, the defensible
+SIGGRAPH output is the benchmark and negative-result analysis rather than a
+claimed new decoder.
 
 ## Verification boundary
 
