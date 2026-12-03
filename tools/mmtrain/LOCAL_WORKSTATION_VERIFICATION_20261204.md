@@ -40,7 +40,7 @@ compute binary SHA-256 is
 ## Space guard
 
 The current Linux filesystem usage is approximately 17 GiB for the source,
-20 GiB for `/root/ManyMesh-build`, and 255 MiB for `/root/.cache`. No CUDA,
+22 GiB for `/root/ManyMesh-build`, and 255 MiB for `/root/.cache`. No CUDA,
 Android SDK, or new dependency was installed for this verification.
 
 This receipt verifies the local CPU/software test path only. It does not turn
