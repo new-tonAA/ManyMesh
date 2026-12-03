@@ -30,6 +30,7 @@ namespace manymesh {
 enum class ClusterBuildMode : uint8_t {
     Greedy,
     CacheScan,
+    OverdrawGreedy,
 };
 
 struct ClusterizeOptions {

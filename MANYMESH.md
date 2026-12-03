@@ -228,6 +228,12 @@ slower on Iris Xe (0/1 quality-plus-cost passes). Close tile-aware grouping as
 a transferable method; projected tile unions alone are not a quality-preserving
 cost model. See the [tile-aware transfer screen](tools/mmgeo/TILE_AWARE_GROUPING_BRONZE_RAY_TRANSFER_20261208.md).
 
+An overdraw-aware triangle reorder was then tested before greedy meshlet
+construction on both assets. It produced byte-identical DAGs and selected PLYs
+to the already-closed unsplit-chart construction, so its quality/cost receipts
+were unchanged and both gates remained 0/1. Close it as a no-op; the research
+flag remains off by default. See the [overdraw screen](tools/mmgeo/OVERDRAW_CLUSTER_TRANSFER_SCREEN_20261209.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched
@@ -251,7 +257,7 @@ claimed new decoder.
 
 The Python selector tests, the Iris Xe/D3D12 hardware screens, and the
 prescribed native C++ test all run on this machine. The latest WSL receipt has
-96/97 `test_manymesh` tests passing, with only the optional HTTP-range test
+97/98 `test_manymesh` tests passing, with only the optional HTTP-range test
 skipped, plus Vulkan `compute_test` 7/7 and OpenGL 6/7 (the Vulkan-only barrier
 test is skipped). The compute runs use Mesa llvmpipe CPU software rendering,
 not hardware-GPU evidence. WSL requires the approved sandbox-external command
@@ -833,7 +839,7 @@ See the [four-arm result](tools/mmtrain/PROJECTIVE_RGB_QEM_INITIALIZED_FIT_DEV_2
 
 ## Local verification
 
-On this laptop, the current D-drive WSL2 command run passed 96/97
+On this laptop, the current D-drive WSL2 command run passed 97/98
 `test_manymesh` tests; the optional HTTP Range test was skipped because no
 fixture URL was set. The earlier loopback-fixture runner passed that case too.
 Earlier runs passed `test_utils` 336/336, Vulkan `compute_test` 7/7, and

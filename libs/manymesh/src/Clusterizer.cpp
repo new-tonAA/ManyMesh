@@ -57,13 +57,18 @@ ClusterSet clusterizeSingle(Mesh const& mesh, ClusterizeOptions const& options,
     std::vector<unsigned int> meshletVertices(bound * maxVertices);
     std::vector<unsigned char> meshletTriangles(bound * maxTriangles * 3);
 
-    std::vector<unsigned int> cacheIndices;
+    std::vector<unsigned int> reorderedIndices;
     unsigned int const* inputIndices = mesh.indices.data();
     if (options.buildMode == ClusterBuildMode::CacheScan) {
-        cacheIndices.resize(mesh.indices.size());
-        meshopt_optimizeVertexCache(cacheIndices.data(), mesh.indices.data(), mesh.indices.size(),
+        reorderedIndices.resize(mesh.indices.size());
+        meshopt_optimizeVertexCache(reorderedIndices.data(), mesh.indices.data(), mesh.indices.size(),
                 vertexCount);
-        inputIndices = cacheIndices.data();
+        inputIndices = reorderedIndices.data();
+    } else if (options.buildMode == ClusterBuildMode::OverdrawGreedy) {
+        reorderedIndices.resize(mesh.indices.size());
+        meshopt_optimizeOverdraw(reorderedIndices.data(), mesh.indices.data(), mesh.indices.size(),
+                positions, vertexCount, vertexStride, 1.05f);
+        inputIndices = reorderedIndices.data();
     }
 
     size_t meshletCount = 0;

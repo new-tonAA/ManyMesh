@@ -301,6 +301,19 @@ TEST(ManyMesh, CacheScanClusterizeCoversEveryTriangleExactlyOnce) {
     EXPECT_EQ(trianglesOf(clusters), trianglesOf(mesh));
 }
 
+TEST(ManyMesh, OverdrawClusterizeCoversEveryTriangleExactlyOnce) {
+    Mesh const mesh = makeGrid(16, 16, {}, 1.0f, 0.2f);
+
+    ClusterizeOptions options;
+    options.maxVertices = 64;
+    options.maxTriangles = 64;
+    options.buildMode = ClusterBuildMode::OverdrawGreedy;
+
+    ClusterSet const clusters = clusterize(mesh, options);
+    ASSERT_FALSE(clusters.clusters.empty());
+    EXPECT_EQ(trianglesOf(clusters), trianglesOf(mesh));
+}
+
 TEST(ManyMesh, ClusterizeIsDeterministic) {
     Mesh const mesh = makeGrid(16, 16, {}, 1.0f, 0.2f);
 

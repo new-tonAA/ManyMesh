@@ -175,6 +175,11 @@ transferable method. A future cost model must be coupled to quality rather
 than use tile unions as a standalone objective. See the [bronze-ray tile
 transfer screen](tools/mmgeo/TILE_AWARE_GROUPING_BRONZE_RAY_TRANSFER_20261208.md).
 
+An overdraw-aware triangle reorder before greedy meshlet construction was
+tested on both assets. It produced byte-identical DAGs and selected geometry
+to the unsplit-chart controls, so no quality or cost changed; close it as a
+no-op rather than a contribution. See the [overdraw screen](tools/mmgeo/OVERDRAW_CLUSTER_TRANSFER_SCREEN_20261209.md).
+
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face
 meshoptimizer control; ratio 0.65 was still 0.3982 dB lower in mean PSNR and

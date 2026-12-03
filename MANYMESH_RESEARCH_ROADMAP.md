@@ -73,6 +73,10 @@ The frozen projected-tile parent grouping also transferred poorly: it lost
 7.6864 dB and was 1.92% slower at 922 faces. Close this standalone tile-cost
 proxy; a surviving candidate must jointly certify quality and complete cost.
 See the [tile transfer screen](tools/mmgeo/TILE_AWARE_GROUPING_BRONZE_RAY_TRANSFER_20261208.md).
+An overdraw-aware reorder before greedy meshlet construction was byte-identical
+to the unsplit-chart result on both assets and therefore supplied no new cost
+or quality point. Close it as a no-op; see the [overdraw transfer screen]
+(tools/mmgeo/OVERDRAW_CLUSTER_TRANSFER_SCREEN_20261209.md).
 
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over
