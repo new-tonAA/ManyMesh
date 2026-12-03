@@ -200,6 +200,14 @@ meshoptimizer. This closes grouping-only tile awareness. The next candidate
 must change parent geometry or cluster construction itself. See the [tile-aware
 grouping screen](tools/mmgeo/TILE_AWARE_GROUPING_ARMCHAIR_SCREEN_20261206.md).
 
+The first construction change after those controls allowed meshoptimizer's
+partition to cross UV/normal chart seams (`splitCharts=0`). On the same armchair
+it changed the graph from 150 nodes to 81, recovered 4.0525 dB mean PSNR over
+the weak ManyMesh cut, and reduced mean LDR-FLIP. It still lost 1.8184 dB to
+same-face meshoptimizer and was 4.19% slower on Iris Xe (0/1 quality-plus-cost
+passes). Close this configuration; it is evidence that hierarchy geometry
+matters, not a validated method. See the [unsplit-chart screen](tools/mmgeo/UNSPLIT_CHARTS_ARMCHAIR_SCREEN_20261206.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched
@@ -223,7 +231,7 @@ claimed new decoder.
 
 The Python selector tests, the Iris Xe/D3D12 hardware screens, and the
 prescribed native C++ test all run on this machine. The latest WSL receipt has
-94/95 `test_manymesh` tests passing, with only the optional HTTP-range test
+95/96 `test_manymesh` tests passing, with only the optional HTTP-range test
 skipped, plus Vulkan `compute_test` 7/7 and OpenGL 6/7 (the Vulkan-only barrier
 test is skipped). The compute runs use Mesa llvmpipe CPU software rendering,
 not hardware-GPU evidence. WSL requires the approved sandbox-external command
@@ -805,7 +813,7 @@ See the [four-arm result](tools/mmtrain/PROJECTIVE_RGB_QEM_INITIALIZED_FIT_DEV_2
 
 ## Local verification
 
-On this laptop, the current D-drive WSL2 command run passed 94/95
+On this laptop, the current D-drive WSL2 command run passed 95/96
 `test_manymesh` tests; the optional HTTP Range test was skipped because no
 fixture URL was set. The earlier loopback-fixture runner passed that case too.
 Earlier runs passed `test_utils` 336/336, Vulkan `compute_test` 7/7, and

@@ -16,10 +16,10 @@ cmake --build /root/ManyMesh-build --target test_manymesh --parallel 2
 /root/ManyMesh-build/libs/manymesh/test_manymesh --gtest_color=no
 ```
 
-Result: **94 passed, 1 skipped, 0 failed** out of 95 tests. The skip is the
+Result: **95 passed, 1 skipped, 0 failed** out of 96 tests. The skip is the
 optional HTTP range transport test because `MANYMESH_HTTP_RANGE_TEST_URL` was
 not set. The test binary SHA-256 is
-`dc711127544d749ce8a2d15bdf4a271c96ad66e1b3d58e6f4f3fa60eb4afefc4`.
+`7491effc7b8944b923cbf4b08863b5623e262d3b0f957a47f278a3942efe646c`.
 
 ## Filament compute test
 

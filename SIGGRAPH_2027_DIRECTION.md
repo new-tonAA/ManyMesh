@@ -146,6 +146,15 @@ its Iris Xe p50 was 3.58% slower than meshoptimizer. Close grouping-only tile
 awareness; the remaining experiment must change parent geometry or cluster
 construction itself. See the [tile-aware grouping screen](tools/mmgeo/TILE_AWARE_GROUPING_ARMCHAIR_SCREEN_20261206.md).
 
+The first such construction change allowed cluster partitioning across
+UV/normal chart seams (`splitCharts=0`). It changed the armchair graph from
+150 nodes to 81 and recovered 4.0525 dB mean PSNR over the weak ManyMesh cut,
+but still lost 1.8184 dB to same-face meshoptimizer and was 4.19% slower on
+Iris Xe. The strict quality-plus-cost gate was 0/1 despite valid topology.
+Close this setting rather than tuning it; it confirms that hierarchy geometry
+is the remaining lever, but does not establish a SIGGRAPH method. See the
+[unsplit-chart screen](tools/mmgeo/UNSPLIT_CHARTS_ARMCHAIR_SCREEN_20261206.md).
+
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face
 meshoptimizer control; ratio 0.65 was still 0.3982 dB lower in mean PSNR and
