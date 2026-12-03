@@ -101,6 +101,14 @@ meshoptimizer quality/cost floor (0/20 passed). This closes local coarsening of
 the existing hierarchy; it does not close a new hierarchy construction. See
 the [cross-asset parent-coarsening screen](tools/mmgeo/LEGAL_PARENT_COARSENING_CROSS_ASSET_20261204.md).
 
+The first new-asset screen extends the same protocol to the frozen PolyHaven
+`bronze_ray_statue` pool entry. At 922 matched faces on Iris Xe/D3D12, the
+ManyMesh cut was only 0.43% faster in the offscreen p50 but lost 39.17 dB mean
+PSNR and 0.03093 mean LDR-FLIP to meshoptimizer; the two legal 906-face parent
+alternatives also failed the declared gate. This is new-asset development
+evidence, not the final held-out confirmation study. See the
+[bronze-ray hardware screen](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_BRONZE_RAY_20261205.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched

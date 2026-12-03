@@ -64,7 +64,12 @@ floor with the quality margins (0/20 passed); this closes local coarsening of
 the existing hierarchy as well. See the [cross-asset screen
 report](tools/mmgeo/LEGAL_PARENT_COARSENING_CROSS_ASSET_20261204.md). The
 remaining active line is therefore still only the untested measured
-quality-floor controller; no SIGGRAPH method has been validated.
+quality-floor controller; no SIGGRAPH method has been validated. A first
+screen on a frozen PolyHaven `bronze_ray_statue` entry also failed to reopen
+the current hierarchy: at 922 matched faces, ManyMesh was 0.43% faster but
+lost 39.17 dB mean PSNR and 0.03093 mean LDR-FLIP to meshoptimizer. This is
+new-asset development evidence, not held-out confirmation; see the
+[bronze-ray report](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_BRONZE_RAY_20261205.md).
 
 The frozen same-child parent-choice screen also failed: substituting one
 already-built legal parent left all eight final FSR1 images byte-identical at
