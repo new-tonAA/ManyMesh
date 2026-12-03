@@ -119,12 +119,16 @@ and negative-result analysis rather than a claimed new decoder.
 
 ## Verification boundary
 
-The Python selector tests and the Iris Xe/D3D12 hardware screens run on this
-machine. The prescribed native C++ test has not been re-run in this turn:
-`ManyMesh-Ubuntu-D` is registered and its D-drive VHDX remains 90.5 GB, but
-launching the distro still returns `Wsl/Service/E_ACCESSDENIED`. Windows
-executables remain intentionally unrun under Smart App Control, so this is an
-unverified test boundary, not a pass or a code failure.
+The Python selector tests, the Iris Xe/D3D12 hardware screens, and the
+prescribed native C++ test all run on this machine. The latest WSL receipt has
+94/95 `test_manymesh` tests passing, with only the optional HTTP-range test
+skipped, plus Vulkan `compute_test` 7/7 and OpenGL 6/7 (the Vulkan-only barrier
+test is skipped). The compute runs use Mesa llvmpipe CPU software rendering,
+not hardware-GPU evidence. WSL requires the approved sandbox-external command
+path because the ordinary Codex Windows sandbox returns
+`Wsl/Service/E_ACCESSDENIED`; the D-drive VHDX remains 90.5 GB. Windows
+executables remain intentionally unrun under Smart App Control. See the
+[local verification receipt](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261204.md).
 
 ## What the evidence says
 
