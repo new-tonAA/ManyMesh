@@ -245,13 +245,19 @@ class Offscreen:
                            "depth_compare": "less"},
             primitive={"topology": "triangle-list", "cull_mode": "none"},
             multisample={"count": 4})
-        uniform = device.create_buffer_with_data(data=projection_matrix(width, height),
-                                                usage=wgpu.BufferUsage.UNIFORM)
+        self.camera_uniform = device.create_buffer_with_data(
+            data=projection_matrix(width, height),
+            usage=wgpu.BufferUsage.UNIFORM | wgpu.BufferUsage.COPY_DST)
         self.camera = device.create_bind_group(layout=self.raster.get_bind_group_layout(0),
-                                               entries=[{"binding": 0, "resource": {"buffer": uniform}}])
+                                               entries=[{"binding": 0, "resource": {"buffer": self.camera_uniform}}])
         self.camera_msaa = device.create_bind_group(
             layout=self.raster_msaa.get_bind_group_layout(0),
-            entries=[{"binding": 0, "resource": {"buffer": uniform}}])
+            entries=[{"binding": 0, "resource": {"buffer": self.camera_uniform}}])
+
+    def set_eye(self, eye):
+        """Update the offscreen projection for a frozen calibration view."""
+        matrix = projection_matrix(self.width, self.height, eye)
+        self.device.queue.write_buffer(self.camera_uniform, 0, matrix)
 
     def draw_geometry(self, rendering, mesh, msaa):
         positions, indices, count = mesh

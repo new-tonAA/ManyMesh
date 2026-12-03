@@ -22,7 +22,10 @@ SIGGRAPH contribution; no mobile claim is allowed before a hardware-phone
 measurement. The next implementation uses a worst-view quality floor instead
 of a scalar threshold; its contract is recorded in the [multi-view selector
 report](tools/mmgeo/MULTIVIEW_QUALITY_FLOOR_SELECTOR_20261204.md). See the
-[frozen experiment gate](MANYMESH_NEXT_EXPERIMENT_GATE.md).
+[frozen experiment gate](MANYMESH_NEXT_EXPERIMENT_GATE.md). A three-view Iris
+Xe calibration rejects the previous ratio cut at equal faces; it is plumbing
+evidence, not held-out or SIGGRAPH evidence. See the [calibration
+report](tools/mmgeo/MULTIVIEW_HARDWARE_QUALITY_FLOOR_CALIBRATION_20261204.md).
 
 The frozen same-child parent-choice screen also failed: substituting one
 already-built legal parent left all eight final FSR1 images byte-identical at

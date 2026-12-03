@@ -12,6 +12,9 @@ program minimizes the injected complete-cost receipt.
 This is a selection mechanism, not a quality or performance result. It is
 distinct from the previous scalar projected-error threshold and triangle-cost
 proxy, which are closed by the [hardware control](HARDWARE_QUALITY_COST_CURVE_20261204.md).
+It is a conservative control mechanism, not a novelty claim by itself; any
+paper claim would have to come from a new legal hierarchy/cost construction
+that wins against stock meshoptimizer.
 
 ## Interface
 

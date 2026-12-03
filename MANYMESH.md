@@ -41,6 +41,12 @@ large margin. The open question therefore requires a different selection
 mechanism, not another threshold or ratio sweep. See the
 [hardware quality-cost control](tools/mmgeo/HARDWARE_QUALITY_COST_CURVE_20261204.md).
 
+The three-view Iris Xe calibration confirms the same decision under a
+worst-view floor: the ratio cut averaged 31.3629 dB versus meshoptimizer's
+45.6920 dB at identical 2,756 faces, with effectively equal GPU p50. This is
+still one reused development asset and is not held-out evidence. See the
+[multi-view hardware calibration](tools/mmgeo/MULTIVIEW_HARDWARE_QUALITY_FLOOR_CALIBRATION_20261204.md).
+
 ## What the evidence says
 
 - **Face allocation with fixed group interfaces:** on the eight BC-16

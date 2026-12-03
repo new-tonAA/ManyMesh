@@ -57,7 +57,8 @@ The next implementation is a worst-view quality-floor selector: every
 calibration view must stay under its declared loss floor before a cheaper cut
 is admitted. Its executable contract and smoke test are recorded in the
 [multi-view selector report](tools/mmgeo/MULTIVIEW_QUALITY_FLOOR_SELECTOR_20261204.md);
-no hardware or held-out result exists yet.
+the three-view Iris Xe calibration rejects the old ratio cut but does not yet
+exercise the new selector on untouched assets; see the [hardware calibration](tools/mmgeo/MULTIVIEW_HARDWARE_QUALITY_FLOOR_CALIBRATION_20261204.md).
 
 ## Operator floor dominates the standard FSR1 metric: measurement gate passed
 
