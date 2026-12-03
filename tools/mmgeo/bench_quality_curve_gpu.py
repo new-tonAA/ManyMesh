@@ -34,8 +34,15 @@ def load_ply(path):
     if marker_at < 0:
         raise ValueError(f"missing PLY header: {path}")
     end = marker_at + len(marker)
-    while end < len(raw) and raw[end] in b"\r\n":
+    # Consume exactly the header's line ending.  Skipping every leading CR/LF
+    # byte is incorrect for binary PLY: the first vertex float may legitimately
+    # begin with 0x0a or 0x0d.
+    if raw[end:end + 2] == b"\r\n":
+        end += 2
+    elif raw[end:end + 1] in (b"\n", b"\r"):
         end += 1
+    else:
+        raise ValueError(f"missing PLY header line ending: {path}")
     lines = raw[:marker_at].decode("ascii").splitlines()
     vertex_index = next(index for index, line in enumerate(lines)
                         if line.startswith("element vertex"))

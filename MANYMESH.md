@@ -78,6 +78,12 @@ vertex frontier, so no stored cut was strictly dominated. This closes the
 same-tree vertex/binning proxy before hardware timing; it does not prove that
 the hierarchy is hardware-optimal. See the [vertex/binning frontier screen](tools/mmgeo/CUT_VERTEX_BIN_FRONTIER_20261204.md).
 
+BC-20 then tested the stronger boundary-locked global solver at lower face
+budgets. On `rock_09`, reducing 0.58% of faces lost 0.196 dB mean PSNR and
+was 2.78% slower; reducing 2.51% lost 0.375 dB and was 3.51% slower. The
+unrestricted whole-mesh meshoptimizer control retained the quality-cost trade,
+so this does not advance the locked ManyMesh construction. See the [BC-20 result](tools/mmtrain/BASE_CUT_BC20_RESULT_20261204.md).
+
 ## What the evidence says
 
 - **Face allocation with fixed group interfaces:** on the eight BC-16

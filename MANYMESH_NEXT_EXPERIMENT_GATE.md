@@ -71,6 +71,10 @@ control as well. See the [reorder screen](tools/mmgeo/INDEX_CACHE_REORDER_SCREEN
 An exact unique-vertex/binning proxy on three stored graphs found no strictly
 dominating legal threshold cut, so it also cannot be used to claim a free
 performance win. See the [vertex/binning frontier screen](tools/mmgeo/CUT_VERTEX_BIN_FRONTIER_20261204.md).
+BC-20 lowered the target of the boundary-locked global v1.3 solve on `rock_09`;
+the 0.58% and 2.51% reductions both failed the quality/cost gate, while the
+unrestricted whole-mesh control remained a baseline-only trade. See the
+[BC-20 result](tools/mmtrain/BASE_CUT_BC20_RESULT_20261204.md).
 
 ## Operator floor dominates the standard FSR1 metric: measurement gate passed
 
