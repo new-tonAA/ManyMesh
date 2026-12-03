@@ -23,6 +23,10 @@ For a ManyMesh research task or a request to continue one, read and follow
 
 - From PowerShell, invoke the distro with
   `wsl -d ManyMesh-Ubuntu-D -u root --exec /bin/bash -lc '<Linux command>'`.
+- If a managed Codex session returns `Wsl/Service/E_ACCESSDENIED` while
+  `WslService` is running, use the approval flow scoped to
+  `wsl -d ManyMesh-Ubuntu-D`. Verify access with `/bin/true` before
+  attempting service repair or restarting the distro.
 - If WSL, a hardware GPU test, or Android tooling is unavailable, report that
   test as not verified and state the observed reason. Do not substitute a
   software-rendered result for hardware GPU evidence.

@@ -9,6 +9,12 @@ standard per-asset ranking matched native sampling in five of 21 assets.
 
 ## What the evidence says
 
+- **Render-scored seam selection:** at equal faces, selection added
+  +0.044 dB [+0.017, +0.080] over certified compact on 12 unused views
+  per model across 11 reused models. The FLIP interval crossed zero.
+  Global meshoptimizer led by 3.241 dB at the same total faces.
+  The selector missed the quality gate. See the
+  [held-out view result and audit](tools/mmtrain/BASE_CUT_BC14_RESULT_20261203.md).
 - **Source occlusion at the same seam count:** the visibility-aware arm
   increased unoccluded contour length by 37.6% across 40 changed pairs.
   On 11 matched models its PSNR difference versus facing-only was

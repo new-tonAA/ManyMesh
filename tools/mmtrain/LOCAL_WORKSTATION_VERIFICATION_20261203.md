@@ -24,6 +24,12 @@ The existing D-drive virtual disk measured 89,161,465,856 bytes initially,
 D: had 32,936,128,512 bytes free at the final check. The run reused the
 existing distro and build and stored logs and captures under `E:\ManyMesh\out`.
 
+The BC-14 follow-up reproduced the access difference while `WslService`
+and `vmcompute` were running. The scoped invocation reused the existing
+build and binary. All 95 tests passed again in 33.615 s with the loopback
+fixture. The follow-up log SHA-256 is
+`0852fd0259cd01d42fb26b1644cb4d89e07468552a357fd7c6f8f87b77d93db1c`.
+
 ## Reproduction
 
 Inside the approved `ManyMesh-Ubuntu-D` session, run:

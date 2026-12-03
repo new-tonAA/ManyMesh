@@ -1,0 +1,393 @@
+{
+  "status": "pass",
+  "score_sha256": "cf4b058ee70d976934205d981a5a1bd76744386413455c60f72ff6f322eab192",
+  "script_sha256": "758821c86d04ee0f3fa509cffd942d25b55e46a1cc89dac4645304c91be13f60",
+  "training_frames": 450,
+  "held_out_frames": 132,
+  "max_metric_errors": {
+    "psnr_db": 1.4210854715202004e-14,
+    "ldr_flip": 0.0
+  },
+  "effects": {
+    "certified_partition": {
+      "psnr_db": {
+        "mean": 0.04379689840660303,
+        "ci95_percentile": [
+          0.017007958582763858,
+          0.08044167851653278
+        ]
+      },
+      "ldr_flip": {
+        "mean": -3.0550010908175307e-06,
+        "ci95_percentile": [
+          -6.975774857454376e-06,
+          6.06717723409595e-07
+        ]
+      }
+    },
+    "facing_seam": {
+      "psnr_db": {
+        "mean": 0.022919491006396935,
+        "ci95_percentile": [
+          0.005314118249085453,
+          0.047249438081431255
+        ]
+      },
+      "ldr_flip": {
+        "mean": -2.5942840861885728e-06,
+        "ci95_percentile": [
+          -5.70350483839226e-06,
+          -3.3745736463637355e-07
+        ]
+      }
+    },
+    "visible_seam": {
+      "psnr_db": {
+        "mean": 0.026588397280041438,
+        "ci95_percentile": [
+          0.011234616459305692,
+          0.04424993575538404
+        ]
+      },
+      "ldr_flip": {
+        "mean": -8.398232306784905e-07,
+        "ci95_percentile": [
+          -3.3244445654013967e-06,
+          2.1407162354013016e-06
+        ]
+      }
+    }
+  },
+  "assets": [
+    {
+      "asset": "Ottoman_01",
+      "unique_training_frames": 36,
+      "held_out_frames": 12,
+      "max_metric_errors": {
+        "psnr_db": 0.0,
+        "ldr_flip": 0.0
+      },
+      "base_train_sse": 3036872.0,
+      "additive_train_sse_prediction": 2915114.0,
+      "composed_train_sse": 2915114.0,
+      "held_out_metrics": {
+        "certified_partition": {
+          "psnr_db": 51.99842708545159,
+          "ldr_flip": 0.0017967611202038825
+        },
+        "facing_seam": {
+          "psnr_db": 52.06474530016027,
+          "ldr_flip": 0.0017943902009089168
+        },
+        "visible_seam": {
+          "psnr_db": 52.15652793386241,
+          "ldr_flip": 0.001771920845688631
+        },
+        "render_scored_seam": {
+          "psnr_db": 52.17171463756435,
+          "ldr_flip": 0.001781163028984641
+        }
+      }
+    },
+    {
+      "asset": "moon_rock_03",
+      "unique_training_frames": 12,
+      "held_out_frames": 12,
+      "max_metric_errors": {
+        "psnr_db": 7.105427357601002e-15,
+        "ldr_flip": 0.0
+      },
+      "base_train_sse": 3528494.0,
+      "additive_train_sse_prediction": 3472766.0,
+      "composed_train_sse": 3472766.0,
+      "held_out_metrics": {
+        "certified_partition": {
+          "psnr_db": 51.596265878535235,
+          "ldr_flip": 0.0012536933087782625
+        },
+        "facing_seam": {
+          "psnr_db": 51.67295799342975,
+          "ldr_flip": 0.00124784913835659
+        },
+        "visible_seam": {
+          "psnr_db": 51.650028330174145,
+          "ldr_flip": 0.0012493712250337314
+        },
+        "render_scored_seam": {
+          "psnr_db": 51.67295799342975,
+          "ldr_flip": 0.00124784913835659
+        }
+      }
+    },
+    {
+      "asset": "moon_rock_06",
+      "unique_training_frames": 24,
+      "held_out_frames": 12,
+      "max_metric_errors": {
+        "psnr_db": 0.0,
+        "ldr_flip": 0.0
+      },
+      "base_train_sse": 4127740.0,
+      "additive_train_sse_prediction": 4117433.0,
+      "composed_train_sse": 4117433.0,
+      "held_out_metrics": {
+        "certified_partition": {
+          "psnr_db": 50.83938542902624,
+          "ldr_flip": 0.0015342383412644267
+        },
+        "facing_seam": {
+          "psnr_db": 50.83980575344564,
+          "ldr_flip": 0.0015326352974322315
+        },
+        "visible_seam": {
+          "psnr_db": 50.83821737294755,
+          "ldr_flip": 0.0015335140099826579
+        },
+        "render_scored_seam": {
+          "psnr_db": 50.84839757568279,
+          "ldr_flip": 0.0015341205968676757
+        }
+      }
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "unique_training_frames": 24,
+      "held_out_frames": 12,
+      "max_metric_errors": {
+        "psnr_db": 1.4210854715202004e-14,
+        "ldr_flip": 0.0
+      },
+      "base_train_sse": 663012.0,
+      "additive_train_sse_prediction": 662479.0,
+      "composed_train_sse": 662479.0,
+      "held_out_metrics": {
+        "certified_partition": {
+          "psnr_db": 58.376370368112624,
+          "ldr_flip": 0.0004793251173396129
+        },
+        "facing_seam": {
+          "psnr_db": 58.37684177935148,
+          "ldr_flip": 0.00047932386223692447
+        },
+        "visible_seam": {
+          "psnr_db": 58.37690333030792,
+          "ldr_flip": 0.0004792408265833122
+        },
+        "render_scored_seam": {
+          "psnr_db": 58.37684177935148,
+          "ldr_flip": 0.00047932386223692447
+        }
+      }
+    },
+    {
+      "asset": "lemon",
+      "unique_training_frames": 24,
+      "held_out_frames": 12,
+      "max_metric_errors": {
+        "psnr_db": 0.0,
+        "ldr_flip": 0.0
+      },
+      "base_train_sse": 1508258.0,
+      "additive_train_sse_prediction": 1499210.0,
+      "composed_train_sse": 1499210.0,
+      "held_out_metrics": {
+        "certified_partition": {
+          "psnr_db": 55.091440185422805,
+          "ldr_flip": 0.0010555647434860778
+        },
+        "facing_seam": {
+          "psnr_db": 55.117190265461296,
+          "ldr_flip": 0.0010525197261207115
+        },
+        "visible_seam": {
+          "psnr_db": 55.08386073579323,
+          "ldr_flip": 0.0010565156262600794
+        },
+        "render_scored_seam": {
+          "psnr_db": 55.117190265461296,
+          "ldr_flip": 0.0010525197261207115
+        }
+      }
+    },
+    {
+      "asset": "drain_cleaner",
+      "unique_training_frames": 24,
+      "held_out_frames": 12,
+      "max_metric_errors": {
+        "psnr_db": 1.4210854715202004e-14,
+        "ldr_flip": 0.0
+      },
+      "base_train_sse": 917121.0,
+      "additive_train_sse_prediction": 910095.0,
+      "composed_train_sse": 910095.0,
+      "held_out_metrics": {
+        "certified_partition": {
+          "psnr_db": 57.25541064746878,
+          "ldr_flip": 0.0006828621693178624
+        },
+        "facing_seam": {
+          "psnr_db": 57.22386192182594,
+          "ldr_flip": 0.0006943669959582621
+        },
+        "visible_seam": {
+          "psnr_db": 57.24448357726484,
+          "ldr_flip": 0.0006906960716150934
+        },
+        "render_scored_seam": {
+          "psnr_db": 57.24448357726484,
+          "ldr_flip": 0.0006906960716150934
+        }
+      }
+    },
+    {
+      "asset": "dustpan",
+      "unique_training_frames": 36,
+      "held_out_frames": 12,
+      "max_metric_errors": {
+        "psnr_db": 0.0,
+        "ldr_flip": 0.0
+      },
+      "base_train_sse": 521363.0,
+      "additive_train_sse_prediction": 517548.0,
+      "composed_train_sse": 517548.0,
+      "held_out_metrics": {
+        "certified_partition": {
+          "psnr_db": 59.38639494770707,
+          "ldr_flip": 0.0002586333751726973
+        },
+        "facing_seam": {
+          "psnr_db": 59.40834727239374,
+          "ldr_flip": 0.0002578259087992289
+        },
+        "visible_seam": {
+          "psnr_db": 59.41607796258082,
+          "ldr_flip": 0.0002581891179337011
+        },
+        "render_scored_seam": {
+          "psnr_db": 59.409537525868586,
+          "ldr_flip": 0.00025786006881389767
+        }
+      }
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "unique_training_frames": 36,
+      "held_out_frames": 12,
+      "max_metric_errors": {
+        "psnr_db": 1.4210854715202004e-14,
+        "ldr_flip": 0.0
+      },
+      "base_train_sse": 1186867.0,
+      "additive_train_sse_prediction": 1179209.0,
+      "composed_train_sse": 1179209.0,
+      "held_out_metrics": {
+        "certified_partition": {
+          "psnr_db": 56.304778720452454,
+          "ldr_flip": 0.0010157736117738143
+        },
+        "facing_seam": {
+          "psnr_db": 56.358575425096184,
+          "ldr_flip": 0.0010127227348372496
+        },
+        "visible_seam": {
+          "psnr_db": 56.29693475091719,
+          "ldr_flip": 0.0010158146700026311
+        },
+        "render_scored_seam": {
+          "psnr_db": 56.35863601207212,
+          "ldr_flip": 0.0010127009021137685
+        }
+      }
+    },
+    {
+      "asset": "bronze_whale_statue",
+      "unique_training_frames": 36,
+      "held_out_frames": 12,
+      "max_metric_errors": {
+        "psnr_db": 7.105427357601002e-15,
+        "ldr_flip": 0.0
+      },
+      "base_train_sse": 1700539.0,
+      "additive_train_sse_prediction": 1693927.0,
+      "composed_train_sse": 1693927.0,
+      "held_out_metrics": {
+        "certified_partition": {
+          "psnr_db": 54.4396010341008,
+          "ldr_flip": 0.0007202400520327501
+        },
+        "facing_seam": {
+          "psnr_db": 54.45869704330681,
+          "ldr_flip": 0.000718893997448807
+        },
+        "visible_seam": {
+          "psnr_db": 54.29984722668649,
+          "ldr_flip": 0.0007320836872774331
+        },
+        "render_scored_seam": {
+          "psnr_db": 54.46355537916872,
+          "ldr_flip": 0.0007180520115070976
+        }
+      }
+    },
+    {
+      "asset": "bull_head",
+      "unique_training_frames": 108,
+      "held_out_frames": 12,
+      "max_metric_errors": {
+        "psnr_db": 7.105427357601002e-15,
+        "ldr_flip": 0.0
+      },
+      "base_train_sse": 1654292.0,
+      "additive_train_sse_prediction": 1634261.0,
+      "composed_train_sse": 1634260.0,
+      "held_out_metrics": {
+        "certified_partition": {
+          "psnr_db": 54.853002789211224,
+          "ldr_flip": 0.0008196114795282483
+        },
+        "facing_seam": {
+          "psnr_db": 54.86723559441612,
+          "ldr_flip": 0.0008172629216763502
+        },
+        "visible_seam": {
+          "psnr_db": 54.87993755926033,
+          "ldr_flip": 0.0008166979047625015
+        },
+        "render_scored_seam": {
+          "psnr_db": 54.900363174782456,
+          "ldr_flip": 0.0008157219126587734
+        }
+      }
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "unique_training_frames": 90,
+      "held_out_frames": 12,
+      "max_metric_errors": {
+        "psnr_db": 7.105427357601002e-15,
+        "ldr_flip": 0.0
+      },
+      "base_train_sse": 908808.0,
+      "additive_train_sse_prediction": 901670.0,
+      "composed_train_sse": 901670.0,
+      "held_out_metrics": {
+        "certified_partition": {
+          "psnr_db": 57.56133892400974,
+          "ldr_flip": 0.0007169053557542308
+        },
+        "facing_seam": {
+          "psnr_db": 57.56113471381647,
+          "ldr_flip": 0.0007168710702292932
+        },
+        "visible_seam": {
+          "psnr_db": 57.58573554135253,
+          "ldr_flip": 0.0007128045702605353
+        },
+        "render_scored_seam": {
+          "psnr_db": 57.59931076690185,
+          "ldr_flip": 0.0007116447147078967
+        }
+      }
+    }
+  ]
+}

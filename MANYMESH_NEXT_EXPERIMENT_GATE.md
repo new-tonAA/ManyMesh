@@ -167,6 +167,18 @@ A later objective should measure the impact of an actual geometry edit
 through the final AA operator, with enough feasible changes to exercise
 the intervention. See the [BC-13 result](tools/mmtrain/BASE_CUT_BC13_RESULT_20261203.md).
 
+## BC-14. Direct MSAA scoring misses the seam-selection gate
+
+Select one of the three archived seam choices per pair by its actual
+RGB loss under native 4× MSAA. The static composition passed quota and
+topology checks on all 11 reused models. On odd azimuths at both distances,
+it added +0.044 dB [+0.017, +0.080] against certified compact, with a FLIP
+interval crossing zero. The gain over either uniform BC-13 choice was less
+than +0.03 dB. Global meshoptimizer led by 3.241 dB at equal total faces.
+Close the independently selected fixed-menu configuration under the frozen
+gate. The confirmation assets remain unscored.
+See the [BC-14 result](tools/mmtrain/BASE_CUT_BC14_RESULT_20261203.md).
+
 ## FSR interaction replicated on local Iris Xe: transfer gate passed
 
 The 640x360 comparison was preregistered and repeated across all 21 reused

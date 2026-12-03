@@ -1,0 +1,766 @@
+{
+  "status": "complete",
+  "bc12_geometry_sha256": "9067da435ca2c451cf210b746712d74252cba6b6e49668e9105284ba14d67946",
+  "bc13_geometry_sha256": "09019f824a83c4ba6190629985914afce489dfef3c1ede092ea66521825d465a",
+  "script_sha256": "0f1ee9560f90cdf94d965dc6e3b5984143ccb09b42a579f5a74b9adc07d43fe5",
+  "assets": [
+    {
+      "asset": "Ottoman_01",
+      "group": "collection:Ottoman_01",
+      "faces": 2120,
+      "source_faces": 4240,
+      "candidates": [
+        {
+          "pair": [
+            3,
+            4
+          ],
+          "nodes": [
+            105,
+            106
+          ],
+          "source_faces": 1024,
+          "label": "pair_105_106"
+        },
+        {
+          "pair": [
+            6,
+            10
+          ],
+          "nodes": [
+            108,
+            87
+          ],
+          "source_faces": 640,
+          "label": "pair_108_87"
+        },
+        {
+          "pair": [
+            7,
+            8
+          ],
+          "nodes": [
+            73,
+            76
+          ],
+          "source_faces": 256,
+          "label": "pair_73_76"
+        }
+      ],
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "pair_105_106_facing_seam.obj": "17e5ffc6da36b180bfe8d6db9fae3b2421722dd8cb658ccc0d69afe9fa4696f6",
+        "pair_105_106_visible_seam.obj": "04967ff4d44d6e3a559d7b5b8de8431d731c14934c059575eb3fc1dd85e1ff97",
+        "pair_108_87_facing_seam.obj": "8bae9cdbf3f75a7058b92af872df4e82a82613f89d54a42f8b6c9d2dba9430b8",
+        "pair_108_87_visible_seam.obj": "96a5b0038a27c7254424cd1a0a5e37844337d7bd19f295a8ce986584cbc357e1",
+        "pair_73_76_facing_seam.obj": "09f5ec4ebf47d45a0ea3871e5f6b5846fea0897c428c6a2b2d318816e2b9b573",
+        "pair_73_76_visible_seam.obj": "1a9ac11484f61229d1042e6444b4d6bcad2e0c148c776ec8af61d615ad54295b"
+      },
+      "replay_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "certified_partition.obj": "49828a5dc56dba77abd2ab94ac55b115e7dbbee22fd4ced6a3814002dd9a5453",
+        "facing_seam.obj": "deb574e654c90b371b55f44b85ea630a3eee6bfcfe8ea875783a847448018502",
+        "visible_seam.obj": "aa2f360606877e1c78355e260de908d99ecb08d4e9733c07cb3c6a7c7779388e"
+      },
+      "npz_sha256": "e4b3547bba8325886a55de18561e5d1419e8d9e3d2887aa13c32ff1610b3bc31"
+    },
+    {
+      "asset": "moon_rock_03",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "faces": 2798,
+      "source_faces": 5598,
+      "candidates": [
+        {
+          "pair": [
+            3,
+            23
+          ],
+          "nodes": [
+            108,
+            106
+          ],
+          "source_faces": 256,
+          "label": "pair_108_106"
+        }
+      ],
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "pair_108_106_facing_seam.obj": "2fc232c0bda9cdfc74262dce7f6d09c838749be78c746c01aa0b65f37f57a3c3",
+        "pair_108_106_visible_seam.obj": "513e90bf263f63f2f95c9cd4424633adb900f3570521fb370e9b7f07e8e0b734"
+      },
+      "replay_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "certified_partition.obj": "9ef638abdb9fd7ad8a1a35c8ee9abeb68fcf328c5bc9471552620ab0f7c4d5cb",
+        "facing_seam.obj": "2fc232c0bda9cdfc74262dce7f6d09c838749be78c746c01aa0b65f37f57a3c3",
+        "visible_seam.obj": "513e90bf263f63f2f95c9cd4424633adb900f3570521fb370e9b7f07e8e0b734"
+      },
+      "npz_sha256": "d362a9766b21952b22562187d4e0beb14cbfb437ac9fad58c484bfddfb045379"
+    },
+    {
+      "asset": "moon_rock_06",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "faces": 3460,
+      "source_faces": 6920,
+      "candidates": [
+        {
+          "pair": [
+            27,
+            28
+          ],
+          "nodes": [
+            140,
+            139
+          ],
+          "source_faces": 256,
+          "label": "pair_140_139"
+        },
+        {
+          "pair": [
+            16,
+            17
+          ],
+          "nodes": [
+            120,
+            121
+          ],
+          "source_faces": 256,
+          "label": "pair_120_121"
+        },
+        {
+          "pair": [
+            15,
+            18
+          ],
+          "nodes": [
+            147,
+            145
+          ],
+          "source_faces": 256,
+          "label": "pair_147_145"
+        }
+      ],
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "pair_140_139_facing_seam.obj": "11349b8154335b78fa48e59018c0b114b77049e4857c239da53d92e45253bd3a",
+        "pair_140_139_visible_seam.obj": "2686e50cf9e2a394ff1da51d8ac735b7ccdc89c58492c92507f6cb44a553879f",
+        "pair_120_121_facing_seam.obj": "2686e50cf9e2a394ff1da51d8ac735b7ccdc89c58492c92507f6cb44a553879f",
+        "pair_120_121_visible_seam.obj": "bbd096847dac1f51e27ae02806086d6228947858c53c73b94c677f4d2768236e",
+        "pair_147_145_facing_seam.obj": "6252d7f0e524a01e2f76f7df0258473504ddae857a09b80053c228e9ca6e1590",
+        "pair_147_145_visible_seam.obj": "ab149299a997609ff6c21056d78172f9439e9b4192f686188ded92c658152786"
+      },
+      "replay_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "certified_partition.obj": "2686e50cf9e2a394ff1da51d8ac735b7ccdc89c58492c92507f6cb44a553879f",
+        "facing_seam.obj": "e3cff72b5a93ba9e04212f6f2af0182b0582885fdc3c6032a2f12e266aa6ec3e",
+        "visible_seam.obj": "66d895ed0fd2698e43282c324284ef9bced4b56fcaaedc3c1574a7c04b900e3f"
+      },
+      "npz_sha256": "95f551d1cd3fa7a09ea12a95b4d85d2f16194ed5372f823ea69826b8699f6fba"
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "group": "collection:food_pears_asian_01",
+      "faces": 6286,
+      "source_faces": 12572,
+      "candidates": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "nodes": [
+            132,
+            131
+          ],
+          "source_faces": 256,
+          "label": "pair_132_131"
+        },
+        {
+          "pair": [
+            3,
+            7
+          ],
+          "nodes": [
+            127,
+            129
+          ],
+          "source_faces": 256,
+          "label": "pair_127_129"
+        }
+      ],
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "pair_132_131_facing_seam.obj": "941c6e6005b5e06406e9bb91219d4446b1431a63cea54b25c60eb4836b6c8aaa",
+        "pair_132_131_visible_seam.obj": "859202daddd826b488c0268cf54e76e8bd388754217232deed04f1cf53532128",
+        "pair_127_129_facing_seam.obj": "c82b9f66038551d92184eb6b4152c60f24826538eb8f34900e691500ec4df481",
+        "pair_127_129_visible_seam.obj": "5315a34d1453dd27076cbe58494dd1e6e0176c13635eb71f127e7458c5f44681"
+      },
+      "replay_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "certified_partition.obj": "fea4442b1b43906b4a4229e0294a188dbccbbe367ae1ad316a56d77995288c7a",
+        "facing_seam.obj": "d07247c5f08ca95cd8c5c0cd5bafe6cc8da53c9912fcdd5b3139a1ddc5fe2d70",
+        "visible_seam.obj": "b3a965bd6c67755bd3100ffedefc4b3109faeb6a72a113eecdd41f747764a7db"
+      },
+      "npz_sha256": "154843e7f76d06c073decab6535783e51ba21156cd6c5e1bc1bf1524341ab6bb"
+    },
+    {
+      "asset": "lemon",
+      "group": "collection:lemon",
+      "faces": 2006,
+      "source_faces": 4012,
+      "candidates": [
+        {
+          "pair": [
+            14,
+            16
+          ],
+          "nodes": [
+            102,
+            103
+          ],
+          "source_faces": 256,
+          "label": "pair_102_103"
+        },
+        {
+          "pair": [
+            18,
+            19
+          ],
+          "nodes": [
+            57,
+            85
+          ],
+          "source_faces": 256,
+          "label": "pair_57_85"
+        }
+      ],
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "pair_102_103_facing_seam.obj": "3a0a1d9a534a1eae811cf3d421b6209e5f7486349ba2cb0a7c91d2d945ad834c",
+        "pair_102_103_visible_seam.obj": "58f0af48982c793574b294e36c80d94df08321b9c4bf68bb8d119a3f8dcd6368",
+        "pair_57_85_facing_seam.obj": "3fada821aec978410fb4ecff3620d672013d09dce62268e228cf275d1b8dd2bc",
+        "pair_57_85_visible_seam.obj": "2fb65c27121415dd12993ad32b07aa1359711331a6ff033051698c8032ad4015"
+      },
+      "replay_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "certified_partition.obj": "44931b98c24c267b16b1a428034c2d3aef53bca770c27fe98e546b282047e336",
+        "facing_seam.obj": "18f04cfa26cc5c6a4d3fe3b47de19ac14206ded2861a971f642ade0bba3ae791",
+        "visible_seam.obj": "02fe7dc8e9cde904efff77fbaec57099e8ee2839285b206044054ce87911d4fe"
+      },
+      "npz_sha256": "860d523d2888007001c81b458018c54cf0b26c4cd21532b3f173273d40d42a98"
+    },
+    {
+      "asset": "drain_cleaner",
+      "group": "collection:drain_cleaner",
+      "faces": 2168,
+      "source_faces": 4338,
+      "candidates": [
+        {
+          "pair": [
+            0,
+            6
+          ],
+          "nodes": [
+            103,
+            104
+          ],
+          "source_faces": 1024,
+          "label": "pair_103_104"
+        },
+        {
+          "pair": [
+            3,
+            11
+          ],
+          "nodes": [
+            81,
+            80
+          ],
+          "source_faces": 256,
+          "label": "pair_81_80"
+        }
+      ],
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "pair_103_104_facing_seam.obj": "cb69d554d22fb1823b057da61e8fb0873988fbe2b39d6e870995980311adab7a",
+        "pair_103_104_visible_seam.obj": "f217e342d0c33850cd7c213222f64e282faa0ecb67ceefb8c82724828ef8754b",
+        "pair_81_80_facing_seam.obj": "7e2710865785b7e06ea4fd6824b752c8a6d9bb7bf80e005bbe8832649fd4ea9f",
+        "pair_81_80_visible_seam.obj": "90de0467557bb8ea23db3c9063ad1795b5519780b336a8dcacfb24683644350e"
+      },
+      "replay_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "certified_partition.obj": "87b75cb086de1baac55c2de02a25106540c4debf7842d23c91c50bfb117d7a94",
+        "facing_seam.obj": "ac62b6ef6492c123130323d53f196034d71e2b12d9855f99f429bc3ff1c6dcca",
+        "visible_seam.obj": "b9c1c4c77cfd961a379368b6b380586b96d86b70b17a1b25b529a84208d49f9f"
+      },
+      "npz_sha256": "83fa620ac492a22a8e8cecfac2e020da36ee1207634f73fce81e2bf419527aa4"
+    },
+    {
+      "asset": "dustpan",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "faces": 2164,
+      "source_faces": 4332,
+      "candidates": [
+        {
+          "pair": [
+            10,
+            12
+          ],
+          "nodes": [
+            35,
+            38
+          ],
+          "source_faces": 256,
+          "label": "pair_35_38"
+        },
+        {
+          "pair": [
+            3,
+            4
+          ],
+          "nodes": [
+            43,
+            45
+          ],
+          "source_faces": 256,
+          "label": "pair_43_45"
+        },
+        {
+          "pair": [
+            5,
+            17
+          ],
+          "nodes": [
+            49,
+            46
+          ],
+          "source_faces": 256,
+          "label": "pair_49_46"
+        }
+      ],
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "pair_35_38_facing_seam.obj": "fc01b53006956c6a798c713fde9dccc0c497db612d18dba79ce8eb10cb11ae09",
+        "pair_35_38_visible_seam.obj": "ce7375f210a90060e873d565f6da7075d8378a8930452a29a7cf6349338ebfdb",
+        "pair_43_45_facing_seam.obj": "4c5eb90ba970fc321f128efe0561f504780ed8d7c85ae8e52f96d8c9ee8b2acc",
+        "pair_43_45_visible_seam.obj": "a5b421243b1d32cbf9d465a80913351042d6e6c5b929759755cce7d65bd65ba9",
+        "pair_49_46_facing_seam.obj": "d3d5c4dad0aaea1009b8e23fa603bb6bdfea0bf7f1c3e20e1b637b0aeba93537",
+        "pair_49_46_visible_seam.obj": "630bbfddc759eb78626c433411ee4ffc48620d85f4e844ee5ccdfe1a6dac75b8"
+      },
+      "replay_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "certified_partition.obj": "9c24779aa59a7f1b94489bf51b8d9c68043dfc1503c20cb860d9ffa09f9f0365",
+        "facing_seam.obj": "6d4461fe0d19ceac3cee629899d337934c7798a61816434a4605c43da1cb20e4",
+        "visible_seam.obj": "dc310d1eae197ccd994be0cb63d68c7bcd4d24c18c98382d9033607e1a554bb5"
+      },
+      "npz_sha256": "b135b5534efdd522f8f399574d7f74717989ee83eac0bbd9def4f20eb1b2e7a2"
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "group": "collection:antique_ceramic_vase_01",
+      "faces": 4704,
+      "source_faces": 9408,
+      "candidates": [
+        {
+          "pair": [
+            2,
+            4
+          ],
+          "nodes": [
+            188,
+            153
+          ],
+          "source_faces": 640,
+          "label": "pair_188_153"
+        },
+        {
+          "pair": [
+            19,
+            20
+          ],
+          "nodes": [
+            126,
+            184
+          ],
+          "source_faces": 256,
+          "label": "pair_126_184"
+        },
+        {
+          "pair": [
+            12,
+            21
+          ],
+          "nodes": [
+            147,
+            128
+          ],
+          "source_faces": 256,
+          "label": "pair_147_128"
+        }
+      ],
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "pair_188_153_facing_seam.obj": "c10902c22456fb70851a0ee420576414343551b39d91ef9461b4a9908616eacc",
+        "pair_188_153_visible_seam.obj": "1f527ded015a48f29a801ced1865dec1578f580c866becefe71a780131e573c5",
+        "pair_126_184_facing_seam.obj": "0166048e90fa1a097b0cd4f79f004974ceae82c210751d4e16543acac06f87fb",
+        "pair_126_184_visible_seam.obj": "b10cdc9cbcd0500c04e18aa583fb048d04146424c67b7d2b0385949748b61911",
+        "pair_147_128_facing_seam.obj": "19bb370277913004ec2e3efc7a69d25adf80613c94609160b2c46cc658eb80be",
+        "pair_147_128_visible_seam.obj": "c60b34c9a23c932bc15119ab0e5dacb8603df9284c33091010193451fc7f0d5c"
+      },
+      "replay_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "certified_partition.obj": "75abb2b86f85561341a2b61fcca6714a93d09cd07f60445b802701457717f0a1",
+        "facing_seam.obj": "70071ca955fbb1ec175cc00d3650a8aa26eae38b3a3afa40eb5237a5a373aa12",
+        "visible_seam.obj": "2d9b1f087619680f88035d566c836ac6fc6c230dd60eaa2ace57e0c573a7511f"
+      },
+      "npz_sha256": "fa59a74b48fa7574d220739c4004457c3eb678b97a8649a1923562d1b60c8115"
+    },
+    {
+      "asset": "bronze_whale_statue",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "faces": 1908,
+      "source_faces": 3816,
+      "candidates": [
+        {
+          "pair": [
+            12,
+            13
+          ],
+          "nodes": [
+            82,
+            80
+          ],
+          "source_faces": 256,
+          "label": "pair_82_80"
+        },
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "nodes": [
+            51,
+            39
+          ],
+          "source_faces": 256,
+          "label": "pair_51_39"
+        },
+        {
+          "pair": [
+            14,
+            23
+          ],
+          "nodes": [
+            99,
+            74
+          ],
+          "source_faces": 384,
+          "label": "pair_99_74"
+        }
+      ],
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "pair_82_80_facing_seam.obj": "bc5fa68ce1661ab659a274dedffe483025c792640a3858593222c575efae94df",
+        "pair_82_80_visible_seam.obj": "66ecb8107ba2441ece65bb636b21a1c379996c781ea8208a49c8e5edb838b680",
+        "pair_51_39_facing_seam.obj": "d7d0ca78d7f7240427de80d1f7a1e4692e7f82cb87501e6ea8ae4c9cfd0cf3a2",
+        "pair_51_39_visible_seam.obj": "73a47d0a586510739fcbb8759951e3d39c8c2acd356965f5da87c14afb3a357c",
+        "pair_99_74_facing_seam.obj": "198b74dcf49ff9640ce261ef87ca29de2b72a872eddb0c60a674285c64250361",
+        "pair_99_74_visible_seam.obj": "28c59a7e9b88c6180a30dac438ce8e6964c31a9e349662ec7eecf3d8be0fa076"
+      },
+      "replay_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "certified_partition.obj": "71d8325d6c69437fb1d4a4c4c9092945b68e99458bb00d40cab7bc56bfb76afe",
+        "facing_seam.obj": "6d1557f54de17d0ac083d93fcbd12f0850cf16833e5b1b59e6bd02f137d19138",
+        "visible_seam.obj": "a9db46d140ccde3359d678e52e3a646c6fbb1bee0bc2d89a9ee53906b5cd3072"
+      },
+      "npz_sha256": "05dba47c043f6674c51be75028d2b3c54151bea278d0b063913cd18b4af5a89c"
+    },
+    {
+      "asset": "bull_head",
+      "group": "collection:bull_head",
+      "faces": 8574,
+      "source_faces": 17148,
+      "candidates": [
+        {
+          "pair": [
+            21,
+            28
+          ],
+          "nodes": [
+            370,
+            150
+          ],
+          "source_faces": 640,
+          "label": "pair_370_150"
+        },
+        {
+          "pair": [
+            54,
+            55
+          ],
+          "nodes": [
+            389,
+            390
+          ],
+          "source_faces": 1024,
+          "label": "pair_389_390"
+        },
+        {
+          "pair": [
+            6,
+            14
+          ],
+          "nodes": [
+            376,
+            326
+          ],
+          "source_faces": 640,
+          "label": "pair_376_326"
+        },
+        {
+          "pair": [
+            11,
+            19
+          ],
+          "nodes": [
+            314,
+            313
+          ],
+          "source_faces": 256,
+          "label": "pair_314_313"
+        },
+        {
+          "pair": [
+            7,
+            8
+          ],
+          "nodes": [
+            188,
+            190
+          ],
+          "source_faces": 256,
+          "label": "pair_188_190"
+        },
+        {
+          "pair": [
+            32,
+            33
+          ],
+          "nodes": [
+            168,
+            170
+          ],
+          "source_faces": 256,
+          "label": "pair_168_170"
+        },
+        {
+          "pair": [
+            20,
+            37
+          ],
+          "nodes": [
+            312,
+            310
+          ],
+          "source_faces": 256,
+          "label": "pair_312_310"
+        },
+        {
+          "pair": [
+            39,
+            43
+          ],
+          "nodes": [
+            304,
+            289
+          ],
+          "source_faces": 256,
+          "label": "pair_304_289"
+        },
+        {
+          "pair": [
+            41,
+            42
+          ],
+          "nodes": [
+            285,
+            287
+          ],
+          "source_faces": 256,
+          "label": "pair_285_287"
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "nodes": [
+            139,
+            141
+          ],
+          "source_faces": 256,
+          "label": "pair_139_141"
+        }
+      ],
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "pair_370_150_facing_seam.obj": "0d2c007aaacdfe276d2e0aeb4fa334d72da3fb7dd4bda324914b4ee93afaeeec",
+        "pair_370_150_visible_seam.obj": "3dedd781bb52052482d64d0619ca5dc3cd4b04b60b44a42c2c291cf76d29034b",
+        "pair_389_390_facing_seam.obj": "566e92f3afd0ed6f180a4e9991ca475b867a465bb2913f1732d7b595cff4932c",
+        "pair_389_390_visible_seam.obj": "5c9f655cb7ca4bfb877dd4be727b56b636db47d441db689dbabe057da1098f1e",
+        "pair_376_326_facing_seam.obj": "d8a7c427abf9a78d10fc5723d1932f56286b0efe9d347963732635cd95d9c633",
+        "pair_376_326_visible_seam.obj": "5e06410e768f964dfed055302e7294e7dcd32d1fc4ce358a98fca877f9e499b4",
+        "pair_314_313_facing_seam.obj": "d46e7b7b8cdfbd7b014f359372f0dc3a7b9c902d8fae378d081d1b1b88763e44",
+        "pair_314_313_visible_seam.obj": "8c3ffecf292f979d053ef7d9cdd080729af4cff2030f88d1c6b8b719db5d14a4",
+        "pair_188_190_facing_seam.obj": "edc2f576c8be68e9d5d695d65181e5d06bdda6dd00aedb2725519d5da7faf3c5",
+        "pair_188_190_visible_seam.obj": "838c410d4149b0c332cdcc106be9243606369628cf8c28a111c0464174edcaa2",
+        "pair_168_170_facing_seam.obj": "4604fdea727c81e60e58ab6c3007e2ad4b94a22e91c6e4cd14976c5fa429a927",
+        "pair_168_170_visible_seam.obj": "7cba28f0a26a35eb31a300d6c2a34d83aab1aadee24c8daa2a7bc395488a8a3e",
+        "pair_312_310_facing_seam.obj": "94207cd41e4fa64bdcb8f9549c614fa26b51db81e8e0f9fd85bf369e51a49105",
+        "pair_312_310_visible_seam.obj": "596c9ba417ab4ac0c23e308d13f72deb5874f330fe6293077c81fb2d2a1bc973",
+        "pair_304_289_facing_seam.obj": "c3a47f9e19ccb51f92622608e634a037f55795dca71cc2189dff2beab18693b7",
+        "pair_304_289_visible_seam.obj": "1cd0135a6b3bd98713a723a36314ad0c9c63bca3701af766f05fd148f2df82c4",
+        "pair_285_287_facing_seam.obj": "71213ec4bf2da1fe74075642f1d988877dc02824154db3e2577edd1b644cb5c8",
+        "pair_285_287_visible_seam.obj": "116375ddf8e3df8e8b90e4ffc65ca5e8946e13fc4ca94bfbc1a30123a740c97c",
+        "pair_139_141_facing_seam.obj": "566e92f3afd0ed6f180a4e9991ca475b867a465bb2913f1732d7b595cff4932c",
+        "pair_139_141_visible_seam.obj": "c717515c58a2208c6810794c91c0fec836ca5580a8fdc441a30db1ab5984d250"
+      },
+      "replay_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "certified_partition.obj": "566e92f3afd0ed6f180a4e9991ca475b867a465bb2913f1732d7b595cff4932c",
+        "facing_seam.obj": "dbe909a849354222a1c5d5d1df51b33e8f1adcb3f27cc5394030917dfc2c6edd",
+        "visible_seam.obj": "7fae45ee8ce1feb945e3884c59713b24d74e5c46c95d9b94d481cb4c6009a26b"
+      },
+      "npz_sha256": "1347066ca2c0dd6ddd6bef0583071b33083698e1aab964ca4bae08da58d4eade"
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "group": "collection:concrete_cat_statue",
+      "faces": 5974,
+      "source_faces": 11950,
+      "candidates": [
+        {
+          "pair": [
+            5,
+            8
+          ],
+          "nodes": [
+            257,
+            292
+          ],
+          "source_faces": 640,
+          "label": "pair_257_292"
+        },
+        {
+          "pair": [
+            33,
+            40
+          ],
+          "nodes": [
+            171,
+            169
+          ],
+          "source_faces": 256,
+          "label": "pair_171_169"
+        },
+        {
+          "pair": [
+            20,
+            55
+          ],
+          "nodes": [
+            291,
+            238
+          ],
+          "source_faces": 256,
+          "label": "pair_291_238"
+        },
+        {
+          "pair": [
+            22,
+            25
+          ],
+          "nodes": [
+            278,
+            225
+          ],
+          "source_faces": 640,
+          "label": "pair_278_225"
+        },
+        {
+          "pair": [
+            49,
+            56
+          ],
+          "nodes": [
+            173,
+            174
+          ],
+          "source_faces": 256,
+          "label": "pair_173_174"
+        },
+        {
+          "pair": [
+            15,
+            16
+          ],
+          "nodes": [
+            203,
+            205
+          ],
+          "source_faces": 256,
+          "label": "pair_203_205"
+        },
+        {
+          "pair": [
+            45,
+            51
+          ],
+          "nodes": [
+            268,
+            177
+          ],
+          "source_faces": 174,
+          "label": "pair_268_177"
+        },
+        {
+          "pair": [
+            39,
+            53
+          ],
+          "nodes": [
+            212,
+            266
+          ],
+          "source_faces": 256,
+          "label": "pair_212_266"
+        }
+      ],
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "pair_257_292_facing_seam.obj": "c92d31d94657f3a164c6d98e69ae7fc2ae2b2b273cdc4f8f2c0edade33904d5a",
+        "pair_257_292_visible_seam.obj": "2cdfc6699e973d7e549bc26e99b9b2375eb81d8fb08adc3fc3bde739b58906c7",
+        "pair_171_169_facing_seam.obj": "e8ff419a61096ef193fa30a3ec0fe4f2b28c1e31cdcd224c03f0ac2026823352",
+        "pair_171_169_visible_seam.obj": "cfca5a8c3869499da81f81fceaf2962f8679513deb1f0675ef7c32d2ec9869eb",
+        "pair_291_238_facing_seam.obj": "1301512fb30e7c74b7d4c2f5d8ee9876c4d81626707af6aed69fae76f69240ca",
+        "pair_291_238_visible_seam.obj": "ffa4b351079e5ddae98775537cdd055707d29ee00157ac8a808122695cbcb77f",
+        "pair_278_225_facing_seam.obj": "bd4e82fdfda36fb91ddc30e9d9f9faf81853f939460a53ec5a422c74174e326e",
+        "pair_278_225_visible_seam.obj": "08a4c4a98a027af02b7d1fc3d11daea6ed662dde697f6ef5f65e4425f722cca2",
+        "pair_173_174_facing_seam.obj": "7913c03ac60ceb7cdad496f1f96bac404221e90c050e6e6e3fcde0081887511f",
+        "pair_173_174_visible_seam.obj": "70462bc63625751b242b238335f250188bd0fe2587239dc3c35d5e272dd8cc39",
+        "pair_203_205_facing_seam.obj": "1a638d42379265f5d6fa3208a944d0a9b1e04de4d1eefc9ba3c778111015584b",
+        "pair_203_205_visible_seam.obj": "b122407be3e8844ccf872e74bbbf1b2d1c2105a7bf90c1b7bc292c8307f9e5cb",
+        "pair_268_177_facing_seam.obj": "4ec2b74afe3777086127a7df0681e781a2d2b433a0e6d4cddeed7d1a65eba927",
+        "pair_268_177_visible_seam.obj": "fbc018e4b53610f431665e05f0bd78d487e4ed8486a40aeca0e907517d244d28",
+        "pair_212_266_facing_seam.obj": "b060640bfaf15f09e78cb47e06da68c56c98cc72a93f5b2c7f8cbfeccbefe6d9",
+        "pair_212_266_visible_seam.obj": "cddaa33dc93cf2c098bab89af1677e0dfa4c04a64cc92b4071431be04667b865"
+      },
+      "replay_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "certified_partition.obj": "fbc018e4b53610f431665e05f0bd78d487e4ed8486a40aeca0e907517d244d28",
+        "facing_seam.obj": "8cd47853f3e02979dfb31d635eb1866ebe3df83fe5e6431c485ec7e0e9609db5",
+        "visible_seam.obj": "38fbdc83201ccb9f0354e6de8aefd1dc1787f8fb7b5167ae87758ff9e956f5b4"
+      },
+      "npz_sha256": "5339391d7d86a0bbf2fbda39d6686466a9673deb24bd0a6fb10c276d5f672045"
+    }
+  ]
+}

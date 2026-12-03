@@ -703,6 +703,14 @@ changed by −0.003 dB [−0.035, +0.032] across 11 models. Only two met the
 coverage gate. This keeps direct post-AA edit impact as a separate
 question. See the [BC-13 result and audits](tools/mmtrain/BASE_CUT_BC13_RESULT_20261203.md).
 
+BC-14 selected 24 changes by measured full-source MSAA image loss. It
+scored +0.044 dB [+0.017, +0.080] higher than certified compact on 12
+held-out views per development model, and trailed same-total-face global
+meshoptimizer by 3.241 dB. The exact-quota selector missed its gate.
+Image-driven geometry edits are established prior art. This experiment
+only measures the tested candidate menu under the fixed-interface contract.
+See the [BC-14 result and audit](tools/mmtrain/BASE_CUT_BC14_RESULT_20261203.md).
+
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view
 sets. PSNR changed by +0.0429 dB for the candle holder and -0.0920 dB for the
