@@ -191,8 +191,9 @@ evidence, not held-out or phone evidence; see the [frontier receipt](tools/mmgeo
 Cut-local vertex compaction was measured separately as an engineering control.
 It preserves the exact selected geometry while reducing vertex slots by 53.0%
 on bronze ray and 49.5% on the armchair at the tested cuts. This is useful for
-resident/transfer-byte accounting, but it is not a novel method and no GPU-ms
-or phone gain is claimed. See the [compaction screen](tools/mmgeo/CUT_LOCAL_VERTEX_COMPACTION_SCREEN_20261211.md).
+resident/transfer-byte accounting, but it is not a novel method and no stable
+GPU-ms or phone gain was found in the small-buffer Iris Xe probe. See the
+[compaction screen](tools/mmgeo/CUT_LOCAL_VERTEX_COMPACTION_SCREEN_20261211.md).
 
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face

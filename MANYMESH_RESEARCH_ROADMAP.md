@@ -89,7 +89,8 @@ candidate; see the [multi-budget hardware frontier](tools/mmgeo/MULTI_BUDGET_HAR
 The existing `compactLodSelection` path supplies a strict zero-quality-loss
 engineering baseline: the tested 50% cuts remove 53.0% and 49.5% of vertex
 slots on bronze ray and armchair, respectively. Treat this as transfer/resident
-byte accounting only; it is not a frame-time result or a novelty claim. See the
+byte accounting only; the interleaved small-buffer probe found no stable upload
+or draw speedup, so it is not a frame-time result or a novelty claim. See the
 [cut-local compaction screen](tools/mmgeo/CUT_LOCAL_VERTEX_COMPACTION_SCREEN_20261211.md).
 
 A lossless MMB node-order control was screened against the same streaming goal.

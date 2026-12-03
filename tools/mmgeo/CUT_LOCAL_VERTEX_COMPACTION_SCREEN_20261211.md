@@ -26,8 +26,9 @@ phone.
   The native test run for this screen reported 97 passed and one optional HTTP
   test skipped.
 - Cost accounting: report vertex slots and payload bytes at representative
-  12-byte position-only and 32-byte position+normal+UV strides. GPU frame time,
-  upload time, power, and phone behavior are not measured here.
+  12-byte position-only and 32-byte position+normal+UV strides. A separate
+  interleaved upload/draw probe measures buffer-creation and offscreen GPU
+  timing, but not complete frame time, power, or phone behavior.
 
 ## Results
 
@@ -42,6 +43,19 @@ Because compaction is a bijective index remap, the rendered geometry is exactly
 the same as the uncompact cut; there is no quality trade to optimize. The
 measured benefit is lower cut-local vertex residency and transfer, not fewer
 triangles or a lower vertex-shader invocation count by itself.
+
+An interleaved, five-warmup Iris Xe/D3D12 upload-and-draw probe confirmed that
+the byte reduction does not automatically become a frame-time win at these
+small asset sizes:
+
+| Asset | Compact upload p50 | Expanded upload p50 | Upload delta | Compact draw p50 | Expanded draw p50 | Draw delta |
+|---|---:|---:|---:|---:|---:|---:|
+| bronze ray | 0.1484 ms | 0.1500 ms | -1.07% | 0.11008 ms | 0.11065 ms | -0.52% |
+| chinese armchair | 0.1403 ms | 0.1383 ms | +1.48% | 0.13349 ms | 0.13198 ms | +1.14% |
+
+Both paired draw images were byte-identical. The signs reverse between assets
+and all differences are within this small-buffer timing noise, so no GPU-ms
+improvement is claimed.
 
 ## Reproduction
 
@@ -65,6 +79,7 @@ count. Raw artifacts are retained in the ignored `out/` tree:
 | armchair DAG JSON | `61fa45db2b305493b6f19bb9100f71f4bbc49376dec52bd08613e769c2eba06b` |
 | armchair DAG MMB | `9c63ee2e82c5d617b84b94d1956d393eab920638b76563df04d97caa35a4c63` |
 | armchair selected PLY | `a7d746337c1591740c48243c6705d3a6c48ea20e648d5ff5d9492443342a3f71` |
+| upload/draw probe | `8516e916aa5cac07a0a5e9dbd9708c5b7d58a8d0499b0380e1e1b59e7c97b9da` |
 
 ## Decision and limits
 
@@ -72,7 +87,7 @@ Keep cut-local compaction as an implementation baseline for any future cost
 measurement. It establishes a zero-quality-loss byte reduction, but it does
 not establish a frame-time win, a mobile result, or novelty. A paper-level
 candidate still needs a new hierarchy/cut construction that beats
-meshoptimizer on held-out assets at equal complete cost. The next performance
-measurement should include actual upload/stream timing and peak resident memory
-on a native hardware renderer; do not convert these byte counts into a GPU-ms
-claim.
+meshoptimizer on held-out assets at equal complete cost. The upload/draw probe
+is only a small-buffer desktop proxy; a larger scene or native streaming trace
+would be needed to establish a transfer or residency win. Do not convert these
+byte counts into a general GPU-ms or mobile claim.
