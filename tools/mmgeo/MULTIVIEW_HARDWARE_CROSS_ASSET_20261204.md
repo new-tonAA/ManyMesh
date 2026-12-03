@@ -36,6 +36,13 @@ must not be used. The silhouette XOR ordering is mixed here, so the quality
 decision is based on the preregistered full metric bundle rather than a
 contour-only story. This is not evidence about phones or complete-frame time.
 
+As a targeted recheck of the historical CPU exception, the retained
+`selected_ratio_0.5` cut was also scored at its exact 491 faces. With the same
+normal parity, it reached 38.5814 dB mean / 38.1841 dB worst PSNR versus
+meshoptimizer's 41.2896 dB mean / 40.5227 dB worst, and was 0.49% slower in
+GPU p50. The earlier narrow CPU win therefore does not transfer to this
+hardware multi-view protocol.
+
 ## Reproduction and hashes
 
 The source OBJ and CC-BY receipt are retained under
@@ -70,6 +77,7 @@ python tools/mmgeo/bench_multiview_quality_floor_gpu.py `
 | ManyMesh PLY with matched normals | `DD65AD71C6FA2A65C0E219CB8050B1615EAD8E8266BFE2DD33FA26AF3F45AF61` |
 | meshoptimizer PLY with matched normals | `2C0C77E2CD8F996DB078C452B420EC22133ACECEC764032D59B0D66346996F11` |
 | Hardware receipt | `945F0B346C3EB85DC9FBF5102A9EB98128ACA98BD90143BFC206BD4B4A022756` |
+| 491-face recheck receipt | `FE0E82A162D5774E4C06D42C70AFF01A893CC09A30036237C520E47C56DB1419` |
 | OBJ-to-PLY converter | `32AE989FB8E9BEA981B4FA8E4EE3E6F34CF9FE2AD10327AF0804791E0CD1081D` |
 | Normal recomputation script | `E7064CB751A3DD864000D48D6558BE739D53B0F617E33192CCF18118F3957926` |
 

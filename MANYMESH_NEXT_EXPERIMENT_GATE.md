@@ -63,6 +63,8 @@ The same protocol on the CC-BY GlassBrokenWindow development asset also loses
 to same-face meshoptimizer by 2.48 dB mean PSNR and is 2.15% slower after
 matched normals; see
 the [cross-asset screen](tools/mmgeo/MULTIVIEW_HARDWARE_CROSS_ASSET_20261204.md).
+The same asset's historical 491-face CPU exception also loses by 2.71 dB mean
+PSNR under hardware rendering, so it cannot reopen the old ratio line.
 
 ## Operator floor dominates the standard FSR1 metric: measurement gate passed
 

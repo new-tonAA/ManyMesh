@@ -30,6 +30,8 @@ The same protocol on GlassBrokenWindow loses to same-face meshoptimizer by
 2.48 dB mean PSNR and is 2.15% slower after matched normals; this is
 cross-asset development evidence, not held-out confirmation. See the [cross-asset screen
 report](tools/mmgeo/MULTIVIEW_HARDWARE_CROSS_ASSET_20261204.md).
+The historical 491-face CPU exception on that asset also loses by 2.71 dB
+mean PSNR under the same hardware protocol and is closed.
 
 The frozen same-child parent-choice screen also failed: substituting one
 already-built legal parent left all eight final FSR1 images byte-identical at

@@ -51,6 +51,8 @@ cut scored 38.8077 dB versus 41.2896 dB for same-face meshoptimizer and was
 2.15% slower after matched area-weighted normals. This cross-asset screen also
 fails the quality floor; it is not held-out confirmation. See the
 [cross-asset hardware screen](tools/mmgeo/MULTIVIEW_HARDWARE_CROSS_ASSET_20261204.md).
+The historical 491-face CPU exception was rechecked under the same hardware
+protocol and also lost by 2.71 dB mean PSNR, closing that narrow exception.
 
 ## What the evidence says
 
