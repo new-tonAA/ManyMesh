@@ -70,6 +70,11 @@ the current hierarchy: at 922 matched faces, ManyMesh was 0.43% faster but
 lost 39.17 dB mean PSNR and 0.03093 mean LDR-FLIP to meshoptimizer. This is
 new-asset development evidence, not held-out confirmation; see the
 [bronze-ray report](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_BRONZE_RAY_20261205.md).
+A second PolyHaven furniture asset, `chinese_armchair`, also failed at 1,337
+matched faces: ManyMesh was 2.86% slower and lost 33.17 dB mean PSNR and
+0.09320 mean LDR-FLIP. Neither this nor the bronze-ray run is the reserved
+held-out confirmation study; see the
+[armchair report](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_CHINESE_ARMCHAIR_20261205.md).
 
 The frozen same-child parent-choice screen also failed: substituting one
 already-built legal parent left all eight final FSR1 images byte-identical at

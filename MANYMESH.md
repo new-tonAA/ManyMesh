@@ -109,6 +109,13 @@ alternatives also failed the declared gate. This is new-asset development
 evidence, not the final held-out confirmation study. See the
 [bronze-ray hardware screen](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_BRONZE_RAY_20261205.md).
 
+The same screen on a different PolyHaven furniture asset, `chinese_armchair`,
+also failed: at 1,337 matched faces, ManyMesh was 2.86% slower and lost
+33.17 dB mean PSNR and 0.09320 mean LDR-FLIP. None of its 22 legal local
+parents passed. This is still new-asset development evidence, but it makes a
+single-model explanation less plausible. See the
+[armchair hardware screen](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_CHINESE_ARMCHAIR_20261205.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched
