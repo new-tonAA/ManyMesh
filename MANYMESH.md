@@ -208,6 +208,13 @@ same-face meshoptimizer and was 4.19% slower on Iris Xe (0/1 quality-plus-cost
 passes). Close this configuration; it is evidence that hierarchy geometry
 matters, not a validated method. See the [unsplit-chart screen](tools/mmgeo/UNSPLIT_CHARTS_ARMCHAIR_SCREEN_20261206.md).
 
+A separate cache-scan construction then optimized the triangle order for the
+vertex cache and grouped consecutive triangles with `buildMeshletsScan`. It
+changed the graph again, but the 1,337-face cut lost 5.8751 dB mean PSNR to
+meshoptimizer and was 1.55% slower on Iris Xe (0/1 quality-plus-cost passes).
+Close scan construction and keep the greedy builder as the default. See the
+[cache-scan screen](tools/mmgeo/CACHE_SCAN_CLUSTER_ARMCHAIR_SCREEN_20261207.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched
@@ -231,7 +238,7 @@ claimed new decoder.
 
 The Python selector tests, the Iris Xe/D3D12 hardware screens, and the
 prescribed native C++ test all run on this machine. The latest WSL receipt has
-95/96 `test_manymesh` tests passing, with only the optional HTTP-range test
+96/97 `test_manymesh` tests passing, with only the optional HTTP-range test
 skipped, plus Vulkan `compute_test` 7/7 and OpenGL 6/7 (the Vulkan-only barrier
 test is skipped). The compute runs use Mesa llvmpipe CPU software rendering,
 not hardware-GPU evidence. WSL requires the approved sandbox-external command
@@ -813,7 +820,7 @@ See the [four-arm result](tools/mmtrain/PROJECTIVE_RGB_QEM_INITIALIZED_FIT_DEV_2
 
 ## Local verification
 
-On this laptop, the current D-drive WSL2 command run passed 95/96
+On this laptop, the current D-drive WSL2 command run passed 96/97
 `test_manymesh` tests; the optional HTTP Range test was skipped because no
 fixture URL was set. The earlier loopback-fixture runner passed that case too.
 Earlier runs passed `test_utils` 336/336, Vulkan `compute_test` 7/7, and

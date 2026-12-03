@@ -25,6 +25,13 @@
 namespace filament {
 namespace manymesh {
 
+//! Meshlet construction policy used by the research harness. Greedy is the production default;
+//! cache scan consumes a vertex-cache-optimized index order and groups consecutive triangles.
+enum class ClusterBuildMode : uint8_t {
+    Greedy,
+    CacheScan,
+};
+
 struct ClusterizeOptions {
     //! meshopt_buildMeshlets hard limits: maxVertices <= 255 and maxTriangles <= 512.
     uint32_t maxVertices = 128;
@@ -38,6 +45,9 @@ struct ClusterizeOptions {
     //! clusters inside one chart makes those seams cluster borders, so the border lock below
     //! cannot collapse them and tear the surface. Meshes without attribute seams are one chart.
     bool splitCharts = true;
+
+    //! The upstream greedy builder remains the default. CacheScan is research-only.
+    ClusterBuildMode buildMode = ClusterBuildMode::Greedy;
 };
 
 /**

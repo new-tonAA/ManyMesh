@@ -3,7 +3,7 @@
 Some older references are listed as repository paths. Their supporting files
 were retained in development archives.
 
-Updated 2026-12-06. The SIGGRAPH-level goal is **not achieved**: no candidate
+Updated 2026-12-07. The SIGGRAPH-level goal is **not achieved**: no candidate
 has shown both a defensible novelty boundary and repeatable gains over strong
 baselines. SIGGRAPH 2027 lists the submissions form/conflicts deadline as 21
 January 2027 at 22:00 UTC and the paper deadline as 28 January at 22:00 UTC.
@@ -55,6 +55,15 @@ A 33-draw versus one-draw armchair isolation, using identical 1,337-face
 geometry, changed p50 by only 0.26% in a repeated Iris Xe screen. This also
 fails the 5% draw-count gate and does not justify a global-root format change;
 see the [global-root proxy](tools/mmgeo/MULTIDRAW_GLOBAL_ROOT_PROXY_CHINESE_ARMCHAIR_20261204.md).
+
+Two construction-level controls then changed the hierarchy geometry rather
+than only the cut. Allowing clusters to cross UV/normal chart seams recovered
+4.0525 dB over the weak ManyMesh armchair cut but still lost 1.8184 dB to
+meshoptimizer and was 4.19% slower. A vertex-cache-optimized scan construction
+was worse: it lost 5.8751 dB and was 1.55% slower. Both strict gates were 0/1,
+so these settings are closed and no SIGGRAPH method has been validated. See
+the [unsplit-chart screen](tools/mmgeo/UNSPLIT_CHARTS_ARMCHAIR_SCREEN_20261206.md)
+and [cache-scan screen](tools/mmgeo/CACHE_SCAN_CLUSTER_ARMCHAIR_SCREEN_20261207.md).
 
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over

@@ -97,6 +97,7 @@ struct Options {
     uint32_t clusterTriangles = 128;
     float coneWeight = 0.0f;
     bool splitCharts = true;
+    ClusterBuildMode clusterBuildMode = ClusterBuildMode::Greedy;
     uint32_t groupSize = 1;
     int errorLevel = -1;
     bool lockBorder = true;
@@ -160,6 +161,8 @@ Options:
   --cluster-tris N     max triangles per cluster, <= 512 (default: 128)
   --cone-weight F      0 = size driven clusters, 1 = favour cone culling (default: 0)
   --split-charts 0|1   keep clusters inside connected attribute charts (default: 1)
+  --cluster-build greedy|scan
+                       meshlet construction policy (default: greedy; scan is research only)
   --group-size N       clusters merged into one simplification unit (default: 1)
   --dag-group N        children merged into one DAG parent per level (default: 8)
   --tile-aware-grouping 0|1
@@ -1644,6 +1647,7 @@ int handleArguments(int argc, char* argv[], Options* options) {
         { "cluster-tris", utils::getopt::required_argument, 0, 't' },
         { "cone-weight", utils::getopt::required_argument, 0, 'w' },
         { "split-charts", utils::getopt::required_argument, 0, 'c' },
+        { "cluster-build", utils::getopt::required_argument, 0, 262 },
         { "group-size", utils::getopt::required_argument, 0, 'g' },
         { "dag-group", utils::getopt::required_argument, 0, 'D' },
         { "tile-aware-grouping", utils::getopt::required_argument, 0, 260 },
@@ -1729,6 +1733,16 @@ int handleArguments(int argc, char* argv[], Options* options) {
                 options->groupingTileSize = uint32_t(tile);
                 break;
             }
+            case 262:
+                if (strcmp(arg, "greedy") == 0) {
+                    options->clusterBuildMode = ClusterBuildMode::Greedy;
+                } else if (strcmp(arg, "scan") == 0) {
+                    options->clusterBuildMode = ClusterBuildMode::CacheScan;
+                } else {
+                    std::cerr << "--cluster-build expects 'greedy' or 'scan'" << std::endl;
+                    return -1;
+                }
+                break;
             case '?':
                 std::cerr << "Unknown option. Run with --help for the list." << std::endl;
                 return -1;
@@ -2072,6 +2086,7 @@ int main(int argc, char* argv[]) {
         graphOptions.clusterize.maxTriangles = options.clusterTriangles;
         graphOptions.clusterize.coneWeight = options.coneWeight;
         graphOptions.clusterize.splitCharts = options.splitCharts;
+        graphOptions.clusterize.buildMode = options.clusterBuildMode;
         graphOptions.clustersPerNode = options.dagGroupSize;
         graphOptions.levels = options.levels;
         graphOptions.ratio = options.ratio;
@@ -2437,6 +2452,7 @@ int main(int argc, char* argv[]) {
     clusterizeOptions.maxTriangles = options.clusterTriangles;
     clusterizeOptions.coneWeight = options.coneWeight;
     clusterizeOptions.splitCharts = options.splitCharts;
+    clusterizeOptions.buildMode = options.clusterBuildMode;
 
     ClusterSet clusters = clusterize(mesh, clusterizeOptions);
     printf("  clustered: %zu clusters (%.2fs)\n", clusters.clusters.size(), elapsed());

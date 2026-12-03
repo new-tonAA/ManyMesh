@@ -57,10 +57,26 @@ ClusterSet clusterizeSingle(Mesh const& mesh, ClusterizeOptions const& options,
     std::vector<unsigned int> meshletVertices(bound * maxVertices);
     std::vector<unsigned char> meshletTriangles(bound * maxTriangles * 3);
 
-    size_t const meshletCount = meshopt_buildMeshlets(meshlets.data(), meshletVertices.data(),
-            meshletTriangles.data(), mesh.indices.data(), mesh.indices.size(),
-            positions, vertexCount, vertexStride,
-            maxVertices, maxTriangles, options.coneWeight);
+    std::vector<unsigned int> cacheIndices;
+    unsigned int const* inputIndices = mesh.indices.data();
+    if (options.buildMode == ClusterBuildMode::CacheScan) {
+        cacheIndices.resize(mesh.indices.size());
+        meshopt_optimizeVertexCache(cacheIndices.data(), mesh.indices.data(), mesh.indices.size(),
+                vertexCount);
+        inputIndices = cacheIndices.data();
+    }
+
+    size_t meshletCount = 0;
+    if (options.buildMode == ClusterBuildMode::CacheScan) {
+        meshletCount = meshopt_buildMeshletsScan(meshlets.data(), meshletVertices.data(),
+                meshletTriangles.data(), inputIndices, mesh.indices.size(), vertexCount,
+                maxVertices, maxTriangles);
+    } else {
+        meshletCount = meshopt_buildMeshlets(meshlets.data(), meshletVertices.data(),
+                meshletTriangles.data(), inputIndices, mesh.indices.size(),
+                positions, vertexCount, vertexStride,
+                maxVertices, maxTriangles, options.coneWeight);
+    }
 
     meshlets.resize(meshletCount);
 

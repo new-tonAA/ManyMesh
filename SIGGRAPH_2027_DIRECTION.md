@@ -155,6 +155,13 @@ Close this setting rather than tuning it; it confirms that hierarchy geometry
 is the remaining lever, but does not establish a SIGGRAPH method. See the
 [unsplit-chart screen](tools/mmgeo/UNSPLIT_CHARTS_ARMCHAIR_SCREEN_20261206.md).
 
+The next construction control used a vertex-cache-optimized order with
+`buildMeshletsScan`. It changed the hierarchy but lost 5.8751 dB mean PSNR to
+meshoptimizer and was 1.55% slower at the matched 1,337-face cut; the strict
+gate was 0/1. Close cache-scan construction and retain the greedy default.
+This is another negative control, not a SIGGRAPH method. See the [cache-scan
+screen](tools/mmgeo/CACHE_SCAN_CLUSTER_ARMCHAIR_SCREEN_20261207.md).
+
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face
 meshoptimizer control; ratio 0.65 was still 0.3982 dB lower in mean PSNR and
