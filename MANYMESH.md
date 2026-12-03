@@ -215,6 +215,13 @@ meshoptimizer and was 1.55% slower on Iris Xe (0/1 quality-plus-cost passes).
 Close scan construction and keep the greedy builder as the default. See the
 [cache-scan screen](tools/mmgeo/CACHE_SCAN_CLUSTER_ARMCHAIR_SCREEN_20261207.md).
 
+The frozen `splitCharts=0` construction was then transferred to untouched
+`bronze_ray_statue`. It lost 7.8963 dB mean PSNR to meshoptimizer and another
+0.5657 dB relative to that asset's default ManyMesh cut; its 0.28% p50 speed
+advantage was below the 5% gate. This closes chart crossing as a transferable
+method rather than a general performance contribution. See the [bronze-ray
+transfer screen](tools/mmgeo/UNSPLIT_CHARTS_BRONZE_RAY_TRANSFER_20261208.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched

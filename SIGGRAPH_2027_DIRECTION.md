@@ -162,6 +162,12 @@ gate was 0/1. Close cache-scan construction and retain the greedy default.
 This is another negative control, not a SIGGRAPH method. See the [cache-scan
 screen](tools/mmgeo/CACHE_SCAN_CLUSTER_ARMCHAIR_SCREEN_20261207.md).
 
+The frozen `splitCharts=0` construction was transferred without retuning to
+untouched `bronze_ray_statue`. It lost 7.8963 dB mean PSNR to meshoptimizer and
+0.5657 dB to that asset's default ManyMesh cut; its 0.28% p50 advantage missed
+the 5% cost gate. Close chart crossing as a transferable method. See the
+[bronze-ray transfer screen](tools/mmgeo/UNSPLIT_CHARTS_BRONZE_RAY_TRANSFER_20261208.md).
+
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face
 meshoptimizer control; ratio 0.65 was still 0.3982 dB lower in mean PSNR and
