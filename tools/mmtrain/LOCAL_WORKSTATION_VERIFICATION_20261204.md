@@ -26,7 +26,7 @@ not set. The test binary SHA-256 is
 Command:
 
 ```sh
-/root/ManyMesh-current-build/filament/backend/compute_test --gtest_color=no
+/root/ManyMesh/out/cmake-debug/filament/backend/compute_test --gtest_color=no
 ```
 
 Default OpenGL result: **6 passed, 1 skipped, 0 failed** out of 7 tests. The
@@ -34,7 +34,7 @@ skipped test is the Vulkan-only compute-to-graphics barrier check. With
 `--api=vulkan`, the same binary passed **7/7**. Both runs used Mesa llvmpipe
 (`LLVM 21.1.8`), therefore they are Linux software-renderer evidence, not
 hardware-GPU evidence. The binary SHA-256 is
-`3065d4e1a20ba8a7a19b89135b4b3de7df7a0baf068af6685962d82d5e6d55bf`.
+`5c441789038ecb93c1fd8010c5201745764ce362a93d421bd5087fdbcc404e35`.
 
 ## Space guard
 
