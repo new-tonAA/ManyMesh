@@ -44,6 +44,8 @@ The fixed-tree rechecks already close the two cheapest proxy variants: the
 stored cut is the exact minimax projected-error cut, and a bounding-sphere tile
 fan-out proxy produces only a monotone trade. See the [tree optimum recheck](tools/mmgeo/TREE_CUT_OPTIMUM_RECHECK_20261203.md)
 and [cost-frontier recheck](tools/mmgeo/TREE_COST_FRONTIER_RECHECK_20261203.md).
+The existing mixed-detail controls also fail the fixed quality-and-cost floor
+against meshoptimizer; see the [quality-cost screen](tools/mmtrain/QUALITY_COST_FLOOR_SCREEN_20261203.md).
 
 ## Operator floor dominates the standard FSR1 metric: measurement gate passed
 
