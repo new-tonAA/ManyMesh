@@ -711,6 +711,16 @@ Image-driven geometry edits are established prior art. This experiment
 only measures the tested candidate menu under the fixed-interface contract.
 See the [BC-14 result and audit](tools/mmtrain/BASE_CUT_BC14_RESULT_20261203.md).
 
+BC-15 increased the simplification domain to groups of up to eight original
+nodes, summing their quotas and locking group exteriors. The static Iris Xe
+comparison recovered 1.903 dB [1.572, 2.258] over per-node stock and left
+1.341 dB to equal-total-face global stock. All 12 models improved on both
+PSNR and LDR-FLIP. The effect combines relaxed internal locks, pooled
+budgets, and broader simplification. Grouped simplification is established
+in Nanite and meshoptimizer. A paper-facing candidate requires a gain at
+matched switching granularity and complete frame cost against upstream
+clustered LOD. See the [BC-15 result and audit](tools/mmtrain/BASE_CUT_BC15_RESULT_20261203.md).
+
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view
 sets. PSNR changed by +0.0429 dB for the candle holder and -0.0920 dB for the

@@ -179,6 +179,17 @@ Close the independently selected fixed-menu configuration under the frozen
 gate. The confirmation assets remain unscored.
 See the [BC-14 result](tools/mmtrain/BASE_CUT_BC14_RESULT_20261203.md).
 
+## BC-15. Larger domains recover the majority of the static dB gap
+
+The same vendored meshoptimizer solver in groups of up to eight nodes
+matched all 12 models at identical total faces. Against per-node stock,
+PSNR increased +1.903 dB [1.572, 2.258] and LDR-FLIP fell by 0.000136
+[−0.000178, −0.000094]. The strongest global control still led by 1.341 dB.
+This passes the domain-effect diagnostic. A candidate now needs to preserve
+quality under legal mixed cuts and compare its group switching and complete
+frame cost to upstream clustered LOD. Leave the confirmation assets unscored.
+See the [BC-15 result](tools/mmtrain/BASE_CUT_BC15_RESULT_20261203.md).
+
 ## FSR interaction replicated on local Iris Xe: transfer gate passed
 
 The 640x360 comparison was preregistered and repeated across all 21 reused

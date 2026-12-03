@@ -113,6 +113,12 @@ same 11 Iris Xe test models. It missed the quality gate and trailed
 same-total-face global meshoptimizer by **3.24 dB**.
 [Render-scored selection](tools/mmtrain/BASE_CUT_BC14_RESULT_20261203.md)
 
+At equal total faces, stock simplification in groups of up to eight nodes
+added **+1.90 dB** [+1.57, +2.26] over per-node stock and lowered FLIP on
+all 12 models. Global stock still led by **1.34 dB**. This used the full
+sources, 24 views per model, and 640×360 4× MSAA on Iris Xe.
+[Group-size result](tools/mmtrain/BASE_CUT_BC15_RESULT_20261203.md)
+
 ## Status
 
 | Works in measured scope | Does not work in tested scope | Not measured |

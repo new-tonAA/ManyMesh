@@ -9,6 +9,12 @@ standard per-asset ranking matched native sampling in five of 21 assets.
 
 ## What the evidence says
 
+- **Simplification domain size:** on 12 reused models, groups of up to
+  eight nodes gained +1.903 dB [1.572, 2.258] and reduced LDR-FLIP under
+  the same total face budgets as per-node stock. The test recovered 58.7%
+  of the dB gap to whole-mesh stock, which still led by 1.341 dB. Larger
+  groups change the allowed LOD switches. See the
+  [group-size screen and audit](tools/mmtrain/BASE_CUT_BC15_RESULT_20261203.md).
 - **Render-scored seam selection:** at equal faces, selection added
   +0.044 dB [+0.017, +0.080] over certified compact on 12 unused views
   per model across 11 reused models. The FLIP interval crossed zero.

@@ -1,0 +1,514 @@
+{
+  "status": "pass",
+  "decision": "domain_effect_gate_passed",
+  "score_sha256": "a3923439983108c33c02fd0605be9d8ff763c09a38d67ce4b23748427253e7fc",
+  "script_sha256": "c62e2a6ca1ac0b919203b6860e8207bde01d91e4d3ab67895e736e3a4b167ba1",
+  "errors": {
+    "psnr_db": 1.4210854715202004e-14,
+    "ldr_flip": 0.0
+  },
+  "effects": {
+    "group_2": {
+      "compatible_meshoptimizer": {
+        "psnr_db": {
+          "group_count": 10,
+          "mean": 0.6382389035991427,
+          "ci95_percentile": [
+            0.18701522502006213,
+            1.0638822213593513
+          ]
+        },
+        "ldr_flip": {
+          "group_count": 10,
+          "mean": -4.8513181460900025e-05,
+          "ci95_percentile": [
+            -8.113342371264777e-05,
+            -2.128830930359984e-05
+          ]
+        }
+      },
+      "global_meshoptimizer": {
+        "psnr_db": {
+          "group_count": 10,
+          "mean": -2.606007801431228,
+          "ci95_percentile": [
+            -3.3797203043572304,
+            -1.9141775033688677
+          ]
+        },
+        "ldr_flip": {
+          "group_count": 10,
+          "mean": 0.00015878264393146915,
+          "ci95_percentile": [
+            0.00011104877223715448,
+            0.0002097927160601405
+          ]
+        }
+      }
+    },
+    "group_4": {
+      "compatible_meshoptimizer": {
+        "psnr_db": {
+          "group_count": 10,
+          "mean": 1.0867414281986587,
+          "ci95_percentile": [
+            0.4753078336773719,
+            1.6313629845460358
+          ]
+        },
+        "ldr_flip": {
+          "group_count": 10,
+          "mean": -7.441687024917575e-05,
+          "ci95_percentile": [
+            -0.00011730259518742508,
+            -4.1099071632591725e-05
+          ]
+        }
+      },
+      "global_meshoptimizer": {
+        "psnr_db": {
+          "group_count": 10,
+          "mean": -2.1575052768317122,
+          "ci95_percentile": [
+            -3.111504612309361,
+            -1.35686662449725
+          ]
+        },
+        "ldr_flip": {
+          "group_count": 10,
+          "mean": 0.00013287895514319342,
+          "ci95_percentile": [
+            8.70363841697023e-05,
+            0.00018063450077534065
+          ]
+        }
+      }
+    },
+    "group_8": {
+      "compatible_meshoptimizer": {
+        "psnr_db": {
+          "group_count": 10,
+          "mean": 1.9031928643567864,
+          "ci95_percentile": [
+            1.572427913484692,
+            2.257585807153919
+          ]
+        },
+        "ldr_flip": {
+          "group_count": 10,
+          "mean": -0.00013562928100630716,
+          "ci95_percentile": [
+            -0.00017837905952698438,
+            -9.377056445752409e-05
+          ]
+        }
+      },
+      "global_meshoptimizer": {
+        "psnr_db": {
+          "group_count": 10,
+          "mean": -1.3410538406735846,
+          "ci95_percentile": [
+            -1.9923979120328028,
+            -0.7963976535081867
+          ]
+        },
+        "ldr_flip": {
+          "group_count": 10,
+          "mean": 7.166654438606203e-05,
+          "ci95_percentile": [
+            2.5279841205095496e-05,
+            0.0001251953805810521
+          ]
+        }
+      }
+    }
+  },
+  "candidate_frames": 864,
+  "control_frames": 576,
+  "assets": [
+    {
+      "asset": "rock_09",
+      "group": "collection:rock_09",
+      "means": {
+        "compatible_meshoptimizer": {
+          "psnr_db": 50.0593515253124,
+          "ldr_flip": 0.0011971650601481088
+        },
+        "global_meshoptimizer": {
+          "psnr_db": 51.84386972345326,
+          "ldr_flip": 0.0010407379728955373
+        },
+        "group_2": {
+          "psnr_db": 50.326186154149845,
+          "ldr_flip": 0.0011688120830513071
+        },
+        "group_4": {
+          "psnr_db": 50.90649735758037,
+          "ldr_flip": 0.0010986405941366684
+        },
+        "group_8": {
+          "psnr_db": 51.39344272278111,
+          "ldr_flip": 0.0010740628531493712
+        }
+      },
+      "errors": {
+        "psnr_db": 1.4210854715202004e-14,
+        "ldr_flip": 0.0
+      },
+      "candidate_frames": 72,
+      "archived_control_frames": 48
+    },
+    {
+      "asset": "Ottoman_01",
+      "group": "collection:Ottoman_01",
+      "means": {
+        "compatible_meshoptimizer": {
+          "psnr_db": 51.80043494518439,
+          "ldr_flip": 0.0018637018341299456
+        },
+        "global_meshoptimizer": {
+          "psnr_db": 55.191175298137225,
+          "ldr_flip": 0.0015002415881705626
+        },
+        "group_2": {
+          "psnr_db": 53.116606999824455,
+          "ldr_flip": 0.0016959888913940329
+        },
+        "group_4": {
+          "psnr_db": 53.839631685906326,
+          "ldr_flip": 0.0016301209495092432
+        },
+        "group_8": {
+          "psnr_db": 54.172028387202495,
+          "ldr_flip": 0.0016051036521578983
+        }
+      },
+      "errors": {
+        "psnr_db": 7.105427357601002e-15,
+        "ldr_flip": 0.0
+      },
+      "candidate_frames": 72,
+      "archived_control_frames": 48
+    },
+    {
+      "asset": "moon_rock_03",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "means": {
+        "compatible_meshoptimizer": {
+          "psnr_db": 51.31650725729187,
+          "ldr_flip": 0.0013033967346321635
+        },
+        "global_meshoptimizer": {
+          "psnr_db": 53.194278421600316,
+          "ldr_flip": 0.0011597568379026295
+        },
+        "group_2": {
+          "psnr_db": 51.74848379343188,
+          "ldr_flip": 0.0012334808828503203
+        },
+        "group_4": {
+          "psnr_db": 52.86343233725834,
+          "ldr_flip": 0.0011665067698534888
+        },
+        "group_8": {
+          "psnr_db": 53.04812717443848,
+          "ldr_flip": 0.001156663688258656
+        }
+      },
+      "errors": {
+        "psnr_db": 7.105427357601002e-15,
+        "ldr_flip": 0.0
+      },
+      "candidate_frames": 72,
+      "archived_control_frames": 48
+    },
+    {
+      "asset": "moon_rock_06",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "means": {
+        "compatible_meshoptimizer": {
+          "psnr_db": 50.80088514484293,
+          "ldr_flip": 0.0015233896677576315
+        },
+        "global_meshoptimizer": {
+          "psnr_db": 52.53548531310899,
+          "ldr_flip": 0.0013793580595423312
+        },
+        "group_2": {
+          "psnr_db": 51.14873982597098,
+          "ldr_flip": 0.0014911331187856074
+        },
+        "group_4": {
+          "psnr_db": 50.405692499463406,
+          "ldr_flip": 0.0015859361471181426
+        },
+        "group_8": {
+          "psnr_db": 52.15404995829218,
+          "ldr_flip": 0.0013484151386364829
+        }
+      },
+      "errors": {
+        "psnr_db": 1.4210854715202004e-14,
+        "ldr_flip": 0.0
+      },
+      "candidate_frames": 72,
+      "archived_control_frames": 48
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "group": "collection:food_pears_asian_01",
+      "means": {
+        "compatible_meshoptimizer": {
+          "psnr_db": 58.25269582899927,
+          "ldr_flip": 0.0004803515372865756
+        },
+        "global_meshoptimizer": {
+          "psnr_db": 62.10582849442615,
+          "ldr_flip": 0.00020922511551664988
+        },
+        "group_2": {
+          "psnr_db": 57.384643667169605,
+          "ldr_flip": 0.0005012413391038232
+        },
+        "group_4": {
+          "psnr_db": 59.20258439425708,
+          "ldr_flip": 0.00042051111692368676
+        },
+        "group_8": {
+          "psnr_db": 59.949991118815355,
+          "ldr_flip": 0.00034682055108229787
+        }
+      },
+      "errors": {
+        "psnr_db": 1.4210854715202004e-14,
+        "ldr_flip": 0.0
+      },
+      "candidate_frames": 72,
+      "archived_control_frames": 48
+    },
+    {
+      "asset": "lemon",
+      "group": "collection:lemon",
+      "means": {
+        "compatible_meshoptimizer": {
+          "psnr_db": 55.042023710456924,
+          "ldr_flip": 0.0010592695592398134
+        },
+        "global_meshoptimizer": {
+          "psnr_db": 58.090951732942735,
+          "ldr_flip": 0.000841869730114316
+        },
+        "group_2": {
+          "psnr_db": 55.63356351456915,
+          "ldr_flip": 0.0010125270431065776
+        },
+        "group_4": {
+          "psnr_db": 56.0866609906663,
+          "ldr_flip": 0.0010398019276181003
+        },
+        "group_8": {
+          "psnr_db": 56.923640173682045,
+          "ldr_flip": 0.0009564885610113075
+        }
+      },
+      "errors": {
+        "psnr_db": 1.4210854715202004e-14,
+        "ldr_flip": 0.0
+      },
+      "candidate_frames": 72,
+      "archived_control_frames": 48
+    },
+    {
+      "asset": "drain_cleaner",
+      "group": "collection:drain_cleaner",
+      "means": {
+        "compatible_meshoptimizer": {
+          "psnr_db": 57.22505367964783,
+          "ldr_flip": 0.0006572425954800565
+        },
+        "global_meshoptimizer": {
+          "psnr_db": 62.03056565542816,
+          "ldr_flip": 0.0005671499908809589
+        },
+        "group_2": {
+          "psnr_db": 57.78926655779648,
+          "ldr_flip": 0.0006265046722546685
+        },
+        "group_4": {
+          "psnr_db": 57.77839058944952,
+          "ldr_flip": 0.0006381339120101378
+        },
+        "group_8": {
+          "psnr_db": 58.33033574471015,
+          "ldr_flip": 0.0005413820739098204
+        }
+      },
+      "errors": {
+        "psnr_db": 1.4210854715202004e-14,
+        "ldr_flip": 0.0
+      },
+      "candidate_frames": 72,
+      "archived_control_frames": 48
+    },
+    {
+      "asset": "dustpan",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "means": {
+        "compatible_meshoptimizer": {
+          "psnr_db": 59.523144389821475,
+          "ldr_flip": 0.00026015066456845187
+        },
+        "global_meshoptimizer": {
+          "psnr_db": 62.773548362745686,
+          "ldr_flip": 0.00021984814263002286
+        },
+        "group_2": {
+          "psnr_db": 62.21559019197777,
+          "ldr_flip": 0.00019681111886408567
+        },
+        "group_4": {
+          "psnr_db": 63.70897886294254,
+          "ldr_flip": 0.00016399890031001027
+        },
+        "group_8": {
+          "psnr_db": 62.61058489540503,
+          "ldr_flip": 0.0002230364740777683
+        }
+      },
+      "errors": {
+        "psnr_db": 1.4210854715202004e-14,
+        "ldr_flip": 0.0
+      },
+      "candidate_frames": 72,
+      "archived_control_frames": 48
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "group": "collection:antique_ceramic_vase_01",
+      "means": {
+        "compatible_meshoptimizer": {
+          "psnr_db": 56.11986343903277,
+          "ldr_flip": 0.00103274233454916
+        },
+        "global_meshoptimizer": {
+          "psnr_db": 59.412537731843265,
+          "ldr_flip": 0.0007600106455356581
+        },
+        "group_2": {
+          "psnr_db": 57.28838989069756,
+          "ldr_flip": 0.0009674864977569086
+        },
+        "group_4": {
+          "psnr_db": 57.89942828754183,
+          "ldr_flip": 0.0009493143006693572
+        },
+        "group_8": {
+          "psnr_db": 57.569660675365824,
+          "ldr_flip": 0.0010189978708391816
+        }
+      },
+      "errors": {
+        "psnr_db": 7.105427357601002e-15,
+        "ldr_flip": 0.0
+      },
+      "candidate_frames": 72,
+      "archived_control_frames": 48
+    },
+    {
+      "asset": "bronze_whale_statue",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "means": {
+        "compatible_meshoptimizer": {
+          "psnr_db": 54.35790182854902,
+          "ldr_flip": 0.000720966487278929
+        },
+        "global_meshoptimizer": {
+          "psnr_db": 57.25261534790175,
+          "ldr_flip": 0.0005507694046779458
+        },
+        "group_2": {
+          "psnr_db": 54.365819496106845,
+          "ldr_flip": 0.0007139480427819459
+        },
+        "group_4": {
+          "psnr_db": 55.060089925383814,
+          "ldr_flip": 0.0006443630809371825
+        },
+        "group_8": {
+          "psnr_db": 55.550628575324474,
+          "ldr_flip": 0.0006397737488441635
+        }
+      },
+      "errors": {
+        "psnr_db": 1.4210854715202004e-14,
+        "ldr_flip": 0.0
+      },
+      "candidate_frames": 72,
+      "archived_control_frames": 48
+    },
+    {
+      "asset": "bull_head",
+      "group": "collection:bull_head",
+      "means": {
+        "compatible_meshoptimizer": {
+          "psnr_db": 53.95473126565087,
+          "ldr_flip": 0.0009006181814280959
+        },
+        "global_meshoptimizer": {
+          "psnr_db": 58.08087692580192,
+          "ldr_flip": 0.0006248477736032024
+        },
+        "group_2": {
+          "psnr_db": 53.94153426262079,
+          "ldr_flip": 0.0009007607392656306
+        },
+        "group_4": {
+          "psnr_db": 52.947397078574554,
+          "ldr_flip": 0.0008869402675676005
+        },
+        "group_8": {
+          "psnr_db": 56.73165813174493,
+          "ldr_flip": 0.0006754651907006822
+        }
+      },
+      "errors": {
+        "psnr_db": 1.4210854715202004e-14,
+        "ldr_flip": 0.0
+      },
+      "candidate_frames": 72,
+      "archived_control_frames": 48
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "group": "collection:concrete_cat_statue",
+      "means": {
+        "compatible_meshoptimizer": {
+          "psnr_db": 57.65548304716976,
+          "ldr_flip": 0.0007217283212715605
+        },
+        "global_meshoptimizer": {
+          "psnr_db": 60.917554517299486,
+          "ldr_flip": 0.0005448639076348627
+        },
+        "group_2": {
+          "psnr_db": 59.27173808712667,
+          "ldr_flip": 0.0006406315384689757
+        },
+        "group_4": {
+          "psnr_db": 59.29658383719342,
+          "ldr_flip": 0.0006287369806159404
+        },
+        "group_8": {
+          "psnr_db": 60.38833313924274,
+          "ldr_flip": 0.0005582131128297382
+        }
+      },
+      "errors": {
+        "psnr_db": 7.105427357601002e-15,
+        "ldr_flip": 0.0
+      },
+      "candidate_frames": 72,
+      "archived_control_frames": 48
+    }
+  ]
+}
