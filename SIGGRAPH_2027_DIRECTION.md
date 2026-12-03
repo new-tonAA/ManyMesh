@@ -26,6 +26,10 @@ report](tools/mmgeo/MULTIVIEW_QUALITY_FLOOR_SELECTOR_20261204.md). See the
 Xe calibration rejects the previous ratio cut at equal faces; it is plumbing
 evidence, not held-out or SIGGRAPH evidence. See the [calibration
 report](tools/mmgeo/MULTIVIEW_HARDWARE_QUALITY_FLOOR_CALIBRATION_20261204.md).
+The same protocol on GlassBrokenWindow loses to same-face meshoptimizer by
+12.67 dB mean PSNR and is slightly slower; this is cross-asset development
+evidence, not held-out confirmation. See the [cross-asset screen
+report](tools/mmgeo/MULTIVIEW_HARDWARE_CROSS_ASSET_20261204.md).
 
 The frozen same-child parent-choice screen also failed: substituting one
 already-built legal parent left all eight final FSR1 images byte-identical at
