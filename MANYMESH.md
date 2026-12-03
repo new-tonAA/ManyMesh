@@ -1,6 +1,6 @@
 # ManyMesh research status
 
-Updated 2026-12-12. **No SIGGRAPH-ready contribution is established.** The
+Updated 2026-12-13. **No SIGGRAPH-ready contribution is established.** The
 current cluster cuts lose to matched-face QEM and meshoptimizer controls, and
 no tested optimization has passed its strongest-baseline gate. The FSR1
 comparison that framed the last phase used a full-resolution reference. On the
@@ -267,6 +267,14 @@ but changed draw p50 by only 0.31%; the same-face meshoptimizer control changed
 draw p50 by 0.55%. Both images were byte-identical. Keep this as a byte and
 residency baseline, not as a GPU-ms claim. See the [cabinet compaction
 screen](tools/mmgeo/CABINET_COMPACTION_HARDWARE_SCREEN_20261212.md).
+
+A genuinely different global simplification-chain control was then screened on
+the same cabinet. At six exact same-face points, the chain was 13.37--26.37 dB
+below meshoptimizer and 0.0496--0.0514 higher in mean LDR-FLIP, while only
+1.73--4.00% faster in the offscreen Iris Xe pass. Close this global-chain
+construction; the next candidate must change the simplification objective or
+representation, not only the hierarchy shape. See the [global-chain hardware
+screen](tools/mmgeo/GLOBAL_CHAIN_HARDWARE_SCREEN_CHINESE_CABINET_20261213.md).
 
 ## Current verdict
 

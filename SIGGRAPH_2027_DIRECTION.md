@@ -210,6 +210,12 @@ byte-identical. This keeps compaction as a strict byte/residency baseline and
 does not turn it into a frame-time or mobile claim. See the [cabinet compaction
 screen](tools/mmgeo/CABINET_COMPACTION_HARDWARE_SCREEN_20261212.md).
 
+A global simplification-chain control was also tested as a genuinely different
+hierarchy shape. At six exact same-face cabinet points it remained 13.37--26.37
+dB below meshoptimizer and 0.0496--0.0514 higher in mean LDR-FLIP, with only
+1.73--4.00% lower offscreen Iris Xe p50. Close this construction; changing the
+hierarchy shape alone is not enough. See the [global-chain screen](tools/mmgeo/GLOBAL_CHAIN_HARDWARE_SCREEN_CHINESE_CABINET_20261213.md).
+
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face
 meshoptimizer control; ratio 0.65 was still 0.3982 dB lower in mean PSNR and

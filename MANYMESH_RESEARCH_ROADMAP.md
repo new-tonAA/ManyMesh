@@ -3,7 +3,7 @@
 Some older references are listed as repository paths. Their supporting files
 were retained in development archives.
 
-Updated 2026-12-12. The SIGGRAPH-level goal is **not achieved**: no candidate
+Updated 2026-12-13. The SIGGRAPH-level goal is **not achieved**: no candidate
 has shown both a defensible novelty boundary and repeatable gains over strong
 baselines. SIGGRAPH 2027 lists the submissions form/conflicts deadline as 21
 January 2027 at 22:00 UTC and the paper deadline as 28 January at 22:00 UTC.
@@ -108,6 +108,13 @@ same-face meshoptimizer control changed it by 0.55%. The paired images were
 byte-identical. This confirms the engineering byte baseline without supplying
 a complete-cost or mobile performance result. See the [cabinet compaction
 screen](tools/mmgeo/CABINET_COMPACTION_HARDWARE_SCREEN_20261212.md).
+
+A different global simplification-chain construction then failed on the same
+asset: six exact same-face points were 13.37--26.37 dB lower in mean PSNR and
+0.0496--0.0514 higher in mean LDR-FLIP than meshoptimizer, while only
+1.73--4.00% faster in the offscreen Iris Xe pass. Close this hierarchy-shape
+control; the open candidate must change the simplification objective or
+representation. See the [global-chain screen](tools/mmgeo/GLOBAL_CHAIN_HARDWARE_SCREEN_CHINESE_CABINET_20261213.md).
 
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over
