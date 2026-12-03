@@ -176,6 +176,14 @@ and was 5.30–6.88% slower in two offscreen GPU runs. Close this fixed
 grazing-normal proxy configuration; it is a signal for future construction
 work, not a passed method. See the [contour-aware screen](tools/mmgeo/CONTOUR_AWARE_DAG_ARMCHAIR_SCREEN_20261205.md).
 
+The follow-up exhaustive one-node neighborhood around that contour cut found
+150 legal forced outputs, but only 31 were exactly 1,337 faces and all 31 were
+the same normalized geometry. The remaining 119 were budget-ineligible; among
+the eligible rows, 0/31 passed the full quality floor and 0/31 passed the
+5%-lower GPU-cost gate. This closes local selector changes on the fixed DAG;
+the next candidate must rebuild hierarchy geometry or introduce a measured
+tile-aware cost model. See the [contour neighborhood screen](tools/mmgeo/CONTOUR_AWARE_NEIGHBORHOOD_ARMCHAIR_SCREEN_20261205.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched

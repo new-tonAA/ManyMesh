@@ -122,6 +122,15 @@ two offscreen GPU runs (5.30–6.88%). Close this fixed grazing-normal proxy con
 the signal does not pass the all-metric quality/cost gate or establish a new
 method. See the [contour-aware screen](tools/mmgeo/CONTOUR_AWARE_DAG_ARMCHAIR_SCREEN_20261205.md).
 
+An exhaustive one-node neighborhood around that contour cut then forced all
+150 legal nodes. Only 31 outputs were exactly 1,337 faces, and all 31 shared
+one normalized geometry hash; the other 119 were budget-ineligible. Thus the
+matched-face neighborhood has 0/31 quality passes and 0/31 full quality-plus-
+5%-cost passes. This closes local selection on the fixed hierarchy. The next
+single active experiment must change hierarchy construction or use a measured
+tile-aware cost model; further selector-weight sweeps are not justified. See
+the [neighborhood screen](tools/mmgeo/CONTOUR_AWARE_NEIGHBORHOOD_ARMCHAIR_SCREEN_20261205.md).
+
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face
 meshoptimizer control; ratio 0.65 was still 0.3982 dB lower in mean PSNR and
