@@ -70,6 +70,10 @@ one, but median Iris Xe/D3D12 GPU time increased 3.48% for the source arm and
 2.22% for the depth-2 cluster arm; paired PSNR/SSIM/FLIP stayed numerically
 unchanged. This closes draw-count-only batching as a method. See the
 [static batching screen](tools/mmtrain/STATIC_BATCHING_SCREEN_20261204.md).
+A second isolation screen split the same 1,337-face armchair geometry into 33
+draws versus one assembled draw; the repeated p50 difference was only 0.26%.
+This gives no evidence for a global-root draw-count win. See the
+[global-root proxy](tools/mmgeo/MULTIDRAW_GLOBAL_ROOT_PROXY_CHINESE_ARMCHAIR_20261204.md).
 
 A lossless MMB node-order screen also failed as a stable streaming method:
 level-major order reduced fetched bytes on some 4 KiB pages, but the median

@@ -96,6 +96,9 @@ PSNR under hardware rendering, so it cannot reopen the old ratio line.
 An index-only meshoptimizer vertex-cache reorder kept quality identical but
 was 0.73% slower at p50 in a longer Iris Xe run; close that engineering
 control as well. See the [reorder screen](tools/mmgeo/INDEX_CACHE_REORDER_SCREEN_20261204.md).
+A repeated 33-draw versus one-draw armchair isolation changed p50 by only
+0.26% with identical geometry, so a global-root draw-count shortcut also misses
+the 5% gate. See the [global-root proxy](tools/mmgeo/MULTIDRAW_GLOBAL_ROOT_PROXY_CHINESE_ARMCHAIR_20261204.md).
 An exact unique-vertex/binning proxy on three stored graphs found no strictly
 dominating legal threshold cut, so it also cannot be used to claim a free
 performance win. See the [vertex/binning frontier screen](tools/mmgeo/CUT_VERTEX_BIN_FRONTIER_20261204.md).

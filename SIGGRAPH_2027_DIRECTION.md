@@ -45,6 +45,11 @@ were unchanged to the reported precision. This is conventional engineering
 evidence, not a contribution; any remaining performance proposal must change
 meshlet/hierarchy construction or use a measured tile-aware cost model. See
 the [static batching screen](tools/mmtrain/STATIC_BATCHING_SCREEN_20261204.md).
+A repeated single-object isolation also found no draw-count shortcut: the same
+1,337-face armchair geometry rendered as 33 draws versus one draw differed by
+only 0.26% at p50. Close a global-root-only performance claim; a remaining
+candidate must change complete-frame work or hierarchy geometry. See the
+[global-root proxy](tools/mmgeo/MULTIDRAW_GLOBAL_ROOT_PROXY_CHINESE_ARMCHAIR_20261204.md).
 
 A lossless MMB node-order control was screened next. Level-major order gave a
 4 KiB-page median reduction of only 4.25% across ten existing graphs, regressed

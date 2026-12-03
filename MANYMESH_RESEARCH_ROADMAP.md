@@ -51,6 +51,10 @@ seven mixed-scene asset draws to one but raised median Iris Xe/D3D12 time by
 quality change. This closes draw-count-only batching and leaves hierarchy
 construction or a measured tile-aware cost model as the only credible next
 mechanisms. See the [batching screen](tools/mmtrain/STATIC_BATCHING_SCREEN_20261204.md).
+A 33-draw versus one-draw armchair isolation, using identical 1,337-face
+geometry, changed p50 by only 0.26% in a repeated Iris Xe screen. This also
+fails the 5% draw-count gate and does not justify a global-root format change;
+see the [global-root proxy](tools/mmgeo/MULTIDRAW_GLOBAL_ROOT_PROXY_CHINESE_ARMCHAIR_20261204.md).
 
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over
