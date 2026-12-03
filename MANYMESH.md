@@ -130,6 +130,13 @@ meshoptimizer, essentially unchanged from the default 128/128 cut. Cluster
 size alone is therefore closed as a rescue mechanism. See the
 [64/64 cluster control](tools/mmgeo/MULTIVIEW_HARDWARE_CLUSTER64_CHINESE_ARMCHAIR_20261205.md).
 
+The finite cluster-limit check is now complete. A 32/32 partition produced an
+exact 1,337-face cut but still scored 19.1064 dB and was 3.39% slower than
+meshoptimizer; a 256/256 partition selected 1,335 faces and therefore failed
+the matched-face eligibility check. Together with the default 128/128 and
+64/64 runs, this closes the tested cluster-size grid rather than merely one
+setting. See the [32/32 and 256/256 screen](tools/mmgeo/MULTIVIEW_HARDWARE_CLUSTER32_256_CHINESE_ARMCHAIR_20261205.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched
@@ -143,7 +150,7 @@ branches.
 The only remaining experiment that can change this verdict is a genuinely new
 hierarchy/cost construction with frozen per-node, worst-view quality receipts
 on untouched assets, followed by a complete-cost comparison against
-meshoptimizer. The existing DAG/ratio, cluster-size, parent, and one-node
+meshoptimizer. The existing DAG/ratio, finite cluster-size grid, parent, and one-node
 neighborhood controls have now been screened and closed. If the new
 construction does not produce a repeatable Pareto improvement, the defensible
 SIGGRAPH output is the benchmark and negative-result analysis rather than a

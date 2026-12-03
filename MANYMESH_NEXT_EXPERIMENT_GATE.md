@@ -74,6 +74,10 @@ A 64/64 cluster partition changed the graph to 178 nodes but still scored
 19.07 dB at 1,337 faces and was 4.35% slower than meshoptimizer. Cluster-size
 alone is therefore closed; a remaining candidate must change the construction
 objective rather than only the partition limits.
+The finite follow-up grid is also closed: 32/32 reached 1,337 faces but scored
+19.1064 dB and was 3.39% slower, while 256/256 selected 1,335 faces and failed
+the matched-face eligibility check. No quality claim is made for the latter;
+see the [32/32 and 256/256 screen](tools/mmgeo/MULTIVIEW_HARDWARE_CLUSTER32_256_CHINESE_ARMCHAIR_20261205.md).
 The same protocol on the CC-BY GlassBrokenWindow development asset also loses
 to same-face meshoptimizer by 2.48 dB mean PSNR and is 2.15% slower after
 matched normals; see

@@ -84,6 +84,11 @@ also scored 19.07 dB at the same faces and was 4.35% slower than meshoptimizer,
 so cluster-size-only construction is closed as well; see the
 [64/64 control](tools/mmgeo/MULTIVIEW_HARDWARE_CLUSTER64_CHINESE_ARMCHAIR_20261205.md).
 
+The finite grid is now closed: 32/32 reached the exact face count but scored
+19.1064 dB and was 3.39% slower, while 256/256 selected 1,335 rather than the
+1,337-face budget and is therefore ineligible for a quality ranking. See the
+[32/32 and 256/256 control](tools/mmgeo/MULTIVIEW_HARDWARE_CLUSTER32_256_CHINESE_ARMCHAIR_20261205.md).
+
 The frozen same-child parent-choice screen also failed: substituting one
 already-built legal parent left all eight final FSR1 images byte-identical at
 the same face count and boundary. This closes that specific pair and gives no
