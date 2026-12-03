@@ -95,6 +95,12 @@ quality/cost gate on only 1/8 assets; the locked arm averaged −0.562 dB PSNR
 while reducing GPU-pass p50 by 4.86%. This closes the tested lower-budget
 boundary-locked mechanism as a stable candidate. See the [cross-asset BC-20 screen](tools/mmtrain/BASE_CUT_BC20_CROSS_ASSET_20261204.md).
 
+An exhaustive one-step local-parent screen on the saved Pirate DAG also found
+no escape: all 9 legal parent replacements remained about 14 dB below the
+same-face meshoptimizer control, and none met the 5% GPU-cost floor. This
+closes local coarsening of the existing hierarchy; it does not close a new
+hierarchy construction. See the [legal parent-coarsening screen](tools/mmgeo/LEGAL_PARENT_COARSENING_SCREEN_20261204.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched
