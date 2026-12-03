@@ -75,6 +75,9 @@ BC-20 lowered the target of the boundary-locked global v1.3 solve on `rock_09`;
 the 0.58% and 2.51% reductions both failed the quality/cost gate, while the
 unrestricted whole-mesh control remained a baseline-only trade. See the
 [BC-20 result](tools/mmtrain/BASE_CUT_BC20_RESULT_20261204.md).
+The eight-asset BC-20 extension passed on only 1/8 assets and averaged
+−0.562 dB PSNR for the locked arm, so lower-budget boundary locking is closed
+as a stable candidate. See the [cross-asset screen](tools/mmtrain/BASE_CUT_BC20_CROSS_ASSET_20261204.md).
 
 ## Operator floor dominates the standard FSR1 metric: measurement gate passed
 

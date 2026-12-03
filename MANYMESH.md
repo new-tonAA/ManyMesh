@@ -83,6 +83,10 @@ budgets. On `rock_09`, reducing 0.58% of faces lost 0.196 dB mean PSNR and
 was 2.78% slower; reducing 2.51% lost 0.375 dB and was 3.51% slower. The
 unrestricted whole-mesh meshoptimizer control retained the quality-cost trade,
 so this does not advance the locked ManyMesh construction. See the [BC-20 result](tools/mmtrain/BASE_CUT_BC20_RESULT_20261204.md).
+The same mechanism across the eight BC-16 development assets passed the full
+quality/cost gate on only 1/8 assets; the locked arm averaged −0.562 dB PSNR
+while reducing GPU-pass p50 by 4.86%. This closes the tested lower-budget
+boundary-locked mechanism as a stable candidate. See the [cross-asset BC-20 screen](tools/mmtrain/BASE_CUT_BC20_CROSS_ASSET_20261204.md).
 
 ## What the evidence says
 

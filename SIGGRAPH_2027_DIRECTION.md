@@ -54,6 +54,13 @@ gain was measured. This closes node-order-only layout as a contribution; it is
 retained only as a documented streaming control. See the [page-locality
 screen](tools/mmgeo/MMB_PAGE_LOCALITY_SCREEN_20261204.md).
 
+BC-20 extended lower-budget, boundary-locked global v1.3 simplification to
+the eight-asset development cohort. Only 1/8 assets passed the frozen quality
+and GPU-pass gate; the locked arm averaged −0.562 dB PSNR despite a 4.86%
+mean speed reduction. This closes that construction as a stable candidate.
+The remaining active line is therefore still only the untested measured
+quality-floor controller; no SIGGRAPH method has been validated.
+
 The frozen same-child parent-choice screen also failed: substituting one
 already-built legal parent left all eight final FSR1 images byte-identical at
 the same face count and boundary. This closes that specific pair and gives no
