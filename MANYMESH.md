@@ -1,6 +1,6 @@
 # ManyMesh research status
 
-Updated 2026-12-10. **No SIGGRAPH-ready contribution is established.** The
+Updated 2026-12-12. **No SIGGRAPH-ready contribution is established.** The
 current cluster cuts lose to matched-face QEM and meshoptimizer controls, and
 no tested optimization has passed its strongest-baseline gate. The FSR1
 comparison that framed the last phase used a full-resolution reference. On the
@@ -242,6 +242,15 @@ eight matched pairs, ManyMesh is 2.10--11.40 dB lower in mean PSNR; it is never
 the current default construction as a performance-quality candidate rather
 than just a single-budget failure. See the [multi-budget hardware frontier](tools/mmgeo/MULTI_BUDGET_HARDWARE_FRONTIER_20261210.md)
 and its raw receipts.
+
+The scale check on a larger topology-clean `chinese_cabinet` confirms that the
+problem is not limited to the two smaller development assets. At four exact
+face matches (5,484--10,184 faces), ManyMesh was 18.34--22.74 dB below
+meshoptimizer and had 0.0467--0.0501 higher mean LDR-FLIP, while its offscreen
+Iris Xe GPU pass was 8.28--13.46% faster. The speed result is therefore not a
+quality-preserving win and does not pass the active floor. This closes the
+current construction's scale explanation; the next candidate must preserve
+quality while reducing complete cost. See the [Chinese cabinet frontier](tools/mmgeo/MULTI_BUDGET_HARDWARE_FRONTIER_CHINESE_CABINET_20261212.md).
 
 The existing cut-local compaction path was then measured as a zero-quality-loss
 performance baseline. At the 50% cuts it removes 53.0% of vertex slots on

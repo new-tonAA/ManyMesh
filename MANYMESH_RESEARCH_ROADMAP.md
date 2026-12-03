@@ -3,7 +3,7 @@
 Some older references are listed as repository paths. Their supporting files
 were retained in development archives.
 
-Updated 2026-12-10. The SIGGRAPH-level goal is **not achieved**: no candidate
+Updated 2026-12-12. The SIGGRAPH-level goal is **not achieved**: no candidate
 has shown both a defensible novelty boundary and repeatable gains over strong
 baselines. SIGGRAPH 2027 lists the submissions form/conflicts deadline as 21
 January 2027 at 22:00 UTC and the paper deadline as 28 January at 22:00 UTC.
@@ -85,6 +85,15 @@ was 2.10--11.40 dB lower in mean PSNR at all eight pairs, never 5% faster, and
 slower in five pairs. The nearest point was still 2.10 dB lower and 4.65%
 slower. This closes the default construction as a performance-quality
 candidate; see the [multi-budget hardware frontier](tools/mmgeo/MULTI_BUDGET_HARDWARE_FRONTIER_20261210.md).
+
+A larger, topology-clean `chinese_cabinet` scale check then used the original
+15,668-triangle source as reference and exact same-face meshoptimizer controls.
+ManyMesh was 18.34--22.74 dB lower in mean PSNR and 0.0467--0.0501 higher in
+mean LDR-FLIP at all four budgets, despite an 8.28--13.46% faster offscreen
+Iris Xe GPU pass. The speed does not meet the quality floor, so this closes the
+small-asset-scale explanation for the current construction. It remains
+development desktop evidence, not held-out or phone evidence. See the
+[Chinese cabinet frontier](tools/mmgeo/MULTI_BUDGET_HARDWARE_FRONTIER_CHINESE_CABINET_20261212.md).
 
 The existing `compactLodSelection` path supplies a strict zero-quality-loss
 engineering baseline: the tested 50% cuts remove 53.0% and 49.5% of vertex

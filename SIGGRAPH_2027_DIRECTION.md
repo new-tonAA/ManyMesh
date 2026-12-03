@@ -188,6 +188,14 @@ point was still 2.10 dB lower and 4.65% slower. This closes the default
 construction as a performance-quality candidate. It is desktop development
 evidence, not held-out or phone evidence; see the [frontier receipt](tools/mmgeo/MULTI_BUDGET_HARDWARE_FRONTIER_20261210.md).
 
+A larger scale check on topology-clean `chinese_cabinet` did not change that
+decision. At four exact face budgets, ManyMesh was 18.34--22.74 dB lower in
+mean PSNR and 0.0467--0.0501 higher in mean LDR-FLIP than meshoptimizer, even
+though the offscreen Iris Xe GPU pass was 8.28--13.46% faster. This is a
+development-asset desktop result, not a held-out or phone claim; it closes the
+current construction's scale rescue and leaves quality-preserving cost
+reduction as the only active objective. See the [cabinet frontier receipt](tools/mmgeo/MULTI_BUDGET_HARDWARE_FRONTIER_CHINESE_CABINET_20261212.md).
+
 Cut-local vertex compaction was measured separately as an engineering control.
 It preserves the exact selected geometry while reducing vertex slots by 53.0%
 on bronze ray and 49.5% on the armchair at the tested cuts. This is useful for
