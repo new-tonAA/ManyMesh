@@ -48,6 +48,8 @@ The existing mixed-detail controls also fail the fixed quality-and-cost floor
 against meshoptimizer; see the [quality-cost screen](tools/mmtrain/QUALITY_COST_FLOOR_SCREEN_20261203.md).
 The legal-cut solver is now executable with injectable per-node quality and
 cost receipts; its triangle-proxy pilot is documented in the [selector pilot](tools/mmgeo/QUALITY_COST_SELECTOR_PILOT_20261203.md).
+The first software-only metric plumbing is recorded in the [quality preflight](tools/mmgeo/QUALITY_PREFLIGHT_20261204.md)
+and carries no hardware-cost claim.
 
 ## Operator floor dominates the standard FSR1 metric: measurement gate passed
 

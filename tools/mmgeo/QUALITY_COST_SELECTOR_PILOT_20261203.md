@@ -31,6 +31,10 @@ can now replace the proxy without changing the legal-cut solver. The next
 experiment must populate that receipt from held-out rendered views and a real
 hardware GPU, then compare against unmodified meshoptimizer v1.3.
 
+A first software-only reference/candidate render is recorded in the [quality
+preflight](QUALITY_PREFLIGHT_20261204.md); it supplies metric plumbing only,
+not a performance or held-out claim.
+
 ## Reproduction
 
 ```powershell
