@@ -46,6 +46,8 @@ fan-out proxy produces only a monotone trade. See the [tree optimum recheck](too
 and [cost-frontier recheck](tools/mmgeo/TREE_COST_FRONTIER_RECHECK_20261203.md).
 The existing mixed-detail controls also fail the fixed quality-and-cost floor
 against meshoptimizer; see the [quality-cost screen](tools/mmtrain/QUALITY_COST_FLOOR_SCREEN_20261203.md).
+The legal-cut solver is now executable with injectable per-node quality and
+cost receipts; its triangle-proxy pilot is documented in the [selector pilot](tools/mmgeo/QUALITY_COST_SELECTOR_PILOT_20261203.md).
 
 ## Operator floor dominates the standard FSR1 metric: measurement gate passed
 
