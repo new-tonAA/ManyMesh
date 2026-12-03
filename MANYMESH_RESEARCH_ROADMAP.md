@@ -3,7 +3,7 @@
 Some older references are listed as repository paths. Their supporting files
 were retained in development archives.
 
-Updated 2026-11-29. The SIGGRAPH-level goal is **not achieved**: no candidate
+Updated 2026-12-04. The SIGGRAPH-level goal is **not achieved**: no candidate
 has shown both a defensible novelty boundary and repeatable gains over strong
 baselines. SIGGRAPH 2027 lists the submissions form/conflicts deadline as 21
 January 2027 at 22:00 UTC and the paper deadline as 28 January at 22:00 UTC.
@@ -13,6 +13,18 @@ by 5 January. See the [official dates](https://s2027.siggraph.org/program/techni
 [research direction](SIGGRAPH_2027_DIRECTION.md), and [next experiment gate](MANYMESH_NEXT_EXPERIMENT_GATE.md).
 This page indexes the research; dated reports preserve protocols, numbers,
 failures, and limitations.
+
+The repository now keeps one active algorithmic line: a quality-floor controller
+that chooses a legal cut from a fixed meshoptimizer hierarchy using measured
+marginal quality per complete cost. The first threshold/ratio implementation
+was falsified on the Iris Xe control: at 2,756 faces it measured 0.0483 ms and
+32.25 dB PSNR versus meshoptimizer's 0.0512 ms and 45.25 dB at the same face
+count. That closes the tested implementation, not the broader controller
+hypothesis; the next implementation must use a different selection mechanism
+and must be tested on untouched assets before it can be called a contribution.
+The current WSL CPU/software verification is recorded separately and does not
+change this algorithmic decision. See the [active direction](SIGGRAPH_2027_DIRECTION.md),
+[next gate](MANYMESH_NEXT_EXPERIMENT_GATE.md), and [hardware control](tools/mmgeo/HARDWARE_QUALITY_COST_CURVE_20261204.md).
 
 No optimized fitting candidate has passed a development gate. The 21-model
 Filament FSR1 screen and its 640x360 follow-up did pass a preregistered
