@@ -116,6 +116,13 @@ asset: six exact same-face points were 13.37--26.37 dB lower in mean PSNR and
 control; the open candidate must change the simplification objective or
 representation. See the [global-chain screen](tools/mmgeo/GLOBAL_CHAIN_HARDWARE_SCREEN_CHINESE_CABINET_20261213.md).
 
+A distance-aware diagnostic then checked whether far views could admit the
+existing cut under a quality floor. At z=11.2, ManyMesh was still 6.04% slower
+than meshoptimizer at 7,050 faces and 7.96% slower at 5,484 faces, despite
+reaching 0.00802 and 0.00878 mean LDR-FLIP respectively. Close distance-only
+relaxation; the active candidate still requires a new quality-preserving
+construction. See the [distance screen](tools/mmgeo/DISTANCE_QUALITY_FLOOR_SCREEN_CHINESE_CABINET_20261213.md).
+
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over
 10 existing graphs and changed the default 64 KiB median by 0%; several small

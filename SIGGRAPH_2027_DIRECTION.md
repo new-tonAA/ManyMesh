@@ -1,6 +1,6 @@
 # SIGGRAPH 2027 research direction
 
-Updated 2026-12-10. The technical paper still needs a method that wins
+Updated 2026-12-13. The technical paper still needs a method that wins
 against a strong baseline and transfers to untouched assets. The official
 2027 Technical Papers deadlines are 21 January for the submission form,
 28 January for the paper and supplements, and 29 January for checksum
@@ -215,6 +215,12 @@ hierarchy shape. At six exact same-face cabinet points it remained 13.37--26.37
 dB below meshoptimizer and 0.0496--0.0514 higher in mean LDR-FLIP, with only
 1.73--4.00% lower offscreen Iris Xe p50. Close this construction; changing the
 hierarchy shape alone is not enough. See the [global-chain screen](tools/mmgeo/GLOBAL_CHAIN_HARDWARE_SCREEN_CHINESE_CABINET_20261213.md).
+
+A distance sweep then tested whether a far camera could make the current cut
+useful. At z=11.2, the 7,050-face ManyMesh cut reached 0.00802 mean FLIP but
+was 6.04% slower than same-face meshoptimizer at 0.00125 FLIP; the 5,484-face
+pair was 7.96% slower. Close distance-only relaxation; screen-space selection
+still needs a new quality-preserving construction. See the [distance screen](tools/mmgeo/DISTANCE_QUALITY_FLOOR_SCREEN_CHINESE_CABINET_20261213.md).
 
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face

@@ -276,6 +276,13 @@ construction; the next candidate must change the simplification objective or
 representation, not only the hierarchy shape. See the [global-chain hardware
 screen](tools/mmgeo/GLOBAL_CHAIN_HARDWARE_SCREEN_CHINESE_CABINET_20261213.md).
 
+A distance sweep tested whether a far camera could turn the existing speed
+trade into a quality-floor win. At z=11.2, the 7,050-face ManyMesh cut reached
+0.00802 mean LDR-FLIP but was still 6.04% slower than same-face meshoptimizer,
+which reached 0.00125 FLIP; the 5,484-face pair was 7.96% slower. Close
+distance-only relaxation as a mechanism. See the [distance quality-floor
+screen](tools/mmgeo/DISTANCE_QUALITY_FLOOR_SCREEN_CHINESE_CABINET_20261213.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched
