@@ -1,0 +1,12 @@
+{
+  "asset": "rock_09",
+  "patches": 57,
+  "index_changes": 36,
+  "error_changes": 40,
+  "request_sha256": "b5fbe8ed094579ae2b49f5d8d2475870c4769278ef8f7692a76a69c11e30004f",
+  "forward_sha256": "0b69ba966184390174d79616e1971a7b1c0eddad7529a99fd69fdf55bb7a25c3",
+  "reverse_request_sha256": "feee4ed330009fa180c5f206f47220103829c62435d7a49bc3db235774be6dd0",
+  "reverse_sha256": "4aeb7e71055ec09c9f9cd3859b17da154aa769e8b1a273375dadfcc50f5043d5",
+  "worker_sha256": "da5ec99f20a19b0a1975a867850a167658283f499561fda87449b155eecbc874",
+  "script_sha256": "0ab0f217cccd31593299c29f1859ee71b106d6e7f94fcaf1f0add8f25a8d4c90"
+}

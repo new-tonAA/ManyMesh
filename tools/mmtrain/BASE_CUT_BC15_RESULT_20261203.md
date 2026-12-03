@@ -3,9 +3,10 @@
 > BC-16 found a vertex-count error in the vendored JavaScript simplifier
 > wrapper used for this run. The original face counts, topology checks, and
 > frame scores remain properties of the archived outputs. Repeating the
-> same patch with a different batch changed the generated triangles. Treat
-> the figures below as historical until the group-size sweep is repeated
-> with a corrected wrapper. See the [BC-16 audit and comparison](BASE_CUT_BC16_RESULT_20261203.md).
+> same patch with a different batch changed the generated triangles. The
+> figures below describe the original run. The corrected primary comparison
+> admitted ten pairs. See the [BC-16 audit](BASE_CUT_BC16_RESULT_20261203.md)
+> and [BC-17 rerun](BASE_CUT_BC17_RESULT_20261203.md).
 
 Groups of up to eight nodes recovered **1.903 dB PSNR** [1.572, 2.258]
 over per-node stock simplification and reduced LDR-FLIP on all 12 models.

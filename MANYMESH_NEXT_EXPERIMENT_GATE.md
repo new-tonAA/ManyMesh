@@ -182,9 +182,10 @@ See the [BC-14 result](tools/mmtrain/BASE_CUT_BC14_RESULT_20261203.md).
 ## BC-15. Larger domains recover the majority of the static dB gap
 
 BC-16 identified a vertex-count defect in the WASM wrapper used below.
-The published frames describe the archived meshes. Repeat the group-size
-sweep with the corrected count before using this outcome to advance a
-grouping method. See the [BC-16 audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md).
+The published frames describe the archived meshes. The primary comparison
+was later repeated with corrected counts. See the
+[BC-16 audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md) and
+[BC-17 rerun](tools/mmtrain/BASE_CUT_BC17_RESULT_20261203.md).
 
 The same vendored meshoptimizer solver in groups of up to eight nodes
 matched all 12 models at identical total faces. Against per-node stock,
@@ -205,6 +206,15 @@ topology gate. On the eight admitted models, grouped minus stock was
 candidate. A topology-constrained comparison needs a stock configuration
 with an explicit boundary policy and clear budget coverage. See the
 [BC-16 result](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md).
+
+## BC-17. Corrected group-size effect reproduces against per-node cuts
+
+With both arms regenerated at the original quotas, 10 pairs passed strict
+geometry. Corrected grouping gained +1.632 dB [1.076, 2.114] and reduced
+LDR-FLIP by 0.0001231 [−0.0001764, −0.0000592]. The BC-16 loss to official
+clustered stock governs method selection. The effect on the older
+per-node control does not reopen that candidate.
+See the [BC-17 result](tools/mmtrain/BASE_CUT_BC17_RESULT_20261203.md).
 
 ## FSR interaction replicated on local Iris Xe: transfer gate passed
 

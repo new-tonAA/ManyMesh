@@ -1,0 +1,572 @@
+{
+  "status": "complete",
+  "corrected_module_sha256": "b7375046ebda13ce7a801902a4c039789fed8c37110b3ca787d3339ff18673ce",
+  "input_sha256": "e0ace451c901eff099035d047e52434a675c69037beca1c2e93abe4cdf8c720e",
+  "script_sha256": "f27724d8e3f18421ad3b6a03b49275f9627562b5c984134450c2bd7f3a6ffaa3",
+  "assets": [
+    {
+      "asset": "rock_09",
+      "group": "collection:rock_09",
+      "faces": 6208,
+      "arms": {
+        "corrected_nodes": {
+          "status": "topology_exclusion",
+          "reason": "Nonmanifold or inconsistently oriented edge"
+        },
+        "corrected_group_2": {
+          "status": "topology_exclusion",
+          "reason": "Nonmanifold or inconsistently oriented edge"
+        },
+        "corrected_group_4": {
+          "status": "topology_exclusion",
+          "reason": "Nonmanifold or inconsistently oriented edge"
+        },
+        "corrected_group_8": {
+          "status": "eligible",
+          "obj_sha256": "3b4ab7935207b807720b06fd916ded3976c693748459f63f7899c1bb29581381"
+        }
+      },
+      "worker": [
+        {
+          "request_sha256": "bb7aa93be0afbce6f0dcbfce384b22cc4b6b935c5c31cfcfc2c0ac7e4c1836c6",
+          "response_sha256": "f827542cc55bf65450c390a24c7ca6e92fc6b2f613b855b597a9eb0db028a861",
+          "wall_seconds": 0.4474275179999836,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/rock_09/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/rock_09/forward_response.json"
+          ]
+        },
+        {
+          "request_sha256": "f499e8cca24e0607554d485dd36c14ac3abe2357293f1da8cfb31d2dc7e57f2e",
+          "response_sha256": "536f9f8ee60041c0ea3c14e0fc077aefcd86f52848a5fec19e781cc0df2cee46",
+          "wall_seconds": 0.3498619279999957,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/rock_09/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/rock_09/reverse_response.json"
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "Ottoman_01",
+      "group": "collection:Ottoman_01",
+      "faces": 2120,
+      "arms": {
+        "corrected_nodes": {
+          "status": "eligible",
+          "obj_sha256": "e6ccbdc390e21562e21827fda2b68c5e03224eb900a61dd7412127bffd874652"
+        },
+        "corrected_group_2": {
+          "status": "eligible",
+          "obj_sha256": "23272c436be8e90e25e637223d5418b9958ea4acd21ebc24e1f931fd2f788c1a"
+        },
+        "corrected_group_4": {
+          "status": "eligible",
+          "obj_sha256": "8de02f37531547660a1fc7d4f54d42adb4b4ee4552e5a864e270c598cf6eff80"
+        },
+        "corrected_group_8": {
+          "status": "eligible",
+          "obj_sha256": "fa06306d76b385fb23985ed7522f4983f17629b2aefc3ed2e1c56ca97d7456c2"
+        }
+      },
+      "worker": [
+        {
+          "request_sha256": "18b9d3144253be355e7055dab6b6168e7e884646b72a8361c04d9093fbc50a3e",
+          "response_sha256": "d24897d32484ef726496ed26394991937c9778e997b179a81af87d8ff36592bc",
+          "wall_seconds": 0.2879424770000014,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/Ottoman_01/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/Ottoman_01/forward_response.json"
+          ]
+        },
+        {
+          "request_sha256": "8d36b768891a69b8d26519a6bd7d95eca9b53ea93bc3ba5f7550f7c61a12322c",
+          "response_sha256": "9ef3e59cfd4459f0285ebd82c366906a80a2ee6aef8b8baaff14bf754d9d7c6d",
+          "wall_seconds": 0.2888190180000265,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/Ottoman_01/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/Ottoman_01/reverse_response.json"
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "moon_rock_03",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "faces": 2798,
+      "arms": {
+        "corrected_nodes": {
+          "status": "eligible",
+          "obj_sha256": "a5355d227ccc227014715977039359e7e48d54ec4b80255ba9aa5c82a286ef5c"
+        },
+        "corrected_group_2": {
+          "status": "eligible",
+          "obj_sha256": "2c51c936f777a4f4fdfc9d679419c4890f3caa07d66ec2bacb142382a474b761"
+        },
+        "corrected_group_4": {
+          "status": "eligible",
+          "obj_sha256": "f167b5048ba8b3824dea9a632c6efaeb93bc27884a4fb1718f0f75a6a75afd11"
+        },
+        "corrected_group_8": {
+          "status": "eligible",
+          "obj_sha256": "124d472681a6ea84e727c12b68a971b6387b0e2ac214e32f48ce3add72bf90fe"
+        }
+      },
+      "worker": [
+        {
+          "request_sha256": "5dbd63af1095db7582b6e861873ee1132a9d0fb0d594c468126d48d4ce8f770d",
+          "response_sha256": "376b3b61b83385c59145585d61924eaa0456828243b7516481fe641b2d55d2fd",
+          "wall_seconds": 0.2901342579999664,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/moon_rock_03/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/moon_rock_03/forward_response.json"
+          ]
+        },
+        {
+          "request_sha256": "0d85fb6216fb0078b965af40a43574a8225521954a3caf26f994f5a91ca6b61b",
+          "response_sha256": "324662eb6d98638d871100218000f217ba624c425bb3a55ab7fe663d871a9c5b",
+          "wall_seconds": 0.29250469199996587,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/moon_rock_03/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/moon_rock_03/reverse_response.json"
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "moon_rock_06",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "faces": 3460,
+      "arms": {
+        "corrected_nodes": {
+          "status": "eligible",
+          "obj_sha256": "3f7a220c7044fc410d658ed36a6ecac97fe1433cb2320061ce9e6e51a7d4d3ec"
+        },
+        "corrected_group_2": {
+          "status": "eligible",
+          "obj_sha256": "6d2f3e96ea081ade1934c6d289119dd9d4f164bb6181a4c991f1ed28bd8daee8"
+        },
+        "corrected_group_4": {
+          "status": "eligible",
+          "obj_sha256": "4905e6270fb481a4d5a42bc0d20f186fe1bc2eb07c88efa32bc6a19bac5905ee"
+        },
+        "corrected_group_8": {
+          "status": "eligible",
+          "obj_sha256": "e52c686e1af1c3a3dc38a9c97d8fa587473c65f0e6a7845d4cb45459e68ab564"
+        }
+      },
+      "worker": [
+        {
+          "request_sha256": "6d2db51ad87c886558588c8eb122db29a4146e7e3d8fcb666cacf1240e502160",
+          "response_sha256": "375fb3418ffa017e40648e2f192be59cd63edb05c3fe15e4f657362c51e3bd21",
+          "wall_seconds": 0.29726299399999334,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/moon_rock_06/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/moon_rock_06/forward_response.json"
+          ]
+        },
+        {
+          "request_sha256": "21e04be4c9b0da18fad87922481da0bed70ac0d81fafe4b23efc130398cd3350",
+          "response_sha256": "2d14b116bb311761db7587f34fcfe50db29875f23f99c9741b0dfba1a1e22197",
+          "wall_seconds": 0.292426909000028,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/moon_rock_06/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/moon_rock_06/reverse_response.json"
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "group": "collection:food_pears_asian_01",
+      "faces": 6286,
+      "arms": {
+        "corrected_nodes": {
+          "status": "eligible",
+          "obj_sha256": "d4caed979670b56bf9cefec8fef12b249165bf925b539255c9583ee85d63f419"
+        },
+        "corrected_group_2": {
+          "status": "eligible",
+          "obj_sha256": "6044a2a979196421b24ca366e913f2e181a7bd0bc5ca072263ef108f11b4e94b"
+        },
+        "corrected_group_4": {
+          "status": "eligible",
+          "obj_sha256": "3501e235a072e87f88f877b70107bb37253eba4e4805dcbf46381938ccb56d37"
+        },
+        "corrected_group_8": {
+          "status": "eligible",
+          "obj_sha256": "01f1471f0f0983173fd0c2f69a23f6ebf57dc36647df8b412b28e3cf436af2ed"
+        }
+      },
+      "worker": [
+        {
+          "request_sha256": "105c809a5ec851d044aca0d0360ee0314d8e73a04ecca8e0b6c7ff56db5d8d53",
+          "response_sha256": "13bbc53871193bdf8f7ecfcbfd6923c30df75e6c613b562671240155326ff8cf",
+          "wall_seconds": 0.35361174199999823,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/food_pears_asian_01/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/food_pears_asian_01/forward_response.json"
+          ]
+        },
+        {
+          "request_sha256": "5c894ea2f8be12cf600b2c57c1c85ff69f0e7ab3b765c9f76c18bad40f71cd86",
+          "response_sha256": "eb5f1515a65d75b40ca3de29fec95be0010780913313f09234880f50b42ce7ed",
+          "wall_seconds": 0.34547395100003087,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/food_pears_asian_01/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/food_pears_asian_01/reverse_response.json"
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "lemon",
+      "group": "collection:lemon",
+      "faces": 2006,
+      "arms": {
+        "corrected_nodes": {
+          "status": "eligible",
+          "obj_sha256": "029d03c9a6eb4a7efbb1aad8444255f5f04bdb325be081682447d3cd8a1ba29a"
+        },
+        "corrected_group_2": {
+          "status": "eligible",
+          "obj_sha256": "a9c5398fbe061209e60ac222dd82f128ce965845fd865440fc50b4bc3bbb1ff4"
+        },
+        "corrected_group_4": {
+          "status": "eligible",
+          "obj_sha256": "2855fce527828de2c7be83ebe2a11c331c6b8c2ccbd0ec11b317692180b7b733"
+        },
+        "corrected_group_8": {
+          "status": "eligible",
+          "obj_sha256": "6d086c57350c72ecff336bd83f5ac5b3fae50b7f0ba725d62cd3f1094624f8e7"
+        }
+      },
+      "worker": [
+        {
+          "request_sha256": "59a77ead93e0e7aeaa44cf7940e4dcb88d57e93daf096e06fd26f48dae783f93",
+          "response_sha256": "aa59f22163b6086d950aa1c52c9e6ff6c411efee6f554b8c5b8fa471f8caca86",
+          "wall_seconds": 0.2756430420000129,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/lemon/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/lemon/forward_response.json"
+          ]
+        },
+        {
+          "request_sha256": "43b3667c42c4a36234214aefebbd20c498dc5841dd4c2730b54e7b518a6e9050",
+          "response_sha256": "56b4fb44f7c563864264c4143b6e575b080a37711a477ef7e34430648a8f899e",
+          "wall_seconds": 0.2806616119999603,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/lemon/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/lemon/reverse_response.json"
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "drain_cleaner",
+      "group": "collection:drain_cleaner",
+      "faces": 2168,
+      "arms": {
+        "corrected_nodes": {
+          "status": "eligible",
+          "obj_sha256": "deeff2373a756200d32fe8700892d7ccebce774005ab5088d4d3c5a36aab9a96"
+        },
+        "corrected_group_2": {
+          "status": "eligible",
+          "obj_sha256": "7d79e4824cde955e8716abee64481cf853145f48e2517ea14f774bcc57f8a1c9"
+        },
+        "corrected_group_4": {
+          "status": "eligible",
+          "obj_sha256": "968ae650fb5a7b455d7c55d094db99465684195b5612dab3b24fd1868334bdfc"
+        },
+        "corrected_group_8": {
+          "status": "eligible",
+          "obj_sha256": "b86263f8b0b66fbc4c40b9f43ff9365de6019f4dfea19ae796a8623216e36f4b"
+        }
+      },
+      "worker": [
+        {
+          "request_sha256": "3ce9d4dcee5d448a4e8470f55218258a212775d259ef0b3525a700c0b366b371",
+          "response_sha256": "8b0804b22a6eddf0dd96ab4a1912cd8fc6bbb326ae5d5cac75c136444bc85ef7",
+          "wall_seconds": 0.28563657199998715,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/drain_cleaner/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/drain_cleaner/forward_response.json"
+          ]
+        },
+        {
+          "request_sha256": "a2ca30d0c5100764674a1f830403eb85c8906756adb06afc2c36c256f9616f6a",
+          "response_sha256": "43e2f3d688b9b39161b69b9c58e93f5068e5a357133408b758ab6ca60ee50443",
+          "wall_seconds": 0.289757805000022,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/drain_cleaner/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/drain_cleaner/reverse_response.json"
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "dustpan",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "faces": 2164,
+      "arms": {
+        "corrected_nodes": {
+          "status": "eligible",
+          "obj_sha256": "d63da0c1b760c42bbfeafd0f8098b8eb659d320696748353f15116b7eb8d6d6a"
+        },
+        "corrected_group_2": {
+          "status": "eligible",
+          "obj_sha256": "0c6c6d84e1ff269277f3000762cd7f07829f26e5cb2bfe7a0cafd10ea8b5b864"
+        },
+        "corrected_group_4": {
+          "status": "eligible",
+          "obj_sha256": "887d9a91f46f8e6eeb4008500316a32f598e047167f09e87a625e228501229d8"
+        },
+        "corrected_group_8": {
+          "status": "topology_exclusion",
+          "reason": "Nonmanifold or inconsistently oriented edge"
+        }
+      },
+      "worker": [
+        {
+          "request_sha256": "606ccc694a6123e03a2eff4c48d6b6ea6c38b449eae3697671e2ae4248dac5ef",
+          "response_sha256": "f18bf2900c5aca7340448a6e931b80bec7cae252f1ce2e5497957e2ee08500d1",
+          "wall_seconds": 0.28414681900000005,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/dustpan/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/dustpan/forward_response.json"
+          ]
+        },
+        {
+          "request_sha256": "145b4d6c72a85187b89db0e20d315d10fd57c4f7a78552ebb7b7b41347b88fad",
+          "response_sha256": "14386d1a55bad4bacb7086a2e2954f15af050e6d496aa6b0c3f8167cb345e362",
+          "wall_seconds": 0.23722634000000653,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/dustpan/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/dustpan/reverse_response.json"
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "group": "collection:antique_ceramic_vase_01",
+      "faces": 4704,
+      "arms": {
+        "corrected_nodes": {
+          "status": "eligible",
+          "obj_sha256": "30460f1dc4ebbda23046a60fb43f10950b5c653bb6d083d7372cff64a9d4165a"
+        },
+        "corrected_group_2": {
+          "status": "eligible",
+          "obj_sha256": "97a935c3b08bac9649a0453ef8704fead24a66943c533f05a705be75aee97197"
+        },
+        "corrected_group_4": {
+          "status": "eligible",
+          "obj_sha256": "3cf9700b607439788d65937339094b85f1e0eff66e41c15b4e0904c2b20dcaf6"
+        },
+        "corrected_group_8": {
+          "status": "eligible",
+          "obj_sha256": "8e654f711e1a9e099be1f6eba0dae99f9e23b5e9c58e2dd401e099bb61e8a991"
+        }
+      },
+      "worker": [
+        {
+          "request_sha256": "454e36f5625b87ff1aedadad2c1038ac8304176a6c1d359b9c9f392e16838731",
+          "response_sha256": "45321edffa5f2289d3c2dbd5d82bd87ee09ca19a443ab5b6500d8c2133c34012",
+          "wall_seconds": 0.34337195400001974,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/antique_ceramic_vase_01/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/antique_ceramic_vase_01/forward_response.json"
+          ]
+        },
+        {
+          "request_sha256": "6d703c61c59f2be037b88a5bd631ca5f8f3b6bb4f717c549b856c4a79508e1d6",
+          "response_sha256": "25f9e3d409c5119b5f7244a86f174ac39c10a76ef3209eb40f441511781b1c62",
+          "wall_seconds": 0.34026624800003447,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/antique_ceramic_vase_01/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/antique_ceramic_vase_01/reverse_response.json"
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "bronze_whale_statue",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "faces": 1908,
+      "arms": {
+        "corrected_nodes": {
+          "status": "eligible",
+          "obj_sha256": "673d40ad6fe4a9d29e82c5289dbd8686b8e31947b2e7a5b497fdff7d8a32c672"
+        },
+        "corrected_group_2": {
+          "status": "eligible",
+          "obj_sha256": "cba482610e4129e0e45c3bc09502aefb042e4c46066781dc056dcdc9c0fa44d8"
+        },
+        "corrected_group_4": {
+          "status": "eligible",
+          "obj_sha256": "3c9d5ff22f8a49a187e83d1fc04152243ed008f2ebb03b2033572fa5388e2b9f"
+        },
+        "corrected_group_8": {
+          "status": "eligible",
+          "obj_sha256": "4b582ed41eda61e191ef2e4214a4b0a44ca23b3295ea11f6583aa99816334398"
+        }
+      },
+      "worker": [
+        {
+          "request_sha256": "b19d2ff5693a7d4a4cdd42e9f701688b6c7e10759f2e61a58a9291e192f76674",
+          "response_sha256": "ae04bef7b5bbf93478b6664658a30966ef84ec033918867f239a7652256cee9a",
+          "wall_seconds": 0.2301073819999715,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/bronze_whale_statue/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/bronze_whale_statue/forward_response.json"
+          ]
+        },
+        {
+          "request_sha256": "bbc431ee159bac4434624bb5beb83e334f81bb55a8ca50dc8eb952c9211d0644",
+          "response_sha256": "c324e4e62b3b51d5baeb52db44d4a568775a5f1c178ff09b093e5bdf085b467c",
+          "wall_seconds": 0.2319599599999833,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/bronze_whale_statue/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/bronze_whale_statue/reverse_response.json"
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "bull_head",
+      "group": "collection:bull_head",
+      "faces": 8574,
+      "arms": {
+        "corrected_nodes": {
+          "status": "eligible",
+          "obj_sha256": "c294e8d5b9ee7033360ae8dd6386b47a6fc1ff41f88c242559955b79efe64f00"
+        },
+        "corrected_group_2": {
+          "status": "eligible",
+          "obj_sha256": "8ee0c8dae9680c0e93941d65f558a65bf7d8602fa717f4d45ec861a52e54ebbe"
+        },
+        "corrected_group_4": {
+          "status": "eligible",
+          "obj_sha256": "174c488da83911cb114ec4d1037a437fd72f3f02ae939b74d57c44ca297285c3"
+        },
+        "corrected_group_8": {
+          "status": "eligible",
+          "obj_sha256": "73ae851392a5842e152a7d67b8aef7cd7fa9346a43204781c36d9981be744def"
+        }
+      },
+      "worker": [
+        {
+          "request_sha256": "56bf553fa4fbdf9baf348c908d76708a351073078924ec9e92ed1d1a567d808a",
+          "response_sha256": "e73e31ba76c0fdfb625dc4d515e446a24903ee2cbaf5674eef39a9f044c32a49",
+          "wall_seconds": 0.3984422219999715,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/bull_head/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/bull_head/forward_response.json"
+          ]
+        },
+        {
+          "request_sha256": "7b1ec1f063a18a4adb0863e652d36c91a76d15c064b796b11fca3b1e0d1ba454",
+          "response_sha256": "78787ac52158d90ac52312f541294d569a8e20dc08e6c42c2695021541b9260c",
+          "wall_seconds": 0.4649616260000471,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/bull_head/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/bull_head/reverse_response.json"
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "group": "collection:concrete_cat_statue",
+      "faces": 5974,
+      "arms": {
+        "corrected_nodes": {
+          "status": "eligible",
+          "obj_sha256": "1649829ae4079d35c96f886e6cbfe282ad00e485698ffc45fb4229898bea9ea2"
+        },
+        "corrected_group_2": {
+          "status": "eligible",
+          "obj_sha256": "892d53ac1e54a5181da3d7f8ecb5ecf236c11256fb17899c013b7b348f379fe3"
+        },
+        "corrected_group_4": {
+          "status": "eligible",
+          "obj_sha256": "9436a9ae2439ca4d5ed0e7aa6b3233d79772fc685b26424f34339e66035cb8b1"
+        },
+        "corrected_group_8": {
+          "status": "eligible",
+          "obj_sha256": "dffcc89d0e273f419a9a8e0c49703d930266be4b5ace080465fe9539b766dc35"
+        }
+      },
+      "worker": [
+        {
+          "request_sha256": "fae2318b4bbed617ce516eb270101da917861d33488bdd971a4263dc602bb945",
+          "response_sha256": "6798012e8f679579e53a8c3f90b572f472ea7ff5cde5ab4740f15bd80e1c436f",
+          "wall_seconds": 0.393975399999988,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/concrete_cat_statue/forward_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/concrete_cat_statue/forward_response.json"
+          ]
+        },
+        {
+          "request_sha256": "0980898991fa2655079d38c088bb9ddd2df0f9e4773197a3efac8166722d34f9",
+          "response_sha256": "9cff1e3ab2340e68fd3b6291cce3cae7aaaa8a554833a744a235b5004c4589ee",
+          "wall_seconds": 0.3959550849999687,
+          "command": [
+            "node",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/count_corrected_worker.cjs",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/concrete_cat_statue/reverse_request.json",
+            "/mnt/e/ManyMesh/out/base-cut-bc17-corrected-budget-preflight-20261203/concrete_cat_statue/reverse_response.json"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -27,6 +27,11 @@ divide the scalar count by stride. The embedded WASM bytes are unchanged.
 Each new request runs in both forward and reverse batch order before being
 used to produce the retargeted mesh.
 
+A separate probe reproduced the original forward batch exactly, then
+sent the same 57 requests in reverse. After matching requests back to
+the forward order, 36 output index arrays and 40 errors had changed.
+[Legacy batch replay receipt](base_cut_bc16_legacy_order_audit_20261203.json)
+
 The exposed results include the BC-6 and BC-7 partition controls and the
 stock meshes used in BC-11 through BC-15. Comparisons to the BC-7 stock
 mesh also inherit its solver limitation. The QEM-only comparisons use a
@@ -132,4 +137,7 @@ python tools/mmtrain/audit_clusterlod_exact_faces.py \
   --geometry out/base-cut-bc16-clusterlod-corrected-20261203/geometry_receipt.json \
   --scores out/base-cut-bc16-clusterlod-scores-20261203/score_receipt.json \
   --out out/base-cut-bc16-clusterlod-scores-20261203/score_audit.json
+python tools/mmtrain/audit_legacy_meshopt_batch_order.py \
+  --archived out/base-cut-bc15-grouped-20261203/rock_09 \
+  --out out/base-cut-bc16-legacy-order-audit-20261203
 ```

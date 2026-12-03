@@ -113,12 +113,10 @@ same 11 Iris Xe test models. It missed the quality gate and trailed
 same-total-face global meshoptimizer by **3.24 dB**.
 [Render-scored selection](tools/mmtrain/BASE_CUT_BC14_RESULT_20261203.md)
 
-The archived group-size scan measured **+1.90 dB** [+1.57, +2.26] over
-per-node simplification at equal faces on 12 Iris Xe test models. Its
-vendored WASM wrapper passed an incorrect vertex count. Identical patch
-requests could produce different triangles in different batches. The
-images describe the archived outputs, and the domain-size effect needs a
-corrected sweep. [Historical scan](tools/mmtrain/BASE_CUT_BC15_RESULT_20261203.md) ·
+After correcting a WASM vertex-count error, grouping up to eight nodes
+raised PSNR by **+1.63 dB** [+1.08, +2.11] over per-node simplification at
+equal faces on 10 admitted models. FLIP also fell. Two models were
+excluded by the topology checks. [Corrected group-size result](tools/mmtrain/BASE_CUT_BC17_RESULT_20261203.md) ·
 [Vertex-count audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)
 
 Against the official meshoptimizer v1.3 cluster LOD at exactly equal

@@ -12,8 +12,7 @@ standard per-asset ranking matched native sampling in five of 21 assets.
 - **Vendored WASM vertex count:** the old JavaScript wrapper passed the
   float count instead of the vertex count to WASM. The archived grouped
   meshes and scores still reproduce from saved outputs and image bytes.
-  Keep BC-15 and other results using that worker historical until clean
-  solver runs reproduce their conclusions. See the
+  Keep results using that worker historical. See the
   [wrapper audit and stock comparison](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md).
 - **Current clustered LOD control:** correcting the wrapper and matching
   exact stock faces left eight topology-admitted models. Against the
@@ -21,6 +20,11 @@ standard per-asset ranking matched native sampling in five of 21 assets.
   [−1.452, −0.360] on Iris Xe, with higher FLIP on all eight. Four stock
   cuts failed the original topology contract. The grouped cut failed its
   static quality gate. See the [per-model result](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md).
+- **Group-size effect after correction:** grouping up to eight nodes
+  gained +1.632 dB [1.076, 2.114] over corrected per-node cuts at the
+  same face counts on 10 admitted models. FLIP declined. This confirms
+  the effect versus per-node simplification under the tested static
+  conditions. See the [corrected rerun](tools/mmtrain/BASE_CUT_BC17_RESULT_20261203.md).
 - **Simplification domain size:** on 12 reused models, groups of up to
   eight nodes gained +1.903 dB [1.572, 2.258] and reduced LDR-FLIP under
   the same total face budgets as per-node stock. The test recovered 58.7%

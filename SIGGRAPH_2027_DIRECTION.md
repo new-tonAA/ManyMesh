@@ -713,9 +713,9 @@ See the [BC-14 result and audit](tools/mmtrain/BASE_CUT_BC14_RESULT_20261203.md)
 
 BC-15 increased the simplification domain to groups of up to eight original
 nodes using a vendored JS/WASM wrapper. BC-16 subsequently found a vertex
-count error in that wrapper. The following BC-15 values remain historical
-until the grouping sweep repeats with the corrected count. See the
-[BC-16 audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md).
+count error in that wrapper. The following BC-15 values describe the
+archived run. See the [BC-16 audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)
+and [BC-17 rerun](tools/mmtrain/BASE_CUT_BC17_RESULT_20261203.md).
 
 BC-15 merged groups of up to eight original
 nodes, summing their quotas and locking group exteriors. The static Iris Xe
@@ -734,6 +734,13 @@ eligible set, the grouped result was −0.914 dB [−1.452, −0.360] with worse
 LDR-FLIP on every model. This closes the tested retargeted design. A new
 candidate needs a different mechanism, current hierarchy controls, and a
 measured quality-cost gain. See the [BC-16 result and audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md).
+
+BC-17 rebuilt both BC-15 arms with the corrected vertex count and kept
+10 matched pairs. The eight-node layout beat per-node simplification by
+1.632 dB [1.076, 2.114] and reduced LDR-FLIP. This confirms a scoped
+domain-size effect over the older per-node control. The stronger
+official clustered control remains ahead in its separate exact-face
+comparison. See the [BC-17 result](tools/mmtrain/BASE_CUT_BC17_RESULT_20261203.md).
 
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view
