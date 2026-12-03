@@ -60,8 +60,11 @@ def main():
             worker = Thread(target=server.serve_forever, daemon=True)
             worker.start()
             try:
+                # The full suite includes deliberately expensive DAG tests and can
+                # exceed three minutes on the WSL CPU path.  Keep the timeout long
+                # enough to distinguish a slow valid run from a hung test.
                 return subprocess.run([str(args.binary.resolve()), "--gtest_color=no"],
-                                      env=env, timeout=180).returncode
+                                      env=env, timeout=600).returncode
             finally:
                 server.shutdown()
                 worker.join()

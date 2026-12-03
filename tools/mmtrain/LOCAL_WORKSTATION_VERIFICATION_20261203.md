@@ -43,3 +43,43 @@ python3 /mnt/e/ManyMesh/tools/mmtrain/run_manymesh_cpu_tests.py \
 This run verifies the Linux CPU suite, including local HTTP transfer. See
 the [compute record](LOCAL_WORKSTATION_VERIFICATION_20261126.md) for the
 separate compute results and their hardware limitations.
+
+## Recheck after WSL service recovery
+
+On 2026-12-03, the restricted WSL entry point again returned
+`Wsl/Service/E_ACCESSDENIED` even though `WslService` reported `Running`.
+The WSL-native `wsl --shutdown` command stopped the existing distributions;
+the approved launch then started `ManyMesh-Ubuntu-D` without reinstalling it.
+The distro's VHDX was 89,178,243,072 bytes after the run, with 32.49 GiB free
+on D: and 8.12 GiB free on E:. No package or CUDA installation was performed.
+
+The bare CPU invocation passed 94 tests and skipped the opt-in HTTP test when
+`MANYMESH_HTTP_RANGE_TEST_URL` was unset. The repository fixture wrapper had a
+180-second timeout, while the full suite now takes about 183 seconds on this
+WSL CPU path. Its timeout is now 600 seconds. With that change and the
+temporary loopback `206 Partial Content` server, the complete run passed
+**95/95** with exit code 0. The wrapper SHA-256 is
+`D347ABCFC01137B9AEDFEA31BC0BF2F5C79A3E52F7301635D7BDEDDD7E0189C0`, and
+the rerun log SHA-256 is
+`30BC506FDBB5C8A53CD2C655FCB9CEAC7BE44A336FEAE9BD2C039B80BEC6F142`.
+
+The same existing Linux `compute_test` binary passed **7/7** with
+`--api=vulkan` on Mesa llvmpipe and **6/7** with the default OpenGL backend.
+The OpenGL-only skip is `ComputeTest.graphicsConsumesComputeOutput`, which is
+Vulkan-only. The Vulkan binary SHA-256 is
+`F8EE03D0AA367375889E79899B31CE583D8AAF20C208B7DD96E8E0E65DBB02B7`.
+Both compute runs are CPU llvmpipe evidence, not Iris Xe hardware or mobile
+performance evidence.
+
+The build remains the pre-existing `/root/ManyMesh-build` checkout at
+`21cef5a92739edd6d1d751417a2c20EFE4EC2A2D`. That checkout has pre-existing
+local C++ and documentation edits and is not a clean build of the Windows
+worktree's current `main` commit. The results therefore verify the restored
+WSL test environment and its existing build, not a clean current-HEAD C++
+rebuild. No WSL checkout edits were touched here.
+
+To control D: usage, only the regenerable `/root/.cache/uv` (about 1.6 GiB),
+`/root/.cache/ccache` (about 1.9 GiB), and APT archive cache (about 0.5 GiB)
+were removed. The VHDX host-level `Optimize-VHD` operation was attempted only
+after shutdown but rejected by the host authorization policy, so no security
+setting or disk policy was changed.
