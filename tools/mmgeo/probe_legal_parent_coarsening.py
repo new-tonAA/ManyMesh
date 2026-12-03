@@ -9,9 +9,11 @@ cut-selection implementation.
 """
 
 import argparse
+import collections
 import json
 from pathlib import Path
 import sys
+import struct
 
 import numpy as np
 
@@ -20,7 +22,6 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from audit_mixed_group_cut_geometry import (  # noqa: E402
     node_triangles,
-    parse_obj_import_order,
     read_mmb,
     sha256,
     topology_summary,
@@ -78,6 +79,81 @@ def read_source_ply(path):
         return result
 
 
+def parse_obj_import_order_relaxed(path):
+    """Match the repository import order while allowing multiple materials."""
+    positions = [None]
+    uvs = [None]
+    normals = [None]
+    object_name = "default"
+    material_name = "default"
+    raw_faces = []
+
+    def resolve_index(raw, count):
+        index = int(raw)
+        return index if index > 0 else count + index
+
+    with Path(path).open(encoding="utf-8", errors="replace") as stream:
+        for line in stream:
+            parts = line.split()
+            if not parts:
+                continue
+            kind = parts[0]
+            if kind == "v":
+                positions.append(tuple(struct.unpack("<f", struct.pack("<f", float(value)))[0]
+                                     for value in parts[1:4]))
+            elif kind == "vt":
+                values = tuple(float(value) for value in parts[1:3])
+                uvs.append(tuple(struct.unpack("<f", struct.pack("<f", value))[0]
+                                 for value in values))
+            elif kind == "vn":
+                normals.append(tuple(struct.unpack("<f", struct.pack("<f", float(value)))[0]
+                                     for value in parts[1:4]))
+            elif kind == "o":
+                object_name = parts[1] if len(parts) > 1 else "default"
+            elif kind == "usemtl":
+                material_name = parts[1] if len(parts) > 1 else "default"
+            elif kind == "f":
+                corners = []
+                for token in parts[1:]:
+                    fields = token.split("/")
+                    vi = resolve_index(fields[0], len(positions))
+                    ti = resolve_index(fields[1], len(uvs)) if len(fields) > 1 and fields[1] else 0
+                    ni = resolve_index(fields[2], len(normals)) if len(fields) > 2 and fields[2] else 0
+                    corners.append((vi, ti, ni))
+                if len(corners) < 3:
+                    raise ValueError(f"face has fewer than three corners in {path}")
+                raw_faces.append((object_name, material_name, corners))
+
+    mesh_keys = []
+    seen_meshes = set()
+    for obj, material, _ in raw_faces:
+        key = (obj, material)
+        if key not in seen_meshes:
+            seen_meshes.add(key)
+            mesh_keys.append(key)
+    mesh_ids = {key: index for index, key in enumerate(mesh_keys)}
+    vertex_map = {}
+    source_vertices = []
+    source_triangles = []
+    for obj, material, corners in raw_faces:
+        mesh_key = (obj, material)
+        mapped = []
+        for vi, ti, ni in corners:
+            position = positions[vi]
+            uv = uvs[ti] if ti else (0.0, 0.0)
+            normal = normals[ni] if ni else (0.0, 0.0, 0.0)
+            signature = (mesh_key, struct.pack("<8f", *(position + normal + uv)))
+            source_index = vertex_map.get(signature)
+            if source_index is None:
+                source_index = len(source_vertices)
+                vertex_map[signature] = source_index
+                source_vertices.append((position, normal, uv))
+            mapped.append(source_index)
+        source_triangles.extend((mesh_ids[mesh_key], (mapped[0], mapped[index], mapped[index + 1]))
+                                for index in range(1, len(mapped) - 1))
+    return source_vertices, source_triangles
+
+
 def is_descendant(node_id, ancestor, parents):
     while node_id != 0xFFFFFFFF:
         if node_id == ancestor:
@@ -99,6 +175,8 @@ def main():
     parser.add_argument("--mmb", type=Path, required=True)
     parser.add_argument("--source-obj", type=Path)
     parser.add_argument("--source-ply", type=Path)
+    parser.add_argument("--source-ply-output", type=Path,
+                        help="also export the exact imported source mesh as a PLY")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
@@ -113,8 +191,18 @@ def main():
         raise FileNotFoundError(source_path)
     if args.source_ply is not None:
         source_vertices = read_source_ply(source_path)
+        source_triangles = None
     else:
-        source_vertices, _source_triangles, _mesh_keys = parse_obj_import_order(source_path)
+        source_vertices, source_triangles = parse_obj_import_order_relaxed(source_path)
+    if args.source_ply_output is not None:
+        if source_triangles is None:
+            raise ValueError("--source-ply-output requires --source-obj")
+        source_geometry = []
+        for material, indices in source_triangles:
+            source_geometry.append((material, 0, tuple(
+                source_vertices[index][0] + source_vertices[index][1] + source_vertices[index][2]
+                for index in indices)))
+        write_ply(args.source_ply_output, source_geometry)
 
     collapsible = []
     for node_id, node in nodes.items():

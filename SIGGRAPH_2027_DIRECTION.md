@@ -58,13 +58,13 @@ BC-20 extended lower-budget, boundary-locked global v1.3 simplification to
 the eight-asset development cohort. Only 1/8 assets passed the frozen quality
 and GPU-pass gate; the locked arm averaged −0.562 dB PSNR despite a 4.86%
 mean speed reduction. This closes that construction as a stable candidate.
-An exhaustive one-step parent-coarsening probe on the saved Pirate DAG then
-tested every one of its nine legal local replacements. All remained roughly
-14 dB below same-face meshoptimizer, and none met the 5% GPU-cost floor; this
-closes local coarsening of the existing hierarchy as well. See the [screen
-report](tools/mmgeo/LEGAL_PARENT_COARSENING_SCREEN_20261204.md). The remaining
-active line is therefore still only the untested measured quality-floor
-controller; no SIGGRAPH method has been validated.
+An exhaustive one-step parent-coarsening probe then tested all 20 legal local
+replacements in the saved Pirate and Monkey DAGs. None met the 5% GPU-cost
+floor with the quality margins (0/20 passed); this closes local coarsening of
+the existing hierarchy as well. See the [cross-asset screen
+report](tools/mmgeo/LEGAL_PARENT_COARSENING_CROSS_ASSET_20261204.md). The
+remaining active line is therefore still only the untested measured
+quality-floor controller; no SIGGRAPH method has been validated.
 
 The frozen same-child parent-choice screen also failed: substituting one
 already-built legal parent left all eight final FSR1 images byte-identical at

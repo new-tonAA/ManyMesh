@@ -84,11 +84,13 @@ python tools/mmgeo/analyze_legal_parent_coarsening.py `
 ```
 
 The probe script SHA-256 is
-`bcfb7a05ffbb21387bc13124c78516c7097e68723f80f975f86a97d345444439`;
+`98d058ceeb17b15a50a43a01536130f168a4a084a5cad43b6f1e9e795bc1daaa`;
 the analyzer SHA-256 is
 `5d21b1e70c321e9124f53a9ac3bce6c053ab903decc6d5be5746dfd753e97f21`.
 The manifest, hardware receipt and analyzed gate receipt are respectively
-`c21924cd2fd9b6ce42c3c771221a690478b16d6fad392e0bc516d333d7a9e1c9`,
+`c9687b6e21700d7c73254add6ae3178398978aa47a1c2f1684c90ba88c5a7735`,
 `b9c0aa773807d4efebe3dfc1699e5c23db25abade75286c87f56a6db723f553a`, and
-`1674fd05b2fd572e392f544aeea6702ff9b22938e722c885e266637f23853652`.
+`81d7e76e0bf48306c1ad6039415323b42a26a1ba2144eea48ccbd44727a990d1`.
+
+The two-asset follow-up is recorded in the [cross-asset screen](LEGAL_PARENT_COARSENING_CROSS_ASSET_20261204.md).
 
