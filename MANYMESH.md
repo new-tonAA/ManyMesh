@@ -9,6 +9,13 @@ standard per-asset ranking matched native sampling in five of 21 assets.
 
 ## One active direction: quality-constrained cost-aware cuts
 
+This is a performance-first research line: the objective is to remove GPU,
+vertex, or transfer work while keeping the rendered result inside a declared
+quality floor. CUDA and a neural network are not prerequisites for this line;
+the current implementation is a renderer-independent selector over an existing
+meshoptimizer hierarchy. A phone measurement is still required before any
+mobile claim.
+
 The project has one remaining performance hypothesis, not two competing
 branches. Keep the official meshoptimizer v1.3 hierarchy and legal group
 boundaries fixed, then choose the runtime cut by measured marginal quality per
@@ -87,6 +94,22 @@ The same mechanism across the eight BC-16 development assets passed the full
 quality/cost gate on only 1/8 assets; the locked arm averaged −0.562 dB PSNR
 while reducing GPU-pass p50 by 4.86%. This closes the tested lower-budget
 boundary-locked mechanism as a stable candidate. See the [cross-asset BC-20 screen](tools/mmtrain/BASE_CUT_BC20_CROSS_ASSET_20261204.md).
+
+## Current verdict
+
+No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched
+baseline remains the unmodified meshoptimizer v1.3 cut: the existing ManyMesh
+cuts lose quality on the Iris Xe multi-view checks, and the boundary-locked
+lower-budget construction passes the full gate on only 1 of 8 development
+assets. Compression, batching, cache reorder, fixed group-size scheduling, and
+the earlier neural/image-fit controls are reproducible baselines, not active
+branches.
+
+The only remaining experiment that can change this verdict is a frozen
+per-node, worst-view quality/cost receipt on untouched assets, followed by a
+complete-cost comparison against meshoptimizer. If it does not produce a
+repeatable Pareto improvement, the defensible SIGGRAPH output is the benchmark
+and negative-result analysis rather than a claimed new decoder.
 
 ## What the evidence says
 
