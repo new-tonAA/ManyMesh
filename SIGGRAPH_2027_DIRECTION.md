@@ -66,26 +66,28 @@ report](tools/mmgeo/LEGAL_PARENT_COARSENING_CROSS_ASSET_20261204.md). The
 remaining active line is therefore still only the untested measured
 quality-floor controller; no SIGGRAPH method has been validated. A first
 screen on a frozen PolyHaven `bronze_ray_statue` entry also failed to reopen
-the current hierarchy: at 922 matched faces, ManyMesh was 0.43% faster but
-lost 39.17 dB mean PSNR and 0.03093 mean LDR-FLIP to meshoptimizer. This is
+the current hierarchy: with normal parity at 922 matched faces, ManyMesh was
+1.66% slower and lost 7.3305 dB mean PSNR and 0.001585 mean LDR-FLIP to
+meshoptimizer. This is
 new-asset development evidence, not held-out confirmation; see the
 [bronze-ray report](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_BRONZE_RAY_20261205.md).
 A second PolyHaven furniture asset, `chinese_armchair`, also failed at 1,337
-matched faces: ManyMesh was 2.86% slower and lost 33.17 dB mean PSNR and
-0.09320 mean LDR-FLIP. Neither this nor the bronze-ray run is the reserved
+matched faces: with the same normal-parity correction, ManyMesh was 4.16%
+slower and lost 5.8709 dB mean PSNR and 0.004368 mean LDR-FLIP. Neither this
+nor the bronze-ray run is the reserved
 held-out confirmation study; see the
 [armchair report](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_CHINESE_ARMCHAIR_20261205.md).
 An exhaustive forced-node neighborhood on the same 150-node armchair DAG
-found 0/150 quality passes; its fastest legal replacement was still 2.99%
-slower than meshoptimizer and its best PSNR candidate remained 32.99 dB
+found 0/150 quality passes; its fastest legal replacement was still 2.49%
+slower than meshoptimizer and its best PSNR candidate remained 1.58 dB
 behind. This closes local one-node selection changes, not a new hierarchy or
 context-aware construction. A genuinely different 64/64 cluster partition
-also scored 19.07 dB at the same faces and was 4.35% slower than meshoptimizer,
+also scored 32.40 dB at the same faces and was 4.83% slower than meshoptimizer,
 so cluster-size-only construction is closed as well; see the
 [64/64 control](tools/mmgeo/MULTIVIEW_HARDWARE_CLUSTER64_CHINESE_ARMCHAIR_20261205.md).
 
 The finite grid is now closed: 32/32 reached the exact face count but scored
-19.1064 dB and was 3.39% slower, while 256/256 selected 1,335 rather than the
+32.4005 dB and was 3.39% slower, while 256/256 selected 1,335 rather than the
 1,337-face budget and is therefore ineligible for a quality ranking. See the
 [32/32 and 256/256 control](tools/mmgeo/MULTIVIEW_HARDWARE_CLUSTER32_256_CHINESE_ARMCHAIR_20261205.md).
 

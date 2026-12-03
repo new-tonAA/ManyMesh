@@ -102,36 +102,37 @@ the existing hierarchy; it does not close a new hierarchy construction. See
 the [cross-asset parent-coarsening screen](tools/mmgeo/LEGAL_PARENT_COARSENING_CROSS_ASSET_20261204.md).
 
 The first new-asset screen extends the same protocol to the frozen PolyHaven
-`bronze_ray_statue` pool entry. At 922 matched faces on Iris Xe/D3D12, the
-ManyMesh cut was only 0.43% faster in the offscreen p50 but lost 39.17 dB mean
-PSNR and 0.03093 mean LDR-FLIP to meshoptimizer; the two legal 906-face parent
+`bronze_ray_statue` pool entry. After correcting normal parity, the 922-face
+ManyMesh cut was 1.66% slower in the offscreen p50 and lost 7.3305 dB mean
+PSNR and 0.001585 mean LDR-FLIP to meshoptimizer; the two legal 906-face parent
 alternatives also failed the declared gate. This is new-asset development
 evidence, not the final held-out confirmation study. See the
 [bronze-ray hardware screen](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_BRONZE_RAY_20261205.md).
 
 The same screen on a different PolyHaven furniture asset, `chinese_armchair`,
-also failed: at 1,337 matched faces, ManyMesh was 2.86% slower and lost
-33.17 dB mean PSNR and 0.09320 mean LDR-FLIP. None of its 22 legal local
+also failed after the same normal-parity correction: at 1,337 matched faces,
+ManyMesh was 4.16% slower and lost 5.8709 dB mean PSNR and 0.004368 mean
+LDR-FLIP. None of its 22 legal local
 parents passed. This is still new-asset development evidence, but it makes a
 single-model explanation less plausible. See the
 [armchair hardware screen](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_CHINESE_ARMCHAIR_20261205.md).
 
 An exhaustive single-node neighborhood around that armchair cut then forced
 all 150 DAG nodes one at a time and measured each resulting legal whole-scene
-cut. None met the quality floor; the fastest was still 2.99% slower than
-meshoptimizer and the best PSNR candidate was 32.99 dB behind. This closes
+cut. None met the quality floor; the fastest was still 2.49% slower than
+meshoptimizer and the best PSNR candidate was 1.58 dB behind. This closes
 local selection changes around the current hierarchy, without pretending that
 whole-scene losses are additive per node. See the
 [forced-node neighborhood report](tools/mmgeo/FORCED_NODE_NEIGHBORHOOD_CHINESE_ARMCHAIR_20261205.md).
 
 A genuinely different 64/64 cluster partition also failed on the armchair:
-at the same 1,337 faces it scored 19.07 dB mean PSNR and was 4.35% slower than
-meshoptimizer, essentially unchanged from the default 128/128 cut. Cluster
+at the same 1,337 faces it scored 32.40 dB mean PSNR and was 4.83% slower than
+meshoptimizer, 0.88 dB below the corrected default 128/128 cut. Cluster
 size alone is therefore closed as a rescue mechanism. See the
 [64/64 cluster control](tools/mmgeo/MULTIVIEW_HARDWARE_CLUSTER64_CHINESE_ARMCHAIR_20261205.md).
 
 The finite cluster-limit check is now complete. A 32/32 partition produced an
-exact 1,337-face cut but still scored 19.1064 dB and was 3.39% slower than
+exact 1,337-face cut but still scored 32.4005 dB and was 3.39% slower than
 meshoptimizer; a 256/256 partition selected 1,335 faces and therefore failed
 the matched-face eligibility check. Together with the default 128/128 and
 64/64 runs, this closes the tested cluster-size grid rather than merely one

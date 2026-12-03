@@ -59,23 +59,23 @@ is admitted. Its executable contract and smoke test are recorded in the
 [multi-view selector report](tools/mmgeo/MULTIVIEW_QUALITY_FLOOR_SELECTOR_20261204.md);
 the three-view Iris Xe calibration rejects the old ratio cut but does not yet
 exercise the new selector on untouched assets; see the [hardware calibration](tools/mmgeo/MULTIVIEW_HARDWARE_QUALITY_FLOOR_CALIBRATION_20261204.md).
-Two frozen PolyHaven entries now extend the matched-face screen: `bronze_ray_statue`
-loses 39.17 dB mean PSNR at a 0.43% offscreen speedup, and `chinese_armchair`
-loses 33.17 dB while being 2.86% slower. These close the current DAG/ratio
+Two frozen PolyHaven entries now extend the matched-face screen with normal
+parity: `bronze_ray_statue` loses 7.3305 dB mean PSNR while being 1.66% slower,
+and `chinese_armchair` loses 5.8709 dB while being 4.16% slower. These close the current DAG/ratio
 implementation on two new assets, but they do not supply per-node receipts for
 the still-unvalidated worst-view selector. See the [bronze-ray report](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_BRONZE_RAY_20261205.md)
 and [armchair report](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_CHINESE_ARMCHAIR_20261205.md).
 The 150-node single-replacement neighborhood around the armchair cut also
-produced 0/150 quality passes; its fastest candidate was 2.99% slower and its
-best PSNR candidate remained 32.99 dB behind meshoptimizer. This closes local
+produced 0/150 quality passes; its fastest candidate was 2.49% slower and its
+best PSNR candidate remained 1.58 dB behind meshoptimizer. This closes local
 cut selection changes, while preserving the distinction from a genuinely new
 hierarchy and from additive per-node receipts.
 A 64/64 cluster partition changed the graph to 178 nodes but still scored
-19.07 dB at 1,337 faces and was 4.35% slower than meshoptimizer. Cluster-size
+32.40 dB at 1,337 faces and was 4.83% slower than meshoptimizer. Cluster-size
 alone is therefore closed; a remaining candidate must change the construction
 objective rather than only the partition limits.
 The finite follow-up grid is also closed: 32/32 reached 1,337 faces but scored
-19.1064 dB and was 3.39% slower, while 256/256 selected 1,335 faces and failed
+32.4005 dB and was 3.39% slower, while 256/256 selected 1,335 faces and failed
 the matched-face eligibility check. No quality claim is made for the latter;
 see the [32/32 and 256/256 screen](tools/mmgeo/MULTIVIEW_HARDWARE_CLUSTER32_256_CHINESE_ARMCHAIR_20261205.md).
 The same protocol on the CC-BY GlassBrokenWindow development asset also loses

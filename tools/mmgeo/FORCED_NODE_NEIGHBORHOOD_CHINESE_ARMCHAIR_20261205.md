@@ -24,12 +24,12 @@ full pass.
 
 | Candidate | Faces | Mean PSNR delta | Mean LDR-FLIP delta | p50 cost ratio | Quality pass | Full pass |
 |---|---:|---:|---:|---:|---:|---:|
-| Stored ManyMesh cut | 1,337 | −33.1705 dB | +0.09320 | 1.0313× | no | no |
-| Best PSNR forced node (`0145`) | 1,283 | −32.9921 dB | +0.09260 | 1.0696× | no | no |
-| Fastest forced node (`0029`) | 1,363 | −33.1736 dB | +0.09321 | 1.0299× | no | no |
-| All 150 forced nodes | 1,133–1,423 | **0/150** | **0/150** | fastest 1.0299× | **0/150** | **0/150** |
+| Stored ManyMesh cut | 1,337 | −5.8709 dB | +0.004368 | 1.0453× | no | no |
+| Best PSNR forced node (`0001`) | 1,381 | −1.5818 dB | +0.000225 | 1.0582× | no | no |
+| Fastest forced node (`0137`) | 1,199 | −6.4537 dB | +0.005197 | 1.0249× | no | no |
+| All 150 forced nodes | 1,133–1,423 | **0/150** | **0/150** | fastest 1.0249× | **0/150** | **0/150** |
 
-The best local candidate remains more than 32 dB below meshoptimizer and no
+The best local candidate remains 1.5818 dB below meshoptimizer and no
 candidate is even 5% faster. Some candidates improve silhouette XOR locally,
 but none satisfies the complete metric bundle. This closes the single-node
 neighborhood around the current hierarchy on this asset.
@@ -44,10 +44,11 @@ python tools/mmgeo/export_forced_node_cuts.py `
   --out out/forced-node-neighborhood-chinese-armchair-20261205
 ```
 
-Normalize each `forced_*.ply` with `recompute_ply_normals.py`, then pass the
-source, meshoptimizer, stored cut, and all `forced_*_fair.ply` files to
-`bench_multiview_quality_floor_gpu.py`, with the source as the first candidate
-so it is the reference image. The generated manifest and hardware receipt are
+Normalize the source and meshoptimizer PLYs as well as each `forced_*.ply` with
+`recompute_ply_normals.py`, then pass the normalized source, meshoptimizer,
+stored cut, and all `forced_*_fair.ply` files to
+`bench_multiview_quality_floor_gpu.py`, with the normalized source as the first
+candidate so it is the reference image. The generated manifest and hardware receipt are
 ignored build artifacts; their hashes are recorded below.
 
 ## Hashes and decision
@@ -56,7 +57,7 @@ ignored build artifacts; their hashes are recorded below.
 |---|---|
 | Export script | `0e754fe10c7266265061a12e8b855ed28c8a46139dd8d3ce6dd3aeb8085cffee` |
 | Forced-cut manifest | `b9f2d780362bc29ca865e1882162714c902fd60dad50c61c9e73cd8c80cf54b4` |
-| Hardware receipt | `4d3b1d2e62af2b1a98f4cdb2af005ee92ab92308df13d4c35fce48c292b6a6a9` |
+| Normalized hardware receipt | `6e0a8727c56d6f4ad421caf0ab8ec2c433d7c98a61589a9b5745ce4f102d27e5` |
 
 **Decision:** close the tested single-node cut neighborhood. This does not
 close a new hierarchy construction, a context-aware selector with genuinely
