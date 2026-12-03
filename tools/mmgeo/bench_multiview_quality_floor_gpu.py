@@ -74,6 +74,8 @@ def main():
     parser.add_argument("--eye", action="append", nargs=3, type=float, metavar=("X", "Y", "Z"),
                         help="camera eye; may be repeated (default: three fixed views)")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--asset", default="pirate",
+                        help="asset label recorded in the limitations (default: pirate)")
     parser.add_argument("--device", default="Iris(R) Xe")
     parser.add_argument("--backend", default="D3D12")
     parser.add_argument("--size", type=int, default=256)
@@ -146,7 +148,7 @@ def main():
         "per_view": [row for label, _ in entries for row in per_view[label]],
         "summaries": summaries,
         "limitations": [
-            "pirate development asset unless the caller supplies a clean asset set",
+            f"{args.asset} development asset unless the caller supplies a clean asset set",
             "first candidate is the reference; this is a calibration receipt, not held-out evidence",
             "Iris Xe desktop only; not a phone, power, or complete-frame-time result",
         ],

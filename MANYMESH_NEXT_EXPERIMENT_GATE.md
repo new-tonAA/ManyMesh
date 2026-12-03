@@ -102,6 +102,14 @@ the 5% gate. See the [global-root proxy](tools/mmgeo/MULTIDRAW_GLOBAL_ROOT_PROXY
 An exact unique-vertex/binning proxy on three stored graphs found no strictly
 dominating legal threshold cut, so it also cannot be used to claim a free
 performance win. See the [vertex/binning frontier screen](tools/mmgeo/CUT_VERTEX_BIN_FRONTIER_20261204.md).
+The BC-18 global-locked quality construction was also rendered at an exact
+6,204-face budget on `rock_09`. Two frozen Iris Xe/D3D12 offscreen runs were
+3.16% to 5.12% slower than official cluster v1.3, and global-locked lost
+0.1721 dB mean PSNR and 0.000695 mean SSIM. Its small FLIP/silhouette changes
+did not pass the all-metric floor. Close this construction as a performance
+candidate; the harness is not a complete-frame measurement and it does not
+supply the missing per-node receipts for the active selector. See the
+[hardware screen](tools/mmgeo/BC18_GLOBAL_LOCKED_HARDWARE_SCREEN_20261204.md).
 BC-20 lowered the target of the boundary-locked global v1.3 solve on `rock_09`;
 the 0.58% and 2.51% reductions both failed the quality/cost gate, while the
 unrestricted whole-mesh control remained a baseline-only trade. See the

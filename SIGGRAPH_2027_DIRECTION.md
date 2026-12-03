@@ -51,6 +51,14 @@ only 0.26% at p50. Close a global-root-only performance claim; a remaining
 candidate must change complete-frame work or hierarchy geometry. See the
 [global-root proxy](tools/mmgeo/MULTIDRAW_GLOBAL_ROOT_PROXY_CHINESE_ARMCHAIR_20261204.md).
 
+BC-18's global-locked construction was checked at an exact 6,204-face budget
+on `rock_09` with two repeated Iris Xe/D3D12 offscreen runs. It was 3.16%–5.12%
+slower than official cluster v1.3 and lost 0.1721 dB mean PSNR and 0.000695
+mean SSIM; minor FLIP and silhouette changes were insufficient for the
+all-metric gate. This closes the offline global-quality construction as a
+performance method under this screen; the harness is not complete-frame or
+mobile evidence. See the [hardware screen](tools/mmgeo/BC18_GLOBAL_LOCKED_HARDWARE_SCREEN_20261204.md).
+
 A lossless MMB node-order control was screened next. Level-major order gave a
 4 KiB-page median reduction of only 4.25% across ten existing graphs, regressed
 some small graphs, and gave 0% median change at the default 64 KiB page size.

@@ -75,6 +75,14 @@ draws versus one assembled draw; the repeated p50 difference was only 0.26%.
 This gives no evidence for a global-root draw-count win. See the
 [global-root proxy](tools/mmgeo/MULTIDRAW_GLOBAL_ROOT_PROXY_CHINESE_ARMCHAIR_20261204.md).
 
+The BC-18 global-locked construction was then measured under the same Iris
+Xe/D3D12 offscreen harness at 6,204 faces on `rock_09`. Repeated p50 GPU-pass
+time was 3.16% to 5.12% slower than the official cluster v1.3 cut, while mean
+PSNR was 0.1721 dB lower and mean SSIM was lower. Its small FLIP and silhouette
+improvements did not satisfy the all-metric quality floor, so this offline
+quality construction is closed as a performance candidate. The harness is not
+a complete-frame measurement. See the [BC-18 hardware screen](tools/mmgeo/BC18_GLOBAL_LOCKED_HARDWARE_SCREEN_20261204.md).
+
 A lossless MMB node-order screen also failed as a stable streaming method:
 level-major order reduced fetched bytes on some 4 KiB pages, but the median
 change was only -4.25% across 10 graphs and 0% at the default 64 KiB page size,
