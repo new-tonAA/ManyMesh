@@ -53,6 +53,9 @@ fails the quality floor; it is not held-out confirmation. See the
 [cross-asset hardware screen](tools/mmgeo/MULTIVIEW_HARDWARE_CROSS_ASSET_20261204.md).
 The historical 491-face CPU exception was rechecked under the same hardware
 protocol and also lost by 2.71 dB mean PSNR, closing that narrow exception.
+An index-cache reorder of the stock 491-face meshoptimizer cut preserved every
+quality metric but was 0.73% slower in the longer Iris Xe screen, so this local
+performance control is also closed. See the [reorder screen](tools/mmgeo/INDEX_CACHE_REORDER_SCREEN_20261204.md).
 
 ## What the evidence says
 

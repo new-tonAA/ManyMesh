@@ -32,6 +32,10 @@ cross-asset development evidence, not held-out confirmation. See the [cross-asse
 report](tools/mmgeo/MULTIVIEW_HARDWARE_CROSS_ASSET_20261204.md).
 The historical 491-face CPU exception on that asset also loses by 2.71 dB
 mean PSNR under the same hardware protocol and is closed.
+An index-cache reorder preserved all image metrics but was 0.73% slower in a
+longer Iris Xe screen, so it is not a method candidate. The next experiment
+must change hierarchy construction, batching, or the cost model rather than
+another local reorder.
 
 The frozen same-child parent-choice screen also failed: substituting one
 already-built legal parent left all eight final FSR1 images byte-identical at

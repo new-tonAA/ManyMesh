@@ -65,6 +65,9 @@ matched normals; see
 the [cross-asset screen](tools/mmgeo/MULTIVIEW_HARDWARE_CROSS_ASSET_20261204.md).
 The same asset's historical 491-face CPU exception also loses by 2.71 dB mean
 PSNR under hardware rendering, so it cannot reopen the old ratio line.
+An index-only meshoptimizer vertex-cache reorder kept quality identical but
+was 0.73% slower at p50 in a longer Iris Xe run; close that engineering
+control as well. See the [reorder screen](tools/mmgeo/INDEX_CACHE_REORDER_SCREEN_20261204.md).
 
 ## Operator floor dominates the standard FSR1 metric: measurement gate passed
 
