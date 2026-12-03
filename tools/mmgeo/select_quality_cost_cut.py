@@ -151,7 +151,7 @@ def main():
     parser.add_argument("graph", type=Path,
                         default=root / "out/target-budget-oracle-20261116/pirate-g8/lod_graph.json")
     parser.add_argument("--mesh", type=Path,
-                        default=root / "out/codex-siggraph-homepage/third_party/meshoptimizer/demo/pirate.obj")
+                        default=root / "third_party/meshoptimizer/demo/pirate.obj")
     parser.add_argument("--quality-json", type=Path,
                         help="JSON mapping node id to quality, or multi-view {views,floors}")
     parser.add_argument("--quality-floor-json", type=Path,
