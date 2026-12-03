@@ -261,6 +261,13 @@ found no stable upload or draw speedup. It is standard engineering rather than
 a SIGGRAPH contribution. See the
 [compaction screen](tools/mmgeo/CUT_LOCAL_VERTEX_COMPACTION_SCREEN_20261211.md).
 
+The larger cabinet follow-up confirms the boundary: compaction cut the
+10,184-face ManyMesh payload by 54.7% and improved the upload proxy by 21.63%,
+but changed draw p50 by only 0.31%; the same-face meshoptimizer control changed
+draw p50 by 0.55%. Both images were byte-identical. Keep this as a byte and
+residency baseline, not as a GPU-ms claim. See the [cabinet compaction
+screen](tools/mmgeo/CABINET_COMPACTION_HARDWARE_SCREEN_20261212.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched

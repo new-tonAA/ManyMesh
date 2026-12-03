@@ -203,6 +203,13 @@ resident/transfer-byte accounting, but it is not a novel method and no stable
 GPU-ms or phone gain was found in the small-buffer Iris Xe probe. See the
 [compaction screen](tools/mmgeo/CUT_LOCAL_VERTEX_COMPACTION_SCREEN_20261211.md).
 
+The larger cabinet follow-up reduced the 10,184-face ManyMesh payload by 54.7%
+and improved the upload proxy by 21.63%, but changed draw p50 by only 0.31%; a
+same-face meshoptimizer control changed it by 0.55%. The images were
+byte-identical. This keeps compaction as a strict byte/residency baseline and
+does not turn it into a frame-time or mobile claim. See the [cabinet compaction
+screen](tools/mmgeo/CABINET_COMPACTION_HARDWARE_SCREEN_20261212.md).
+
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face
 meshoptimizer control; ratio 0.65 was still 0.3982 dB lower in mean PSNR and

@@ -102,6 +102,13 @@ byte accounting only; the interleaved small-buffer probe found no stable upload
 or draw speedup, so it is not a frame-time result or a novelty claim. See the
 [cut-local compaction screen](tools/mmgeo/CUT_LOCAL_VERTEX_COMPACTION_SCREEN_20261211.md).
 
+The larger cabinet follow-up removed 54.7% of the 10,184-face payload and
+improved the upload proxy by 21.63%, but changed draw p50 by only 0.31%; the
+same-face meshoptimizer control changed it by 0.55%. The paired images were
+byte-identical. This confirms the engineering byte baseline without supplying
+a complete-cost or mobile performance result. See the [cabinet compaction
+screen](tools/mmgeo/CABINET_COMPACTION_HARDWARE_SCREEN_20261212.md).
+
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over
 10 existing graphs and changed the default 64 KiB median by 0%; several small
