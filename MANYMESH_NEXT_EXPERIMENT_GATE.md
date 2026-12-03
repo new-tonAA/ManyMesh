@@ -78,6 +78,10 @@ The finite follow-up grid is also closed: 32/32 reached 1,337 faces but scored
 32.4005 dB and was 3.39% slower, while 256/256 selected 1,335 faces and failed
 the matched-face eligibility check. No quality claim is made for the latter;
 see the [32/32 and 256/256 screen](tools/mmgeo/MULTIVIEW_HARDWARE_CLUSTER32_256_CHINESE_ARMCHAIR_20261205.md).
+The stock normal-cone clustering option also failed at 1,335 matched faces:
+5.8005 dB below meshoptimizer and 1.60% slower. Close this as a baseline;
+the next candidate must change the construction objective or geometry. See the
+[cone-weight screen](tools/mmgeo/MULTIVIEW_HARDWARE_CONE_WEIGHT_CHINESE_ARMCHAIR_20261206.md).
 The same protocol on the CC-BY GlassBrokenWindow development asset also loses
 to same-face meshoptimizer by 2.48 dB mean PSNR and is 2.15% slower after
 matched normals; see

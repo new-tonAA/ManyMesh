@@ -138,6 +138,11 @@ the matched-face eligibility check. Together with the default 128/128 and
 64/64 runs, this closes the tested cluster-size grid rather than merely one
 setting. See the [32/32 and 256/256 screen](tools/mmgeo/MULTIVIEW_HARDWARE_CLUSTER32_256_CHINESE_ARMCHAIR_20261205.md).
 
+The stock normal-cone clustering option was also screened at an exact 1,335
+faces with matched normals. It remained 5.8005 dB below meshoptimizer and was
+1.60% slower, so cone weighting is closed as a baseline rather than a method.
+See the [cone-weight control](tools/mmgeo/MULTIVIEW_HARDWARE_CONE_WEIGHT_CHINESE_ARMCHAIR_20261206.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched

@@ -90,6 +90,10 @@ The finite grid is now closed: 32/32 reached the exact face count but scored
 32.4005 dB and was 3.39% slower, while 256/256 selected 1,335 rather than the
 1,337-face budget and is therefore ineligible for a quality ranking. See the
 [32/32 and 256/256 control](tools/mmgeo/MULTIVIEW_HARDWARE_CLUSTER32_256_CHINESE_ARMCHAIR_20261205.md).
+The existing normal-cone clustering option was separately screened at 1,335
+matched faces: it remained 5.8005 dB below meshoptimizer and 1.60% slower.
+This closes cone weighting as a baseline, not a new method; see the
+[cone-weight control](tools/mmgeo/MULTIVIEW_HARDWARE_CONE_WEIGHT_CHINESE_ARMCHAIR_20261206.md).
 
 The frozen same-child parent-choice screen also failed: substituting one
 already-built legal parent left all eight final FSR1 images byte-identical at
