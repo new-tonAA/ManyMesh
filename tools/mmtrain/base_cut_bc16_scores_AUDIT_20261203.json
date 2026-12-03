@@ -1,0 +1,184 @@
+{
+  "status": "pass",
+  "decision": "static_gate_failed",
+  "score_sha256": "a53673c5a2d7d5291b660c4eb1f68b63ccc6ce120f3ed8d9d581b1094211adaf",
+  "script_sha256": "fc4e2af3e30cc8f12d718f6667728d96280a89597cadb31ae8114f7876a9a326",
+  "errors": {
+    "psnr_db": 1.4210854715202004e-14,
+    "ldr_flip": 0.0
+  },
+  "effects": {
+    "psnr_db": {
+      "group_count": 8,
+      "mean": -0.9140981435925344,
+      "ci95_percentile": [
+        -1.4515629591614188,
+        -0.3600717640420837
+      ]
+    },
+    "ldr_flip": {
+      "group_count": 8,
+      "mean": 5.588603513236498e-05,
+      "ci95_percentile": [
+        2.0618152954436197e-05,
+        9.4888889313438e-05
+      ]
+    }
+  },
+  "paired_worker_requests": 837,
+  "candidate_frames": 384,
+  "assets": [
+    {
+      "asset": "rock_09",
+      "group": "collection:rock_09",
+      "errors": {
+        "psnr_db": 7.105427357601002e-15,
+        "ldr_flip": 0.0
+      },
+      "paired_views": 24,
+      "means": {
+        "clusterlod_v13": {
+          "psnr_db": 51.48993074977894,
+          "ldr_flip": 0.0010740464858827181
+        },
+        "retargeted_group_8": {
+          "psnr_db": 51.38206951164209,
+          "ldr_flip": 0.001074790365237277
+        }
+      }
+    },
+    {
+      "asset": "moon_rock_03",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "errors": {
+        "psnr_db": 1.4210854715202004e-14,
+        "ldr_flip": 0.0
+      },
+      "paired_views": 24,
+      "means": {
+        "clusterlod_v13": {
+          "psnr_db": 53.29217953130089,
+          "ldr_flip": 0.0011336795426662623
+        },
+        "retargeted_group_8": {
+          "psnr_db": 52.98615234015169,
+          "ldr_flip": 0.0011693526430462953
+        }
+      }
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "group": "collection:food_pears_asian_01",
+      "errors": {
+        "psnr_db": 1.4210854715202004e-14,
+        "ldr_flip": 0.0
+      },
+      "paired_views": 24,
+      "means": {
+        "clusterlod_v13": {
+          "psnr_db": 62.07441063468916,
+          "ldr_flip": 0.0002088404392755668
+        },
+        "retargeted_group_8": {
+          "psnr_db": 60.20068032926878,
+          "ldr_flip": 0.00034034141632825293
+        }
+      }
+    },
+    {
+      "asset": "lemon",
+      "group": "collection:lemon",
+      "errors": {
+        "psnr_db": 0.0,
+        "ldr_flip": 0.0
+      },
+      "paired_views": 24,
+      "means": {
+        "clusterlod_v13": {
+          "psnr_db": 57.789696908509484,
+          "ldr_flip": 0.0008832040766719729
+        },
+        "retargeted_group_8": {
+          "psnr_db": 56.93403059945292,
+          "ldr_flip": 0.0009591952172437838
+        }
+      }
+    },
+    {
+      "asset": "drain_cleaner",
+      "group": "collection:drain_cleaner",
+      "errors": {
+        "psnr_db": 1.4210854715202004e-14,
+        "ldr_flip": 0.0
+      },
+      "paired_views": 24,
+      "means": {
+        "clusterlod_v13": {
+          "psnr_db": 59.954373138762506,
+          "ldr_flip": 0.0005397535933298059
+        },
+        "retargeted_group_8": {
+          "psnr_db": 58.029288310244326,
+          "ldr_flip": 0.0005445633093283201
+        }
+      }
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "group": "collection:antique_ceramic_vase_01",
+      "errors": {
+        "psnr_db": 0.0,
+        "ldr_flip": 0.0
+      },
+      "paired_views": 24,
+      "means": {
+        "clusterlod_v13": {
+          "psnr_db": 58.88511678885882,
+          "ldr_flip": 0.0008817193699239093
+        },
+        "retargeted_group_8": {
+          "psnr_db": 57.33873858446884,
+          "ldr_flip": 0.001028313573745739
+        }
+      }
+    },
+    {
+      "asset": "bull_head",
+      "group": "collection:bull_head",
+      "errors": {
+        "psnr_db": 7.105427357601002e-15,
+        "ldr_flip": 0.0
+      },
+      "paired_views": 24,
+      "means": {
+        "clusterlod_v13": {
+          "psnr_db": 57.58470939574248,
+          "ldr_flip": 0.0006361228606692748
+        },
+        "retargeted_group_8": {
+          "psnr_db": 56.54080925998035,
+          "ldr_flip": 0.000685487391820061
+        }
+      }
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "group": "collection:concrete_cat_statue",
+      "errors": {
+        "psnr_db": 1.4210854715202004e-14,
+        "ldr_flip": 0.0
+      },
+      "paired_views": 24,
+      "means": {
+        "clusterlod_v13": {
+          "psnr_db": 60.12756814719371,
+          "ldr_flip": 0.0005542319765178642
+        },
+        "retargeted_group_8": {
+          "psnr_db": 60.47343121088672,
+          "ldr_flip": 0.000556642709246565
+        }
+      }
+    }
+  ]
+}

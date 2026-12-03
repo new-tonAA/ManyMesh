@@ -14,7 +14,6 @@ import numpy as np
 from cluster_decoder import Mesh, topology
 from cluster_decoder_pilot import read_stl
 from cluster_decoder_surface_quality import surface_metrics
-from compare_qem_meshopt_validation_70pct import qem_simplify, render_metrics
 
 
 UPSTREAM_COMMIT = "9d9890c73011d75920af614485296d1e03e95448"
@@ -92,6 +91,8 @@ def boundary(positions, triangles):
 
 
 def assess(reference, candidate, reference_boundary, views, resolution, seed):
+    from compare_qem_meshopt_validation_70pct import render_metrics
+
     vertices, triangles = candidate
     try:
         topology_error = None
@@ -109,6 +110,8 @@ def assess(reference, candidate, reference_boundary, views, resolution, seed):
 
 
 def main():
+    from compare_qem_meshopt_validation_70pct import qem_simplify
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--upstream", type=Path, required=True,

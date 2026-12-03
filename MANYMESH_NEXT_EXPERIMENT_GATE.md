@@ -181,6 +181,11 @@ See the [BC-14 result](tools/mmtrain/BASE_CUT_BC14_RESULT_20261203.md).
 
 ## BC-15. Larger domains recover the majority of the static dB gap
 
+BC-16 identified a vertex-count defect in the WASM wrapper used below.
+The published frames describe the archived meshes. Repeat the group-size
+sweep with the corrected count before using this outcome to advance a
+grouping method. See the [BC-16 audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md).
+
 The same vendored meshoptimizer solver in groups of up to eight nodes
 matched all 12 models at identical total faces. Against per-node stock,
 PSNR increased +1.903 dB [1.572, 2.258] and LDR-FLIP fell by 0.000136
@@ -189,6 +194,17 @@ This passes the domain-effect diagnostic. A candidate now needs to preserve
 quality under legal mixed cuts and compare its group switching and complete
 frame cost to upstream clustered LOD. Leave the confirmation assets unscored.
 See the [BC-15 result](tools/mmtrain/BASE_CUT_BC15_RESULT_20261203.md).
+
+## BC-16. Corrected groups lose to the official exact-face hierarchy cut
+
+The official geometry-only meshoptimizer v1.3 level-one output defined
+each face budget. Eight pairs matched and four stock outputs failed the
+topology gate. On the eight admitted models, grouped minus stock was
+−0.914 dB [−1.452, −0.360] and +0.0000559 LDR-FLIP
+[+0.0000206, +0.0000949]. Close the fixed retargeted partition as a method
+candidate. A topology-constrained comparison needs a stock configuration
+with an explicit boundary policy and clear budget coverage. See the
+[BC-16 result](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md).
 
 ## FSR interaction replicated on local Iris Xe: transfer gate passed
 

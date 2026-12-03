@@ -1,0 +1,2785 @@
+{
+  "status": "complete",
+  "assets": [
+    {
+      "asset": "rock_09",
+      "group": "collection:rock_09",
+      "source_faces": 12416,
+      "bc15_faces": 6208,
+      "stock_faces": 6204,
+      "source_sha256": "36c462629961d37637046ac93c7ec5027d1dc9e1e6aa23239f94ecf2c2d2c0ba",
+      "stock": {
+        "input_sha256": "19a373cbaa93b157688a732d4543acf41912723dab0f163960b54ea63fc2e234",
+        "captures": [
+          {
+            "level": 0,
+            "faces": 12416,
+            "clusters": 100,
+            "wall_ms": 87.69152900000066,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/rock_09/stock_input.obj"
+            ],
+            "dump": "0",
+            "raw_sha256": "7e90e4f2a031b5b54a8e75d3b44dfb0a06c370763e8d4bed6f182ef8ecc34bd4",
+            "log_sha256": "0b4662f7b45b4c90e534ff6078b2f230b918284a707777e642efabd980cea2b8"
+          },
+          {
+            "level": 1,
+            "faces": 6204,
+            "clusters": 51,
+            "wall_ms": 71.99465899999957,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/rock_09/stock_input.obj"
+            ],
+            "dump": "1",
+            "raw_sha256": "56283311ad253bc8aad0f2b36b88316f81d31f964cc20a8c39f6759c9b78ad53",
+            "log_sha256": "dd98e03e44d0559ecb3fdc4adda134f70af22dd0feeef07722a820cc8237f92a"
+          }
+        ]
+      },
+      "status": "eligible",
+      "grouped": {
+        "groups": [
+          {
+            "nodes": [
+              289,
+              205,
+              203,
+              299,
+              201,
+              298,
+              305,
+              304
+            ],
+            "old_quota": 1122,
+            "source_faces": 2944,
+            "ideal_quota": 1121.2770618556701,
+            "admitted_quotas": [
+              1058,
+              1090,
+              1106,
+              1114,
+              1118,
+              1120,
+              1122,
+              1124,
+              1126,
+              1130,
+              1138,
+              1154,
+              1186
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              106,
+              110,
+              108,
+              208,
+              149,
+              151,
+              104
+            ],
+            "old_quota": 494,
+            "source_faces": 896,
+            "ideal_quota": 493.68170103092785,
+            "admitted_quotas": [
+              430,
+              462,
+              478,
+              486,
+              490,
+              492,
+              494,
+              496,
+              498,
+              502,
+              510,
+              526,
+              558
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              285,
+              225,
+              284,
+              236,
+              232,
+              230,
+              238,
+              234
+            ],
+            "old_quota": 572,
+            "source_faces": 1024,
+            "ideal_quota": 571.6314432989691,
+            "admitted_quotas": [
+              508,
+              540,
+              556,
+              564,
+              568,
+              570,
+              572,
+              574,
+              576,
+              580,
+              588,
+              604,
+              636
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              155,
+              293,
+              266,
+              301,
+              302,
+              303,
+              256,
+              255
+            ],
+            "old_quota": 1146,
+            "source_faces": 2560,
+            "ideal_quota": 1145.2615979381444,
+            "admitted_quotas": [
+              1082,
+              1114,
+              1130,
+              1138,
+              1142,
+              1144,
+              1146,
+              1148,
+              1150,
+              1154,
+              1162,
+              1178,
+              1210
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              153,
+              312,
+              227,
+              245,
+              247,
+              117,
+              248,
+              118
+            ],
+            "old_quota": 672,
+            "source_faces": 1152,
+            "ideal_quota": 671.5670103092783,
+            "admitted_quotas": [
+              608,
+              640,
+              656,
+              664,
+              668,
+              670,
+              672,
+              674,
+              676,
+              680,
+              688,
+              704,
+              736
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              212,
+              214,
+              138,
+              250,
+              252,
+              268,
+              253
+            ],
+            "old_quota": 542,
+            "source_faces": 896,
+            "ideal_quota": 541.6507731958762,
+            "admitted_quotas": [
+              478,
+              510,
+              526,
+              534,
+              538,
+              540,
+              542,
+              544,
+              546,
+              550,
+              558,
+              574,
+              606
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              274,
+              272,
+              277,
+              275,
+              121,
+              270,
+              123
+            ],
+            "old_quota": 542,
+            "source_faces": 896,
+            "ideal_quota": 541.6507731958762,
+            "admitted_quotas": [
+              478,
+              510,
+              526,
+              534,
+              538,
+              540,
+              542,
+              544,
+              546,
+              550,
+              558,
+              574,
+              606
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              133,
+              136,
+              264,
+              262,
+              128,
+              131,
+              125
+            ],
+            "old_quota": 438,
+            "source_faces": 896,
+            "ideal_quota": 437.7177835051546,
+            "admitted_quotas": [
+              374,
+              406,
+              422,
+              430,
+              434,
+              436,
+              438,
+              440,
+              442,
+              446,
+              454,
+              470,
+              502
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              223,
+              222,
+              217,
+              220,
+              283,
+              281,
+              278
+            ],
+            "old_quota": 548,
+            "source_faces": 896,
+            "ideal_quota": 547.6469072164948,
+            "admitted_quotas": [
+              484,
+              516,
+              532,
+              540,
+              544,
+              546,
+              548,
+              550,
+              552,
+              556,
+              564,
+              580,
+              612
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              242,
+              240
+            ],
+            "old_quota": 132,
+            "source_faces": 256,
+            "ideal_quota": 131.91494845360825,
+            "admitted_quotas": [
+              68,
+              100,
+              116,
+              124,
+              128,
+              130,
+              132,
+              134,
+              136,
+              140,
+              148,
+              164,
+              196
+            ],
+            "rejections": {}
+          }
+        ],
+        "replayed_sha256": "e4733b04417a3cf27ec84554a4a276a68fc6a5418603ddf249eba6450c3669bf",
+        "worker": [
+          {
+            "request_sha256": "be4994282840e471b4f6ea618f7f305268aec1f36b4018e23974b5671513832f",
+            "response_sha256": "6e0f9b06620726a3dcf3b82e7a26188cfbb13992edff17a19f89513d1e0f1770",
+            "wall_seconds": 0.9697533759999999,
+            "command": [
+              "node",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/count_corrected_worker.cjs",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/rock_09/forward_request.json",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/rock_09/forward_response.json"
+            ]
+          },
+          {
+            "request_sha256": "5ee695925f4c1ba1397751d2aa6bcab81017994b38410862da5d37a6b8b9d418",
+            "response_sha256": "de2e40136740ae35c932573f06e0f3d59d9774c29026eb87930ff94c5e7f0b15",
+            "wall_seconds": 0.7607046460000007,
+            "command": [
+              "node",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/count_corrected_worker.cjs",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/rock_09/reverse_request.json",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/rock_09/reverse_response.json"
+            ]
+          }
+        ],
+        "quota_cost": 0.004478144197123911,
+        "selected_quotas": [
+          1120,
+          494,
+          572,
+          1144,
+          672,
+          542,
+          542,
+          438,
+          548,
+          132
+        ],
+        "status": "eligible"
+      },
+      "seconds": 5.1164180539999995,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "clusterlod_v13.obj": "906bf280ff7606f8eea3924de903f88509b3f27ac487a3b2f25f654c8d0c70fe",
+        "retargeted_group_8.obj": "421b9bc39c89b216b75aa23b38139391486c43527df146e7a4b8dc29e0a3ecb0"
+      }
+    },
+    {
+      "asset": "Ottoman_01",
+      "group": "collection:Ottoman_01",
+      "source_faces": 4240,
+      "bc15_faces": 2120,
+      "stock_faces": 2119,
+      "source_sha256": "0202a83cf4d1de06f044e72fb96098d19b59085d1e70ddeddbcb4bf54dd45277",
+      "stock": {
+        "input_sha256": "d03a196b04038b2bdc2822f2e4247507ead7247b3db8f131a31cdca703d05fac",
+        "captures": [
+          {
+            "level": 0,
+            "faces": 4240,
+            "clusters": 34,
+            "wall_ms": 49.50464599999904,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/Ottoman_01/stock_input.obj"
+            ],
+            "dump": "0",
+            "raw_sha256": "a36e469f483e55a94b00a90905de3965452356b68e6421e216a760f9e8cd3230",
+            "log_sha256": "f8164f090d038feba37cdd916b53bac6ed99a48a95614866969962f510e53bc4"
+          },
+          {
+            "level": 1,
+            "faces": 2119,
+            "clusters": 18,
+            "wall_ms": 54.71339900000061,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/Ottoman_01/stock_input.obj"
+            ],
+            "dump": "1",
+            "raw_sha256": "7564fd0942ac5776fe048f99383089fd08e42ace9efaf1007c0892f9545b6f38",
+            "log_sha256": "c3cfde1a8614ea520994d7f2b9ed521e1b227cf24aea29e0182081f10359ff9b"
+          }
+        ]
+      },
+      "status": "stock_topology_exclusion",
+      "reason": "The directed original boundary or component signature changed",
+      "seconds": 0.4190593119999999
+    },
+    {
+      "asset": "moon_rock_03",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "source_faces": 5598,
+      "bc15_faces": 2798,
+      "stock_faces": 2796,
+      "source_sha256": "2779fd1f5acaefcdff7eb1747af94faf734687b3ccc4ff83b5c592d8e532c1fd",
+      "stock": {
+        "input_sha256": "83a1689a6e561ea7f8926c1a35b44ba9a755cbd5dbc84a045dbeda08ffcedf9f",
+        "captures": [
+          {
+            "level": 0,
+            "faces": 5598,
+            "clusters": 45,
+            "wall_ms": 48.04453599999903,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/moon_rock_03/stock_input.obj"
+            ],
+            "dump": "0",
+            "raw_sha256": "63671d09b25afb2f5e7dc3e2b793b08f681912fa6054e1ea2f63faa281ddf7b7",
+            "log_sha256": "207a2f7b00b39ee8be158ae55964cbaa5c65d4792a78c969a71efb541e843b64"
+          },
+          {
+            "level": 1,
+            "faces": 2796,
+            "clusters": 25,
+            "wall_ms": 54.08498699999953,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/moon_rock_03/stock_input.obj"
+            ],
+            "dump": "1",
+            "raw_sha256": "e94d030ea74c9a3dc5946bd8fa0519f4cfd4875f556e73f93d22cfd1ae79da72",
+            "log_sha256": "c463cd271da60a184fc5b77ef5156fe91e07342cc2e8d1fcd065cbc8a7803c38"
+          }
+        ]
+      },
+      "status": "eligible",
+      "grouped": {
+        "groups": [
+          {
+            "nodes": [
+              142,
+              69,
+              119,
+              48,
+              135,
+              134,
+              132,
+              94
+            ],
+            "old_quota": 702,
+            "source_faces": 1408,
+            "ideal_quota": 701.4982130092923,
+            "admitted_quotas": [
+              638,
+              670,
+              686,
+              694,
+              698,
+              700,
+              702,
+              704,
+              706,
+              710,
+              718,
+              734,
+              766
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              88,
+              112,
+              108,
+              84,
+              106,
+              110,
+              138,
+              42
+            ],
+            "old_quota": 592,
+            "source_faces": 1024,
+            "ideal_quota": 591.5768406004288,
+            "admitted_quotas": [
+              528,
+              560,
+              576,
+              584,
+              588,
+              590,
+              592,
+              594,
+              596,
+              600,
+              608,
+              624,
+              656
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              141,
+              122,
+              86,
+              144,
+              148,
+              145,
+              146,
+              33
+            ],
+            "old_quota": 1092,
+            "source_faces": 2398,
+            "ideal_quota": 1091.2194424588993,
+            "admitted_quotas": [
+              1028,
+              1060,
+              1076,
+              1084,
+              1088,
+              1090,
+              1092,
+              1094,
+              1096,
+              1100,
+              1108,
+              1124,
+              1156
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              101,
+              127,
+              129,
+              98,
+              103,
+              124
+            ],
+            "old_quota": 412,
+            "source_faces": 768,
+            "ideal_quota": 411.70550393137955,
+            "admitted_quotas": [
+              348,
+              380,
+              396,
+              404,
+              408,
+              410,
+              412,
+              414,
+              416,
+              420,
+              428,
+              444,
+              476
+            ],
+            "rejections": {}
+          }
+        ],
+        "replayed_sha256": "1dd8090a243d2db4947293af2d8596443a1d1cb2065726c7a921d16d26a93382",
+        "worker": [
+          {
+            "request_sha256": "4ba793a367f2a3b771d27157bdbdd928464c97a9610168a0514c3632b784af40",
+            "response_sha256": "5f16856fc88479c1e48347f0fbad68ecc5a6a0ca055c9b6e7dc965cd9405c1bf",
+            "wall_seconds": 0.47312594299999944,
+            "command": [
+              "node",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/count_corrected_worker.cjs",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/moon_rock_03/forward_request.json",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/moon_rock_03/forward_response.json"
+            ]
+          },
+          {
+            "request_sha256": "4c1419db6ba2ef7e271f748730f7ae4575e99edad9a0d997e1132e1cc7ad3df4",
+            "response_sha256": "9cb7d1b63f7fa925096ca6f0ea7c23323feb81c62f04baf0410aa7205ec70c4b",
+            "wall_seconds": 0.41168979400000083,
+            "command": [
+              "node",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/count_corrected_worker.cjs",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/moon_rock_03/reverse_request.json",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/moon_rock_03/reverse_response.json"
+            ]
+          }
+        ],
+        "quota_cost": 0.0022334110968853615,
+        "selected_quotas": [
+          702,
+          592,
+          1090,
+          412
+        ],
+        "status": "eligible"
+      },
+      "seconds": 2.4730921939999995,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "clusterlod_v13.obj": "54c507edfe52a6f231a5075bbee2466966177c4b41f01b66a1023fa18216da93",
+        "retargeted_group_8.obj": "3066cbc6412b291708b5e7598e1ada70abdc1ac5249cc31354017d642850fd59"
+      }
+    },
+    {
+      "asset": "moon_rock_06",
+      "group": "collection:moon_rock_02+moon_rock_03+moon_rock_05+moon_rock_06",
+      "source_faces": 6920,
+      "bc15_faces": 3460,
+      "stock_faces": 3460,
+      "source_sha256": "21cb890804f5abaa764cec8e5e4fa9e10dfb6cfa70d23f3a81a0562d9d941f65",
+      "stock": {
+        "input_sha256": "fa9a38c94246a9f03bd17ce4c151d9542633b54ee39d4ffb5a990c28014f7d2d",
+        "captures": [
+          {
+            "level": 0,
+            "faces": 6920,
+            "clusters": 55,
+            "wall_ms": 185.612978,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/moon_rock_06/stock_input.obj"
+            ],
+            "dump": "0",
+            "raw_sha256": "78a883310dbc979a38c760b83716823793f5de6ddbb2be51d43af31190ec8b03",
+            "log_sha256": "0ff4e555a3c3e6996ef6a5b47651618058617fb0621fc9e1c2a79814bd66818e"
+          },
+          {
+            "level": 1,
+            "faces": 3460,
+            "clusters": 28,
+            "wall_ms": 54.538873000000265,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/moon_rock_06/stock_input.obj"
+            ],
+            "dump": "1",
+            "raw_sha256": "5a17148ce21177ef28125c59e9d7aa6bfc202a1186496784aef5e4b5d376e29a",
+            "log_sha256": "86fd5ae5e19c74e3eb26f87ad935707fe83da3216774afee3a516d116ef31018"
+          }
+        ]
+      },
+      "status": "stock_topology_exclusion",
+      "reason": "Nonmanifold or inconsistently oriented edge",
+      "seconds": 0.5697996790000008
+    },
+    {
+      "asset": "food_pears_asian_01",
+      "group": "collection:food_pears_asian_01",
+      "source_faces": 12572,
+      "bc15_faces": 6286,
+      "stock_faces": 6284,
+      "source_sha256": "acbc5591e237a9cf5d48768d9cfea303fc2398fd11dda11b41dadcc49927c50f",
+      "stock": {
+        "input_sha256": "969e330438d1109f1603689851a9cc5c2d4d572e78ea287a8225c232839f4989",
+        "captures": [
+          {
+            "level": 0,
+            "faces": 12572,
+            "clusters": 99,
+            "wall_ms": 66.5352420000005,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/food_pears_asian_01/stock_input.obj"
+            ],
+            "dump": "0",
+            "raw_sha256": "78e61dab2489c4d4723333c90e69d52d49d3ce26bee271c0982aa759ac22244d",
+            "log_sha256": "434b6bd7faa03abd196aaa78a90e864ff58d1343f379a920f2d6abe397d5f194"
+          },
+          {
+            "level": 1,
+            "faces": 6284,
+            "clusters": 54,
+            "wall_ms": 66.24162099999964,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/food_pears_asian_01/stock_input.obj"
+            ],
+            "dump": "1",
+            "raw_sha256": "45a78f2e8a99c8fff6aca0a23433d3b82cf6886e4538591a591d69f08f818a89",
+            "log_sha256": "80c16e45621f5dabe0df7b45b7944664b75a5252555100b19fc69d4a5c66661c"
+          }
+        ]
+      },
+      "status": "eligible",
+      "grouped": {
+        "groups": [
+          {
+            "nodes": [
+              104,
+              125,
+              133,
+              127,
+              129,
+              106,
+              101
+            ],
+            "old_quota": 510,
+            "source_faces": 876,
+            "ideal_quota": 509.83773464842506,
+            "admitted_quotas": [
+              446,
+              478,
+              494,
+              502,
+              506,
+              508,
+              510,
+              512,
+              514,
+              518,
+              526,
+              542,
+              574
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              123,
+              132,
+              131,
+              108,
+              110,
+              111,
+              282,
+              283
+            ],
+            "old_quota": 840,
+            "source_faces": 1792,
+            "ideal_quota": 839.7327394209354,
+            "admitted_quotas": [
+              776,
+              808,
+              824,
+              832,
+              836,
+              838,
+              840,
+              842,
+              844,
+              848,
+              856,
+              872,
+              904
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              137,
+              139,
+              147,
+              167,
+              165,
+              135
+            ],
+            "old_quota": 454,
+            "source_faces": 768,
+            "ideal_quota": 453.8555520203627,
+            "admitted_quotas": [
+              390,
+              422,
+              438,
+              446,
+              450,
+              452,
+              454,
+              456,
+              458,
+              462,
+              470,
+              486,
+              518
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              40,
+              142,
+              144,
+              149,
+              163,
+              168,
+              287,
+              308
+            ],
+            "old_quota": 800,
+            "source_faces": 1772,
+            "ideal_quota": 799.7454661151766,
+            "admitted_quotas": [
+              736,
+              768,
+              784,
+              792,
+              796,
+              798,
+              800,
+              802,
+              804,
+              808,
+              816,
+              832,
+              864
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              172,
+              56,
+              199,
+              174,
+              180,
+              204,
+              183
+            ],
+            "old_quota": 602,
+            "source_faces": 896,
+            "ideal_quota": 601.8084632516703,
+            "admitted_quotas": [
+              538,
+              570,
+              586,
+              594,
+              598,
+              600,
+              602,
+              604,
+              606,
+              610,
+              618,
+              634,
+              666
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              203,
+              177,
+              206
+            ],
+            "old_quota": 184,
+            "source_faces": 300,
+            "ideal_quota": 183.9414572064906,
+            "admitted_quotas": [
+              120,
+              152,
+              168,
+              176,
+              180,
+              182,
+              184,
+              186,
+              188,
+              192,
+              200,
+              216,
+              248
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              196,
+              198,
+              185,
+              186,
+              194,
+              310
+            ],
+            "old_quota": 550,
+            "source_faces": 1152,
+            "ideal_quota": 549.8250079541839,
+            "admitted_quotas": [
+              486,
+              518,
+              534,
+              542,
+              546,
+              548,
+              550,
+              552,
+              554,
+              558,
+              566,
+              582,
+              614
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              233,
+              231,
+              215,
+              211,
+              213,
+              241,
+              240,
+              208
+            ],
+            "old_quota": 614,
+            "source_faces": 1004,
+            "ideal_quota": 613.804645243398,
+            "admitted_quotas": [
+              550,
+              582,
+              598,
+              606,
+              610,
+              612,
+              614,
+              616,
+              618,
+              622,
+              630,
+              646,
+              678
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              229,
+              238,
+              236,
+              297,
+              312
+            ],
+            "old_quota": 508,
+            "source_faces": 1408,
+            "ideal_quota": 507.8383709831371,
+            "admitted_quotas": [
+              444,
+              476,
+              492,
+              500,
+              504,
+              506,
+              508,
+              510,
+              512,
+              516,
+              524,
+              540,
+              572
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              244,
+              247,
+              278,
+              250,
+              253,
+              255,
+              279
+            ],
+            "old_quota": 430,
+            "source_faces": 812,
+            "ideal_quota": 429.8631880369074,
+            "admitted_quotas": [
+              366,
+              398,
+              414,
+              422,
+              426,
+              428,
+              430,
+              432,
+              434,
+              438,
+              446,
+              462,
+              494
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              277,
+              273,
+              304,
+              257,
+              259,
+              260,
+              275,
+              303
+            ],
+            "old_quota": 794,
+            "source_faces": 1792,
+            "ideal_quota": 793.7473751193128,
+            "admitted_quotas": [
+              730,
+              762,
+              778,
+              786,
+              790,
+              792,
+              794,
+              796,
+              798,
+              802,
+              810,
+              826,
+              858
+            ],
+            "rejections": {}
+          }
+        ],
+        "replayed_sha256": "2fc9d20c914739499ed5f63cf557bd32164d521fc21641434099444332e8862d",
+        "worker": [
+          {
+            "request_sha256": "f08b8f433c6dca434bd1bbce5d5871708316ee99e512866a7947d130f89a56b4",
+            "response_sha256": "b3c1493eb69f76fd3c7d18a8b6c86148f758b40a1ab981ae88e08538fc09c1b3",
+            "wall_seconds": 0.917218977000001,
+            "command": [
+              "node",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/count_corrected_worker.cjs",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/food_pears_asian_01/forward_request.json",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/food_pears_asian_01/forward_response.json"
+            ]
+          },
+          {
+            "request_sha256": "7210580fa7de22c048aed8b470499cec168ba54da6c2327a8261c4a8098f5f40",
+            "response_sha256": "633c7733ddf6a799795de265eb25432c65d8117a31f843034d962dc02015e949",
+            "wall_seconds": 1.153152298000002,
+            "command": [
+              "node",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/count_corrected_worker.cjs",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/food_pears_asian_01/reverse_request.json",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/food_pears_asian_01/reverse_response.json"
+            ]
+          }
+        ],
+        "quota_cost": 0.004125570049846449,
+        "selected_quotas": [
+          510,
+          838,
+          454,
+          800,
+          602,
+          184,
+          550,
+          614,
+          508,
+          430,
+          794
+        ],
+        "status": "eligible"
+      },
+      "seconds": 5.046945601999999,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "clusterlod_v13.obj": "a7a64992cc86360611236b445d5c4dc33ecc083bad52d7fa667f5075f69afc38",
+        "retargeted_group_8.obj": "7804422bc7fb7b8d82f033bae5d480a851b8274149271909b38141b01d4cbd1a"
+      }
+    },
+    {
+      "asset": "lemon",
+      "group": "collection:lemon",
+      "source_faces": 4012,
+      "bc15_faces": 2006,
+      "stock_faces": 2004,
+      "source_sha256": "a672fb2473321456b9f6bdc0dcb64c4d6e73c4d7986d1270ca2d56e08c16fcdd",
+      "stock": {
+        "input_sha256": "d3f286ae04d1543735282a00a4ef4df9db1498ca41915b3639793b0c1c29e1ce",
+        "captures": [
+          {
+            "level": 0,
+            "faces": 4012,
+            "clusters": 32,
+            "wall_ms": 109.57240699999815,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/lemon/stock_input.obj"
+            ],
+            "dump": "0",
+            "raw_sha256": "7af41fe72370304d5031a34c86ebfe51ba09bfca1a5d4ccee85c4a9ae8679b63",
+            "log_sha256": "c22ad2bbc69d61854776df08c71c6c5b38c7a82f315c481c60f2de1429c0c012"
+          },
+          {
+            "level": 1,
+            "faces": 2004,
+            "clusters": 18,
+            "wall_ms": 47.31563700000052,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/lemon/stock_input.obj"
+            ],
+            "dump": "1",
+            "raw_sha256": "1050f0efe33b4fbdd164d955a089e62c5225fb5216156e9ad3800f671ec9f27b",
+            "log_sha256": "2d87725a7dab4110744d4c69e95173544a174b9da2bc161367a3e556df9bb1bb"
+          }
+        ]
+      },
+      "status": "eligible",
+      "grouped": {
+        "groups": [
+          {
+            "nodes": [
+              33,
+              104,
+              106,
+              45,
+              47,
+              98
+            ],
+            "old_quota": 448,
+            "source_faces": 1068,
+            "ideal_quota": 447.55333998005983,
+            "admitted_quotas": [
+              384,
+              416,
+              432,
+              440,
+              444,
+              446,
+              448,
+              450,
+              452,
+              456,
+              464,
+              480,
+              512
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              91,
+              112,
+              111,
+              78,
+              97,
+              82,
+              94
+            ],
+            "old_quota": 734,
+            "source_faces": 1408,
+            "ideal_quota": 733.2681954137587,
+            "admitted_quotas": [
+              670,
+              702,
+              718,
+              726,
+              730,
+              732,
+              734,
+              736,
+              738,
+              742,
+              750,
+              766,
+              798
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              88,
+              102,
+              49,
+              103,
+              51,
+              57,
+              85,
+              53
+            ],
+            "old_quota": 548,
+            "source_faces": 1024,
+            "ideal_quota": 547.4536390827518,
+            "admitted_quotas": [
+              484,
+              516,
+              532,
+              540,
+              544,
+              546,
+              548,
+              550,
+              552,
+              556,
+              564,
+              580,
+              612
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              62,
+              80,
+              65,
+              59
+            ],
+            "old_quota": 276,
+            "source_faces": 512,
+            "ideal_quota": 275.72482552342973,
+            "admitted_quotas": [
+              212,
+              244,
+              260,
+              268,
+              272,
+              274,
+              276,
+              278,
+              280,
+              284,
+              292,
+              308,
+              340
+            ],
+            "rejections": {}
+          }
+        ],
+        "replayed_sha256": "5cbf2e510e88b3b653d284e1c5a39ecc2b4a2ba5e66d3983146407bf517b2fb5",
+        "worker": [
+          {
+            "request_sha256": "45b5d2380112c48445c386aeaaaeac83e1afbda4b86adf3e8e7efd0b605430da",
+            "response_sha256": "659eea2cbd5ebed1f95b44e4266655bc663f8476f4ecbb2e8a766ffa1c55f966",
+            "wall_seconds": 0.2817194169999979,
+            "command": [
+              "node",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/count_corrected_worker.cjs",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/lemon/forward_request.json",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/lemon/forward_response.json"
+            ]
+          },
+          {
+            "request_sha256": "7e2f5e8981f122177ae9caaadae9bb3dd609cefecb9426842e4efdac95250187",
+            "response_sha256": "5fdebea76ec23a4676ce4291c2c4a9f164d79fe2b3699e40267e78fec6278053",
+            "wall_seconds": 0.3588111509999976,
+            "command": [
+              "node",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/count_corrected_worker.cjs",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/lemon/reverse_request.json",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/lemon/reverse_response.json"
+            ]
+          }
+        ],
+        "quota_cost": 0.0034555733344921375,
+        "selected_quotas": [
+          448,
+          732,
+          548,
+          276
+        ],
+        "status": "eligible"
+      },
+      "seconds": 2.0319522730000017,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "clusterlod_v13.obj": "cd0f5466e099a0464ae3914f8e7e1883b8f403f20670cca6e79431e0347fe072",
+        "retargeted_group_8.obj": "310b2020b768e2e57795baf5aed08a651f1021ade77a78c3fe8f3725884e8f7a"
+      }
+    },
+    {
+      "asset": "drain_cleaner",
+      "group": "collection:drain_cleaner",
+      "source_faces": 4338,
+      "bc15_faces": 2168,
+      "stock_faces": 2168,
+      "source_sha256": "fbc0f28a31964b5397dc40b49ba73ac4ba54145973ce4042c7dcd61e90f1e3f4",
+      "stock": {
+        "input_sha256": "2a010962b7f90823ad191c255600e0b36325eeb5c643ddedce6e086e1bc4b79c",
+        "captures": [
+          {
+            "level": 0,
+            "faces": 4338,
+            "clusters": 34,
+            "wall_ms": 90.27095899999793,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/drain_cleaner/stock_input.obj"
+            ],
+            "dump": "0",
+            "raw_sha256": "4a925ac19caba4ce120f41998d6e0930d9e98ab49b24652cf4bdd0a3c6d3ec72",
+            "log_sha256": "354ace5d5c69129912ca91a56b8d7d2cb6d4cbc5cc4f6c76e85a6dd811a1ccad"
+          },
+          {
+            "level": 1,
+            "faces": 2168,
+            "clusters": 18,
+            "wall_ms": 37.20166699999794,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/drain_cleaner/stock_input.obj"
+            ],
+            "dump": "1",
+            "raw_sha256": "89f4294486ab894337625648e3353fa5676af6f7f19323b2bade89f491fc4830",
+            "log_sha256": "43798b069f51ffd7e7b50cbd4bc2fd688fa7db12bde07a0571e2d551bf639370"
+          }
+        ]
+      },
+      "status": "eligible",
+      "grouped": {
+        "groups": [
+          {
+            "nodes": [
+              103,
+              88,
+              108,
+              85,
+              104,
+              107,
+              106,
+              82
+            ],
+            "old_quota": 1362,
+            "source_faces": 2898,
+            "ideal_quota": 1362.0,
+            "admitted_quotas": [
+              1298,
+              1330,
+              1346,
+              1354,
+              1358,
+              1360,
+              1362,
+              1364,
+              1366,
+              1370,
+              1378,
+              1394,
+              1426
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              81,
+              54,
+              56,
+              58,
+              80
+            ],
+            "old_quota": 428,
+            "source_faces": 640,
+            "ideal_quota": 428.0,
+            "admitted_quotas": [
+              364,
+              396,
+              412,
+              420,
+              424,
+              426,
+              428,
+              430,
+              432,
+              436,
+              444,
+              460,
+              492
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              87
+            ],
+            "old_quota": 72,
+            "source_faces": 128,
+            "ideal_quota": 72.0,
+            "admitted_quotas": [
+              40,
+              56,
+              64,
+              68,
+              70,
+              72,
+              74,
+              76,
+              80,
+              88,
+              104
+            ],
+            "rejections": {
+              "8": "Reached 34 of 8 faces"
+            }
+          },
+          {
+            "nodes": [
+              110,
+              96,
+              34
+            ],
+            "old_quota": 306,
+            "source_faces": 672,
+            "ideal_quota": 306.0,
+            "admitted_quotas": [
+              242,
+              274,
+              290,
+              298,
+              302,
+              304,
+              306,
+              308,
+              310,
+              314,
+              322,
+              338,
+              370
+            ],
+            "rejections": {}
+          }
+        ],
+        "replayed_sha256": "a702ad36b2a4e37ead9745f2eee0180961a7775c7cebf6ee61cbdd74d9986c2b",
+        "worker": [
+          {
+            "request_sha256": "a925508a66c037346cddae92ada3e2e25db29eabba393b855f3e42de2b375500",
+            "response_sha256": "7bd5719fbf191985d23fa50f2f57f21ce73c4cee875f867b6ecbdd7a00f529fa",
+            "wall_seconds": 0.6232071770000012,
+            "command": [
+              "node",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/count_corrected_worker.cjs",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/drain_cleaner/forward_request.json",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/drain_cleaner/forward_response.json"
+            ]
+          },
+          {
+            "request_sha256": "c76c37a1f37392a9690731a238ecc7bd6bd2accd88d599100ebff9644c9e939b",
+            "response_sha256": "44e312c792813963bc7c8f0b9b83698be84c575ef26ecb99752ab7e14eaa5f01",
+            "wall_seconds": 0.45115111499999827,
+            "command": [
+              "node",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/count_corrected_worker.cjs",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/drain_cleaner/reverse_request.json",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/drain_cleaner/reverse_response.json"
+            ]
+          }
+        ],
+        "quota_cost": 0.0,
+        "selected_quotas": [
+          1362,
+          428,
+          72,
+          306
+        ],
+        "status": "eligible"
+      },
+      "seconds": 2.4898779120000007,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "clusterlod_v13.obj": "7e916a3d4bacf4e91692215545e0b1423fc2970ad17eb61ca3d91c9f1668af94",
+        "retargeted_group_8.obj": "b86263f8b0b66fbc4c40b9f43ff9365de6019f4dfea19ae796a8623216e36f4b"
+      }
+    },
+    {
+      "asset": "dustpan",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "source_faces": 4332,
+      "bc15_faces": 2164,
+      "stock_faces": 2166,
+      "source_sha256": "06827eae54d0f7530fec94b3f87e3f16c943d4bf835e8cccf6a60991fb269998",
+      "stock": {
+        "input_sha256": "5575d7470187e8b27d7b959356021565b5cf7fac363f50e6fbb909ff13d74412",
+        "captures": [
+          {
+            "level": 0,
+            "faces": 4332,
+            "clusters": 34,
+            "wall_ms": 31.319922000001554,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/dustpan/stock_input.obj"
+            ],
+            "dump": "0",
+            "raw_sha256": "0a623ea7161d2c4499bc80aac3d6b47e37eb7631acca71330a4def282f14e9db",
+            "log_sha256": "fb62bd8a86f036696e91ab716c0e44cb8c2922499fe6b7debeb12fc0eaf90cb0"
+          },
+          {
+            "level": 1,
+            "faces": 2166,
+            "clusters": 19,
+            "wall_ms": 102.86204999999882,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/dustpan/stock_input.obj"
+            ],
+            "dump": "1",
+            "raw_sha256": "5c8418ce6f2bef6d38e4e1a4edf4ae9e76cb0ee377c247b5ce42243b38498f1a",
+            "log_sha256": "4b979a04853d83db3674967061cb7657d72930e09a4f37f92e0648f229ee9c1e"
+          }
+        ]
+      },
+      "status": "stock_topology_exclusion",
+      "reason": "Nonmanifold or inconsistently oriented edge",
+      "seconds": 0.40694372800000167
+    },
+    {
+      "asset": "antique_ceramic_vase_01",
+      "group": "collection:antique_ceramic_vase_01",
+      "source_faces": 9408,
+      "bc15_faces": 4704,
+      "stock_faces": 4704,
+      "source_sha256": "e2a53b7be60ec1c7a4e404ac9699029926d68b7601b32b771d86a307a900b944",
+      "stock": {
+        "input_sha256": "aed42e5e4470e9736854321d2684375b68ffecdff93dbef6b3e764f4a2d4f5bd",
+        "captures": [
+          {
+            "level": 0,
+            "faces": 9408,
+            "clusters": 74,
+            "wall_ms": 47.78636600000041,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/antique_ceramic_vase_01/stock_input.obj"
+            ],
+            "dump": "0",
+            "raw_sha256": "1147394699e20285a5a4c88dbd0a4b71859e1a7fbe15b8cc2086ac5f70288d84",
+            "log_sha256": "485042bb893af6794fb250274eea431a7fe337a119cbda9ef961ac92c4e78d9d"
+          },
+          {
+            "level": 1,
+            "faces": 4704,
+            "clusters": 39,
+            "wall_ms": 45.94120700000204,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/antique_ceramic_vase_01/stock_input.obj"
+            ],
+            "dump": "1",
+            "raw_sha256": "298bad7fa41a19085dab420a3723ae342005f31fcc0954b0201c7e3c51ac46c5",
+            "log_sha256": "51a5371d3b44272f1d10f5b7915ee8c233cce0ef9da9fd6d7abef669b4227abb"
+          }
+        ]
+      },
+      "status": "eligible",
+      "grouped": {
+        "groups": [
+          {
+            "nodes": [
+              204,
+              187,
+              188,
+              152,
+              153,
+              192
+            ],
+            "old_quota": 1528,
+            "source_faces": 3840,
+            "ideal_quota": 1528.0,
+            "admitted_quotas": [
+              1464,
+              1496,
+              1512,
+              1520,
+              1524,
+              1526,
+              1528,
+              1530,
+              1532,
+              1536,
+              1544,
+              1560,
+              1592
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              155,
+              159,
+              178,
+              177,
+              165,
+              157,
+              163
+            ],
+            "old_quota": 580,
+            "source_faces": 896,
+            "ideal_quota": 580.0,
+            "admitted_quotas": [
+              516,
+              548,
+              564,
+              572,
+              576,
+              578,
+              580,
+              582,
+              584,
+              588,
+              596,
+              612,
+              644
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              193,
+              116,
+              118,
+              126,
+              184
+            ],
+            "old_quota": 566,
+            "source_faces": 1024,
+            "ideal_quota": 566.0,
+            "admitted_quotas": [
+              502,
+              534,
+              550,
+              558,
+              562,
+              564,
+              566,
+              568,
+              570,
+              574,
+              582,
+              598,
+              630
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              149,
+              147,
+              162,
+              145,
+              183,
+              182,
+              124,
+              128
+            ],
+            "old_quota": 654,
+            "source_faces": 1024,
+            "ideal_quota": 654.0,
+            "admitted_quotas": [
+              590,
+              622,
+              638,
+              646,
+              650,
+              652,
+              654,
+              656,
+              658,
+              662,
+              670,
+              686,
+              718
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              180,
+              167,
+              174,
+              143,
+              198,
+              196,
+              197,
+              138
+            ],
+            "old_quota": 978,
+            "source_faces": 2112,
+            "ideal_quota": 978.0,
+            "admitted_quotas": [
+              914,
+              946,
+              962,
+              970,
+              974,
+              976,
+              978,
+              980,
+              982,
+              986,
+              994,
+              1010,
+              1042
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              170,
+              169,
+              171,
+              65
+            ],
+            "old_quota": 398,
+            "source_faces": 512,
+            "ideal_quota": 398.0,
+            "admitted_quotas": [
+              334,
+              366,
+              382,
+              390,
+              394,
+              396,
+              398,
+              400,
+              402,
+              406,
+              414,
+              430,
+              462
+            ],
+            "rejections": {}
+          }
+        ],
+        "replayed_sha256": "ff2df2aed3662d9db240f1debbf663ba95d1c6b62474a3156597bd40072d6381",
+        "worker": [
+          {
+            "request_sha256": "12dec20c340bf5a88b9a8b46151e1b5f6e35a977ebec5d8876ca7c07980b7f1c",
+            "response_sha256": "506f9ece27c9c46c62c7b08646d65a46b3b828181e226b70d8e509f57d63bf99",
+            "wall_seconds": 0.6848849369999996,
+            "command": [
+              "node",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/count_corrected_worker.cjs",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/antique_ceramic_vase_01/forward_request.json",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/antique_ceramic_vase_01/forward_response.json"
+            ]
+          },
+          {
+            "request_sha256": "fb1be5c081b8f549efb12a1ea391a76a2c3828e3aa89b76ace20d8b40155f155",
+            "response_sha256": "8efe39b19d9dc4ea79bd72cff4c1326c7406fe4b51240bea4043638ad1741086",
+            "wall_seconds": 0.4210783880000015,
+            "command": [
+              "node",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/count_corrected_worker.cjs",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/antique_ceramic_vase_01/reverse_request.json",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/antique_ceramic_vase_01/reverse_response.json"
+            ]
+          }
+        ],
+        "quota_cost": 0.0,
+        "selected_quotas": [
+          1528,
+          580,
+          566,
+          654,
+          978,
+          398
+        ],
+        "status": "eligible"
+      },
+      "seconds": 3.5651721909999985,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "clusterlod_v13.obj": "b3a99d4c8f66314b93442950dc232b3524baa87191505620c6e4d40e5c269a44",
+        "retargeted_group_8.obj": "8e654f711e1a9e099be1f6eba0dae99f9e23b5e9c58e2dd401e099bb61e8a991"
+      }
+    },
+    {
+      "asset": "bronze_whale_statue",
+      "group": "collection:bronze_shark_statue+bronze_whale_statue+dustpan",
+      "source_faces": 3816,
+      "bc15_faces": 1908,
+      "stock_faces": 1908,
+      "source_sha256": "28fc22e73c3d41b54db1f211181d252b301d8c80638fdbcd4fabd7add8f3dc8a",
+      "stock": {
+        "input_sha256": "19fdbae6309273d0d0d29251cfd2a78f22876960b5c1e9b945442d43841f3be5",
+        "captures": [
+          {
+            "level": 0,
+            "faces": 3816,
+            "clusters": 31,
+            "wall_ms": 35.28642199999865,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/bronze_whale_statue/stock_input.obj"
+            ],
+            "dump": "0",
+            "raw_sha256": "df843170f8ca9797e86d7e54a62f0cbfeaa27a91605c3f848493eaefc4404006",
+            "log_sha256": "9c7b090c19d81504d9a0c0128ba1cfb555cd9dfe3b1be5d8c1c3a60e46e8e69c"
+          },
+          {
+            "level": 1,
+            "faces": 1908,
+            "clusters": 16,
+            "wall_ms": 36.81221000000079,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/bronze_whale_statue/stock_input.obj"
+            ],
+            "dump": "1",
+            "raw_sha256": "c175667ad33540871dd36f3c1601ac897e9e3c869a0f4fd86ded12ab62807c57",
+            "log_sha256": "c8d443ebc39ce71c7ec84993a93cdc007952c4565af7b92d082caf3a06906907"
+          }
+        ]
+      },
+      "status": "stock_topology_exclusion",
+      "reason": "The directed original boundary or component signature changed",
+      "seconds": 0.39905226200000143
+    },
+    {
+      "asset": "bull_head",
+      "group": "collection:bull_head",
+      "source_faces": 17148,
+      "bc15_faces": 8574,
+      "stock_faces": 8570,
+      "source_sha256": "6f401a28ca37ed9f780a0b6cb918683eed0e67bb67f8c416eb353cfa805b4b13",
+      "stock": {
+        "input_sha256": "74f2241f7d5a12b8bb29da2358a9f91897a461be26f20bd67e4a943bbf91b5da",
+        "captures": [
+          {
+            "level": 0,
+            "faces": 17148,
+            "clusters": 136,
+            "wall_ms": 169.79129999999998,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/bull_head/stock_input.obj"
+            ],
+            "dump": "0",
+            "raw_sha256": "81d005f5ce2dc0b7d5f6b3e106e4afa81d72e27c180a21baccfcb2ea2c56b442",
+            "log_sha256": "d8ca80ddefdda5f065509bbb3f0c7b41ee7e447d5396846e7e27113f323effca"
+          },
+          {
+            "level": 1,
+            "faces": 8570,
+            "clusters": 72,
+            "wall_ms": 120.37085399999725,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/bull_head/stock_input.obj"
+            ],
+            "dump": "1",
+            "raw_sha256": "ee3755796cdbc4cbf9649b4d1c79a63fa38c4b552b37e92e4e2369d4175656a0",
+            "log_sha256": "68495eac38a4ce42b0e886270dde0662ee1f7068ebc9bddf97e2f55c8704bff9"
+          }
+        ]
+      },
+      "status": "eligible",
+      "grouped": {
+        "groups": [
+          {
+            "nodes": [
+              367,
+              370,
+              374,
+              321,
+              147,
+              162,
+              150,
+              371
+            ],
+            "old_quota": 1258,
+            "source_faces": 2560,
+            "ideal_quota": 1257.4131094005131,
+            "admitted_quotas": [
+              1194,
+              1226,
+              1242,
+              1250,
+              1254,
+              1256,
+              1258,
+              1260,
+              1262,
+              1266,
+              1274,
+              1290,
+              1322
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              139,
+              141,
+              171,
+              166,
+              168,
+              170,
+              163
+            ],
+            "old_quota": 566,
+            "source_faces": 896,
+            "ideal_quota": 565.7359458829018,
+            "admitted_quotas": [
+              502,
+              534,
+              550,
+              558,
+              562,
+              564,
+              566,
+              568,
+              570,
+              574,
+              582,
+              598,
+              630
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              143,
+              145,
+              149
+            ],
+            "old_quota": 196,
+            "source_faces": 384,
+            "ideal_quota": 195.9085607651038,
+            "admitted_quotas": [
+              132,
+              164,
+              180,
+              188,
+              192,
+              194,
+              196,
+              198,
+              200,
+              204,
+              212,
+              228,
+              260
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              330,
+              376,
+              188,
+              190,
+              320,
+              366,
+              326
+            ],
+            "old_quota": 784,
+            "source_faces": 1276,
+            "ideal_quota": 783.6342430604152,
+            "admitted_quotas": [
+              720,
+              752,
+              768,
+              776,
+              780,
+              782,
+              784,
+              786,
+              788,
+              792,
+              800,
+              816,
+              848
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              318,
+              314,
+              313,
+              312,
+              310,
+              315
+            ],
+            "old_quota": 518,
+            "source_faces": 768,
+            "ideal_quota": 517.7583391649172,
+            "admitted_quotas": [
+              454,
+              486,
+              502,
+              510,
+              514,
+              516,
+              518,
+              520,
+              522,
+              526,
+              534,
+              550,
+              582
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              324,
+              389,
+              390,
+              240,
+              242,
+              258,
+              383,
+              384
+            ],
+            "old_quota": 1162,
+            "source_faces": 2560,
+            "ideal_quota": 1161.457895964544,
+            "admitted_quotas": [
+              1098,
+              1130,
+              1146,
+              1154,
+              1158,
+              1160,
+              1162,
+              1164,
+              1166,
+              1170,
+              1178,
+              1194,
+              1226
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              291,
+              294,
+              296,
+              301,
+              308,
+              303,
+              297
+            ],
+            "old_quota": 492,
+            "source_faces": 896,
+            "ideal_quota": 491.7704688593422,
+            "admitted_quotas": [
+              428,
+              460,
+              476,
+              484,
+              488,
+              490,
+              492,
+              494,
+              496,
+              500,
+              508,
+              524,
+              556
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              373
+            ],
+            "old_quota": 62,
+            "source_faces": 128,
+            "ideal_quota": 61.97107534406344,
+            "admitted_quotas": [
+              30,
+              46,
+              54,
+              58,
+              60,
+              62,
+              64,
+              66,
+              70,
+              78,
+              94,
+              126
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              262,
+              306,
+              304,
+              285,
+              287,
+              289,
+              392,
+              266
+            ],
+            "old_quota": 738,
+            "source_faces": 1408,
+            "ideal_quota": 737.6557032890132,
+            "admitted_quotas": [
+              674,
+              706,
+              722,
+              730,
+              734,
+              736,
+              738,
+              740,
+              742,
+              746,
+              754,
+              770,
+              802
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              279,
+              194,
+              196,
+              399,
+              379,
+              393,
+              378,
+              412
+            ],
+            "old_quota": 1262,
+            "source_faces": 3200,
+            "ideal_quota": 1261.4112432936786,
+            "admitted_quotas": [
+              1198,
+              1230,
+              1246,
+              1254,
+              1258,
+              1260,
+              1262,
+              1264,
+              1266,
+              1270,
+              1278,
+              1294,
+              1326
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              198,
+              200,
+              380,
+              220
+            ],
+            "old_quota": 412,
+            "source_faces": 896,
+            "ideal_quota": 411.8077909960345,
+            "admitted_quotas": [
+              348,
+              380,
+              396,
+              404,
+              408,
+              410,
+              412,
+              414,
+              416,
+              420,
+              428,
+              444,
+              476
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              274
+            ],
+            "old_quota": 66,
+            "source_faces": 128,
+            "ideal_quota": 65.96920923722882,
+            "admitted_quotas": [
+              34,
+              50,
+              58,
+              62,
+              64,
+              66,
+              68,
+              70,
+              74,
+              82,
+              98
+            ],
+            "rejections": {
+              "2": "Reached 32 of 2 faces"
+            }
+          },
+          {
+            "nodes": [
+              272
+            ],
+            "old_quota": 54,
+            "source_faces": 128,
+            "ideal_quota": 53.97480755773268,
+            "admitted_quotas": [
+              38,
+              46,
+              50,
+              52,
+              54,
+              56,
+              62,
+              70,
+              86,
+              118
+            ],
+            "rejections": {
+              "22": "Reached 28 of 22 faces",
+              "58": "Nonmanifold or inconsistently oriented edge"
+            }
+          },
+          {
+            "nodes": [
+              222
+            ],
+            "old_quota": 72,
+            "source_faces": 128,
+            "ideal_quota": 71.9664100769769,
+            "admitted_quotas": [
+              40,
+              56,
+              64,
+              68,
+              70,
+              72,
+              74,
+              76,
+              80,
+              88,
+              104
+            ],
+            "rejections": {
+              "8": "Reached 38 of 8 faces"
+            }
+          },
+          {
+            "nodes": [
+              264
+            ],
+            "old_quota": 66,
+            "source_faces": 128,
+            "ideal_quota": 65.96920923722882,
+            "admitted_quotas": [
+              34,
+              50,
+              58,
+              62,
+              64,
+              66,
+              68,
+              70,
+              74,
+              82,
+              98
+            ],
+            "rejections": {
+              "2": "Reached 32 of 2 faces"
+            }
+          },
+          {
+            "nodes": [
+              226
+            ],
+            "old_quota": 66,
+            "source_faces": 128,
+            "ideal_quota": 65.96920923722882,
+            "admitted_quotas": [
+              34,
+              50,
+              58,
+              62,
+              64,
+              66,
+              68,
+              70,
+              74,
+              82,
+              98
+            ],
+            "rejections": {
+              "2": "Reached 32 of 2 faces"
+            }
+          },
+          {
+            "nodes": [
+              244,
+              386,
+              387,
+              388
+            ],
+            "old_quota": 712,
+            "source_faces": 1408,
+            "ideal_quota": 711.6678329834383,
+            "admitted_quotas": [
+              648,
+              680,
+              696,
+              704,
+              708,
+              710,
+              712,
+              714,
+              716,
+              720,
+              728,
+              744,
+              776
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              223
+            ],
+            "old_quota": 88,
+            "source_faces": 128,
+            "ideal_quota": 87.95894564963844,
+            "admitted_quotas": [
+              56,
+              72,
+              80,
+              84,
+              86,
+              88,
+              90,
+              92,
+              96,
+              104,
+              120
+            ],
+            "rejections": {
+              "24": "Reached 36 of 24 faces"
+            }
+          }
+        ],
+        "replayed_sha256": "f10f92c0ceb4d45db7413e2ad5e3b434031484353254e628f96167dc31992628",
+        "worker": [
+          {
+            "request_sha256": "ccd478a4adb21963e8f8595f99474b98c7682882cb1c755fb66d9893f35d1db4",
+            "response_sha256": "593d8c2cba2282acd0c57314fa3f80661d7b39f69704f439eb51e23aa1df1f26",
+            "wall_seconds": 0.7947097549999995,
+            "command": [
+              "node",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/count_corrected_worker.cjs",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/bull_head/forward_request.json",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/bull_head/forward_response.json"
+            ]
+          },
+          {
+            "request_sha256": "5d3f257c641128e2202b6c9fc971431bf7e17671f421f75d4b4e8d0de40180bc",
+            "response_sha256": "8910989758b7061dbe482abfca87577338fbbfc11b9afd1bdab45a376130fd8f",
+            "wall_seconds": 1.1483530190000053,
+            "command": [
+              "node",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/count_corrected_worker.cjs",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/bull_head/reverse_request.json",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/bull_head/reverse_response.json"
+            ]
+          }
+        ],
+        "quota_cost": 0.004483115511623063,
+        "selected_quotas": [
+          1256,
+          566,
+          196,
+          784,
+          518,
+          1162,
+          492,
+          62,
+          738,
+          1260,
+          412,
+          66,
+          54,
+          72,
+          66,
+          66,
+          712,
+          88
+        ],
+        "status": "eligible"
+      },
+      "seconds": 6.6531008159999985,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "clusterlod_v13.obj": "b2ae3a164258cde5766065d522f836b18259c0d88898782b15d462468336ca4c",
+        "retargeted_group_8.obj": "49951ddebeaaeaf857f9ac916fe489d84b95549bac3d39150adcb3a76f8eee6a"
+      }
+    },
+    {
+      "asset": "concrete_cat_statue",
+      "group": "collection:concrete_cat_statue",
+      "source_faces": 11950,
+      "bc15_faces": 5974,
+      "stock_faces": 5974,
+      "source_sha256": "0f936c57a3b397b47df0166bcd199c6b023f3d9b6a84eb1df47a2cd301b808d1",
+      "stock": {
+        "input_sha256": "e39bfff68e8fd3bf3259dcdfcb71d98ab93e4302dc5740c1ec0bbd0eac3bd090",
+        "captures": [
+          {
+            "level": 0,
+            "faces": 11950,
+            "clusters": 94,
+            "wall_ms": 113.91116000000068,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/concrete_cat_statue/stock_input.obj"
+            ],
+            "dump": "0",
+            "raw_sha256": "ae545f6477a0eb164328807866cdf1dab5688a4386022d5d479cc22220490e68",
+            "log_sha256": "b6fa4f317dc23759b402fa3d8d62850c5bd77474acdf1a3e6cc61e11d263bc6b"
+          },
+          {
+            "level": 1,
+            "faces": 5974,
+            "clusters": 50,
+            "wall_ms": 55.02221100000071,
+            "command": [
+              "/mnt/e/ManyMesh/out/research-baselines/meshoptimizer-v1.3-linux-build/meshoptdemo",
+              "-n",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/concrete_cat_statue/stock_input.obj"
+            ],
+            "dump": "1",
+            "raw_sha256": "6ef6adc2deef21e0b81c62b1743e6b91f23453f215eabc7ddbdf91513af12e39",
+            "log_sha256": "bf73004bbf342b4be0938ae4b90943ee73b4abf5ebe65078e570c5e4a103a8c7"
+          }
+        ]
+      },
+      "status": "eligible",
+      "grouped": {
+        "groups": [
+          {
+            "nodes": [
+              95,
+              271,
+              293,
+              272,
+              279,
+              278,
+              225,
+              281
+            ],
+            "old_quota": 1288,
+            "source_faces": 3072,
+            "ideal_quota": 1288.0,
+            "admitted_quotas": [
+              1224,
+              1256,
+              1272,
+              1280,
+              1284,
+              1286,
+              1288,
+              1290,
+              1292,
+              1296,
+              1304,
+              1320,
+              1352
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              97,
+              104,
+              98,
+              254,
+              256
+            ],
+            "old_quota": 376,
+            "source_faces": 640,
+            "ideal_quota": 376.0,
+            "admitted_quotas": [
+              312,
+              344,
+              360,
+              368,
+              372,
+              374,
+              376,
+              378,
+              380,
+              384,
+              392,
+              408,
+              440
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              102,
+              257,
+              292,
+              276,
+              275,
+              207,
+              252,
+              216
+            ],
+            "old_quota": 1160,
+            "source_faces": 2176,
+            "ideal_quota": 1160.0,
+            "admitted_quotas": [
+              1096,
+              1128,
+              1144,
+              1152,
+              1156,
+              1158,
+              1160,
+              1162,
+              1164,
+              1168,
+              1176,
+              1192,
+              1224
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              274,
+              265,
+              291,
+              273,
+              277,
+              240,
+              238
+            ],
+            "old_quota": 880,
+            "source_faces": 2048,
+            "ideal_quota": 880.0,
+            "admitted_quotas": [
+              816,
+              848,
+              864,
+              872,
+              876,
+              878,
+              880,
+              882,
+              884,
+              888,
+              896,
+              912,
+              944
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              203,
+              205,
+              171,
+              169,
+              173,
+              174
+            ],
+            "old_quota": 448,
+            "source_faces": 768,
+            "ideal_quota": 448.0,
+            "admitted_quotas": [
+              384,
+              416,
+              432,
+              440,
+              444,
+              446,
+              448,
+              450,
+              452,
+              456,
+              464,
+              480,
+              512
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              157,
+              227,
+              159,
+              165,
+              167,
+              210,
+              221,
+              223
+            ],
+            "old_quota": 590,
+            "source_faces": 1024,
+            "ideal_quota": 590.0,
+            "admitted_quotas": [
+              526,
+              558,
+              574,
+              582,
+              586,
+              588,
+              590,
+              592,
+              594,
+              598,
+              606,
+              622,
+              654
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              201,
+              214,
+              212,
+              267,
+              191,
+              287,
+              189,
+              266
+            ],
+            "old_quota": 774,
+            "source_faces": 1408,
+            "ideal_quota": 774.0,
+            "admitted_quotas": [
+              710,
+              742,
+              758,
+              766,
+              770,
+              772,
+              774,
+              776,
+              778,
+              782,
+              790,
+              806,
+              838
+            ],
+            "rejections": {}
+          },
+          {
+            "nodes": [
+              183,
+              187,
+              185,
+              181,
+              268,
+              179,
+              177
+            ],
+            "old_quota": 458,
+            "source_faces": 814,
+            "ideal_quota": 458.0,
+            "admitted_quotas": [
+              394,
+              426,
+              442,
+              450,
+              454,
+              456,
+              458,
+              460,
+              462,
+              466,
+              474,
+              490,
+              522
+            ],
+            "rejections": {}
+          }
+        ],
+        "replayed_sha256": "c83854aa51859c96c535a287607725871c2a4c0eefd22a226f342cbf694d9abe",
+        "worker": [
+          {
+            "request_sha256": "04cd64d197253358a2295768072387877453e69878d68dcd40df55190c6e2102",
+            "response_sha256": "cd2209e6bf67faee1427eea3f9071983483627713061984349a6736fe8964969",
+            "wall_seconds": 0.5640633099999945,
+            "command": [
+              "node",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/count_corrected_worker.cjs",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/concrete_cat_statue/forward_request.json",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/concrete_cat_statue/forward_response.json"
+            ]
+          },
+          {
+            "request_sha256": "d23291fc487a5d82badff3d1c0db10fc98e09042ec3fbb880d4b2b1157a9edde",
+            "response_sha256": "ce70a96b86402bb1bb674d344d24e351dc6def3354924ecb45dad2f5215c0707",
+            "wall_seconds": 0.9675327990000042,
+            "command": [
+              "node",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/count_corrected_worker.cjs",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/concrete_cat_statue/reverse_request.json",
+              "/mnt/e/ManyMesh/out/base-cut-bc16-clusterlod-corrected-20261203/concrete_cat_statue/reverse_response.json"
+            ]
+          }
+        ],
+        "quota_cost": 0.0,
+        "selected_quotas": [
+          1288,
+          376,
+          1160,
+          880,
+          448,
+          590,
+          774,
+          458
+        ],
+        "status": "eligible"
+      },
+      "seconds": 4.575880112,
+      "obj_sha256": {
+        "neutral.mtl": "f167f0f8f9b885c570a12ab9e73d1c7e0dcf69ffa611b2526cd640ab638986e0",
+        "clusterlod_v13.obj": "794239135aa156c828f228b9685b299cd8ce3303055066b9e895933ec02801a3",
+        "retargeted_group_8.obj": "dffcc89d0e273f419a9a8e0c49703d930266be4b5ace080465fe9539b766dc35"
+      }
+    }
+  ],
+  "bc15_sha256": "e0ace451c901eff099035d047e52434a675c69037beca1c2e93abe4cdf8c720e",
+  "atlas_sha256": "1cf240ee44adc0118f0bed85736cb617daa108e282f653fc4675bb1fec82f885",
+  "bc6_sha256": "01fabe37c363e34f558fba82ccee1485cf8fe7f792401d36a91523ca100b130d",
+  "bc3_sha256": "953caf4b7ab4dc5e3ee020405ab8c26d78afff3d5fbdd1bd00b29adca4e4aab7",
+  "protocol_sha256": "078df306bd733a4588ca0149c193f4629d64e89bcb66021da7f41141a626679a",
+  "script_sha256": "30c5a2e4af4a0d2d1c28a2550889040d127c41e771ad14cabcdea30e384ef933",
+  "stock_revision": "9e1f07b159d3cb777f1c67ed31fc11fd117986f4",
+  "demo_sha256": "53d61bc0553c48df0127d0aa8b337250980e7244c4fb938413597d319019f91b",
+  "corrected_module_sha256": "b7375046ebda13ce7a801902a4c039789fed8c37110b3ca787d3339ff18673ce",
+  "corrected_worker_sha256": "a35359424759830476f3ee7f042a51a6b8695e4e1ea3771c82c134c28c57ed2b",
+  "upstream_input_writer_sha256": "8fbc79c152121dadadd369ae37bb7296afb8edb5aed075a8643835f424aa20ef"
+}

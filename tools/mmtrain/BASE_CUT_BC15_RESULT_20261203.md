@@ -1,5 +1,12 @@
 # Simplification domain size at equal face count
 
+> BC-16 found a vertex-count error in the vendored JavaScript simplifier
+> wrapper used for this run. The original face counts, topology checks, and
+> frame scores remain properties of the archived outputs. Repeating the
+> same patch with a different batch changed the generated triangles. Treat
+> the figures below as historical until the group-size sweep is repeated
+> with a corrected wrapper. See the [BC-16 audit and comparison](BASE_CUT_BC16_RESULT_20261203.md).
+
 Groups of up to eight nodes recovered **1.903 dB PSNR** [1.572, 2.258]
 over per-node stock simplification and reduced LDR-FLIP on all 12 models.
 This closed **58.7%** of the baseline PSNR gap to global stock in dB.

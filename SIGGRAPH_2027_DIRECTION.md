@@ -712,6 +712,12 @@ only measures the tested candidate menu under the fixed-interface contract.
 See the [BC-14 result and audit](tools/mmtrain/BASE_CUT_BC14_RESULT_20261203.md).
 
 BC-15 increased the simplification domain to groups of up to eight original
+nodes using a vendored JS/WASM wrapper. BC-16 subsequently found a vertex
+count error in that wrapper. The following BC-15 values remain historical
+until the grouping sweep repeats with the corrected count. See the
+[BC-16 audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md).
+
+BC-15 merged groups of up to eight original
 nodes, summing their quotas and locking group exteriors. The static Iris Xe
 comparison recovered 1.903 dB [1.572, 2.258] over per-node stock and left
 1.341 dB to equal-total-face global stock. All 12 models improved on both
@@ -720,6 +726,14 @@ budgets, and broader simplification. Grouped simplification is established
 in Nanite and meshoptimizer. A paper-facing candidate requires a gain at
 matched switching granularity and complete frame cost against upstream
 clustered LOD. See the [BC-15 result and audit](tools/mmtrain/BASE_CUT_BC15_RESULT_20261203.md).
+
+BC-16 tested the retargeted, corrected group cuts against official
+meshoptimizer v1.3 level one. Eight pairs exactly matched the new stock
+budgets, and four stock outputs failed the source topology gate. On the
+eligible set, the grouped result was −0.914 dB [−1.452, −0.360] with worse
+LDR-FLIP on every model. This closes the tested retargeted design. A new
+candidate needs a different mechanism, current hierarchy controls, and a
+measured quality-cost gain. See the [BC-16 result and audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md).
 
 A separate Mitsuba CPU projective-silhouette fit lowered training loss on two
 reused Khronos assets, but LDR-FLIP worsened on both 24-pair reserved-view

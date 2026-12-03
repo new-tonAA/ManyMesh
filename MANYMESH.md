@@ -9,6 +9,18 @@ standard per-asset ranking matched native sampling in five of 21 assets.
 
 ## What the evidence says
 
+- **Vendored WASM vertex count:** the old JavaScript wrapper passed the
+  float count instead of the vertex count to WASM. The archived grouped
+  meshes and scores still reproduce from saved outputs and image bytes.
+  Keep BC-15 and other results using that worker historical until clean
+  solver runs reproduce their conclusions. See the
+  [wrapper audit and stock comparison](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md).
+- **Current clustered LOD control:** correcting the wrapper and matching
+  exact stock faces left eight topology-admitted models. Against the
+  unmodified meshoptimizer v1.3 demo, grouped minus stock was −0.914 dB
+  [−1.452, −0.360] on Iris Xe, with higher FLIP on all eight. Four stock
+  cuts failed the original topology contract. The grouped cut failed its
+  static quality gate. See the [per-model result](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md).
 - **Simplification domain size:** on 12 reused models, groups of up to
   eight nodes gained +1.903 dB [1.572, 2.258] and reduced LDR-FLIP under
   the same total face budgets as per-node stock. The test recovered 58.7%
