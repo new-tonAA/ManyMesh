@@ -116,6 +116,14 @@ parents passed. This is still new-asset development evidence, but it makes a
 single-model explanation less plausible. See the
 [armchair hardware screen](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_CHINESE_ARMCHAIR_20261205.md).
 
+An exhaustive single-node neighborhood around that armchair cut then forced
+all 150 DAG nodes one at a time and measured each resulting legal whole-scene
+cut. None met the quality floor; the fastest was still 2.99% slower than
+meshoptimizer and the best PSNR candidate was 32.99 dB behind. This closes
+local selection changes around the current hierarchy, without pretending that
+whole-scene losses are additive per node. See the
+[forced-node neighborhood report](tools/mmgeo/FORCED_NODE_NEIGHBORHOOD_CHINESE_ARMCHAIR_20261205.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched

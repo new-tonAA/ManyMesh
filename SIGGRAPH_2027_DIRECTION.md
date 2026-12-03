@@ -75,6 +75,11 @@ matched faces: ManyMesh was 2.86% slower and lost 33.17 dB mean PSNR and
 0.09320 mean LDR-FLIP. Neither this nor the bronze-ray run is the reserved
 held-out confirmation study; see the
 [armchair report](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_CHINESE_ARMCHAIR_20261205.md).
+An exhaustive forced-node neighborhood on the same 150-node armchair DAG
+found 0/150 quality passes; its fastest legal replacement was still 2.99%
+slower than meshoptimizer and its best PSNR candidate remained 32.99 dB
+behind. This closes local one-node selection changes, not a new hierarchy or
+context-aware construction.
 
 The frozen same-child parent-choice screen also failed: substituting one
 already-built legal parent left all eight final FSR1 images byte-identical at

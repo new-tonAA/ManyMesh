@@ -65,6 +65,11 @@ loses 33.17 dB while being 2.86% slower. These close the current DAG/ratio
 implementation on two new assets, but they do not supply per-node receipts for
 the still-unvalidated worst-view selector. See the [bronze-ray report](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_BRONZE_RAY_20261205.md)
 and [armchair report](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_CHINESE_ARMCHAIR_20261205.md).
+The 150-node single-replacement neighborhood around the armchair cut also
+produced 0/150 quality passes; its fastest candidate was 2.99% slower and its
+best PSNR candidate remained 32.99 dB behind meshoptimizer. This closes local
+cut selection changes, while preserving the distinction from a genuinely new
+hierarchy and from additive per-node receipts.
 The same protocol on the CC-BY GlassBrokenWindow development asset also loses
 to same-face meshoptimizer by 2.48 dB mean PSNR and is 2.15% slower after
 matched normals; see
