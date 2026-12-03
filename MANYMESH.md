@@ -606,16 +606,18 @@ See the [four-arm result](tools/mmtrain/PROJECTIVE_RGB_QEM_INITIALIZED_FIT_DEV_2
 
 ## Local verification
 
-On this laptop, the D-drive WSL2 run passed all 95 `test_manymesh` tests,
-including HTTP Range integration with a loopback fixture. Earlier runs passed
-`test_utils` 336/336, Vulkan
-`compute_test` 7/7, and OpenGL `compute_test` 6/7 (the Vulkan-only graphics
-interop case skipped). Both compute runs used CPU llvmpipe, so they are not
-hardware GPU evidence. The full desktop Debug build completed at parallelism 2.
-The Iris Xe OpenGL route still skips all seven compute tests because it exposes
-only Filament feature level 1. Hardware GPU compute and mobile performance are
-unverified. Native Windows launch of unsigned tests remains blocked by Smart
-App Control. See the [CPU suite record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261203.md),
+On this laptop, the current D-drive WSL2 command run passed 94/95
+`test_manymesh` tests; the optional HTTP Range test was skipped because no
+fixture URL was set. The earlier loopback-fixture runner passed that case too.
+Earlier runs passed `test_utils` 336/336, Vulkan `compute_test` 7/7, and
+OpenGL `compute_test` 6/7 (the Vulkan-only graphics interop case skipped).
+Both compute runs used CPU llvmpipe, so they are not hardware GPU evidence.
+The full desktop Debug build completed at parallelism 2. The Iris Xe OpenGL
+route still skips all seven compute tests because it exposes only Filament
+feature level 1. Hardware GPU compute and mobile performance are unverified.
+Native Windows launch of unsigned tests remains blocked by Smart App Control.
+See the [latest CPU suite record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261204.md),
+[previous loopback record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261203.md),
 [compute record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261126.md),
 and [desktop build record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261129.md).
 

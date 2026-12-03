@@ -52,16 +52,18 @@ coverage. This is a development figure, not a benchmark result. See the
 |---|---|---|
 | Reproducible CPU geometry and image-quality evaluation; fixed-view desktop comparisons; Vulkan and OpenGL compute tests under CPU llvmpipe. | Current ManyMesh cuts lose to matched-face QEM and meshoptimizer under native/full-resolution MSAA. The filtered-boundary proxy supplied enough ranking signal on only 4/18 models. | Equal-complete-frame-time quality, physical-phone performance and power, an untouched asset-held-out optimization win, user preference, and a validated custom temporal-method gain. |
 
-On this laptop, `test_manymesh` passed **95/95** in the existing D-drive WSL
-instance, including the HTTP Range integration test with a loopback fixture.
-The earlier `test_utils` run passed 336/336. Vulkan
-`compute_test` passed 7/7 on CPU llvmpipe. OpenGL `compute_test` passed 6/7;
-the remaining graphics-consumes-compute-output test is Vulkan-only and was
-skipped as expected. A full desktop Debug build completed with parallelism 2
-after repairing a zero-byte generated Abseil object left by an interrupted
-build. The Iris Xe OpenGL route still skips all seven compute tests because it
-exposes only Filament feature level 1, so hardware GPU compute remains
-unverified. See the [WSL CPU test record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261203.md),
+On this laptop, the current D-drive WSL run passed **94/95** `test_manymesh`
+tests; the only skip is the optional HTTP Range test without
+`MANYMESH_HTTP_RANGE_TEST_URL`. The earlier loopback-fixture runner passed the
+same suite including that transport case. The earlier `test_utils` run passed
+336/336. Vulkan `compute_test` passed 7/7 on CPU llvmpipe; OpenGL passed 6/7
+because the graphics-consumes-compute-output case is Vulkan-only. A full
+desktop Debug build completed with parallelism 2 after repairing a zero-byte
+generated Abseil object left by an interrupted build. The Iris Xe OpenGL route
+still skips all seven compute tests because it exposes only Filament feature
+level 1, so hardware GPU compute remains unverified. See the [latest WSL CPU
+test record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261204.md),
+[previous loopback record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261203.md),
 [desktop build record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261129.md),
 and [compute-test record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261126.md).
 
