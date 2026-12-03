@@ -38,6 +38,10 @@ coverage. This is a development figure, not a benchmark result. See the
 - Applying FSR1 to the full-source reference recovered the native PSNR
   ranking on 18 of 21 models at 640×360 on Iris Xe. A full-resolution MSAA
   reference recovered it on five. [Reference comparison](tools/mmtrain/OPERATOR_FLOOR_DECOMPOSITION_RESULT_20261201.md)
+- A same-face Iris Xe/D3D12 hardware screen closed the tested ManyMesh
+  threshold/ratio cuts against meshoptimizer: at 2,756 faces ManyMesh was
+  0.0483 ms / 32.25 dB, while meshoptimizer was 0.0512 ms / 45.25 dB. This is
+  a negative control, not a mobile or SIGGRAPH result. [Hardware curve](tools/mmgeo/HARDWARE_QUALITY_COST_CURVE_20261204.md)
 - The archived WASM simplifier read an incorrect vertex count, so earlier
   experiments using that wrapper retain their measured image scores as
   historical results. [Vertex-count and batch-order audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)

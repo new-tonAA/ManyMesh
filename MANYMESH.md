@@ -25,6 +25,14 @@ The earlier FSR1 final-image fitting and differentiable fixed-topology/DAG
 experiments remain in this document as dated negative controls. They are not
 parallel active directions and are not a SIGGRAPH contribution claim.
 
+The first Iris Xe/D3D12 hardware quality-cost curve also closes the tested
+threshold/ratio implementation: at 2,756 faces it measured 0.0483 ms with
+32.25 dB PSNR for ManyMesh versus 0.0512 ms and 45.25 dB for same-face
+meshoptimizer. The small time difference fails the fixed quality floor by a
+large margin. The open question therefore requires a different selection
+mechanism, not another threshold or ratio sweep. See the
+[hardware quality-cost control](tools/mmgeo/HARDWARE_QUALITY_COST_CURVE_20261204.md).
+
 ## What the evidence says
 
 - **Face allocation with fixed group interfaces:** on the eight BC-16
