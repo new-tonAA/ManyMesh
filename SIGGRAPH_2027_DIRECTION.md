@@ -139,6 +139,13 @@ new hierarchy construction. The next experiment must change hierarchy
 geometry or introduce a measured tile-aware construction objective. See the
 [multi-node screen](tools/mmgeo/MULTINODE_COMPOSITE_ARMCHAIR_SCREEN_20261206.md).
 
+A research-only tile-aware grouping policy then changed parent organization
+using projected 16x16 tile unions over three frozen views. The selected mesh
+had the same canonical triangle set and image metrics as the baseline, while
+its Iris Xe p50 was 3.58% slower than meshoptimizer. Close grouping-only tile
+awareness; the remaining experiment must change parent geometry or cluster
+construction itself. See the [tile-aware grouping screen](tools/mmgeo/TILE_AWARE_GROUPING_ARMCHAIR_SCREEN_20261206.md).
+
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face
 meshoptimizer control; ratio 0.65 was still 0.3982 dB lower in mean PSNR and

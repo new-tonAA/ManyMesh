@@ -1176,6 +1176,56 @@ TEST(ManyMesh, LodGraphCoversLeavesAndSelectsANonOverlappingCut) {
     }
 }
 
+TEST(ManyMesh, TileAwareGroupingPreservesLegalCoverage) {
+    Mesh const mesh = makeGrid(32, 32, {}, 1.0f, 0.5f);
+    LodGraphOptions options;
+    options.clusterize.maxVertices = 64;
+    options.clusterize.maxTriangles = 64;
+    options.clustersPerNode = 8;
+    options.levels = 4;
+    options.ratio = 0.5f;
+    options.simplify.qualityGate = true;
+    options.grouping.tileAware = true;
+    options.grouping.tileSize = 16;
+    ViewCamera camera;
+    camera.eye = { 16.0f, 16.0f, 80.0f };
+    camera.target = { 16.0f, 16.0f, 0.0f };
+    camera.screenWidth = 1280;
+    camera.screenHeight = 720;
+    camera.near = 0.1f;
+    camera.far = 1000.0f;
+    options.grouping.views = { camera };
+
+    LodGraph const graph = buildLodGraph(mesh, options);
+    ASSERT_FALSE(graph.nodes.empty());
+    EXPECT_EQ(graph.baseTriangles, mesh.triangleCount());
+
+    std::set<uint32_t> reachable;
+    std::vector<uint32_t> stack = graph.roots;
+    while (!stack.empty()) {
+        uint32_t const node = stack.back();
+        stack.pop_back();
+        ASSERT_LT(node, graph.nodes.size());
+        EXPECT_TRUE(reachable.insert(node).second);
+        for (uint32_t child: graph.nodes[node].children) {
+            stack.push_back(child);
+        }
+    }
+    EXPECT_EQ(reachable.size(), graph.nodes.size());
+
+    std::vector<Triangle> leafTriangles;
+    for (uint32_t leaf: graph.leaves) {
+        for (size_t i = 0; i + 2 < graph.nodes[leaf].indices.size(); i += 3) {
+            Triangle triangle = { graph.nodes[leaf].indices[i], graph.nodes[leaf].indices[i + 1],
+                graph.nodes[leaf].indices[i + 2] };
+            std::sort(triangle.begin(), triangle.end());
+            leafTriangles.push_back(triangle);
+        }
+    }
+    std::sort(leafTriangles.begin(), leafTriangles.end());
+    EXPECT_EQ(leafTriangles, trianglesOf(mesh));
+}
+
 TEST(ManyMesh, LodGraphBuildIsDeterministicAcrossSerialAndParallelWork) {
     Mesh mesh = makeGrid(32, 32, {}, 1.0f, 0.5f);
     mesh.normals.assign(mesh.positions.size(), { 0.0f, 0.0f, 1.0f });

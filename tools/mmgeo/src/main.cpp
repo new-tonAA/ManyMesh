@@ -70,6 +70,8 @@ struct Options {
     float targetError = 1e-2f;
 
     uint32_t dagGroupSize = 8;
+    bool tileAwareGrouping = false;
+    uint32_t groupingTileSize = 16;
     std::string dagDiagnostics;
     uint64_t dagDiagnosticWork = 0;
     bool useTier = true;
@@ -160,6 +162,9 @@ Options:
   --split-charts 0|1   keep clusters inside connected attribute charts (default: 1)
   --group-size N       clusters merged into one simplification unit (default: 1)
   --dag-group N        children merged into one DAG parent per level (default: 8)
+  --tile-aware-grouping 0|1
+                       arrange adjacent DAG groups by projected tile footprint (research only)
+  --grouping-tile N    tile edge length for tile-aware grouping (default: 16)
   --dag-diagnostics P  write detailed build ledger and read-only regroup trials to JSON
   --dag-diagnostic-work N additional input-triangle budget (default: 0, ledger only)
   --tier maximum|balanced|aggressive
@@ -1560,6 +1565,22 @@ ViewCamera makeCamera(Options const& options, Mesh const& mesh) {
     return camera;
 }
 
+std::vector<ViewCamera> makeTileGroupingViews(ViewCamera const& camera) {
+    std::vector<ViewCamera> views = { camera };
+    math::float3 const offset = camera.eye - camera.target;
+    float const cosine = std::cos(0.7853981633974483f);
+    float const sine = std::sin(0.7853981633974483f);
+    for (float const sign: { -1.0f, 1.0f }) {
+        ViewCamera orbit = camera;
+        math::float3 rotated = offset;
+        rotated.x = offset.x * cosine - sign * offset.z * sine;
+        rotated.z = sign * offset.x * sine + offset.z * cosine;
+        orbit.eye = camera.target + rotated;
+        views.push_back(orbit);
+    }
+    return views;
+}
+
 //! Does the option named by this argument require a value?
 bool optionRequiresValue(char const* arg, utils::getopt::option const* table) {
     if (arg[0] != '-' || arg[1] == '\0') {
@@ -1625,6 +1646,8 @@ int handleArguments(int argc, char* argv[], Options* options) {
         { "split-charts", utils::getopt::required_argument, 0, 'c' },
         { "group-size", utils::getopt::required_argument, 0, 'g' },
         { "dag-group", utils::getopt::required_argument, 0, 'D' },
+        { "tile-aware-grouping", utils::getopt::required_argument, 0, 260 },
+        { "grouping-tile", utils::getopt::required_argument, 0, 261 },
         { "dag-diagnostics", utils::getopt::required_argument, 0, 258 },
         { "dag-diagnostic-work", utils::getopt::required_argument, 0, 259 },
         { "tier", utils::getopt::required_argument, 0, 'T' },
@@ -1691,6 +1714,19 @@ int handleArguments(int argc, char* argv[], Options* options) {
                     return -1;
                 }
                 options->oracleComposites = uint32_t(count);
+                break;
+            }
+            case 260:
+                options->tileAwareGrouping = atoi(arg) != 0;
+                break;
+            case 261: {
+                char* end = nullptr;
+                unsigned long const tile = std::strtoul(arg, &end, 10);
+                if (end == arg || *end != '\0' || tile == 0 || tile > 4096) {
+                    std::cerr << "--grouping-tile expects an integer in [1, 4096]" << std::endl;
+                    return -1;
+                }
+                options->groupingTileSize = uint32_t(tile);
                 break;
             }
             case '?':
@@ -2030,6 +2066,7 @@ int main(int argc, char* argv[]) {
         simplifyOptions.cornerSimplify = options.cornerSeam;
         simplifyOptions.cornerSplitDivergentUv = options.cornerSplitUv;
 
+        ViewCamera const camera = makeCamera(options, mesh);
         LodGraphOptions graphOptions;
         graphOptions.clusterize.maxVertices = options.clusterVertices;
         graphOptions.clusterize.maxTriangles = options.clusterTriangles;
@@ -2039,6 +2076,11 @@ int main(int argc, char* argv[]) {
         graphOptions.levels = options.levels;
         graphOptions.ratio = options.ratio;
         graphOptions.simplify = simplifyOptions;
+        if (options.tileAwareGrouping) {
+            graphOptions.grouping.tileAware = true;
+            graphOptions.grouping.tileSize = options.groupingTileSize;
+            graphOptions.grouping.views = makeTileGroupingViews(camera);
+        }
         LodGraphDiagnostics diagnostics;
         if (!options.dagDiagnostics.empty()) graphOptions.diagnostics = &diagnostics;
         graphOptions.diagnosticTriangleBudget = options.dagDiagnosticWork;
@@ -2200,7 +2242,6 @@ int main(int argc, char* argv[]) {
             return 1;
         }
         LodTierProfile const profile = lodTierProfile(tier);
-        ViewCamera const camera = makeCamera(options, mesh);
         LodGraphSelection const selection =
                 options.useTargetRatio
                         ? selectLodGraphAtRatio(graph, camera, options.targetTriangleRatio,

@@ -127,8 +127,24 @@ struct LodGraphDiagnostics {
     double trialSeconds = 0;
 };
 
+//! Optional research-time policy for arranging adjacent leaf nodes into parent groups.
+struct LodGroupingOptions {
+    //! When true, prefer adjacent groups with a smaller projected tile footprint.
+    bool tileAware = false;
+
+    //! Tile edge length used by the projected footprint proxy.
+    uint32_t tileSize = 16;
+
+    //! Frozen cameras used only during offline grouping. An empty list falls back to distance
+    //! grouping even when tileAware is true.
+    std::vector<ViewCamera> views;
+};
+
 struct LodGraphOptions {
     ClusterizeOptions clusterize;
+
+    //! Optional offline grouping policy. The default preserves the distance-based builder.
+    LodGroupingOptions grouping;
 
     //! Number of child nodes merged into one parent at each hierarchy level.
     uint32_t clustersPerNode = 8;

@@ -192,6 +192,14 @@ saved hierarchy. The next experiment must construct different hierarchy
 geometry or use a measured tile-aware construction objective. See the
 [multi-node composite screen](tools/mmgeo/MULTINODE_COMPOSITE_ARMCHAIR_SCREEN_20261206.md).
 
+A research-only tile-aware grouping policy then organized adjacent children by
+projected 16x16 tile footprint over three frozen views. It changed the graph
+and MMB hashes but produced the same canonical 1,337-face triangle set and
+identical image metrics as the baseline; its Iris Xe p50 was 3.58% slower than
+meshoptimizer. This closes grouping-only tile awareness. The next candidate
+must change parent geometry or cluster construction itself. See the [tile-aware
+grouping screen](tools/mmgeo/TILE_AWARE_GROUPING_ARMCHAIR_SCREEN_20261206.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched
