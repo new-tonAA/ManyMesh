@@ -184,6 +184,14 @@ the eligible rows, 0/31 passed the full quality floor and 0/31 passed the
 the next candidate must rebuild hierarchy geometry or introduce a measured
 tile-aware cost model. See the [contour neighborhood screen](tools/mmgeo/CONTOUR_AWARE_NEIGHBORHOOD_ARMCHAIR_SCREEN_20261205.md).
 
+A bounded multi-node oracle then generated 64 distinct, exact-1,337-face
+composites from the same DAG. None passed the quality floor; the best PSNR was
+33.9426 dB versus meshoptimizer's 39.1457 dB, and the fastest candidate was
+1.55% slower. This closes finite single- and multi-node reallocation on the
+saved hierarchy. The next experiment must construct different hierarchy
+geometry or use a measured tile-aware construction objective. See the
+[multi-node composite screen](tools/mmgeo/MULTINODE_COMPOSITE_ARMCHAIR_SCREEN_20261206.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched

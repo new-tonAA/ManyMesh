@@ -131,6 +131,14 @@ single active experiment must change hierarchy construction or use a measured
 tile-aware cost model; further selector-weight sweeps are not justified. See
 the [neighborhood screen](tools/mmgeo/CONTOUR_AWARE_NEIGHBORHOOD_ARMCHAIR_SCREEN_20261205.md).
 
+A bounded multi-node oracle next exported 64 distinct, exact-1,337-face
+composites from that same DAG. None passed the quality bundle; the best PSNR
+was 33.9426 dB versus meshoptimizer's 39.1457 dB, and the fastest candidate
+was 1.55% slower. This closes finite reallocation of the saved hierarchy, not
+new hierarchy construction. The next experiment must change hierarchy
+geometry or introduce a measured tile-aware construction objective. See the
+[multi-node screen](tools/mmgeo/MULTINODE_COMPOSITE_ARMCHAIR_SCREEN_20261206.md).
+
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face
 meshoptimizer control; ratio 0.65 was still 0.3982 dB lower in mean PSNR and
