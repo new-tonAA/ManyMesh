@@ -68,6 +68,9 @@ PSNR under hardware rendering, so it cannot reopen the old ratio line.
 An index-only meshoptimizer vertex-cache reorder kept quality identical but
 was 0.73% slower at p50 in a longer Iris Xe run; close that engineering
 control as well. See the [reorder screen](tools/mmgeo/INDEX_CACHE_REORDER_SCREEN_20261204.md).
+An exact unique-vertex/binning proxy on three stored graphs found no strictly
+dominating legal threshold cut, so it also cannot be used to claim a free
+performance win. See the [vertex/binning frontier screen](tools/mmgeo/CUT_VERTEX_BIN_FRONTIER_20261204.md).
 
 ## Operator floor dominates the standard FSR1 metric: measurement gate passed
 

@@ -71,6 +71,13 @@ with regressions on smaller graphs. The binary parser and page decoder accepted
 the reordered files, but no hardware network gain is claimed. See the [MMB
 page-locality screen](tools/mmgeo/MMB_PAGE_LOCALITY_SCREEN_20261204.md).
 
+The next cost proxy also failed to expose a free win: exact unique canonical
+vertex counts were added to triangle/binning work for legal accumulated-error
+cuts. On three reusable graphs, every threshold remained on the error/triangle/
+vertex frontier, so no stored cut was strictly dominated. This closes the
+same-tree vertex/binning proxy before hardware timing; it does not prove that
+the hierarchy is hardware-optimal. See the [vertex/binning frontier screen](tools/mmgeo/CUT_VERTEX_BIN_FRONTIER_20261204.md).
+
 ## What the evidence says
 
 - **Face allocation with fixed group interfaces:** on the eight BC-16
