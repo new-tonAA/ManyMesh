@@ -64,6 +64,13 @@ one, but median Iris Xe/D3D12 GPU time increased 3.48% for the source arm and
 unchanged. This closes draw-count-only batching as a method. See the
 [static batching screen](tools/mmtrain/STATIC_BATCHING_SCREEN_20261204.md).
 
+A lossless MMB node-order screen also failed as a stable streaming method:
+level-major order reduced fetched bytes on some 4 KiB pages, but the median
+change was only -4.25% across 10 graphs and 0% at the default 64 KiB page size,
+with regressions on smaller graphs. The binary parser and page decoder accepted
+the reordered files, but no hardware network gain is claimed. See the [MMB
+page-locality screen](tools/mmgeo/MMB_PAGE_LOCALITY_SCREEN_20261204.md).
+
 ## What the evidence says
 
 - **Face allocation with fixed group interfaces:** on the eight BC-16

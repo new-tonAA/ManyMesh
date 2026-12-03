@@ -46,6 +46,14 @@ evidence, not a contribution; any remaining performance proposal must change
 meshlet/hierarchy construction or use a measured tile-aware cost model. See
 the [static batching screen](tools/mmtrain/STATIC_BATCHING_SCREEN_20261204.md).
 
+A lossless MMB node-order control was screened next. Level-major order gave a
+4 KiB-page median reduction of only 4.25% across ten existing graphs, regressed
+some small graphs, and gave 0% median change at the default 64 KiB page size.
+The production parser accepted the remapped files, but no network or hardware
+gain was measured. This closes node-order-only layout as a contribution; it is
+retained only as a documented streaming control. See the [page-locality
+screen](tools/mmgeo/MMB_PAGE_LOCALITY_SCREEN_20261204.md).
+
 The frozen same-child parent-choice screen also failed: substituting one
 already-built legal parent left all eight final FSR1 images byte-identical at
 the same face count and boundary. This closes that specific pair and gives no

@@ -33,6 +33,13 @@ quality change. This closes draw-count-only batching and leaves hierarchy
 construction or a measured tile-aware cost model as the only credible next
 mechanisms. See the [batching screen](tools/mmtrain/STATIC_BATCHING_SCREEN_20261204.md).
 
+A lossless MMB node-order control was screened against the same streaming goal.
+Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over
+10 existing graphs and changed the default 64 KiB median by 0%; several small
+graphs regressed. The production parser accepted the remapped files, but no
+network measurement was made. This closes node-order-only layout as a research
+method. See the [page-locality screen](tools/mmgeo/MMB_PAGE_LOCALITY_SCREEN_20261204.md).
+
 No optimized fitting candidate has passed a development gate. The 21-model
 Filament FSR1 screen and its 640x360 follow-up did pass a preregistered
 operator-interaction gate: the relative geometry ranking changes between
