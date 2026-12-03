@@ -50,6 +50,7 @@ The legal-cut solver is now executable with injectable per-node quality and
 cost receipts; its triangle-proxy pilot is documented in the [selector pilot](tools/mmgeo/QUALITY_COST_SELECTOR_PILOT_20261203.md).
 The first software-only metric plumbing is recorded in the [quality preflight](tools/mmgeo/QUALITY_PREFLIGHT_20261204.md)
 and carries no hardware-cost claim.
+The first multi-threshold image-quality curve is recorded in the [threshold-cut calibration](tools/mmgeo/QUALITY_CURVE_20261204.md).
 
 ## Operator floor dominates the standard FSR1 metric: measurement gate passed
 
