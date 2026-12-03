@@ -60,7 +60,8 @@ is admitted. Its executable contract and smoke test are recorded in the
 the three-view Iris Xe calibration rejects the old ratio cut but does not yet
 exercise the new selector on untouched assets; see the [hardware calibration](tools/mmgeo/MULTIVIEW_HARDWARE_QUALITY_FLOOR_CALIBRATION_20261204.md).
 The same protocol on the CC-BY GlassBrokenWindow development asset also loses
-to same-face meshoptimizer by 12.67 dB mean PSNR and is slightly slower; see
+to same-face meshoptimizer by 2.48 dB mean PSNR and is 2.15% slower after
+matched normals; see
 the [cross-asset screen](tools/mmgeo/MULTIVIEW_HARDWARE_CROSS_ASSET_20261204.md).
 
 ## Operator floor dominates the standard FSR1 metric: measurement gate passed

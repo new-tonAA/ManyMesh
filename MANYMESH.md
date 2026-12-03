@@ -47,9 +47,10 @@ worst-view floor: the ratio cut averaged 31.3629 dB versus meshoptimizer's
 still one reused development asset and is not held-out evidence. See the
 [multi-view hardware calibration](tools/mmgeo/MULTIVIEW_HARDWARE_QUALITY_FLOOR_CALIBRATION_20261204.md).
 On a second CC-BY development asset, GlassBrokenWindow, a 487-face ManyMesh
-cut scored 21.9016 dB versus 34.5761 dB for same-face meshoptimizer and was
-slightly slower. This cross-asset screen also fails the quality floor; it is
-not held-out confirmation. See the [cross-asset hardware screen](tools/mmgeo/MULTIVIEW_HARDWARE_CROSS_ASSET_20261204.md).
+cut scored 38.8077 dB versus 41.2896 dB for same-face meshoptimizer and was
+2.15% slower after matched area-weighted normals. This cross-asset screen also
+fails the quality floor; it is not held-out confirmation. See the
+[cross-asset hardware screen](tools/mmgeo/MULTIVIEW_HARDWARE_CROSS_ASSET_20261204.md).
 
 ## What the evidence says
 
