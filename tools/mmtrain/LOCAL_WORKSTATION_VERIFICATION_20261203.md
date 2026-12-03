@@ -109,3 +109,9 @@ only `ComputeTest.graphicsConsumesComputeOutput` skipped because that case is
 Vulkan-only. These are CPU software-renderer checks, not hardware Iris Xe or
 mobile performance evidence. The current compute logs are retained outside
 Git under `out/wsl-current-main-compute-*.log`.
+
+After the current-main evidence was recorded, `ninja -t clean compute_test`
+removed 536 compute target artifacts. The build directory returned from about
+22 GiB to about 20 GiB and WSL reported 79 GiB used on its 1-TiB filesystem.
+The verified binaries are represented by the hashes and logs above; no second
+build directory or package cache was retained.
