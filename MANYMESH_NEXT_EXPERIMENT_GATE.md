@@ -1,6 +1,6 @@
 # ManyMesh experiment gates
 
-Updated 2026-12-03. **The base cut deficit remains the open research question.**
+Updated 2026-12-04. **The base cut deficit remains the open research question.**
 BC-1 measured the cost of the static seam contract. BC-2 measured a separate
 node quota penalty. The remaining equal-face gap motivates a placement control.
 The published SIGGRAPH 2027 schedule lists the submission form for 21 January,
@@ -53,6 +53,11 @@ and carries no hardware-cost claim.
 The first multi-threshold image-quality curve is recorded in the [threshold-cut calibration](tools/mmgeo/QUALITY_CURVE_20261204.md).
 The first Iris Xe/D3D12 same-face hardware comparison closes the tested
 threshold/ratio variant against meshoptimizer; see the [hardware quality-cost curve](tools/mmgeo/HARDWARE_QUALITY_COST_CURVE_20261204.md).
+The next implementation is a worst-view quality-floor selector: every
+calibration view must stay under its declared loss floor before a cheaper cut
+is admitted. Its executable contract and smoke test are recorded in the
+[multi-view selector report](tools/mmgeo/MULTIVIEW_QUALITY_FLOOR_SELECTOR_20261204.md);
+no hardware or held-out result exists yet.
 
 ## Operator floor dominates the standard FSR1 metric: measurement gate passed
 

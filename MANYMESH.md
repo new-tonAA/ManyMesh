@@ -1,6 +1,6 @@
 # ManyMesh research status
 
-Updated 2026-12-03. **No SIGGRAPH-ready contribution is established.** The
+Updated 2026-12-04. **No SIGGRAPH-ready contribution is established.** The
 current cluster cuts lose to matched-face QEM and meshoptimizer controls, and
 no tested optimization has passed its strongest-baseline gate. The FSR1
 comparison that framed the last phase used a full-resolution reference. On the
@@ -24,6 +24,14 @@ benchmark/negative-result study.
 The earlier FSR1 final-image fitting and differentiable fixed-topology/DAG
 experiments remain in this document as dated negative controls. They are not
 parallel active directions and are not a SIGGRAPH contribution claim.
+
+The next implementation uses a worst-view quality floor rather than one
+scalar threshold: a candidate cut is admitted only when every frozen
+calibration view remains within its LDR-FLIP, silhouette, SSIM, and topology
+margins. The selector contract and smoke test are documented in the
+[multi-view selector report](tools/mmgeo/MULTIVIEW_QUALITY_FLOOR_SELECTOR_20261204.md).
+This is an unvalidated mechanism until it has measured quality and complete
+hardware cost on untouched assets.
 
 The first Iris Xe/D3D12 hardware quality-cost curve also closes the tested
 threshold/ratio implementation: at 2,756 faces it measured 0.0483 ms with

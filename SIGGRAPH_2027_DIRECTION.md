@@ -1,6 +1,6 @@
 # SIGGRAPH 2027 research direction
 
-Updated 2026-12-03. The technical paper still needs a method that wins
+Updated 2026-12-04. The technical paper still needs a method that wins
 against a strong baseline and transfers to untouched assets. The official
 2027 Technical Papers deadlines are 21 January for the submission form,
 28 January for the paper and supplements, and 29 January for checksum
@@ -19,7 +19,10 @@ unmodified v1.3 cut under the same camera path and hardware. The hypothesis is
 rejected unless it reduces complete GPU frame time or vertex/triangle
 bandwidth on untouched assets without a quality regression. This is not yet a
 SIGGRAPH contribution; no mobile claim is allowed before a hardware-phone
-measurement. See the [frozen experiment gate](MANYMESH_NEXT_EXPERIMENT_GATE.md).
+measurement. The next implementation uses a worst-view quality floor instead
+of a scalar threshold; its contract is recorded in the [multi-view selector
+report](tools/mmgeo/MULTIVIEW_QUALITY_FLOOR_SELECTOR_20261204.md). See the
+[frozen experiment gate](MANYMESH_NEXT_EXPERIMENT_GATE.md).
 
 The frozen same-child parent-choice screen also failed: substituting one
 already-built legal parent left all eight final FSR1 images byte-identical at

@@ -6,6 +6,11 @@ when its measured quality loss is below the ceiling, or it may be replaced by
 its children.  The cheaper legal option is retained.  The cost table can later
 come from GPU timing, vertex bandwidth, bytes, or tile counters; the default
 uses graph fields only and is a proxy unit test.
+The optional multi-view mode uses a hard per-view quality floor.  A node is
+admissible only when every supplied calibration view stays below its floor;
+this prevents a low mean error from hiding a catastrophic view-specific
+regression.  It is deliberately conservative and still requires measured
+receipts before it can support a performance claim.
 """
 
 import argparse
@@ -93,6 +98,53 @@ def load_values(path, key, nodes):
     return values
 
 
+def load_multiview_quality(path, nodes):
+    """Load per-node quality vectors and per-view floors.
+
+    The JSON shape is::
+
+        {"views": {"front": {"0": 0.1, ...}, ...},
+         "floors": {"front": 1.0, ...}}
+
+    Floors are optional in the receipt and can be supplied separately with
+    ``--quality-floor-json``.  A scalar ``values`` map remains supported by
+    the legacy path in ``main``.
+    """
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    views = payload.get("views") if isinstance(payload, dict) else None
+    if not isinstance(views, dict) or not views:
+        raise ValueError("multi-view quality JSON needs a non-empty 'views' object")
+    result = {}
+    for view, values in views.items():
+        if not isinstance(values, dict):
+            raise ValueError(f"quality view {view!r} must be an object")
+        converted = {int(node_id): float(value) for node_id, value in values.items()}
+        if set(converted) != set(nodes):
+            raise ValueError(f"quality view {view!r} does not cover exactly the graph nodes")
+        if any(not math.isfinite(value) or value < 0 for value in converted.values()):
+            raise ValueError(f"quality view {view!r} contains invalid values")
+        result[str(view)] = converted
+    embedded_floors = payload.get("floors", {})
+    if embedded_floors and set(embedded_floors) != set(result):
+        raise ValueError("embedded quality floors must cover exactly the quality views")
+    return result, {str(view): float(value) for view, value in embedded_floors.items()}
+
+
+def load_floors(path, embedded, views):
+    if path is None:
+        floors = embedded
+    else:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(payload, dict) and "floors" in payload:
+            payload = payload["floors"]
+        floors = {str(view): float(value) for view, value in payload.items()}
+    if set(floors) != set(views):
+        raise ValueError("quality floors must cover exactly the quality views")
+    if any(not math.isfinite(value) or value < 0 for value in floors.values()):
+        raise ValueError("quality floors must be finite and non-negative")
+    return floors
+
+
 def main():
     root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__)
@@ -101,7 +153,9 @@ def main():
     parser.add_argument("--mesh", type=Path,
                         default=root / "out/codex-siggraph-homepage/third_party/meshoptimizer/demo/pirate.obj")
     parser.add_argument("--quality-json", type=Path,
-                        help="JSON mapping node id to measured quality loss")
+                        help="JSON mapping node id to quality, or multi-view {views,floors}")
+    parser.add_argument("--quality-floor-json", type=Path,
+                        help="JSON mapping view name to its hard multi-view quality floor")
     parser.add_argument("--cost-json", type=Path,
                         help="JSON mapping node id to measured cost")
     parser.add_argument("--max-quality", type=float,
@@ -114,40 +168,71 @@ def main():
     graph = json.loads(args.graph.read_text(encoding="utf-8"))
     nodes = {node["id"]: node for node in graph["dag"]}
     validate(nodes, graph["roots"])
-    if args.quality_json is None:
+    multiview = None
+    floors = None
+    if args.quality_json is not None:
+        try:
+            quality_payload = json.loads(args.quality_json.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            quality_payload = None
+        if isinstance(quality_payload, dict) and "views" in quality_payload:
+            multiview, embedded_floors = load_multiview_quality(args.quality_json, nodes)
+            floors = load_floors(args.quality_floor_json, embedded_floors, multiview)
+            quality = None
+            quality_source = str(args.quality_json)
+        elif args.quality_floor_json is not None:
+            raise ValueError("--quality-floor-json requires multi-view quality JSON")
+        else:
+            quality = load_values(args.quality_json, "quality", nodes)
+            quality_source = str(args.quality_json)
+    elif args.quality_floor_json is not None:
+        raise ValueError("--quality-floor-json requires --quality-json")
+    else:
         quality = projected_errors(graph, args.mesh, args.screen, args.fov_y)
         quality_source = "projected accumulatedError proxy"
-    else:
-        quality = load_values(args.quality_json, "quality", nodes)
-        quality_source = str(args.quality_json)
     costs = load_values(args.cost_json, "tri", nodes)
-    if any(not math.isfinite(value) or value < 0 for value in quality.values()):
+    if quality is not None and any(not math.isfinite(value) or value < 0 for value in quality.values()):
         raise ValueError("quality values must be finite and non-negative")
     if any(not math.isfinite(value) or value < 0 for value in costs.values()):
         raise ValueError("cost values must be finite and non-negative")
 
     stored = set(graph["selectedNodes"])
-    stored_quality = max((quality[node_id] for node_id in stored), default=0.0)
-    max_quality = stored_quality if args.max_quality is None else args.max_quality
-    thresholds = sorted({value for value in quality.values() if value <= max_quality})
-    if not thresholds:
-        raise ValueError("quality ceiling admits no node")
+    if multiview is not None:
+        if args.max_quality is not None:
+            raise ValueError("--max-quality cannot be combined with multi-view floors")
+        stored_quality = {view: max((values[node_id] for node_id in stored), default=0.0)
+                          for view, values in multiview.items()}
+        thresholds = [floors]
+    else:
+        stored_quality = max((quality[node_id] for node_id in stored), default=0.0)
+        max_quality = stored_quality if args.max_quality is None else args.max_quality
+        thresholds = sorted({value for value in quality.values() if value <= max_quality})
+        if not thresholds:
+            raise ValueError("quality ceiling admits no node")
 
     def solve_node(node_id, threshold):
         node = nodes[node_id]
         children = node.get("children", [])
         parent_option = None
-        if quality[node_id] <= threshold:
+        if multiview is None:
+            parent_admissible = quality[node_id] <= threshold
+        else:
+            parent_admissible = all(multiview[view][node_id] <= threshold[view] for view in multiview)
+        if parent_admissible:
             parent_option = (costs[node_id], [node_id])
         if children:
-            child_cost = 0.0
-            child_nodes = []
-            for child in children:
-                cost, selected = solve_node(child, threshold)
-                child_cost += cost
-                child_nodes.extend(selected)
-            child_option = (child_cost, child_nodes)
-            if parent_option is None or child_option[0] < parent_option[0]:
+            try:
+                child_cost = 0.0
+                child_nodes = []
+                for child in children:
+                    cost, selected = solve_node(child, threshold)
+                    child_cost += cost
+                    child_nodes.extend(selected)
+            except ValueError:
+                child_option = None
+            else:
+                child_option = (child_cost, child_nodes)
+            if child_option is not None and (parent_option is None or child_option[0] < parent_option[0]):
                 return child_option
         if parent_option is None:
             raise ValueError(f"quality ceiling cannot be met under node {node_id}")
@@ -164,13 +249,22 @@ def main():
         options.append({"qualityCeiling": threshold, "cost": total_cost,
                         "triangles": sum(nodes[node_id]["tri"] for node_id in selected),
                         "selectedNodes": sorted(selected)})
-    best = min(options, key=lambda row: (row["cost"], row["qualityCeiling"], row["triangles"]))
+    best = min(options, key=lambda row: (row["cost"], row["triangles"],
+                                         json.dumps(row["qualityCeiling"], sort_keys=True)))
+    selected_quality = ({view: max((values[node_id] for node_id in best["selectedNodes"]), default=0.0)
+                         for view, values in multiview.items()}
+                       if multiview is not None
+                       else max((quality[node_id] for node_id in best["selectedNodes"]), default=0.0))
     result = {
         "status": "quality_cost_cut_selected",
         "method": "recursive legal-cut dynamic program over quality thresholds",
         "qualitySource": quality_source,
         "costSource": str(args.cost_json) if args.cost_json else "node.tri proxy",
-        "maxQuality": max_quality,
+        "maxQuality": None if multiview is not None else max_quality,
+        "multiViewQualityFloor": floors,
+        "storedQuality": stored_quality,
+        "selectedQuality": selected_quality,
+        "selectionMode": "worst-view hard floor" if multiview is not None else "scalar ceiling",
         "thresholdsEvaluated": len(options),
         "storedSelection": {"quality": stored_quality,
                             "cost": sum(costs[node_id] for node_id in stored),
