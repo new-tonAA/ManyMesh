@@ -243,6 +243,14 @@ the current default construction as a performance-quality candidate rather
 than just a single-budget failure. See the [multi-budget hardware frontier](tools/mmgeo/MULTI_BUDGET_HARDWARE_FRONTIER_20261210.md)
 and its raw receipts.
 
+The existing cut-local compaction path was then measured as a zero-quality-loss
+performance baseline. At the 50% cuts it removes 53.0% of vertex slots on
+`bronze_ray_statue` and 49.5% on `chinese_armchair`, equivalent to 17,120 B and
+24,480 B at a representative 32-byte position/normal/UV stride. This reduces
+resident and transfer bytes only; it is not a measured GPU-ms or mobile win,
+and it is standard engineering rather than a SIGGRAPH contribution. See the
+[compaction screen](tools/mmgeo/CUT_LOCAL_VERTEX_COMPACTION_SCREEN_20261211.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched

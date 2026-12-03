@@ -86,6 +86,12 @@ slower in five pairs. The nearest point was still 2.10 dB lower and 4.65%
 slower. This closes the default construction as a performance-quality
 candidate; see the [multi-budget hardware frontier](tools/mmgeo/MULTI_BUDGET_HARDWARE_FRONTIER_20261210.md).
 
+The existing `compactLodSelection` path supplies a strict zero-quality-loss
+engineering baseline: the tested 50% cuts remove 53.0% and 49.5% of vertex
+slots on bronze ray and armchair, respectively. Treat this as transfer/resident
+byte accounting only; it is not a frame-time result or a novelty claim. See the
+[cut-local compaction screen](tools/mmgeo/CUT_LOCAL_VERTEX_COMPACTION_SCREEN_20261211.md).
+
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over
 10 existing graphs and changed the default 64 KiB median by 0%; several small
