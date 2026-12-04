@@ -71,6 +71,8 @@ mmgeo <input mesh> [options]
   --dag-group N         children merged into one DAG parent (default: 8)
   --quality-cost-grouping 0|1
                         research-only shared-edge release per projected tile grouping
+  --boundary-aware-retry 0|1
+                        research-only rejected-group split with minimal cross-half shared vertices
   --tier maximum|balanced|aggressive
                         DAG selection tier (default: balanced)
   --target-ratio F      DAG selection: smallest cut reaching this triangle ratio

@@ -513,6 +513,14 @@ bronze was **7.5164 dB** below meshoptimizer and **2.45%** slower. This closes
 the policy; do not tune its ratio or tile size. See the [quality-cost grouping
 screen](tools/mmgeo/QUALITY_COST_GROUPING_SCREEN_20261204.md).
 
+A narrower retry control then enumerated all three axis-contiguous cuts for a
+rejected parent, minimizing cross-half shared canonical vertices before
+triangle imbalance. It preserved the strict topology and boundary gates, but
+the frozen armchair and bronze cuts were exactly the existing **1,337-face /
+33-draw** and **922-face / 6-draw** outputs. This is a **0/2 no-op** and is
+closed; the research switch remains off by default for audit only. See the
+[boundary-aware retry screen](tools/mmgeo/BOUNDARY_AWARE_RETRY_SCREEN_20261204.md).
+
 The Android hardware preflight found no `adb`, SDK, NDK, emulator, or physical
 device path on this workstation. Mobile performance therefore remains **not
 measured**; no emulator or software-rendered timing is substituted. See the

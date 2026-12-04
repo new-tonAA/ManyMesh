@@ -1202,7 +1202,7 @@ TEST(ManyMesh, LodGraphCoversLeavesAndSelectsANonOverlappingCut) {
     }
 }
 
-TEST(ManyMesh, TileAwareAndQualityCostGroupingPreservesLegalCoverage) {
+TEST(ManyMesh, TileAwareQualityCostAndBoundaryRetryPreserveLegalCoverage) {
     Mesh const mesh = makeGrid(32, 32, {}, 1.0f, 0.5f);
     LodGraphOptions options;
     options.clusterize.maxVertices = 64;
@@ -1213,6 +1213,7 @@ TEST(ManyMesh, TileAwareAndQualityCostGroupingPreservesLegalCoverage) {
     options.simplify.qualityGate = true;
     options.grouping.tileAware = true;
     options.grouping.qualityCostAware = true;
+    options.grouping.boundaryAwareRetry = true;
     options.grouping.tileSize = 16;
     ViewCamera camera;
     camera.eye = { 16.0f, 16.0f, 80.0f };

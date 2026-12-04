@@ -103,6 +103,11 @@ coverage. This is a development figure, not a benchmark result. See the
   projected tile) passed build and topology checks but failed **0/2** complete
   gates: armchair matched the earlier tile-aware geometry, while bronze was
   **7.5164 dB** below meshoptimizer and **2.45%** slower. [Screen](tools/mmgeo/QUALITY_COST_GROUPING_SCREEN_20261204.md)
+- A boundary-aware retry for rejected parent groups enumerated three-axis
+  cuts and minimized cross-half shared vertices, but was a **0/2 no-op** at the
+  frozen target: armchair remained **1,337 faces / 33 draws** and bronze
+  **922 faces / 6 draws**, with identical normalized selected geometry. It is
+  closed as a negative control. [Screen](tools/mmgeo/BOUNDARY_AWARE_RETRY_SCREEN_20261204.md)
 - The archived WASM simplifier read an incorrect vertex count, so earlier
   experiments using that wrapper retain their measured image scores as
   historical results. [Vertex-count and batch-order audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)

@@ -27,6 +27,7 @@
 #include <iterator>
 #include <limits>
 #include <map>
+#include <numeric>
 #include <queue>
 #include <set>
 #include <unordered_map>
@@ -565,6 +566,7 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
 // because of one or two members. Every half goes through the same simplification and gates as a
 // whole group; this only changes the candidate partition.
 void splitGroupMembers(LodGraph const& graph, std::vector<uint32_t> const& members,
+        std::vector<uint32_t> const* positionIds, bool boundaryAware,
         std::vector<uint32_t>* first, std::vector<uint32_t>* second) {
     first->clear();
     second->clear();
@@ -572,34 +574,108 @@ void splitGroupMembers(LodGraph const& graph, std::vector<uint32_t> const& membe
         first->insert(first->end(), members.begin(), members.end());
         return;
     }
-    math::float3 lo = graph.nodes[members[0]].bounds.center;
-    math::float3 hi = lo;
-    for (uint32_t member: members) {
-        math::float3 const& center = graph.nodes[member].bounds.center;
-        lo = min(lo, center);
-        hi = max(hi, center);
-    }
-    math::float3 const extent = hi - lo;
-    int axis = 0;
-    if (extent.y > extent.x && extent.y >= extent.z) {
-        axis = 1;
-    } else if (extent.z > extent.x && extent.z > extent.y) {
-        axis = 2;
-    }
-    std::vector<uint32_t> sorted = members;
-    std::stable_sort(sorted.begin(), sorted.end(), [&graph, axis](uint32_t a, uint32_t b) {
-        math::float3 const& ca = graph.nodes[a].bounds.center;
-        math::float3 const& cb = graph.nodes[b].bounds.center;
-        float const va = axis == 0 ? ca.x : (axis == 1 ? ca.y : ca.z);
-        float const vb = axis == 0 ? cb.x : (axis == 1 ? cb.y : cb.z);
-        if (va != vb) {
-            return va < vb;
+    auto sortedForAxis = [&graph, &members](int axis) {
+        std::vector<uint32_t> sorted = members;
+        std::stable_sort(sorted.begin(), sorted.end(), [&graph, axis](uint32_t a, uint32_t b) {
+            math::float3 const& ca = graph.nodes[a].bounds.center;
+            math::float3 const& cb = graph.nodes[b].bounds.center;
+            float const va = axis == 0 ? ca.x : (axis == 1 ? ca.y : ca.z);
+            float const vb = axis == 0 ? cb.x : (axis == 1 ? cb.y : cb.z);
+            if (va != vb) {
+                return va < vb;
+            }
+            return a < b;
+        });
+        return sorted;
+    };
+    if (!boundaryAware) {
+        math::float3 lo = graph.nodes[members[0]].bounds.center;
+        math::float3 hi = lo;
+        for (uint32_t member: members) {
+            math::float3 const& center = graph.nodes[member].bounds.center;
+            lo = min(lo, center);
+            hi = max(hi, center);
         }
-        return a < b;
-    });
-    size_t const half = sorted.size() / 2;
-    first->insert(first->end(), sorted.begin(), sorted.begin() + half);
-    second->insert(second->end(), sorted.begin() + half, sorted.end());
+        math::float3 const extent = hi - lo;
+        int axis = 0;
+        if (extent.y > extent.x && extent.y >= extent.z) {
+            axis = 1;
+        } else if (extent.z > extent.x && extent.z > extent.y) {
+            axis = 2;
+        }
+        std::vector<uint32_t> const sorted = sortedForAxis(axis);
+        size_t const half = sorted.size() / 2;
+        first->insert(first->end(), sorted.begin(), sorted.begin() + half);
+        second->insert(second->end(), sorted.begin() + half, sorted.end());
+        return;
+    }
+
+    std::vector<std::vector<uint32_t>> vertices(members.size());
+    for (size_t i = 0; i < members.size(); ++i) {
+        vertices[i] = graph.nodes[members[i]].indices;
+        for (uint32_t& vertex: vertices[i]) {
+            if (positionIds != nullptr && vertex < positionIds->size()) {
+                vertex = (*positionIds)[vertex];
+            }
+        }
+        std::sort(vertices[i].begin(), vertices[i].end());
+        vertices[i].erase(std::unique(vertices[i].begin(), vertices[i].end()), vertices[i].end());
+    }
+    std::vector<std::vector<uint32_t>> shared(members.size(),
+            std::vector<uint32_t>(members.size(), 0));
+    for (size_t i = 0; i < members.size(); ++i) {
+        for (size_t j = i + 1; j < members.size(); ++j) {
+            std::vector<uint32_t> overlap;
+            std::set_intersection(vertices[i].begin(), vertices[i].end(), vertices[j].begin(),
+                    vertices[j].end(), std::back_inserter(overlap));
+            shared[i][j] = shared[j][i] = uint32_t(overlap.size());
+        }
+    }
+    std::vector<uint32_t> best;
+    uint64_t bestCross = std::numeric_limits<uint64_t>::max();
+    uint64_t bestBalance = std::numeric_limits<uint64_t>::max();
+    int bestAxis = 0;
+    size_t bestCut = members.size() / 2;
+    for (int axis = 0; axis < 3; ++axis) {
+        std::vector<uint32_t> const sorted = sortedForAxis(axis);
+        std::vector<uint32_t> order;
+        order.reserve(sorted.size());
+        for (uint32_t member: sorted) {
+            order.push_back(uint32_t(std::find(members.begin(), members.end(), member) -
+                    members.begin()));
+        }
+        std::vector<uint64_t> prefix(members.size() + 1, 0);
+        for (size_t i = 0; i < order.size(); ++i) {
+            prefix[i + 1] = prefix[i] + graph.nodes[members[order[i]]].baseTriangles;
+        }
+        for (size_t cut = 1; cut < order.size(); ++cut) {
+            uint64_t cross = 0;
+            for (size_t i = 0; i < cut; ++i) {
+                for (size_t j = cut; j < order.size(); ++j) {
+                    cross += shared[order[i]][order[j]];
+                }
+            }
+            uint64_t const left = prefix[cut];
+            uint64_t const right = prefix.back() - left;
+            uint64_t const balance = left > right ? left - right : right - left;
+            if (cross < bestCross || (cross == bestCross &&
+                    (balance < bestBalance || (balance == bestBalance &&
+                    (axis < bestAxis || (axis == bestAxis && cut < bestCut)))))) {
+                bestCross = cross;
+                bestBalance = balance;
+                bestAxis = axis;
+                bestCut = cut;
+                best = order;
+            }
+        }
+    }
+    if (best.empty()) {
+        best = std::vector<uint32_t>(members.size());
+        std::iota(best.begin(), best.end(), 0u);
+    }
+    for (size_t i = 0; i < best.size(); ++i) {
+        (i < bestCut ? first : second)->push_back(members[best[i]]);
+    }
 }
 
 struct CameraBasis {
@@ -1315,7 +1391,8 @@ LodGraph buildLodGraph(Mesh const& mesh, LodGraphOptions const& options,
                                     uint32_t splitDepth, std::vector<RetrySlot>* queue) {
             std::vector<uint32_t> first;
             std::vector<uint32_t> second;
-            splitGroupMembers(graph, members, &first, &second);
+            splitGroupMembers(graph, members, &graphPositionIds,
+                    options.grouping.boundaryAwareRetry, &first, &second);
             for (std::vector<uint32_t>* half: { &first, &second }) {
                 if (half->empty()) {
                     continue;

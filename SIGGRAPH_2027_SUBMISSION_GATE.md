@@ -26,6 +26,7 @@ The honest deliverables today are:
 | Cross-asset transfer | Bronze, armchair, cabinet and GlassBrokenWindow development screens exist | **No held-out win** |
 | Attribute-complete codec baseline | Draco position/normal/UV baseline is smaller and faster than the Python sidecar on lit-valid assets | **Sidecar closed** |
 | New quality-cost grouping construction | Shared-edge release per projected tile produced 0/2 full gates; armchair matched the prior geometry and bronze regressed | **Closed** |
+| Boundary-aware rejected-group retry | Three-axis split enumeration produced identical selected geometry and draw counts on both frozen assets | **Closed/no-op** |
 | Complete-frame timing | Existing harness measures decoded draw pass only | **Unverified** |
 | Real mobile timing and power | No adb, SDK, emulator, or physical device on this workstation | **Not measured** |
 | Perceptual claim | PSNR/SSIM/LDR-FLIP/silhouette only; no observer study | **Not measured** |
@@ -42,7 +43,8 @@ gate.
 - Per-pixel neural reconstruction: lost to MSAA/SMAA controls in the existing
   benchmark and is not the active method.
 - Scalar/ratio/tier cuts, contour weighting, parent replacement, cluster-size
-  sweeps, grouping-only and boundary-preserve construction: no full
+  sweeps, grouping-only, boundary-aware retry and boundary-preserve construction:
+  no full
   quality-cost pass on the tested development assets.
 - Position-only and attribute-packed research sidecars: useful byte accounting,
   but the attribute-complete Draco baseline is smaller/faster; no `.mmb` change

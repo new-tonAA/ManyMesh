@@ -72,6 +72,7 @@ struct Options {
     uint32_t dagGroupSize = 8;
     bool tileAwareGrouping = false;
     bool qualityCostGrouping = false;
+    bool boundaryAwareRetry = false;
     uint32_t groupingTileSize = 16;
     std::string dagDiagnostics;
     uint64_t dagDiagnosticWork = 0;
@@ -171,6 +172,9 @@ Options:
   --grouping-tile N    tile edge length for tile-aware grouping (default: 16)
   --quality-cost-grouping 0|1
                        grow groups by shared-edge release per newly touched tile (research only)
+  --boundary-aware-retry 0|1
+                       choose rejected-group splits with the fewest cross-half shared vertices
+                       (research only)
   --dag-diagnostics P  write detailed build ledger and read-only regroup trials to JSON
   --dag-diagnostic-work N additional input-triangle budget (default: 0, ledger only)
   --tier maximum|balanced|aggressive
@@ -1656,6 +1660,7 @@ int handleArguments(int argc, char* argv[], Options* options) {
         { "tile-aware-grouping", utils::getopt::required_argument, 0, 260 },
         { "grouping-tile", utils::getopt::required_argument, 0, 261 },
         { "quality-cost-grouping", utils::getopt::required_argument, 0, 263 },
+        { "boundary-aware-retry", utils::getopt::required_argument, 0, 264 },
         { "dag-diagnostics", utils::getopt::required_argument, 0, 258 },
         { "dag-diagnostic-work", utils::getopt::required_argument, 0, 259 },
         { "tier", utils::getopt::required_argument, 0, 'T' },
@@ -1739,6 +1744,9 @@ int handleArguments(int argc, char* argv[], Options* options) {
             }
             case 263:
                 options->qualityCostGrouping = atoi(arg) != 0;
+                break;
+            case 264:
+                options->boundaryAwareRetry = atoi(arg) != 0;
                 break;
             case 262:
                 if (strcmp(arg, "greedy") == 0) {
@@ -2107,6 +2115,7 @@ int main(int argc, char* argv[]) {
             graphOptions.grouping.tileSize = options.groupingTileSize;
             graphOptions.grouping.views = makeTileGroupingViews(camera);
         }
+        graphOptions.grouping.boundaryAwareRetry = options.boundaryAwareRetry;
         LodGraphDiagnostics diagnostics;
         if (!options.dagDiagnostics.empty()) graphOptions.diagnostics = &diagnostics;
         graphOptions.diagnosticTriangleBudget = options.dagDiagnosticWork;
