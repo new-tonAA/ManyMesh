@@ -16,10 +16,26 @@ cmake --build /root/ManyMesh-build --target test_manymesh --parallel 2
 /root/ManyMesh-build/libs/manymesh/test_manymesh --gtest_color=no
 ```
 
-Result: **97 passed, 1 skipped, 0 failed** out of 98 tests. The skip is the
-optional HTTP range transport test because `MANYMESH_HTTP_RANGE_TEST_URL` was
-not set. The test binary SHA-256 is
+Default result without a URL: **97 passed, 1 skipped, 0 failed** out of 98
+tests; the skip is the optional HTTP range transport test. The test binary
+SHA-256 is
 `3796d51590538168b5954864d9298cd7fc45cd0b14776576e63dbb7cadab8439`.
+
+The opt-in transport test was then run with the repository's small standard-
+library Range fixture (the Python `http.server` default returns 200 and is not
+sufficient):
+
+```sh
+python3 /mnt/e/ManyMesh/tools/mmtrain/range_server.py --directory /tmp --port 8765 \
+  >/tmp/manymesh-range-server.log 2>&1 & server=$!
+export MANYMESH_HTTP_RANGE_TEST_URL=http://127.0.0.1:8765/manymesh_http_test_graph.mmb
+/root/ManyMesh-build/libs/manymesh/test_manymesh --gtest_color=no
+kill "$server"
+```
+
+Result with the fixture: **98 passed, 0 skipped, 0 failed**. The fixture
+script SHA-256 is
+`35a0164aa9780dab4f3349aa3c910a847c1077ca35d98d8526c18508574729cc`.
 
 ## Filament compute test
 
