@@ -32,6 +32,15 @@ The earlier FSR1 final-image fitting and differentiable fixed-topology/DAG
 experiments remain in this document as dated negative controls. They are not
 parallel active directions and are not a SIGGRAPH contribution claim.
 
+A new fixed-topology control starts from strong meshoptimizer cuts and fits only
+their vertex positions offline with the existing CPU projective-RGB optimizer.
+It improves same-face LDR-FLIP on the armchair at 699 and 937 faces, but the
+699-face result remains 2.344 dB below the unfit 937-face cut and is 12.3%
+worse in mean FLIP. The Iris Xe screen therefore shows no lower-face
+quality/cost Pareto win. This is a useful feasibility result, not a second
+branch or a SIGGRAPH claim; details and hashes are in the [hardware screen]
+(tools/mmtrain/FIXED_LOD_PROJECTIVE_FIT_HARDWARE_SCREEN_20261204.md).
+
 The next implementation uses a worst-view quality floor rather than one
 scalar threshold: a candidate cut is admitted only when every frozen
 calibration view remains within its LDR-FLIP, silhouette, SSIM, and topology

@@ -26,6 +26,14 @@ The current WSL CPU/software verification is recorded separately and does not
 change this algorithmic decision. See the [active direction](SIGGRAPH_2027_DIRECTION.md),
 [next gate](MANYMESH_NEXT_EXPERIMENT_GATE.md), and [hardware control](tools/mmgeo/HARDWARE_QUALITY_COST_CURVE_20261204.md).
 
+The fixed-topology fitting control was rechecked against the stronger baseline:
+offline CPU projective-RGB fitting improved same-face FLIP on the armchair, but
+the 699-face fit remained 2.344 dB below the unfit 937-face meshoptimizer cut
+and had 12.3% higher mean FLIP on the Iris Xe screen. Cabinet renders were
+effectively unchanged. This is a feasibility receipt, not a lower-face Pareto
+win, and it does not create a second research branch. See the [dated hardware
+screen](tools/mmtrain/FIXED_LOD_PROJECTIVE_FIT_HARDWARE_SCREEN_20261204.md).
+
 The corrected December hardware screens now use identical area-weighted
 normals for source, meshoptimizer, and ManyMesh. On the untouched
 `bronze_ray_statue` and `chinese_armchair` assets, the current cuts remain

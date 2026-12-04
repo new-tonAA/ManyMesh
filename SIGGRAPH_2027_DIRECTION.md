@@ -30,6 +30,15 @@ The same protocol on GlassBrokenWindow loses to same-face meshoptimizer by
 2.48 dB mean PSNR and is 2.15% slower after matched normals; this is
 cross-asset development evidence, not held-out confirmation. See the [cross-asset screen
 report](tools/mmgeo/MULTIVIEW_HARDWARE_CROSS_ASSET_20261204.md).
+
+The latest offline fitting control starts from meshoptimizer cuts and moves
+vertices with the existing CPU projective-RGB optimizer. It improves same-face
+FLIP on the armchair, but the 699-face fit remains 2.344 dB below the unfit
+937-face cut and has 12.3% higher FLIP; the cabinet renders are effectively
+unchanged. This closes fitting as a performance candidate for this protocol,
+while retaining it as a documented feasibility control. It is not a second
+branch, a mobile result, or a SIGGRAPH contribution. See the [fitting hardware
+screen](tools/mmtrain/FIXED_LOD_PROJECTIVE_FIT_HARDWARE_SCREEN_20261204.md).
 The historical 491-face CPU exception on that asset also loses by 2.71 dB
 mean PSNR under the same hardware protocol and is closed.
 An index-cache reorder preserved all image metrics but was 0.73% slower in a
