@@ -207,3 +207,9 @@ Primary descriptions: [DiffSimp](https://arxiv.org/abs/2611.31018),
 [Progressive Meshes](https://doi.org/10.1145/237170.237216), and
 [HLOD ASAP](https://doi.org/10.1111/cgf.70380). This is a bounded prior-art
 screen, not an exhaustive novelty search.
+
+The 2026-12-04 recheck also inspected the publisher preview and the official
+NVIDIA RTXMG ClusterLOD documentation. The available HLOD ASAP description is
+enough to close renamed locked-boundary relaxations and grouping-only variants
+as novelty claims; the detailed comparison boundary and remaining
+implementation limits are recorded in the [dated recheck](../../tools/mmgeo/HLOD_ASAP_PRIOR_ART_RECHECK_20261204.md).
