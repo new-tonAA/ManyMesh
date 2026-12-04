@@ -208,6 +208,14 @@ baselines and no network or phone timing was measured. Keep it as engineering
 evidence, not a second algorithmic branch; see the [sidecar codec screen]
 (tools/mmtrain/STATIC_SPARSE_SIDECAR_CODEC_SCREEN_20261214.md).
 
+The corresponding local transport trace used the repository Range fixture in
+WSL and ten fresh loopback repetitions. Selected MMB pages required 3/3/11
+requests for bronze/armchair/cabinet versus one complete sidecar GET; sidecar
+p50 wall time was 69.39--91.11% lower and fetched bytes were 57.70--68.13%
+lower. This is protocol evidence for an asset-load trade only, with no phone,
+WAN, TLS, radio, power, or progressive-refinement claim. See the [local
+transfer trace](tools/mmtrain/STATIC_SIDECAR_LOCAL_TRANSFER_TRACE_20261214.md).
+
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over
 10 existing graphs and changed the default 64 KiB median by 0%; several small

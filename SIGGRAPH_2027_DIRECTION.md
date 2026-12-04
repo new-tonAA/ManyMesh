@@ -49,6 +49,14 @@ the public format unchanged until an attribute-complete range-transfer gate
 passes. Its 20-bit Draco decode p50 was 0.10--0.85 ms on the desktop CPU only.
 See the [sidecar codec screen](tools/mmtrain/STATIC_SPARSE_SIDECAR_CODEC_SCREEN_20261214.md).
 
+A ten-repetition WSL loopback trace then measured request fan-out: selected MMB
+pages took 3/3/11 HTTP requests for bronze/armchair/cabinet, while one static
+sidecar took one request per asset. Sidecar p50 wall time was 69.39--91.11%
+lower and fetched bytes were 57.70--68.13% lower. Treat this as a local
+asset-load engineering trace only; it is not mobile/WAN evidence and does not
+change the decision to keep the public format and paper method closed. See the
+[trace](tools/mmtrain/STATIC_SIDECAR_LOCAL_TRANSFER_TRACE_20261214.md).
+
 The first whole-asset per-node frontier preflight now materializes and scores
 all 159 targets of the saved armchair DAG. Its exact 1,337-face stored cut is
 6.32 dB below the normal-parity meshoptimizer control, has +0.00523 mean FLIP,

@@ -337,6 +337,14 @@ static compression baselines. The 20-bit Draco diagnostic decoded in 0.10--0.85
 ms p50 on the desktop CPU, not on a phone. It is engineering evidence, not a
 SIGGRAPH algorithm. See the [sidecar codec screen](tools/mmtrain/STATIC_SPARSE_SIDECAR_CODEC_SCREEN_20261214.md).
 
+A follow-up loopback trace compared the same selected MMB cut (metadata prefix
+plus selected 64 KiB pages) with one complete sidecar GET. The MMB path used
+3/3/11 requests for bronze/armchair/cabinet versus one each for the sidecar;
+sidecar p50 wall time was 69.39--91.11% lower and fetched bytes were 57.70--
+68.13% lower. This is a WSL localhost protocol trace only: it is not a phone,
+WAN, TLS, radio, power, or startup result, and it does not justify a format or
+SIGGRAPH claim. See the [local transfer trace](tools/mmtrain/STATIC_SIDECAR_LOCAL_TRANSFER_TRACE_20261214.md).
+
 The larger cabinet follow-up confirms the boundary: compaction cut the
 10,184-face ManyMesh payload by 54.7% and improved the upload proxy by 21.63%,
 but changed draw p50 by only 0.31%; the same-face meshoptimizer control changed
