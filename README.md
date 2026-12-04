@@ -55,6 +55,12 @@ coverage. This is a development figure, not a benchmark result. See the
   GPU upload, phone timing, and complete-frame cost. [Codec rate-distortion screen](tools/mmtrain/GEOMETRY_CODEC_RATE_DISTORTION_20261122.md)
   [current recheck](tools/mmtrain/GEOMETRY_CODEC_RATE_DISTORTION_RECHECK_20261205.md) ·
   [attribute-byte floor](tools/mmtrain/GEOMETRY_CODEC_ATTRIBUTE_FLOOR_20261205.md)
+- A decoded 20-bit Draco cabinet cut reached **0.1354 ms** p50 on Iris Xe, but
+  only **27.22 dB / 0.936347 SSIM / 0.051278 LDR-FLIP**; the exact-face
+  meshoptimizer control reached **48.41 dB / 0.995762 / 0.001036** at
+  **0.1651 ms**. This is a geometry-only desktop diagnostic: CPU decode,
+  attributes, upload, complete-frame time, and phone performance are outside
+  the pass. [Decoded hardware quality screen](tools/mmtrain/GEOMETRY_CODEC_HARDWARE_QUALITY_CABINET_20261205.md)
 - The archived WASM simplifier read an incorrect vertex count, so earlier
   experiments using that wrapper retain their measured image scores as
   historical results. [Vertex-count and batch-order audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)

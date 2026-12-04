@@ -371,6 +371,14 @@ value is only the measured asset-load byte/request reduction. Both this cut and
 the same-face meshoptimizer control preserve the source's 1,112 directed
 boundary edges and pass the topology audit.
 
+A separate cabinet diagnostic decoded a 20-bit Draco geometry payload and
+recomputed normals before the same Iris Xe/D3D12 harness. It reached 0.1354 ms
+p50, but only 27.22 dB / 0.936347 SSIM / 0.051278 LDR-FLIP, versus 48.41 dB /
+0.995762 / 0.001036 at 0.1651 ms for exact-face meshoptimizer. The 0.8396 ms
+CPU decode, missing source attributes, and GPU upload are outside that timer;
+this is a codec baseline, not a quality-preserving method or a phone result.
+See the [decoded Draco hardware screen](tools/mmtrain/GEOMETRY_CODEC_HARDWARE_QUALITY_CABINET_20261205.md).
+
 The larger cabinet follow-up confirms the boundary: compaction cut the
 10,184-face ManyMesh payload by 54.7% and improved the upload proxy by 21.63%,
 but changed draw p50 by only 0.31%; the same-face meshoptimizer control changed
