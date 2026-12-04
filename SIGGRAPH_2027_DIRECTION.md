@@ -363,6 +363,11 @@ The complete armchair level curve confirms there is no hidden budget point:
 near-matched levels were 1.05--6.98% faster only with image regressions, while
 the only quality-improving level was 1.65% slower. See the [full-level curve]
 (tools/mmgeo/CLUSTERLOD_BOUNDARY_FULL_CURVE_SCREEN_20261214.md).
+A lossless vertex-fetch remap was also measured: it preserved all image metrics,
+but its 28.8% byte reduction came from unused exporter vertices and did not
+reduce Iris Xe p50 (0.20--0.34% slower on armchair; 0.095% slower on cabinet).
+Treat this as export hygiene, not the active algorithm. See the [vertex-fetch
+screen](tools/mmgeo/VERTEX_FETCH_LAYOUT_SCREEN_20261205.md).
 
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face

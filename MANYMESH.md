@@ -443,6 +443,13 @@ image metric, while the one quality-improving level was 1.65% slower. This
 closes the whole tested level range, not just the 1,337-face point. See the
 [full-level curve](tools/mmgeo/CLUSTERLOD_BOUNDARY_FULL_CURVE_SCREEN_20261214.md).
 
+A lossless meshoptimizer vertex-fetch remap was then checked as a separate
+performance control. It removed 28.8% of an uncompact armchair PLY's bytes but
+changed Iris Xe p50 by +0.20% and +0.34% on stock and boundary arms; canonical
+meshoptimizer output on the cabinet was already compact and changed by +0.095%.
+Image metrics were identical. This is export hygiene, not a GPU or SIGGRAPH
+method. See the [vertex-fetch layout screen](tools/mmgeo/VERTEX_FETCH_LAYOUT_SCREEN_20261205.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched

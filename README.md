@@ -65,6 +65,10 @@ coverage. This is a development figure, not a benchmark result. See the
   speed point: near-matched levels were **1.05--6.98% faster only after image
   regressions**, while the only quality-improving level was **1.65% slower**.
   [Full-level hardware curve](tools/mmgeo/CLUSTERLOD_BOUNDARY_FULL_CURVE_SCREEN_20261214.md)
+- Lossless vertex-fetch remapping removed **28.8%** of an uncompact research
+  PLY but changed Iris Xe p50 by only **+0.20--0.34%** and preserved image
+  metrics exactly; canonical meshoptimizer output was already compact. This is
+  export hygiene, not a frame-time method. [Vertex-fetch screen](tools/mmgeo/VERTEX_FETCH_LAYOUT_SCREEN_20261205.md)
 - The archived WASM simplifier read an incorrect vertex count, so earlier
   experiments using that wrapper retain their measured image scores as
   historical results. [Vertex-count and batch-order audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)
