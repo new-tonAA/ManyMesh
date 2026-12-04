@@ -63,6 +63,11 @@ was 6.1594 dB below and 2.81% slower. This closes global context as another
 representation toggle rather than a new hierarchy objective. See the
 [global-context DAG preflight](tools/mmgeo/GLOBAL_CONTEXT_DAG_PREFLIGHT_20261205.md).
 
+The multi-level global-root fallback-chain follow-up was also closed. On the
+same armchair screen only the first parent was legal; it reproduced the
+single-parent geometry exactly and changed GPU p50 by +0.10% with no quality
+change. See the [fallback-chain preflight](tools/mmgeo/GLOBAL_ROOT_CHAIN_PREFLIGHT_20261205.md).
+
 The pre-registered `tier=maximum` construction control was then screened on the
 same armchair protocol. It had 1/4 image-quality passes, 0/4 cost passes, and
 0/4 full-gate passes; its only quality pass was 6.39% slower than meshoptimizer.

@@ -49,6 +49,13 @@ Xe GPU pass; a topology-only diagnostic was still 6.1594 dB below and 2.81%
 slower. Both variants are closed, so this is not a second active branch. See
 the [global-context DAG receipt](tools/mmgeo/GLOBAL_CONTEXT_DAG_PREFLIGHT_20261205.md).
 
+A requested multi-level global-root fallback chain was also screened against
+the same armchair control. Only the first 1,337-triangle parent passed the
+existing topology/boundary gate; it was byte-identical to the validated
+single-parent cut, with identical PSNR/SSIM/FLIP/silhouette and +0.10% GPU p50.
+The chain is closed and is not a second active branch. See the [fallback-chain
+receipt](tools/mmgeo/GLOBAL_ROOT_CHAIN_PREFLIGHT_20261205.md).
+
 The earlier FSR1 final-image fitting and differentiable fixed-topology/DAG
 experiments remain in this document as dated negative controls. They are not
 parallel active directions and are not a SIGGRAPH contribution claim.
