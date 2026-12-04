@@ -210,20 +210,21 @@ evidence, not a second algorithmic branch; see the [sidecar codec screen]
 
 The corresponding local transport trace used the repository Range fixture in
 WSL and ten fresh loopback repetitions. Selected MMB pages required 3/3/11
-requests for bronze/armchair/cabinet versus one complete sidecar GET; sidecar
+requests for bronze/armchair/cabinet versus one sidecar GET; sidecar
 p50 wall time was 69.39--91.11% lower and fetched bytes were 57.70--68.13%
 lower. This is protocol evidence for an asset-load trade only, with no phone,
 WAN, TLS, radio, power, or progressive-refinement claim. See the [local
 transfer trace](tools/mmtrain/STATIC_SIDECAR_LOCAL_TRANSFER_TRACE_20261214.md).
 
-An attribute-complete cabinet re-export corrected the earlier position-only
-sidecar accounting. The 7,834-face geometry matches the old artifact at
-`1e-6`; retaining normals, UVs, material, and submesh fields raises the sidecar
-to 307,932 B (60.24% below full MMB, 55.06% below selected-page bytes). One
-complete GET measured 5.65 ms p50 versus 52.45 ms for 11 selected-page
-requests on WSL loopback. Keep this as a full-attribute asset-load baseline
-only; it is not phone/WAN/GPU evidence or a new branch. See the [attribute
-audit](tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md).
+The cabinet sidecar re-export corrected the earlier position-only byte
+accounting but failed the attribute-complete gate: its eight-float schema has
+zero normals in all 4,472 vertices. Geometry matches the old artifact at
+`1e-6`; the 307,932 B payload is 60.24% below full MMB and 55.06% below
+selected-page bytes, but one complete GET is not a lit-render replacement.
+Iris Xe/D3D12 measured 14.58 dB / 0.848812 SSIM / 0.219688 FLIP at 0.1473 ms
+p50 versus meshoptimizer's 48.41 dB / 0.995762 / 0.001036 at 0.1647 ms.
+Keep only the byte/request accounting; see the [corrected attribute audit]
+(tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md).
 The complete cabinet sidecar's source-relative diagnostic is 44.13 dB mean
 PSNR, 0.99514 SSIM, and 0.001422 LDR-FLIP at 7,834 versus 15,668 faces; the
 worst of eight CPU views is 39.46 dB PSNR. Keep this as a quality-floor

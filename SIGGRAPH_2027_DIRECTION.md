@@ -63,21 +63,20 @@ change the decision to keep the public format and paper method closed. See the
 [trace](tools/mmtrain/STATIC_SIDECAR_LOCAL_TRANSFER_TRACE_20261214.md).
 
 The position-only cabinet artifact was not accepted as complete-render
-evidence. Re-exporting the same selected cut with normals, UVs, material, and
-submesh records produced a 307,932 B sidecar; its triangle-position multiset
+evidence. Re-exporting the same selected cut with an eight-float schema,
+material, and submesh records produced a 307,932 B sidecar; its triangle-position multiset
 matches the old artifact at `1e-6`. It is 60.24% below the full MMB and 55.06%
 below the selected-page bytes; the loopback p50 was 5.65 ms versus 52.45 ms
 for 1 versus 11 requests. This tightens the engineering baseline but remains
 non-mobile, non-WAN evidence and does not reopen a paper method. See the
 [attribute audit](tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md).
-The same complete sidecar is 44.13 dB mean PSNR / 0.99514 SSIM / 0.001422
-LDR-FLIP against the original cabinet source over eight CPU diagnostic views
-(worst PSNR 39.46 dB). This confirms that the byte result is not position-only,
-but it is not an equal-face meshoptimizer win or a hardware/mobile result.
-At the same 7,834 faces, the meshoptimizer control is 8.50 dB better and has
-0.000908 lower mean FLIP. Keep the sidecar as an asset-load baseline only; it
-does not supply the paper's quality contribution. Both cuts preserve all 1,112
-source directed boundary edges and pass the topology check.
+The GPU audit found zero normals in all sidecar vertices, so its 44.13 dB CPU
+position diagnostic is not lit-render evidence. On Iris Xe/D3D12 it scored
+14.58 dB / 0.848812 SSIM / 0.219688 FLIP at 0.1473 ms p50; meshoptimizer at
+the same faces scored 48.41 dB / 0.995762 / 0.001036 at 0.1647 ms.
+Keep the sidecar as an asset-load baseline only; it does not supply the paper's
+quality contribution. Both cuts preserve all 1,112 source directed boundary
+edges and pass the topology check. See the [corrected sidecar audit](tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md).
 
 The first whole-asset per-node frontier preflight now materializes and scores
 all 159 targets of the saved armchair DAG. Its exact 1,337-face stored cut is

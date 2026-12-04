@@ -1,4 +1,4 @@
-# Attribute-complete static sidecar upgrade (2026-12-14)
+# Attribute-complete static sidecar upgrade (2026-12-14; corrected 2026-12-04)
 
 ## Decision question
 
@@ -7,6 +7,12 @@ not sufficient evidence for a lit-render asset: normals and UVs were absent.
 This check re-exports the same `graph.selectedNodes` cut through the existing
 MMB/OBJ exporter, then compares its geometry with the old sidecar before
 measuring the complete attribute payload.
+
+**Correction:** the exporter emitted the expected eight-float vertex schema,
+but the selected cabinet MMB generated-vertex normal payload is zero. The file
+therefore has normal fields but is not an attribute-complete lit-render
+sidecar. The hardware section below is authoritative; the earlier CPU
+position-driven numbers must not be presented as full-render quality.
 
 ## Frozen protocol
 
@@ -32,12 +38,12 @@ measuring the complete attribute payload.
 | Cabinet sidecar | Bytes | Attributes | Geometry check | Reduction vs full MMB |
 |---|---:|---|---|---:|
 | Legacy selected PLY | 218,404 | position only | reference | 71.80% |
-| Re-exported complete PLY | 307,932 | position + normal + UV + material/submesh | 7,834/7,834 faces match at `1e-6` | 60.24% |
+| Re-exported PLY (schema only) | 307,932 | position + zero normal + UV fields + material/submesh | 7,834/7,834 faces match at `1e-6` | 60.24% |
 
-The complete sidecar is therefore 55.06% smaller than the 685,240 bytes
+The schema-only sidecar is therefore 55.06% smaller than the 685,240 bytes
 actually fetched by the selected MMB pages, rather than the 68.13% reduction
-reported by the position-only artifact. The complete export preserves the
-selected cut's geometry; its self-comparison in the codec screen is SSIM
+reported by the position-only artifact. The export preserves the selected
+cut's geometry; its self-comparison in the codec screen is SSIM
 1.0, LDR-FLIP 0, and silhouette XOR 0 by construction. Those are equality
 checks against the selected cut, not quality claims against the original
 high-resolution source.
@@ -47,7 +53,8 @@ sidecar scored 44.13 dB mean PSNR, 0.995140 mean SSIM, 0.001422 mean LDR-FLIP,
 and `1.02e-5` mean silhouette XOR over eight views. Worst-view PSNR was
 39.46 dB, worst SSIM 0.985427, and worst LDR-FLIP 0.002624. This is a useful
 source-relative quality baseline, but it is a CPU grayscale diagnostic and
-does not establish superiority to meshoptimizer at the same face count.
+does not establish superiority to meshoptimizer at the same face count, and is
+not a lit-render result because its normal payload is invalid.
 
 The same receipt generates a pinned meshoptimizer cut at exactly 7,834 faces.
 It scores 52.63 dB mean PSNR, 0.999145 mean SSIM, and 0.000514 mean LDR-FLIP
@@ -69,7 +76,23 @@ On this WSL loopback setup the complete sidecar was 89.24% lower at p50 and
 69.86% lower at p95. This is not a phone, WAN, TLS, radio, power, startup, or
 GPU-frame measurement. It also drops progressive refinement. Keep it as an
 attribute-complete asset-load baseline, not a public-format change or a
-SIGGRAPH algorithm.
+SIGGRAPH algorithm. Treat the attribute-complete claim as failed pending a
+valid normal/UV/material export.
+
+## Hardware correction and decision
+
+The existing Iris Xe/D3D12 harness was run with the source, the schema-only
+sidecar, a recomputed-normal diagnostic, and an exact-face meshoptimizer cut.
+The source p50 GPU pass was 0.1921 ms. The schema-only sidecar was 0.1473 ms
+but scored only 14.58 dB mean PSNR, SSIM 0.848812, and LDR-FLIP 0.219688. The
+recomputed-normal diagnostic reached 27.22 dB / 0.936328 / 0.051288 at 0.1480
+ms. The meshoptimizer control reached 48.41 dB / 0.995762 / 0.001036 at
+0.1647 ms. The GPU receipt is a desktop offscreen calibration, not a phone or
+complete-frame result, but it invalidates a quality-preserving sidecar speedup.
+
+The sidecar byte and loopback request savings remain engineering accounting
+only. A future format experiment must preserve valid normals, UVs, materials,
+and source-relative hardware quality before any performance claim.
 
 ## Reproduction
 
@@ -90,6 +113,23 @@ SIGGRAPH algorithm.
   --source out/chinese-cabinet-frontier-20261212/source_imported.ply \
   --candidate /tmp/cabinet-selected-complete.ply \
   --output /tmp/cabinet-sidecar-source-quality.json
+python tools/mmtrain/audit_sidecar_gpu_attributes.py \
+  --source out/chinese-cabinet-frontier-20261212/source_imported.ply \
+  --sidecar /tmp/cabinet-selected-complete.ply \
+  --output /tmp/cabinet-sidecar-gpu-attributes.json
+python tools/mmgeo/recompute_ply_normals.py \
+  out/chinese-cabinet-frontier-20261212/selected_complete.ply \
+  out/chinese-cabinet-frontier-20261212/selected_recomputed_normals.ply
+python tools/mmgeo/export_meshopt_ply_from_ply.py \
+  out/chinese-cabinet-frontier-20261212/source_imported.ply \
+  out/chinese-cabinet-frontier-20261212/meshopt_exact_7834.ply \
+  --target-faces 7834
+python tools/mmgeo/bench_multiview_quality_floor_gpu.py \
+  --asset chinese_cabinet --device "Iris(R) Xe" --backend D3D12 \
+  --candidate source=out/chinese-cabinet-frontier-20261212/source_imported.ply \
+  --candidate sidecar=out/chinese-cabinet-frontier-20261212/selected_complete.ply \
+  --candidate meshoptimizer=out/chinese-cabinet-frontier-20261212/meshopt_exact_7834.ply \
+  --output out/chinese-cabinet-frontier-20261212/sidecar_gpu_quality.json
 ```
 
 The exported complete PLY SHA-256 is
@@ -104,3 +144,12 @@ The source-quality script SHA-256 is
 `50cd8ec87115519030ed92ac4a0e3374516fe1fd27807d9427fa1a179949c45f`, and
 its receipt SHA-256 is
 `75b444412e750d19b67eeae6f83b43c40dab3dd5da6ce7f751f2bd22768ff8ae`.
+The GPU attribute-audit script SHA-256 is
+`9ED28E99CA166B888DB07BEF213E303BE70FF6FE0D2C955F4A38366B1330EF3A`, and
+the corrected audit receipt SHA-256 is
+`4737EFB16A440BCE8703226C01CC0AEDCCF86A2E54F2BAF3CB0F49C3A016DD3B`.
+The raw GPU quality receipt hashes are
+`9441CDB045743059BD5122D02933D0673F935AB85E4F860CCE5E014EAD0D9BB6` for
+the schema-only sidecar and
+`8D222388ABB15CDA415C370820ED90A53EB3E4EC7D54B0856E02CE6E64E9AF65` for
+the recomputed-normal diagnostic.

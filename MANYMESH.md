@@ -345,25 +345,26 @@ sidecar p50 wall time was 69.39--91.11% lower and fetched bytes were 57.70--
 WAN, TLS, radio, power, or startup result, and it does not justify a format or
 SIGGRAPH claim. See the [local transfer trace](tools/mmtrain/STATIC_SIDECAR_LOCAL_TRANSFER_TRACE_20261214.md).
 
-The cabinet sidecar was then re-exported with its full position/normal/UV and
-material/submesh payload. Its 7,834 triangle positions match the old
-position-only sidecar at `1e-6`, while the complete payload is 307,932 B:
+The cabinet sidecar was then re-exported with an eight-float position/normal/UV
+schema and material/submesh records. Its 7,834 triangle positions match the
+old position-only sidecar at `1e-6`, while the schema-only payload is 307,932 B:
 60.24% below the full MMB, or 55.06% below the bytes fetched by its selected
 pages. A ten-repetition loopback trace measured 1 request and 5.65 ms p50 for
-the complete sidecar versus 11 requests and 52.45 ms for those MMB pages. This
+the schema-only sidecar versus 11 requests and 52.45 ms for those MMB pages. This
 is still localhost asset-load evidence, not a phone/GPU result; see the
 [attribute-upgrade audit](tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md).
-Against the original 15,668-face cabinet source, that 7,834-face sidecar scores
-44.13 dB mean PSNR, 0.99514 SSIM, and 0.001422 LDR-FLIP over eight fixed CPU
-views; worst-view PSNR is 39.46 dB. This is source-relative quality evidence
-for the selected cut, not a meshoptimizer comparison or a hardware/mobile
-result.
-The same-face meshoptimizer control scores 52.63 dB / 0.999145 SSIM /
+The GPU attribute audit found that all 4,472 sidecar normal vectors are zero;
+the file is therefore not attribute-complete for a lit render. Its 44.13 dB
+CPU position-driven diagnostic is not a full-render quality result. On Iris
+Xe/D3D12 it scored only 14.58 dB / 0.848812 SSIM / 0.219688 FLIP at 0.1473 ms
+p50, while the same-face meshoptimizer control scored 48.41 dB / 0.995762 /
+0.001036 at 0.1647 ms. See the [corrected sidecar audit](tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md).
+The CPU same-face meshoptimizer control scores 52.63 dB / 0.999145 SSIM /
 0.000514 FLIP, so the sidecar cut is 8.50 dB lower and 0.000908 worse in FLIP.
-This closes any quality-improvement claim for the sidecar; its remaining value
-is only the measured asset-load byte/request reduction. Both this cut and the
-same-face meshoptimizer control preserve the source's 1,112 directed boundary
-edges and pass the topology audit.
+This closes any quality-preserving GPU claim for the sidecar; its remaining
+value is only the measured asset-load byte/request reduction. Both this cut and
+the same-face meshoptimizer control preserve the source's 1,112 directed
+boundary edges and pass the topology audit.
 
 The larger cabinet follow-up confirms the boundary: compaction cut the
 10,184-face ManyMesh payload by 54.7% and improved the upload proxy by 21.63%,
