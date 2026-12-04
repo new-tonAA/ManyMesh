@@ -41,6 +41,13 @@ dB lower. This closes proxy quality/cost selection, not the broader measured-
 receipt hypothesis. See the [selector hardware recheck]
 (tools/mmgeo/QUALITY_FLOOR_SELECTOR_HARDWARE_RECHECK_ARMCHAIR_20261204.md).
 
+The same proxy failed on `bronze_ray_statue`: 882 faces were only 1.55% faster
+than the 922-face meshoptimizer cut, while PSNR was 25.08 dB lower and FLIP
+was 20.1x higher. Close the proxy across both development assets; reopening
+requires measured per-view quality and complete-cost receipts. See the
+[cross-asset selector recheck]
+(tools/mmgeo/QUALITY_FLOOR_SELECTOR_HARDWARE_RECHECK_CROSS_ASSET_20261204.md).
+
 The corrected December hardware screens now use identical area-weighted
 normals for source, meshoptimizer, and ManyMesh. On the untouched
 `bronze_ray_statue` and `chinese_armchair` assets, the current cuts remain

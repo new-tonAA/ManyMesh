@@ -49,6 +49,12 @@ future selector backed by measured per-view quality and complete cost can
 reopen the line. See the [selector hardware recheck]
 (tools/mmgeo/QUALITY_FLOOR_SELECTOR_HARDWARE_RECHECK_ARMCHAIR_20261204.md).
 
+The same proxy was then checked on `bronze_ray_statue`: its 882-face cut was
+only 1.55% faster than the 922-face meshoptimizer cut, while losing 25.08 dB
+PSNR and increasing FLIP by 20.1x. This closes the proxy across two development
+assets, not just armchair. See the [cross-asset recheck]
+(tools/mmgeo/QUALITY_FLOOR_SELECTOR_HARDWARE_RECHECK_CROSS_ASSET_20261204.md).
+
 The next implementation uses a worst-view quality floor rather than one
 scalar threshold: a candidate cut is admitted only when every frozen
 calibration view remains within its LDR-FLIP, silhouette, SSIM, and topology

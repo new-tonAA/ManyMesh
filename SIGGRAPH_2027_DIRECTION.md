@@ -47,6 +47,12 @@ meshoptimizer control and lost 11.34 dB mean PSNR. Close this proxy
 implementation; the broader line remains conditional on measured per-view
 quality and complete-cost receipts. See the [selector hardware recheck]
 (tools/mmgeo/QUALITY_FLOOR_SELECTOR_HARDWARE_RECHECK_ARMCHAIR_20261204.md).
+The same proxy then failed on `bronze_ray_statue`: 882 faces were only 1.55%
+faster than the 922-face meshoptimizer cut, while mean PSNR was 25.08 dB lower
+and FLIP was 20.1x higher. Close the proxy across both development assets; a
+measured-receipt selector remains only a conditional future test. See the
+[cross-asset recheck]
+(tools/mmgeo/QUALITY_FLOOR_SELECTOR_HARDWARE_RECHECK_CROSS_ASSET_20261204.md).
 The historical 491-face CPU exception on that asset also loses by 2.71 dB
 mean PSNR under the same hardware protocol and is closed.
 An index-cache reorder preserved all image metrics but was 0.73% slower in a
