@@ -505,7 +505,15 @@ The matched face-budget screen (`tools/mmtrain/MIXED_SCENE_FACE_BUDGETS_20261122
 
 The whole-asset LOD allocation screen (`tools/mmtrain/MIXED_SCENE_LOD_ALLOCATION_20261122.md`) exhaustively scores 384 screened stock-depth assignments. Area allocation beats all GPU-time-eligible uniform controls in 9/9 views at each of three face caps. A profile fit on the other two scene views improves on area in only three view–cap pairs across 27, with zero median gain at the main cap. Close this fitted profile. Keep area selection with its archived coverage as a development comparator.
 
-The per-instance comparison (`tools/mmtrain/MIXED_SCENE_INSTANCE_LOD_20261122.md`) finds a small positive static result for bounding-rectangle greedy allocation. It improves FLIP over whole-asset area in 9/9 views at the same triangle ceiling, using a median 102,125 more triangles. The completed [48-frame moving-camera follow-up](tools/mmtrain/DYNAMIC_INSTANCE_LOD_MOVING_20261123.md) found that instance-area improves image metrics only while using 2.8–12.3% more faces and 12.4–15.2% more GPU time. Under a per-frame matched face cap, the instance oracle is unchanged on two scenes and slightly better on one, but costs 2.00–5.13 ms GPU and 1.25–8.68 ms CPU selection time. This does not establish a practical equal-cost or independent result; keep it as a development control, not a contribution candidate.
+An earlier static per-instance probe found a small positive result for
+bounding-rectangle greedy allocation, but it used a median 102,125 more
+triangles. The completed [48-frame moving-camera follow-up](tools/mmtrain/DYNAMIC_INSTANCE_LOD_MOVING_20261123.md)
+found that instance-area improves image metrics only while using 2.8–12.3%
+more faces and 12.4–15.2% more GPU time. Under a per-frame matched face cap,
+the instance oracle is unchanged on two scenes and slightly better on one, but
+costs 2.00–5.13 ms GPU and 1.25–8.68 ms CPU selection time. This does not
+establish a practical equal-cost or independent result; keep it as a
+development control, not a contribution candidate.
 
 Do not change the production format or rendering API until a frozen method improves the held-out quality/cost Pareto frontier over strong deterministic baselines, with topology and boundary constraints satisfied. A fresh licensed confirmation set is required for a publication claim. No mobile-device result or user study exists.
 
