@@ -55,6 +55,13 @@ PSNR and increasing FLIP by 20.1x. This closes the proxy across two development
 assets, not just armchair. See the [cross-asset recheck]
 (tools/mmgeo/QUALITY_FLOOR_SELECTOR_HARDWARE_RECHECK_CROSS_ASSET_20261204.md).
 
+The fixed-topology projective fitter was also screened on bronze ray. Its CPU
+proxy improved by +1.47/+1.65 dB, but the Iris Xe raster result regressed by
+0.40/1.39 dB and worsened FLIP at both 716- and 744-face cuts. This closes the
+current fitting configuration across three development assets; CPU proxy gains
+cannot substitute for hardware quality. See the [cross-asset fitting screen]
+(tools/mmtrain/FIXED_LOD_PROJECTIVE_FIT_CROSS_ASSET_HARDWARE_20261204.md).
+
 The next implementation uses a worst-view quality floor rather than one
 scalar threshold: a candidate cut is admitted only when every frozen
 calibration view remains within its LDR-FLIP, silhouette, SSIM, and topology

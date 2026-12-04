@@ -48,6 +48,13 @@ requires measured per-view quality and complete-cost receipts. See the
 [cross-asset selector recheck]
 (tools/mmgeo/QUALITY_FLOOR_SELECTOR_HARDWARE_RECHECK_CROSS_ASSET_20261204.md).
 
+The fixed-topology projective fitter then failed the same hardware check on
+bronze ray: CPU proxy gains of +1.47/+1.65 dB became hardware losses of
+0.40/1.39 dB with worse FLIP at both cuts. Close this configuration across
+three development assets; the CPU objective is not a valid hardware-quality
+proxy. See the [cross-asset fitting screen]
+(tools/mmtrain/FIXED_LOD_PROJECTIVE_FIT_CROSS_ASSET_HARDWARE_20261204.md).
+
 The corrected December hardware screens now use identical area-weighted
 normals for source, meshoptimizer, and ManyMesh. On the untouched
 `bronze_ray_statue` and `chinese_armchair` assets, the current cuts remain

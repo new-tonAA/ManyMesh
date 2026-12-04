@@ -53,6 +53,12 @@ and FLIP was 20.1x higher. Close the proxy across both development assets; a
 measured-receipt selector remains only a conditional future test. See the
 [cross-asset recheck]
 (tools/mmgeo/QUALITY_FLOOR_SELECTOR_HARDWARE_RECHECK_CROSS_ASSET_20261204.md).
+The fixed-topology projective fitter was separately screened on bronze ray:
+its CPU proxy gained +1.47/+1.65 dB, while the Iris Xe result lost 0.40/1.39 dB
+and worsened FLIP at 716/744 faces. Close this fitting configuration across
+the three development assets; CPU proxy gains are not a hardware quality or
+performance result. See the [cross-asset fitting screen]
+(tools/mmtrain/FIXED_LOD_PROJECTIVE_FIT_CROSS_ASSET_HARDWARE_20261204.md).
 The historical 491-face CPU exception on that asset also loses by 2.71 dB
 mean PSNR under the same hardware protocol and is closed.
 An index-cache reorder preserved all image metrics but was 0.73% slower in a
