@@ -550,6 +550,13 @@ floor. This is useful cost accounting, not complete-frame, phone, or SIGGRAPH
 evidence. See the [submit-and-wait screen]
 (tools/mmgeo/END_TO_END_SUBMIT_WAIT_SCREEN_20261204.md).
 
+The native Filament `mm_bench --headless` loop also runs in WSL and reports
+CPU/GPU frame medians. It currently uses Mesa llvmpipe: at 1,471 equal faces,
+ManyMesh was 3.65% slower in the software GPU median. This verifies frame
+timing plumbing only; Iris Xe and phone frame costs remain unverified. See the
+[native frame preflight]
+(tools/mmgeo/FILAMENT_HEADLESS_FRAME_PREFLIGHT_20261204.md).
+
 The only remaining experiment that can change this verdict is a genuinely new
 hierarchy/cost construction with frozen per-node, worst-view quality receipts
 on untouched assets, followed by a complete-cost comparison against

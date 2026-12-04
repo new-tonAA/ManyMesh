@@ -122,6 +122,10 @@ coverage. This is a development figure, not a benchmark result. See the
   faster** in this submit-and-wait diagnostic, but lost **5.38--6.55 dB PSNR**
   and failed every image-quality floor. This is not complete-frame or mobile
   evidence. [Diagnostic](tools/mmgeo/END_TO_END_SUBMIT_WAIT_SCREEN_20261204.md)
+- The native Filament `mm_bench --headless` frame loop now runs in WSL, but only
+  on Mesa llvmpipe. At 1,471 equal faces, ManyMesh was 3.65% slower in the
+  software GPU frame median and remains a plumbing preflight, not hardware
+  evidence. [Frame preflight](tools/mmgeo/FILAMENT_HEADLESS_FRAME_PREFLIGHT_20261204.md)
 - The archived WASM simplifier read an incorrect vertex count, so earlier
   experiments using that wrapper retain their measured image scores as
   historical results. [Vertex-count and batch-order audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)
