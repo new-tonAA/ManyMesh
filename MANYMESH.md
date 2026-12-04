@@ -584,9 +584,10 @@ screen](tools/mmgeo/TIER_MAXIMUM_HARDWARE_SCREEN_20261204.md).
 
 The Python selector tests, the Iris Xe/D3D12 hardware screens, and the
 prescribed native C++ test all run on this machine. The latest WSL receipt has
-98/98 `test_manymesh` tests passing when the repository Range fixture is used
-(the no-URL default is 97/98 with one intentional skip), plus Vulkan
+**99/100** `test_manymesh` tests passing without a Range URL (one intentional
+skip), plus Vulkan
 `compute_test` 7/7 and OpenGL 6/7 (the Vulkan-only barrier test is skipped).
+An earlier loopback-fixture receipt covered the then-current 98-test suite.
 The compute runs use Mesa llvmpipe CPU software rendering,
 not hardware-GPU evidence. WSL requires the approved sandbox-external command
 path because the ordinary Codex Windows sandbox returns
@@ -1167,10 +1168,10 @@ See the [four-arm result](tools/mmtrain/PROJECTIVE_RGB_QEM_INITIALIZED_FIT_DEV_2
 
 ## Local verification
 
-On this laptop, the current D-drive WSL2 command run passed 98/98
-`test_manymesh` tests with the repository's local Range fixture. Without the
-URL, the optional transport case is intentionally skipped and the suite is
-97/98. The fixture result is transport/cache verification only, not a network
+On this laptop, the current D-drive WSL2 command run passed **99/100**
+`test_manymesh` tests without a Range URL; the optional transport case is
+intentionally skipped. An earlier local-fixture receipt passed 98/98 for the
+then-current 98-test suite. The fixture result is transport/cache verification only, not a network
 performance or mobile result.
 Earlier runs passed `test_utils` 336/336, Vulkan `compute_test` 7/7, and
 OpenGL `compute_test` 6/7 (the Vulkan-only graphics interop case skipped).

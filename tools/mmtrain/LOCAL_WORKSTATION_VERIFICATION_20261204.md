@@ -9,6 +9,15 @@ change, or disk expansion was used.
 
 ## ManyMesh CPU tests
 
+The current checkout was rerun on 2026-12-05 after additional tests had been
+added to the suite. With no URL configured, the prescribed command reported
+**99 passed, 1 skipped, 0 failed** out of 100 tests; the only skip remains the
+optional HTTP Range transport case. This is the authoritative current-count
+receipt for the working tree.
+
+The fixture result below is retained as a historical transport check for the
+then-current 98-test suite.
+
 Command, run inside the D-drive-backed distro:
 
 ```sh
