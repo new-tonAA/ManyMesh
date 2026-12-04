@@ -480,6 +480,12 @@ construction does not produce a repeatable Pareto improvement, the defensible
 SIGGRAPH output is the benchmark and negative-result analysis rather than a
 claimed new decoder.
 
+The preregistered `tier=maximum` construction control also failed: only 1/4
+matched armchair budgets met the image-quality floor, none met the 5% GPU-pass
+cost floor, and none passed both. The highest-budget quality pass was 6.39%
+slower than meshoptimizer. This closes tier-only selection; see the [hardware
+screen](tools/mmgeo/TIER_MAXIMUM_HARDWARE_SCREEN_20261204.md).
+
 ## Verification boundary
 
 The Python selector tests, the Iris Xe/D3D12 hardware screens, and the

@@ -26,6 +26,12 @@ The current WSL CPU/software verification is recorded separately and does not
 change this algorithmic decision. See the [active direction](SIGGRAPH_2027_DIRECTION.md),
 [next gate](MANYMESH_NEXT_EXPERIMENT_GATE.md), and [hardware control](tools/mmgeo/HARDWARE_QUALITY_COST_CURVE_20261204.md).
 
+The pre-registered `tier=maximum` construction control was then screened on the
+same armchair protocol. It had 1/4 image-quality passes, 0/4 cost passes, and
+0/4 full-gate passes; its only quality pass was 6.39% slower than meshoptimizer.
+This closes tier-only selection and leaves a genuinely new hierarchy objective
+or representation as the next experiment. See the [tier hardware screen](tools/mmgeo/TIER_MAXIMUM_HARDWARE_SCREEN_20261204.md).
+
 The fixed-topology fitting control was rechecked against the stronger baseline:
 offline CPU projective-RGB fitting improved same-face FLIP on the armchair, but
 the 699-face fit remained 2.344 dB below the unfit 937-face meshoptimizer cut

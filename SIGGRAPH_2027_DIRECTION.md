@@ -886,6 +886,11 @@ parked. No method is currently active or validated. Any next experiment must
 introduce one distinct, falsifiable hierarchy/objective mechanism and use the
 same strong meshoptimizer controls before opening a new scoring protocol.
 
+The preregistered `tier=maximum` hierarchy-selection control has now also been
+closed: 1/4 matched armchair budgets met the image-quality floor, 0/4 met the
+5% GPU-pass cost floor, and 0/4 met both. Its only quality pass was 6.39%
+slower than meshoptimizer. See the [tier hardware screen](tools/mmgeo/TIER_MAXIMUM_HARDWARE_SCREEN_20261204.md).
+
 The existing silhouette controls do not justify reopening silhouette-weighted
 geometry as the main method. A 64-view contour-priority QEM control showed
 +0.167 dB mean PSNR on seven reused development assets, but mixed FLIP and no
