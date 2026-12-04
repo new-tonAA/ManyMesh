@@ -1,6 +1,6 @@
 # ManyMesh research status
 
-Updated 2026-12-13. **No SIGGRAPH-ready contribution is established.** The
+Updated 2026-12-14. **No SIGGRAPH-ready contribution is established.** The
 current cluster cuts lose to matched-face QEM and meshoptimizer controls, and
 no tested optimization has passed its strongest-baseline gate. The FSR1
 comparison that framed the last phase used a full-resolution reference. On the
@@ -360,6 +360,16 @@ the [disjoint-parent screen]
 An enumeration of 392 frontiers found 45 topology-valid choices; the native
 1,335-face choice and the two nearest stock-comparable alternatives all failed
 the quality/cost gate. The raw frontier receipt is included in that report.
+
+The follow-up boundary-compatible simplifier preserved every triangle touching
+an inter-region boundary and simplified only interior triangles. This removed
+the duplicate/non-manifold failure: 24 of 150 enumerated frontiers were
+topology-valid, including an exact 1,337-face frontier. It still lost 0.7695 dB
+mean PSNR, worsened mean LDR-FLIP by 0.000906 and silhouette XOR by 0.000392, and was
+8.11% slower than the matched stock control on Iris Xe/D3D12. Close this
+mechanism; boundary compatibility is now a verified topology constraint, not a
+quality/cost win. See the [boundary-preserve screen]
+(tools/mmgeo/CLUSTERLOD_BOUNDARY_PRESERVE_SCREEN_20261214.md).
 
 ## Current verdict
 

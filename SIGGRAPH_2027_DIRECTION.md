@@ -1,6 +1,6 @@
 # SIGGRAPH 2027 research direction
 
-Updated 2026-12-13. The technical paper still needs a method that wins
+Updated 2026-12-14. The technical paper still needs a method that wins
 against a strong baseline and transfers to untouched assets. The official
 2027 Technical Papers deadlines are 21 January for the submission form,
 28 January for the paper and supplements, and 29 January for checksum
@@ -293,6 +293,15 @@ Enumerating all 392 one-group-per-region frontiers found 45 topology-valid
 choices; the native level and two nearest stock-comparable alternatives still
 failed the quality/cost gate. This is evidence against the naive construction,
 not a claim that every boundary-aware hierarchy is closed.
+
+The next boundary-preserve prototype kept every triangle touching a locked
+inter-region vertex and simplified only group interiors. The graph and
+frontier audits passed (24/150 frontiers topology-valid), but the exact
+1,337-face candidate was 0.7695 dB lower in mean PSNR, 0.000906 higher in
+LDR-FLIP, 0.000392 worse in silhouette XOR, and 8.11% slower than stock
+meshoptimizer on Iris Xe/D3D12. Close this mechanism as a negative
+quality/cost result; it is not a SIGGRAPH contribution. See the [boundary
+screen](tools/mmgeo/CLUSTERLOD_BOUNDARY_PRESERVE_SCREEN_20261214.md).
 
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face

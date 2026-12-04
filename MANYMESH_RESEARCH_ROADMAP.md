@@ -3,7 +3,7 @@
 Some older references are listed as repository paths. Their supporting files
 were retained in development archives.
 
-Updated 2026-12-13. The SIGGRAPH-level goal is **not achieved**: no candidate
+Updated 2026-12-14. The SIGGRAPH-level goal is **not achieved**: no candidate
 has shown both a defensible novelty boundary and repeatable gains over strong
 baselines. SIGGRAPH 2027 lists the submissions form/conflicts deadline as 21
 January 2027 at 22:00 UTC and the paper deadline as 28 January at 22:00 UTC.
@@ -176,6 +176,14 @@ The screen enumerated 392 one-group-per-region frontiers and found 45 with
 valid face topology; the native level and two nearest stock-comparable choices
 still failed the quality/cost gate. Boundary-compatible simplification remains
 unvalidated rather than silently closed.
+
+The boundary-preserve follow-up then kept all triangles touching a locked
+inter-region vertex and simplified only interiors. It produced 24 topology-valid
+frontiers out of 150, including an exact 1,337-face choice, but lost 0.7695 dB
+mean PSNR and was 8.11% slower than the matched stock control; mean LDR-FLIP
+and silhouette XOR also worsened. Close this mechanism and keep the result as
+the topology-versus-quality negative control. See the [boundary-preserve
+screen](tools/mmgeo/CLUSTERLOD_BOUNDARY_PRESERVE_SCREEN_20261214.md).
 
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over
