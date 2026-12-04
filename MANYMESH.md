@@ -466,6 +466,12 @@ assets. Compression, batching, cache reorder, fixed group-size scheduling, and
 the earlier neural/image-fit controls are reproducible baselines, not active
 branches.
 
+The new cluster-affine quantized-sidecar screen is also negative as a
+performance method: 16-bit positions retained the selected cut but reduced the
+attribute payload only 18.94%, below the 20% gate, and changed decoded Iris Xe
+draw time by -0.08%. The source-relative geometry remained behind same-face
+meshoptimizer. See the [quantized sidecar screen](tools/mmgeo/CLUSTER_QUANTIZED_SIDECAR_SCREEN_20261204.md).
+
 The Android hardware preflight found no `adb`, SDK, NDK, emulator, or physical
 device path on this workstation. Mobile performance therefore remains **not
 measured**; no emulator or software-rendered timing is substituted. See the

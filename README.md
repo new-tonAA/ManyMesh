@@ -77,6 +77,11 @@ coverage. This is a development figure, not a benchmark result. See the
   quality bundle at **1/4** matched budgets, the 5% GPU-cost floor at **0/4**,
   and the combined gate at **0/4**. Its only quality pass was **6.39% slower**
   than meshoptimizer, so tier-only selection is closed. [Tier hardware screen](tools/mmgeo/TIER_MAXIMUM_HARDWARE_SCREEN_20261204.md)
+- A cluster-affine sidecar with 10--16-bit positions preserved the selected
+  cut at 16 bits but reduced the attribute payload only **18.94%** (below the
+  20% gate); the decoded draw changed by **-0.08%** and the underlying cut
+  remained below same-face meshoptimizer. This is an asset-load baseline, not
+  a format or SIGGRAPH method. [Quantized sidecar screen](tools/mmgeo/CLUSTER_QUANTIZED_SIDECAR_SCREEN_20261204.md)
 - The archived WASM simplifier read an incorrect vertex count, so earlier
   experiments using that wrapper retain their measured image scores as
   historical results. [Vertex-count and batch-order audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)
