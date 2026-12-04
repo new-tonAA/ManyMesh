@@ -178,7 +178,7 @@ coverage. This is a development figure, not a benchmark result. See the
 |---|---|---|
 | Reproducible CPU geometry and image-quality evaluation; fixed-view desktop comparisons; Vulkan and OpenGL compute tests under CPU llvmpipe. | Current ManyMesh cuts lose to matched-face QEM and meshoptimizer under native/full-resolution MSAA. The filtered-boundary proxy supplied enough ranking signal on only 4/18 models. | Equal-complete-frame-time quality, physical-phone performance and power, an untouched asset-held-out optimization win, user preference, and a validated custom temporal-method gain. |
 
-On this laptop, the current D-drive WSL run passed **99/100** `test_manymesh`
+On this laptop, the current D-drive WSL run passed **100/101** `test_manymesh`
 tests; the only skip is the optional HTTP Range test without
 `MANYMESH_HTTP_RANGE_TEST_URL`. The earlier loopback-fixture runner passed the
 then-current suite including that transport case. The earlier `test_utils` run passed
@@ -188,7 +188,7 @@ desktop Debug build completed with parallelism 2 after repairing a zero-byte
 generated Abseil object left by an interrupted build. The Iris Xe OpenGL route
 still skips all seven compute tests because it exposes only Filament feature
 level 1, so hardware GPU compute remains unverified. See the [latest WSL CPU
-test record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261204.md),
+test record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261205.md),
 [previous loopback record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261203.md),
 [desktop build record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261129.md),
 and [compute-test record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261126.md).
