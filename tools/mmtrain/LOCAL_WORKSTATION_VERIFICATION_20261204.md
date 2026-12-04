@@ -39,9 +39,12 @@ compute binary SHA-256 is
 
 ## Space guard
 
-The current Linux filesystem usage is approximately 17 GiB for the source,
-22 GiB for `/root/ManyMesh-build`, and 255 MiB for `/root/.cache`. No CUDA,
-Android SDK, or new dependency was installed for this verification.
+The latest WSL check reports approximately 22 GiB for
+`/root/ManyMesh-build` and 3.1 MiB for `/root/.cache`. `/root/ManyMesh` is the
+Windows `E:\ManyMesh` source mounted into WSL, so its `du` value is not counted
+as Linux virtual-disk usage. The distro VHDX remains exactly 90,502,594,560
+bytes (84.29 GiB). No CUDA, Android SDK, or new dependency was installed for
+this verification.
 
 This receipt verifies the local CPU/software test path only. It does not turn
 the Iris Xe quality-cost negative control into a mobile result, and it does not
