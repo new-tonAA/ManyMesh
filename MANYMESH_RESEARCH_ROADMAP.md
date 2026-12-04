@@ -191,13 +191,14 @@ diagnostic was 5.4777 dB below meshoptimizer and 4.85% slower. Boundary
 preservation is therefore closed across both development assets.
 
 The cut-local compaction baseline was also checked at the serialized-page
-level. It still removes source-vertex residency without changing geometry, but
-at the default 64 KiB page size the selected node pages cover essentially the
-entire node payload on both development cuts. The 16 KiB figures are only an
-offline locality trade with more range requests, not a streaming or mobile
-result. Keep this as an engineering baseline; a future byte claim requires an
-explicit format experiment and a real range-transfer trace. See the
-[streaming audit](tools/mmgeo/STREAM_LOCAL_VERTEX_COMPACTION_AUDIT_20261214.md).
+level. It still removes source-vertex residency without changing geometry. The
+two small development cuts cover essentially their entire node payload at the
+default 64 KiB page size; the larger cabinet leaves only a 4.6% optimistic
+whole-blob lower bound after metadata and sparse source positions. The 16 KiB
+figures are only an offline locality trade with more range requests, not a
+streaming or mobile result. Keep this as an engineering baseline; a future
+byte claim requires an explicit format experiment and a real range-transfer
+trace. See the [streaming audit](tools/mmgeo/STREAM_LOCAL_VERTEX_COMPACTION_AUDIT_20261214.md).
 
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over

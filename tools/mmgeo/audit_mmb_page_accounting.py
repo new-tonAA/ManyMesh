@@ -67,6 +67,10 @@ def account(blob_path, graph_path):
             "range_request_count": len(selected_pages),
             "selected_page_payload_bytes": payload,
             "selected_page_payload_fraction": payload / max(1, offsets[-1] - offsets[0]),
+            "optimistic_sparse_source_lower_bound_bytes": (
+                offsets[0] + payload + 12 * len(selected_source)),
+            "optimistic_sparse_source_lower_bound_fraction": (
+                (offsets[0] + payload + 12 * len(selected_source)) / len(blob)),
         }
 
     return {

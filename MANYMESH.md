@@ -321,8 +321,9 @@ a SIGGRAPH contribution. See the
 An offline MMB page audit checked whether that remap already implies a
 progressive-streaming win. At the default 64 KiB page size, selected node pages
 still cover 74,836 B of bronze's 74,836 B node payload and 130,480 B of the
-armchair's 130,480 B payload. Smaller pages expose a locality trade (three
-bronze requests / 43,232 B and eight armchair requests / 125,532 B at 16 KiB),
+armchair's 130,480 B payload. The larger cabinet leaves a 4.6% optimistic
+whole-blob lower bound after metadata and sparse source positions, before
+generated-vertex and transport overhead. Smaller pages expose a locality trade,
 but this is not a network measurement or a format change. Keep compaction as a
 zero-quality-loss residency baseline and do not call it a streaming or mobile
 gain. See the [streaming audit](tools/mmgeo/STREAM_LOCAL_VERTEX_COMPACTION_AUDIT_20261214.md).

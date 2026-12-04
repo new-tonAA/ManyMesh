@@ -33,11 +33,12 @@ report](tools/mmgeo/MULTIVIEW_HARDWARE_CROSS_ASSET_20261204.md).
 
 The zero-quality-loss cut-local compaction baseline was checked for a transfer
 corollary. At 64 KiB MMB pages, selected node pages cover essentially the full
-node payload on both current cuts, so the vertex-slot reduction does not imply
-a streaming win. Smaller-page accounting is a locality diagnostic only. It is
-kept as an implementation baseline, not a second research branch or a mobile
-claim; any format change requires a new gate against meshopt/Draco and a real
-range trace. See the [streaming audit](tools/mmgeo/STREAM_LOCAL_VERTEX_COMPACTION_AUDIT_20261214.md).
+node payload on the two small cuts; the larger cabinet leaves only a 4.6%
+optimistic whole-blob lower bound after metadata and sparse source positions.
+Smaller-page accounting is a locality diagnostic only. This remains an
+implementation baseline, not a second research branch or a mobile claim; any
+format change requires a new gate against meshopt/Draco and a real range trace.
+See the [streaming audit](tools/mmgeo/STREAM_LOCAL_VERTEX_COMPACTION_AUDIT_20261214.md).
 
 The first whole-asset per-node frontier preflight now materializes and scores
 all 159 targets of the saved armchair DAG. Its exact 1,337-face stored cut is
