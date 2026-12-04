@@ -521,6 +521,14 @@ the frozen armchair and bronze cuts were exactly the existing **1,337-face /
 closed; the research switch remains off by default for audit only. See the
 [boundary-aware retry screen](tools/mmgeo/BOUNDARY_AWARE_RETRY_SCREEN_20261204.md).
 
+The next boundary-pressure grouping changed the selected geometry on both
+assets by prioritizing canonical vertices unlocked inside a group. Armchair's
+metrics were identical but **0.08--0.48% slower** across two captures; bronze
+was only **2.57--3.23% faster**, but lost **0.698 dB** PSNR, worsened FLIP, and
+used 9 rather than 6 draws. It therefore passed
+**0/2** complete gates and is closed. See the
+[boundary-pressure screen](tools/mmgeo/BOUNDARY_PRESSURE_GROUPING_SCREEN_20261204.md).
+
 The Android hardware preflight found no `adb`, SDK, NDK, emulator, or physical
 device path on this workstation. Mobile performance therefore remains **not
 measured**; no emulator or software-rendered timing is substituted. See the

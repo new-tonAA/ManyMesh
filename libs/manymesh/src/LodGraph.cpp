@@ -392,6 +392,32 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
     }();
     bool const useTileAwareGrouping = !projections.empty();
     bool const useQualityCostAwareGrouping = grouping.qualityCostAware && useTileAwareGrouping;
+    bool const useBoundaryPressureAwareGrouping = grouping.boundaryPressureAware;
+    bool const useGroupingGrowth = useTileAwareGrouping || useBoundaryPressureAwareGrouping;
+    std::vector<std::vector<uint32_t>> canonicalVertices;
+    std::vector<uint32_t> canonicalUse;
+    if (useBoundaryPressureAwareGrouping) {
+        canonicalVertices.resize(count);
+        canonicalUse.assign(vertexCount, 0);
+        for (size_t c = 0; c < count; ++c) {
+            std::vector<uint32_t>& verticesForNode = canonicalVertices[c];
+            verticesForNode.reserve(graph.nodes[current[c]].indices.size());
+            for (uint32_t vertex: graph.nodes[current[c]].indices) {
+                if (positionIds != nullptr && vertex < positionIds->size()) {
+                    vertex = (*positionIds)[vertex];
+                }
+                if (vertex < vertexCount) {
+                    verticesForNode.push_back(vertex);
+                }
+            }
+            std::sort(verticesForNode.begin(), verticesForNode.end());
+            verticesForNode.erase(std::unique(verticesForNode.begin(), verticesForNode.end()),
+                    verticesForNode.end());
+            for (uint32_t vertex: verticesForNode) {
+                canonicalUse[vertex] += 1;
+            }
+        }
+    }
     std::vector<std::vector<uint64_t>> edgeKeys;
     if (useQualityCostAwareGrouping) {
         edgeKeys.resize(count);
@@ -448,7 +474,7 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
                 candidates.emplace(dot(delta, delta), neighbor);
             }
         };
-        if (!useTileAwareGrouping) {
+        if (!useGroupingGrowth) {
             enqueueNeighbors(uint32_t(seed));
 
             while (members.size() < clustersPerNode && !candidates.empty()) {
@@ -495,10 +521,13 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
             };
             enqueueTileNeighbors(uint32_t(seed));
             while (members.size() < clustersPerNode && !tileCandidates.empty()) {
-                uint64_t const baseCost = tileCostForMembers(graph, members, projections);
+                uint64_t const baseCost = useTileAwareGrouping
+                        ? tileCostForMembers(graph, members, projections) : 0;
                 uint32_t best = UINT32_MAX;
                 uint64_t bestDelta = std::numeric_limits<uint64_t>::max();
                 uint64_t bestSharedEdges = 0;
+                uint32_t bestUnlocked = 0;
+                uint32_t bestExternal = std::numeric_limits<uint32_t>::max();
                 float bestDistance = std::numeric_limits<float>::infinity();
                 math::float3 const anchor = graph.nodes[members.back()].bounds.center;
                 for (uint32_t local: tileCandidates) {
@@ -507,7 +536,8 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
                     }
                     std::vector<uint32_t> trial = members;
                     trial.push_back(current[local]);
-                    uint64_t const delta = tileCostForMembers(graph, trial, projections) - baseCost;
+                    uint64_t const delta = useTileAwareGrouping
+                            ? tileCostForMembers(graph, trial, projections) - baseCost : 0;
                     uint64_t sharedEdges = 0;
                     if (useQualityCostAwareGrouping) {
                         std::vector<uint64_t> overlap;
@@ -520,8 +550,36 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
                     }
                     math::float3 const offset = graph.nodes[current[local]].bounds.center - anchor;
                     float const distance = dot(offset, offset);
+                    uint32_t unlocked = 0;
+                    uint32_t external = 0;
+                    if (useBoundaryPressureAwareGrouping) {
+                        std::vector<uint32_t> const& candidateVertices = canonicalVertices[local];
+                        for (uint32_t vertex: candidateVertices) {
+                            uint32_t membersWithVertex = 0;
+                            for (uint32_t member: members) {
+                                size_t const memberIndex = size_t(std::find(current.begin(),
+                                        current.end(), member) - current.begin());
+                                if (std::binary_search(canonicalVertices[memberIndex].begin(),
+                                        canonicalVertices[memberIndex].end(), vertex)) {
+                                    membersWithVertex += 1;
+                                }
+                            }
+                            if (membersWithVertex != 0) {
+                                unlocked += 1;
+                            }
+                            if (canonicalUse[vertex] > membersWithVertex + 1) {
+                                external += 1;
+                            }
+                        }
+                    }
                     bool better = false;
-                    if (useQualityCostAwareGrouping) {
+                    if (useBoundaryPressureAwareGrouping) {
+                        better = best == UINT32_MAX || unlocked > bestUnlocked ||
+                                (unlocked == bestUnlocked && (external < bestExternal ||
+                                (external == bestExternal && (delta < bestDelta ||
+                                (delta == bestDelta && (distance < bestDistance ||
+                                (distance == bestDistance && local < best)))))));
+                    } else if (useQualityCostAwareGrouping) {
                         // Compare shared-edge release per newly touched tile exactly; no tuned
                         // scalar weight is introduced into the grouping decision.
                         uint64_t const left = sharedEdges * (bestDelta + 1);
@@ -540,6 +598,8 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
                         best = local;
                         bestDelta = delta;
                         bestSharedEdges = sharedEdges;
+                        bestUnlocked = unlocked;
+                        bestExternal = external;
                         bestDistance = distance;
                     }
                 }

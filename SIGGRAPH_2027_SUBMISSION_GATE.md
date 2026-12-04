@@ -27,6 +27,7 @@ The honest deliverables today are:
 | Attribute-complete codec baseline | Draco position/normal/UV baseline is smaller and faster than the Python sidecar on lit-valid assets | **Sidecar closed** |
 | New quality-cost grouping construction | Shared-edge release per projected tile produced 0/2 full gates; armchair matched the prior geometry and bronze regressed | **Closed** |
 | Boundary-aware rejected-group retry | Three-axis split enumeration produced identical selected geometry and draw counts on both frozen assets | **Closed/no-op** |
+| Boundary-pressure grouping | Bronze was only 2.57--3.23% faster across two captures but lost 0.698 dB PSNR; armchair was 0.08--0.48% slower with identical quality | **Closed/0 of 2** |
 | Complete-frame timing | Existing harness measures decoded draw pass only | **Unverified** |
 | Real mobile timing and power | No adb, SDK, emulator, or physical device on this workstation | **Not measured** |
 | Perceptual claim | PSNR/SSIM/LDR-FLIP/silhouette only; no observer study | **Not measured** |
@@ -43,7 +44,8 @@ gate.
 - Per-pixel neural reconstruction: lost to MSAA/SMAA controls in the existing
   benchmark and is not the active method.
 - Scalar/ratio/tier cuts, contour weighting, parent replacement, cluster-size
-  sweeps, grouping-only, boundary-aware retry and boundary-preserve construction:
+  sweeps, grouping-only, boundary-aware retry, boundary-pressure grouping and
+  boundary-preserve construction:
   no full
   quality-cost pass on the tested development assets.
 - Position-only and attribute-packed research sidecars: useful byte accounting,

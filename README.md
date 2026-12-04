@@ -108,6 +108,11 @@ coverage. This is a development figure, not a benchmark result. See the
   frozen target: armchair remained **1,337 faces / 33 draws** and bronze
   **922 faces / 6 draws**, with identical normalized selected geometry. It is
   closed as a negative control. [Screen](tools/mmgeo/BOUNDARY_AWARE_RETRY_SCREEN_20261204.md)
+- Boundary-pressure grouping produced different geometry, but failed the full
+  gate on both assets: armchair was **0.08--0.48% slower** with identical
+  metrics; bronze was only **2.57--3.23% faster** across two captures but lost
+  **0.698 dB** PSNR, worsened FLIP, and
+  rose from 6 to 9 draws. It is closed as a negative control. [Screen](tools/mmgeo/BOUNDARY_PRESSURE_GROUPING_SCREEN_20261204.md)
 - The archived WASM simplifier read an incorrect vertex count, so earlier
   experiments using that wrapper retain their measured image scores as
   historical results. [Vertex-count and batch-order audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)

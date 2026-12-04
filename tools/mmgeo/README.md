@@ -73,6 +73,8 @@ mmgeo <input mesh> [options]
                         research-only shared-edge release per projected tile grouping
   --boundary-aware-retry 0|1
                         research-only rejected-group split with minimal cross-half shared vertices
+  --boundary-pressure-grouping 0|1
+                        research-only grouping by shared-vertex unlock and boundary pressure
   --tier maximum|balanced|aggressive
                         DAG selection tier (default: balanced)
   --target-ratio F      DAG selection: smallest cut reaching this triangle ratio

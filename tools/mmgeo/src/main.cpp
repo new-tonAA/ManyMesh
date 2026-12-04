@@ -73,6 +73,7 @@ struct Options {
     bool tileAwareGrouping = false;
     bool qualityCostGrouping = false;
     bool boundaryAwareRetry = false;
+    bool boundaryPressureGrouping = false;
     uint32_t groupingTileSize = 16;
     std::string dagDiagnostics;
     uint64_t dagDiagnosticWork = 0;
@@ -174,6 +175,9 @@ Options:
                        grow groups by shared-edge release per newly touched tile (research only)
   --boundary-aware-retry 0|1
                        choose rejected-group splits with the fewest cross-half shared vertices
+                       (research only)
+  --boundary-pressure-grouping 0|1
+                       grow groups by unlocking shared vertices and reducing boundary pressure
                        (research only)
   --dag-diagnostics P  write detailed build ledger and read-only regroup trials to JSON
   --dag-diagnostic-work N additional input-triangle budget (default: 0, ledger only)
@@ -1661,6 +1665,7 @@ int handleArguments(int argc, char* argv[], Options* options) {
         { "grouping-tile", utils::getopt::required_argument, 0, 261 },
         { "quality-cost-grouping", utils::getopt::required_argument, 0, 263 },
         { "boundary-aware-retry", utils::getopt::required_argument, 0, 264 },
+        { "boundary-pressure-grouping", utils::getopt::required_argument, 0, 265 },
         { "dag-diagnostics", utils::getopt::required_argument, 0, 258 },
         { "dag-diagnostic-work", utils::getopt::required_argument, 0, 259 },
         { "tier", utils::getopt::required_argument, 0, 'T' },
@@ -1747,6 +1752,9 @@ int handleArguments(int argc, char* argv[], Options* options) {
                 break;
             case 264:
                 options->boundaryAwareRetry = atoi(arg) != 0;
+                break;
+            case 265:
+                options->boundaryPressureGrouping = atoi(arg) != 0;
                 break;
             case 262:
                 if (strcmp(arg, "greedy") == 0) {
@@ -2109,13 +2117,15 @@ int main(int argc, char* argv[]) {
         graphOptions.levels = options.levels;
         graphOptions.ratio = options.ratio;
         graphOptions.simplify = simplifyOptions;
-        if (options.tileAwareGrouping || options.qualityCostGrouping) {
+        if (options.tileAwareGrouping || options.qualityCostGrouping ||
+                options.boundaryPressureGrouping) {
             graphOptions.grouping.tileAware = true;
             graphOptions.grouping.qualityCostAware = options.qualityCostGrouping;
             graphOptions.grouping.tileSize = options.groupingTileSize;
             graphOptions.grouping.views = makeTileGroupingViews(camera);
         }
         graphOptions.grouping.boundaryAwareRetry = options.boundaryAwareRetry;
+        graphOptions.grouping.boundaryPressureAware = options.boundaryPressureGrouping;
         LodGraphDiagnostics diagnostics;
         if (!options.dagDiagnostics.empty()) graphOptions.diagnostics = &diagnostics;
         graphOptions.diagnosticTriangleBudget = options.dagDiagnosticWork;

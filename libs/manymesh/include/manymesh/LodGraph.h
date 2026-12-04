@@ -140,6 +140,10 @@ struct LodGroupingOptions {
     //! offline research policy; all resulting halves still use the strict quality gates.
     bool boundaryAwareRetry = false;
 
+    //! When true, grow groups by unlocking canonical vertices shared by their current members,
+    //! while preferring candidates with less boundary pressure. This is an offline research policy.
+    bool boundaryPressureAware = false;
+
     //! Tile edge length used by the projected footprint proxy.
     uint32_t tileSize = 16;
 
