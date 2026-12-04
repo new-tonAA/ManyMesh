@@ -13,6 +13,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bench_stream_rate_distortion_pilot import load_binary_xyz_ply  # noqa: E402
+from bench_geometry_codecs import checked_mesh  # noqa: E402
 from cluster_decoder_quality import render  # noqa: E402
 from compare_qem_meshopt_validation_70pct import (  # noqa: E402
     image_metrics,
@@ -69,12 +70,16 @@ def main():
 
     source = load_binary_xyz_ply(args.source)
     candidate = load_binary_xyz_ply(args.candidate)
+    _source_mesh, source_boundary = checked_mesh(*source)
+    _candidate_mesh, candidate_boundary = checked_mesh(*candidate)
     bases = [view_basis(view, args.views) for view in range(args.views)]
     captured = [render(*source, basis, args.size, args.samples) for basis in bases]
     sidecar_quality = score_geometry(candidate, captured, bases, args.size,
                                      args.samples, args.flip_ppd)
     meshopt_positions, meshopt_triangles, meshopt_info = meshopt_simplify_raw(
         source[0], source[1], len(candidate[1]), args.output.parent)
+    _meshopt_mesh, meshopt_boundary = checked_mesh(
+        meshopt_positions, meshopt_triangles)
     meshopt_quality = score_geometry(
         (meshopt_positions, meshopt_triangles), captured, bases, args.size,
         args.samples, args.flip_ppd)
@@ -112,6 +117,13 @@ def main():
                               **meshopt_quality},
         },
         "quality_delta": quality_delta,
+        "topology": {
+            "source_boundary_edges": len(source_boundary),
+            "sidecar_boundary_edges": len(candidate_boundary),
+            "meshoptimizer_boundary_edges": len(meshopt_boundary),
+            "sidecar_boundary_matches_source": candidate_boundary == source_boundary,
+            "meshoptimizer_boundary_matches_source": meshopt_boundary == source_boundary,
+        },
         "environment": {"python": platform.python_version(),
                         "platform": platform.platform()},
         "limitations": [

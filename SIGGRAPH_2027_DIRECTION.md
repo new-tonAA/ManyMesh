@@ -71,7 +71,8 @@ LDR-FLIP against the original cabinet source over eight CPU diagnostic views
 but it is not an equal-face meshoptimizer win or a hardware/mobile result.
 At the same 7,834 faces, the meshoptimizer control is 8.50 dB better and has
 0.000908 lower mean FLIP. Keep the sidecar as an asset-load baseline only; it
-does not supply the paper's quality contribution.
+does not supply the paper's quality contribution. Both cuts preserve all 1,112
+source directed boundary edges and pass the topology check.
 
 The first whole-asset per-node frontier preflight now materializes and scores
 all 159 targets of the saved armchair DAG. Its exact 1,337-face stored cut is

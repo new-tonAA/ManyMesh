@@ -55,6 +55,8 @@ It scores 52.63 dB mean PSNR, 0.999145 mean SSIM, and 0.000514 mean LDR-FLIP
 8.50 dB lower and 0.000908 higher in mean FLIP. This is a negative result for
 quality improvement, not a failure of the byte measurement: the sidecar keeps
 the selected ManyMesh geometry and only changes its asset-load representation.
+Both cuts pass the topology audit and preserve the source's 1,112 directed
+boundary edges.
 
 ## Local transfer trace
 
@@ -99,6 +101,6 @@ receipt SHA-256 is `b41001e2c9d53cc0b604c31d01fc21bee02ad3ad8720824d9210fb509e08
 the transfer receipt SHA-256 is
 `b1a056fadd7429eec6e310c2013465c128a9b79291ffdb48b9aa73ae2ad063ee`.
 The source-quality script SHA-256 is
-`870239fc67778e55100e7ed62ed5ab8b0536c334d114697c84b9b1a4aa1b4851`, and
+`50cd8ec87115519030ed92ac4a0e3374516fe1fd27807d9427fa1a179949c45f`, and
 its receipt SHA-256 is
-`4d9f399a63b79ae0b08589cde21077d9d58e529c4c098815a7a8b3ef9b2ce330`.
+`75b444412e750d19b67eeae6f83b43c40dab3dd5da6ce7f751f2bd22768ff8ae`.
