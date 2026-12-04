@@ -48,6 +48,11 @@ script SHA-256 is
 
 ## Filament compute test
 
+The current checkout was rerun on 2026-12-05. OpenGL reported **6 passed,
+1 skipped, 0 failed**; Vulkan reported **7 passed, 0 skipped, 0 failed**.
+Both selected Mesa llvmpipe (`LLVM 21.1.8`) and therefore remain software
+renderer correctness checks rather than hardware-GPU evidence.
+
 Command:
 
 ```sh
