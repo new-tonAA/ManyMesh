@@ -1,6 +1,6 @@
 # ManyMesh experiment gates
 
-Updated 2026-12-05. **The base cut deficit remains the open research question.**
+Updated 2026-12-14. **The base cut deficit remains the open research question.**
 BC-1 measured the cost of the static seam contract. BC-2 measured a separate
 node quota penalty. The remaining equal-face gap motivates a placement control.
 The published SIGGRAPH 2027 schedule lists the submission form for 21 January,
@@ -13,6 +13,15 @@ its owner and must not be linked in a double-blind submission. See the
 [official call](https://s2027.siggraph.org/program/technical-papers/) and
 [anonymity policy](https://s2027.siggraph.org/anonymity-policy/). The schedule
 does not relax the evidence gate.
+
+The latest official-ClusterLOD screens now close the remaining simple spatial
+repairs: disjoint parent grouping removed overlapping refinement links, and
+boundary-preserve simplification removed duplicate/non-manifold mixed cuts.
+The exact 1,337-face boundary-preserve candidate still lost 0.7695 dB mean
+PSNR and was 8.11% slower than matched meshoptimizer on Iris Xe/D3D12. Keep
+this as a negative topology-versus-quality control; do not reopen it with
+another partition, boundary weight, or ratio sweep. See the [boundary-preserve
+screen](tools/mmgeo/CLUSTERLOD_BOUNDARY_PRESERVE_SCREEN_20261214.md).
 
 ## Quality-constrained cost-aware cut: the only active performance candidate
 
@@ -63,6 +72,12 @@ For the checked armchair, the graph is a whole-asset level chain rather than
 independent spatial groups, so legal mixed-cut selection still needs a
 partitioned hierarchy with crack-free boundaries. See the [official ClusterLOD
 preflight](tools/mmgeo/OFFICIAL_CLUSTERLOD_LEVEL_PREFLIGHT_20261204.md).
+The subsequent partitioned/disjoint research copy and its boundary-preserve
+follow-up supplied that topology test: the graph became independently
+refinable and the exact 1,337-face frontier became topology-valid, but it lost
+0.7695 dB mean PSNR and was 8.11% slower than stock. That construction is now
+closed; a future experiment must change hierarchy geometry or objective rather
+than repeat boundary or partition tuning.
 The first software-only metric plumbing is recorded in the [quality preflight](tools/mmgeo/QUALITY_PREFLIGHT_20261204.md)
 and carries no hardware-cost claim.
 The first multi-threshold image-quality curve is recorded in the [threshold-cut calibration](tools/mmgeo/QUALITY_CURVE_20261204.md).
