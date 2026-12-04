@@ -222,6 +222,11 @@ struct SimplifyOptions {
     float attributeNormalWeight = 1.0f;
     float attributeUvWeight = 1.0f;
 
+    //! Research-only candidate tie-break: among acceptable candidates within the normal triangle
+    //! slack, prefer the lowest measured geometric error before attribute error. The production
+    //! default remains triangle-first so hierarchy budgets stay stable.
+    bool qualityFirst = false;
+
     //! Cap the number of reference vertices used by the post-simplification attribute gate.
     //! 0 means "all of them"; large global chains should use a few thousand samples.
     uint32_t attributeSampleLimit = 4096;

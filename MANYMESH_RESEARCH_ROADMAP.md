@@ -26,6 +26,14 @@ The current WSL CPU/software verification is recorded separately and does not
 change this algorithmic decision. See the [active direction](SIGGRAPH_2027_DIRECTION.md),
 [next gate](MANYMESH_NEXT_EXPERIMENT_GATE.md), and [hardware control](tools/mmgeo/HARDWARE_QUALITY_COST_CURVE_20261204.md).
 
+A frozen quality-first tie-break was also screened on the two pinned PolyHaven
+development assets. It improved armchair PSNR by only 0.1229 dB while worsening
+FLIP and silhouette error, and improved bronze-ray PSNR by 0.7162 dB while still
+remaining 6.6610 dB behind same-face meshoptimizer. Neither asset met the
+quality-and-cost gate, so candidate ranking is closed as a local control; the
+next method must change hierarchy construction or representation. See the
+[quality-first candidate screen](tools/mmgeo/QUALITY_FIRST_CANDIDATE_SCREEN_20261205.md).
+
 The pre-registered `tier=maximum` construction control was then screened on the
 same armchair protocol. It had 1/4 image-quality passes, 0/4 cost passes, and
 0/4 full-gate passes; its only quality pass was 6.39% slower than meshoptimizer.

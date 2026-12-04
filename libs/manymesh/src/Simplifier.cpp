@@ -1450,6 +1450,17 @@ void simplifyClusterInto(std::vector<uint32_t> const& source, Mesh const& mesh,
                         return a.acceptable;
                     }
                     size_t const slack = std::max<size_t>(3, attemptTarget / 20);
+                    if (options.qualityFirst &&
+                            a.level.indices.size() <= b.level.indices.size() + slack &&
+                            b.level.indices.size() <= a.level.indices.size() + slack) {
+                        constexpr float ERROR_EPSILON = 1e-7f;
+                        if (a.level.worldError + ERROR_EPSILON < b.level.worldError) {
+                            return true;
+                        }
+                        if (b.level.worldError + ERROR_EPSILON < a.level.worldError) {
+                            return false;
+                        }
+                    }
                     if (a.level.indices.size() + slack < b.level.indices.size()) {
                         return true;
                     }
