@@ -31,6 +31,9 @@ enum class ClusterBuildMode : uint8_t {
     Greedy,
     CacheScan,
     OverdrawGreedy,
+    //! Spatially reorder triangles before the normal greedy meshlet builder.
+    //! This is research-only: it changes the hierarchy construction, not the cut selector.
+    SpatialScan,
 };
 
 struct ClusterizeOptions {

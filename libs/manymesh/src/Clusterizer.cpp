@@ -69,10 +69,22 @@ ClusterSet clusterizeSingle(Mesh const& mesh, ClusterizeOptions const& options,
         meshopt_optimizeOverdraw(reorderedIndices.data(), mesh.indices.data(), mesh.indices.size(),
                 positions, vertexCount, vertexStride, 1.05f);
         inputIndices = reorderedIndices.data();
+    } else if (options.buildMode == ClusterBuildMode::SpatialScan) {
+        reorderedIndices.resize(mesh.indices.size());
+        meshopt_spatialSortTriangles(reorderedIndices.data(), mesh.indices.data(),
+                mesh.indices.size(), positions, vertexCount, vertexStride);
+        inputIndices = reorderedIndices.data();
     }
 
     size_t meshletCount = 0;
     if (options.buildMode == ClusterBuildMode::CacheScan) {
+        meshletCount = meshopt_buildMeshletsScan(meshlets.data(), meshletVertices.data(),
+                meshletTriangles.data(), inputIndices, mesh.indices.size(), vertexCount,
+                maxVertices, maxTriangles);
+    } else if (options.buildMode == ClusterBuildMode::SpatialScan) {
+        // Spatial sorting is paired with the scan builder intentionally. The scan builder
+        // consumes triangle order directly, so this creates spatially coherent leaves instead
+        // of merely perturbing the input to the greedy builder (which is often a no-op).
         meshletCount = meshopt_buildMeshletsScan(meshlets.data(), meshletVertices.data(),
                 meshletTriangles.data(), inputIndices, mesh.indices.size(), vertexCount,
                 maxVertices, maxTriangles);

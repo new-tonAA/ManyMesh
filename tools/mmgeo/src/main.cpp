@@ -165,7 +165,7 @@ Options:
   --cluster-tris N     max triangles per cluster, <= 512 (default: 128)
   --cone-weight F      0 = size driven clusters, 1 = favour cone culling (default: 0)
   --split-charts 0|1   keep clusters inside connected attribute charts (default: 1)
-  --cluster-build greedy|scan|overdraw
+  --cluster-build greedy|scan|overdraw|spatial
                        meshlet construction policy (default: greedy; others research only)
   --group-size N       clusters merged into one simplification unit (default: 1)
   --dag-group N        children merged into one DAG parent per level (default: 8)
@@ -1770,8 +1770,10 @@ int handleArguments(int argc, char* argv[], Options* options) {
                     options->clusterBuildMode = ClusterBuildMode::CacheScan;
                 } else if (strcmp(arg, "overdraw") == 0) {
                     options->clusterBuildMode = ClusterBuildMode::OverdrawGreedy;
+                } else if (strcmp(arg, "spatial") == 0) {
+                    options->clusterBuildMode = ClusterBuildMode::SpatialScan;
                 } else {
-                    std::cerr << "--cluster-build expects 'greedy', 'scan', or 'overdraw'"
+                    std::cerr << "--cluster-build expects 'greedy', 'scan', 'overdraw', or 'spatial'"
                               << std::endl;
                     return -1;
                 }
