@@ -29,6 +29,7 @@ The honest deliverables today are:
 | Spatial-scan cluster construction | Spatially sorted scan leaves lost 6.4224 dB PSNR and were 5.38% slower at 1,337 faces | **Closed/0 of 1** |
 | Contour-risk scan cluster construction | Fixed 32-direction normal-flip traversal lost 6.5410 dB PSNR and was 2.66% slower at 1,339 faces | **Closed/0 of 1** |
 | Topology-only quality gate | Armchair/cabinet improved slightly, but bronze lost 8.14 dB at matched faces; no complete-frame timing | **Closed/1 of 3** |
+| Fair-normal global simplification chain | Cabinet/armchair were quality-competitive only at shallow legal cuts; bronze had no eligible reduction and GPU deltas were below 1% | **Closed/0 of 3 cost** |
 | Boundary-aware rejected-group retry | Three-axis split enumeration produced identical selected geometry and draw counts on both frozen assets | **Closed/no-op** |
 | Boundary-pressure grouping | Bronze was only 2.57--3.23% faster across two captures but lost 0.698 dB PSNR; armchair was 0.08--0.48% slower with identical quality | **Closed/0 of 2** |
 | Per-triangle tile-footprint grouping | Armchair was identical and 0.10% slower; bronze was 2.37% slower with a 0.073 dB PSNR loss | **Closed/0 of 2** |
@@ -52,7 +53,8 @@ gate.
 - Scalar/ratio/tier cuts, contour weighting, parent replacement, cluster-size
   sweeps, spatial-scan construction, contour-risk scan construction,
   topology-only gating, grouping-only, boundary-aware retry, boundary-pressure grouping,
-  triangle tile-footprint grouping and boundary-preserve construction:
+  triangle tile-footprint grouping, fair-normal global-chain construction and
+  boundary-preserve construction:
   no full
   quality-cost pass on the tested development assets.
 - Position-only and attribute-packed research sidecars: useful byte accounting,

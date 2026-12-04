@@ -28,6 +28,14 @@ is required before making a mobile claim. If no cost reduction survives the
 floor on untouched assets, this candidate closes and the repository remains a
 benchmark/negative-result study.
 
+The corrected fair-normal global-chain preflight is now closed as well. On the
+cabinet it reached only 13,566/15,668 faces and was 0.27% faster than the
+same-face meshoptimizer control in the offscreen GPU pass; on the armchair it
+was +0.0019 dB PSNR but slightly worse FLIP and only 0.53% faster; bronze had
+no legal simplified level. These are not complete-frame or held-out results,
+and none reaches the 5% cost gate. See the [fair-normal chain report]
+(tools/mmgeo/GLOBAL_CHAIN_FAIR_NORMAL_PREFLIGHT_20261205.md).
+
 The earlier FSR1 final-image fitting and differentiable fixed-topology/DAG
 experiments remain in this document as dated negative controls. They are not
 parallel active directions and are not a SIGGRAPH contribution claim.
