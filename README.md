@@ -42,6 +42,12 @@ coverage. This is a development figure, not a benchmark result. See the
   threshold/ratio cuts against meshoptimizer: at 2,756 faces ManyMesh was
   0.0483 ms / 32.25 dB, while meshoptimizer was 0.0512 ms / 45.25 dB. This is
   a negative control, not a mobile or SIGGRAPH result. [Hardware curve](tools/mmgeo/HARDWARE_QUALITY_COST_CURVE_20261204.md)
+- A static cabinet sidecar cut reduced selected-page bytes by 55.06% and
+  requests from 11 to 1, but its exported normals were zero. A diagnostic
+  normal repair reached only 28.47 dB / 0.952933 SSIM / 0.049605 FLIP at
+  0.1484 ms on Iris Xe, versus 48.41 dB / 0.995762 / 0.001036 at 0.1655 ms
+  for same-face meshoptimizer. Keep this as asset-load accounting, not a
+  quality-preserving method. [Corrected sidecar audit](tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md)
 - The archived WASM simplifier read an incorrect vertex count, so earlier
   experiments using that wrapper retain their measured image scores as
   historical results. [Vertex-count and batch-order audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)
