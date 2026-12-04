@@ -891,11 +891,15 @@ closed: 1/4 matched armchair budgets met the image-quality floor, 0/4 met the
 5% GPU-pass cost floor, and 0/4 met both. Its only quality pass was 6.39%
 slower than meshoptimizer. See the [tier hardware screen](tools/mmgeo/TIER_MAXIMUM_HARDWARE_SCREEN_20261204.md).
 
-A cluster-affine quantized sidecar was screened as a representation control.
-At 16 bits it preserved the selected cut but reduced the complete attribute
-payload only 18.94%, below the 20% gate, and changed decoded Iris Xe draw time
-by -0.08%. It therefore remains an asset-load baseline rather than reopening
-rate-aware DAG construction; see the [quantized sidecar screen](tools/mmgeo/CLUSTER_QUANTIZED_SIDECAR_SCREEN_20261204.md).
+A cluster-affine quantized sidecar was then re-screened with a little-endian
+bit-packed position stream. The 10/12/14-bit rows reduced the complete
+attribute payload by 22.85/21.55/20.24%, and the decoded three-view Iris Xe
+draw p50 changed by -1.47/-0.93/-0.72% relative to the exact selected cut.
+This is a useful asset-load representation baseline, but it is one development
+asset, a draw-only desktop result, and has no preregistered image-quality
+tolerance. The underlying geometry still trails same-face meshoptimizer, so it
+does not reopen rate-aware DAG construction or supply a SIGGRAPH method; see
+the [quantized sidecar screen](tools/mmgeo/CLUSTER_QUANTIZED_SIDECAR_SCREEN_20261204.md).
 
 The existing silhouette controls do not justify reopening silhouette-weighted
 geometry as the main method. A 64-view contour-priority QEM control showed

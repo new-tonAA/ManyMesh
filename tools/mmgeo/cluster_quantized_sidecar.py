@@ -113,6 +113,24 @@ def quantize(values, bits):
     return low.astype(np.float32), safe, encoded, decoded.astype(np.float32)
 
 
+def pack_bits(values, bits):
+    """Pack unsigned scalar values little-endian, without byte padding per value."""
+    packed = bytearray()
+    accumulator = 0
+    available = 0
+    mask = (1 << bits) - 1
+    for value in np.asarray(values).reshape(-1):
+        accumulator |= (int(value) & mask) << available
+        available += bits
+        while available >= 8:
+            packed.append(accumulator & 0xff)
+            accumulator >>= 8
+            available -= 8
+    if available:
+        packed.append(accumulator & 0xff)
+    return bytes(packed)
+
+
 def encode_decode(vertices, indices, materials, submeshes, bits, cluster_faces):
     output_vertices = []
     output_faces = []
@@ -133,10 +151,7 @@ def encode_decode(vertices, indices, materials, submeshes, bits, cluster_faces):
         output_faces.append(inverse.reshape(-1, 3) + cluster_index)
         output_materials.append(materials[first:first + len(face_indices)])
         output_submeshes.append(submeshes[first:first + len(face_indices)])
-        if encoded.dtype.itemsize == 1:
-            qbytes = encoded.tobytes()
-        else:
-            qbytes = np.asarray(encoded, dtype="<u2").tobytes()
+        qbytes = pack_bits(encoded, bits)
         local_indices = inverse.astype("<u2")
         records = np.empty(len(face_indices), dtype=FACE)
         records["index"] = local_indices.reshape(-1, 3)
@@ -202,6 +217,7 @@ def main():
                   "vertices": int(len(vertices)), "faces": int(len(indices))},
         "cluster_faces": args.cluster_faces,
         "attributes": "float32 normals and UVs; uint32 material/submesh",
+        "position_packing": "little-endian bit stream with no per-value padding",
         "rows": rows,
         "limitations": [
             "research-only sidecar; no .mmb or renderer API change",
