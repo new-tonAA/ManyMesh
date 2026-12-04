@@ -105,6 +105,12 @@ coverage. This is a development figure, not a benchmark result. See the
   decoded draw expands to float32, so its GPU p50 was unchanged/slightly slower;
   this is a two-asset rate--distortion preflight, not a phone or SIGGRAPH result.
   [Rate-adaptive screen](tools/mmgeo/RATE_ADAPTIVE_ATTRIBUTE_SIDECAR_SCREEN_20261205.md)
+- A GPU-side packed-vertex screen kept position and normals as `u16` attributes
+  and decoded them in the vertex shader. It reduced vertex bytes by **33.3%**
+  on both development cuts, with 68.24/72.10 dB PSNR against the float32 path,
+  while the longer Iris Xe GPU p50 deltas were +1.55% and −0.37%. This is a
+  bandwidth result, not yet a complete-frame or phone performance win.
+  [Packed decode screen](tools/mmgeo/GPU_PACKED_VERTEX_DECODE_SCREEN_20261205.md)
 - The first new quality--cost grouping objective (shared-edge release per
   projected tile) passed build and topology checks but failed **0/2** complete
   gates: armchair matched the earlier tile-aware geometry, while bronze was

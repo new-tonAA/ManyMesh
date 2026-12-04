@@ -1,0 +1,76 @@
+# GPU-packed vertex decode screen (2026-12-05)
+
+## Decision question
+
+Can the selected mesh's position and normal attributes stay packed on the GPU
+and be reconstructed in the vertex shader, reducing vertex bandwidth without
+changing topology or visible quality? This is the missing implementation step
+after the earlier sidecar screens: the previous Python sidecar expanded to
+float32 before drawing, so its byte reduction could not affect the draw.
+
+This is an engineering representation preflight, not a new simplification
+hierarchy. It keeps the exact selected PLY, index buffer, camera, lighting,
+4x MSAA, and raster pipeline fixed. The float32 path is the image reference;
+the screen does not claim quality against the original source mesh.
+
+## Frozen protocol
+
+- Inputs: the existing fair selected cuts for `chinese_armchair` (782
+  vertices, 1,337 faces) and `bronze_ray_statue` (474 vertices, 922 faces).
+- Float32 control: position and normal attributes in the existing 24-byte
+  vertex record.
+- Packed candidate: position and normalized normal each stored as three
+  unsigned 16-bit values in a 16-byte record; one affine position box is bound
+  as a uniform and the vertex shader reconstructs both attributes.
+- Topology and index buffer: byte-identical between the two paths.
+- Views: `(1.3,0.55,2.8)`, `(-1.3,0.55,2.8)`, `(0,1.4,2.8)` at 256x256,
+  45-degree calibration camera, 4x MSAA.
+- Timing: 48 timestamped frames in five batches per view on the Intel Iris Xe
+  D3D12 adapter, driver `31.0.101.4502`.
+
+## Result
+
+| Asset | Vertex bytes | Position RMSE | Normal RMSE | PSNR vs float32 | SSIM | LDR-FLIP | Silhouette XOR | GPU p50 delta |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Chinese armchair | -33.33% (18,768 to 12,512) | 5.01e-6 | 7.37e-6 | 68.237 dB | 0.9999924 | 0.0001043 | 0.00153% | +1.55% (+0.00202 ms) |
+| Bronze ray | -33.33% (11,376 to 7,584) | 2.66e-6 | 7.16e-6 | 72.097 dB | 0.9999975 | 0.0000344 | 0% | -0.37% (-0.00040 ms) |
+
+The longer samples put the GPU delta inside timing noise: one asset is slightly
+slower and one slightly faster. The packed path therefore demonstrates a
+real one-third vertex-attribute bandwidth reduction with non-inferior rendered
+quality, but not a measured frame-time win yet. The 16-bit quantization error
+is far below the visible difference in this fixed-resolution screen.
+
+## Limits and next gate
+
+The shader is research-only. It has no `.mmb` loader, Filament integration,
+cluster-local bounds, complete-frame upload accounting, power measurement, or
+phone result. The bounds are global per mesh rather than the rate-adaptive
+per-cluster allocator. The two inputs are reused development assets and the
+float32 reference is not a source-quality comparison.
+
+Keep this as the single performance-first representation line. Reopen it only
+with a production-style packed loader, cluster-local metadata, complete upload
+and frame timing, at least eight untouched assets, and a physical-phone
+comparison against float32/meshopt plus MSAA, SMAA, and dynamic resolution.
+Do not change `.mmb` or the public renderer API before that gate.
+
+## Reproduction
+
+```text
+python -I tools/mmgeo/bench_packed_vertex_gpu.py \
+  --input out/armchair-compaction-screen-20261211/selected_fair.ply \
+  --output out/packed-vertex-armchair-20261205/hardware_long.json \
+  --asset armchair --frames 48 --batches 5
+
+python -I tools/mmgeo/bench_packed_vertex_gpu.py \
+  --input out/bronze-compaction-screen-20261211/selected_fair.ply \
+  --output out/packed-vertex-bronze-20261205/hardware_long.json \
+  --asset bronze --frames 48 --batches 5
+```
+
+| Artifact | SHA-256 |
+|---|---|
+| Benchmark script | `808388449e0f6b196bda93eaefed1b7925bdcd40571988079831b2fcd2b0dcf9` |
+| Armchair long receipt | `2550762da461a0f36addbeda8960c6777ec775004bdad3a94bcecaeb0eca197c` |
+| Bronze long receipt | `238544238c675777453ed61ab0a3bbf1c1119b24ca0e06d17afc81bfc434ba86` |
