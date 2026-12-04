@@ -56,6 +56,13 @@ the same 50% target was rejected on bronze ray and Chinese cabinet. With no 5%
 cost pass and no cross-asset quality result, this is closed as a contribution
 candidate. See the [validated global-root screen](tools/mmgeo/GLOBAL_ROOT_VALIDATED_HARDWARE_SCREEN_20261205.md).
 
+A follow-up global-context DAG used a very large parent-group budget at every
+level rather than adding one global root. Its strict 1,337-face armchair cut
+was 6.3208 dB below meshoptimizer and 2.88% slower; a topology-only diagnostic
+was 6.1594 dB below and 2.81% slower. This closes global context as another
+representation toggle rather than a new hierarchy objective. See the
+[global-context DAG preflight](tools/mmgeo/GLOBAL_CONTEXT_DAG_PREFLIGHT_20261205.md).
+
 The pre-registered `tier=maximum` construction control was then screened on the
 same armchair protocol. It had 1/4 image-quality passes, 0/4 cost passes, and
 0/4 full-gate passes; its only quality pass was 6.39% slower than meshoptimizer.

@@ -42,6 +42,13 @@ the parent reproduced the matched armchair cut but was rejected at the same
 checks failed. Its 0.33% armchair GPU-p50 difference is not a cost win. See the
 [validated global-root screen](tools/mmgeo/GLOBAL_ROOT_VALIDATED_HARDWARE_SCREEN_20261205.md).
 
+A follow-up global-context DAG preflight applied whole-mesh context at every
+level instead of adding one global root. At the exact 1,337-face armchair
+budget it remained 6.3208 dB below meshoptimizer and 2.88% slower in the Iris
+Xe GPU pass; a topology-only diagnostic was still 6.1594 dB below and 2.81%
+slower. Both variants are closed, so this is not a second active branch. See
+the [global-context DAG receipt](tools/mmgeo/GLOBAL_CONTEXT_DAG_PREFLIGHT_20261205.md).
+
 The earlier FSR1 final-image fitting and differentiable fixed-topology/DAG
 experiments remain in this document as dated negative controls. They are not
 parallel active directions and are not a SIGGRAPH contribution claim.

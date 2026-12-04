@@ -30,6 +30,7 @@ The honest deliverables today are:
 | Contour-risk scan cluster construction | Fixed 32-direction normal-flip traversal lost 6.5410 dB PSNR and was 2.66% slower at 1,339 faces | **Closed/0 of 1** |
 | Topology-only quality gate | Armchair/cabinet improved slightly, but bronze lost 8.14 dB at matched faces; no complete-frame timing | **Closed/1 of 3** |
 | Fair-normal global simplification chain | Cabinet/armchair were quality-competitive only at shallow legal cuts; bronze had no eligible reduction and GPU deltas were below 1% | **Closed/0 of 3 cost** |
+| Global-context DAG at every level | Strict and topology-only 1,337-face armchair cuts remained 6.32 and 6.16 dB below meshoptimizer and 2.88%/2.81% slower | **Closed/0 of 2** |
 | Boundary-aware rejected-group retry | Three-axis split enumeration produced identical selected geometry and draw counts on both frozen assets | **Closed/no-op** |
 | Boundary-pressure grouping | Bronze was only 2.57--3.23% faster across two captures but lost 0.698 dB PSNR; armchair was 0.08--0.48% slower with identical quality | **Closed/0 of 2** |
 | Per-triangle tile-footprint grouping | Armchair was identical and 0.10% slower; bronze was 2.37% slower with a 0.073 dB PSNR loss | **Closed/0 of 2** |
@@ -80,10 +81,11 @@ frame measurement, not neural training.
 
 ## Local verification boundary
 
-The configured WSL2 distro builds and runs the native CPU suite: 97/98 tests
-pass by default, with one intentional HTTP Range skip; the repository fixture
-makes it 98/98. `compute_test` remains Vulkan 7/7 and OpenGL 6/7 under Mesa
-llvmpipe, so it is not hardware-GPU evidence. Windows executables remain
+The configured WSL2 distro builds and runs the native CPU suite: 100/101
+ManyMesh tests pass by default, with one intentional HTTP Range skip, and the
+utils suite is 336/336. `compute_test` remains 6/7 by default because its
+Vulkan-only graphics-consumes-compute-output test is skipped under Mesa
+llvmpipe; this is not hardware-GPU evidence. Windows executables remain
 unrun under Smart App Control. The D-drive WSL VHDX remains the configured
 84.29 GiB file; no CUDA or Android SDK was installed for this gate.
 
