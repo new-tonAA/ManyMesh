@@ -357,6 +357,9 @@ This closes naive disjoint grouping. A surviving hierarchy must make the
 simplifier boundary-compatible, not merely make the graph links disjoint. See
 the [disjoint-parent screen]
 (tools/mmgeo/CLUSTERLOD_DISJOINT_GROUP_SCREEN_20261214.md).
+An enumeration of 392 frontiers found 45 topology-valid choices; the native
+1,335-face choice and the two nearest stock-comparable alternatives all failed
+the quality/cost gate. The raw frontier receipt is included in that report.
 
 ## Current verdict
 

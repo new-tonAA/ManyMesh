@@ -289,6 +289,10 @@ edges, and scored 16.73 dB below the exact-budget stock control. Close naive
 disjoint grouping; the remaining candidate needs boundary-compatible
 simplification, not only non-overlapping graph links. See the [disjoint-parent
 screen](tools/mmgeo/CLUSTERLOD_DISJOINT_GROUP_SCREEN_20261214.md).
+Enumerating all 392 one-group-per-region frontiers found 45 topology-valid
+choices; the native level and two nearest stock-comparable alternatives still
+failed the quality/cost gate. This is evidence against the naive construction,
+not a claim that every boundary-aware hierarchy is closed.
 
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face

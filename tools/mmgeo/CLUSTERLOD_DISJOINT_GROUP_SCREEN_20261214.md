@@ -61,6 +61,26 @@ and is 3.97% slower. The result demonstrates that non-overlapping group links
 are necessary but not sufficient: the simplifier must preserve compatible
 boundary geometry across every possible mixed frontier.
 
+## Frontier enumeration follow-up
+
+The 3-region graph has 392 one-group-per-region frontiers. A geometry audit
+finds 45 with no duplicate, degenerate, or non-manifold faces. Of the eight
+topology-valid frontiers within 150 faces of the 1,335-face target, the native
+level-1 frontier (`[3,4,5]`, 1,335 faces) and the two nearest stock-comparable
+frontiers were rendered:
+
+| groups | faces | PSNR delta | FLIP delta | silhouette delta | p50 time delta | decision |
+|---|---:|---:|---:|---:|---:|---|
+| `[3,4,5]` | 1,335 | −0.4998 dB | +0.000537 | +0.000163 | +4.78% | fail |
+| `[21,1,5]` | 1,366 | −20.6278 dB | +0.056749 | +0.057419 | −10.00% | quality fail |
+| `[0,7,8]` | 1,406 | −0.7522 dB | −0.002232 | +0.000234 | +6.27% | quality/cost fail |
+
+The 1,261-face valid frontier was not ranked because the strict stock
+attribute-aware control could not reach that exact target; it is a budget
+eligibility failure, not a quality result. The enumeration and the two extra
+hardware rows are retained in the raw `frontiers.json` and
+`hardware-frontiers.json` receipts.
+
 ## Reproduction
 
 The graph and mixed OBJ are exported with:
@@ -90,6 +110,8 @@ the ignored `out/clusterlod-disjoint-screen-20261214/p8/` directory.
 | mixed 1,332-face PLY | `89025ac8f5332860809bd0e1c92e6675ba36259441336c94286233003665da9e` |
 | stock 1,332-face PLY | `5a058c9adf3432c379c80567f4ec153f45949eafa5dc07d45c22ce96182f30ba` |
 | mixed hardware receipt | `256bbac03296c00256b847d5892bf0bca73223f12d1b4b5572f1687d74d73e8d` |
+| frontier enumeration | `a8f79b76006be6540446cbeb3d06d579a2b5088fbcf24c707ddd61db1ca97d26` |
+| frontier hardware receipt | `fb19c230287052115e0b65b454bb52171d441f82a6176ba518b8160db7199fb0` |
 
 **Decision:** close the naive disjoint-parent construction. The remaining
 algorithmic requirement is boundary-compatible simplification (or a different

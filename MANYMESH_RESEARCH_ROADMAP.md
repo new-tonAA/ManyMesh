@@ -172,6 +172,10 @@ mixed frontier had one duplicate geometric face and 142 boundary edges and was
 16.73 dB below the exact-budget stock control. Close naive disjoint grouping;
 the remaining construction question is boundary-compatible simplification.
 See the [disjoint-parent screen](tools/mmgeo/CLUSTERLOD_DISJOINT_GROUP_SCREEN_20261214.md).
+The screen enumerated 392 one-group-per-region frontiers and found 45 with
+valid face topology; the native level and two nearest stock-comparable choices
+still failed the quality/cost gate. Boundary-compatible simplification remains
+unvalidated rather than silently closed.
 
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over
