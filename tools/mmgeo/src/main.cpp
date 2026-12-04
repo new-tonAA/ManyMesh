@@ -107,6 +107,7 @@ struct Options {
     bool lockBorder = true;
     bool qualityDebug = false;
     bool qualityGate = true;
+    bool topologyOnlyGate = false;
     uint32_t qualityAttempts = 4;
     float minTriangleQuality = 0.02f;
     float maxNormalErrorDegrees = 35.0f;
@@ -210,6 +211,9 @@ Options:
   --lock-border 0|1    per-cluster mode: never move cluster borders (default: 1)
   --quality-debug 0|1  print rejected simplification candidates and their metrics (default: 0)
   --quality-gate 0|1   retry/back off instead of emitting a broken or sliver-heavy LOD (default: 1)
+  --topology-only-gate 0|1
+                       research-only: enforce topology, boundary and locks but not geometry/attribute
+                       error caps (default: 0)
   --quality-attempts N retries per unit when the gate rejects a candidate (default: 4)
   --min-quality F      minimum normalized triangle quality, 0..1 (default: 0.02)
   --max-normal-error F maximum normal deviation in degrees (default: 35)
@@ -1688,6 +1692,7 @@ int handleArguments(int argc, char* argv[], Options* options) {
         { "lock-border", utils::getopt::required_argument, 0, 'b' },
         { "quality-debug", utils::getopt::required_argument, 0, 'Q' },
         { "quality-gate", utils::getopt::required_argument, 0, 'G' },
+        { "topology-only-gate", utils::getopt::required_argument, 0, 267 },
         { "quality-attempts", utils::getopt::required_argument, 0, 'A' },
         { "min-quality", utils::getopt::required_argument, 0, 'q' },
         { "max-normal-error", utils::getopt::required_argument, 0, 'N' },
@@ -1906,6 +1911,9 @@ int handleArguments(int argc, char* argv[], Options* options) {
             case 'G':
                 options->qualityGate = atoi(arg) != 0;
                 break;
+            case 267:
+                options->topologyOnlyGate = atoi(arg) != 0;
+                break;
             case 'A':
                 options->qualityAttempts = std::max(1u, uint32_t(atoi(arg)));
                 break;
@@ -2003,6 +2011,10 @@ int main(int argc, char* argv[]) {
         std::cerr << "DAG diagnostics require --mode dag and --quality-gate 1" << std::endl;
         return 1;
     }
+    if (options.topologyOnlyGate && !options.qualityGate) {
+        std::cerr << "--topology-only-gate requires --quality-gate 1" << std::endl;
+        return 1;
+    }
 
     if (argc - optionIndex < 1) {
         printUsage(argv[0]);
@@ -2070,6 +2082,7 @@ int main(int argc, char* argv[]) {
         simplifyOptions.targetError = options.targetError;
         simplifyOptions.verbose = options.qualityDebug;
         simplifyOptions.qualityGate = options.qualityGate;
+        simplifyOptions.topologyOnlyGate = options.topologyOnlyGate;
         simplifyOptions.qualityAttempts = options.qualityAttempts;
         simplifyOptions.minTriangleQuality = options.minTriangleQuality;
         simplifyOptions.maxNormalErrorDegrees = options.maxNormalErrorDegrees;
@@ -2109,6 +2122,7 @@ int main(int argc, char* argv[]) {
         simplifyOptions.targetError = options.targetError;
         simplifyOptions.verbose = options.qualityDebug;
         simplifyOptions.qualityGate = options.qualityGate;
+        simplifyOptions.topologyOnlyGate = options.topologyOnlyGate;
         simplifyOptions.qualityAttempts = options.qualityAttempts;
         simplifyOptions.minTriangleQuality = options.minTriangleQuality;
         simplifyOptions.maxNormalErrorDegrees = options.maxNormalErrorDegrees;
@@ -2517,6 +2531,7 @@ int main(int argc, char* argv[]) {
     simplifyOptions.lockBorder = options.lockBorder;
     simplifyOptions.verbose = options.qualityDebug;
     simplifyOptions.qualityGate = options.qualityGate;
+    simplifyOptions.topologyOnlyGate = options.topologyOnlyGate;
     simplifyOptions.qualityAttempts = options.qualityAttempts;
     simplifyOptions.minTriangleQuality = options.minTriangleQuality;
     simplifyOptions.maxNormalErrorDegrees = options.maxNormalErrorDegrees;

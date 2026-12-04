@@ -125,6 +125,10 @@ coverage. This is a development figure, not a benchmark result. See the
   fixed view directions. At an exact 1,339-face budget it lost **6.5410 dB**
   PSNR and was **2.66% slower** than meshoptimizer, so this hierarchy objective
   is also closed as a negative control. [Screen](tools/mmgeo/CONTOUR_SCAN_CLUSTER_SCREEN_20261204.md)
+- A topology-only research gate recovered **+0.45 dB** on armchair and **+0.10
+  dB** on cabinet against the same-face meshoptimizer controls, but lost **8.14
+  dB** on bronze ray. It is asset-sensitive, has no complete-frame evidence,
+  and is closed as a method. [Screen](tools/mmgeo/TOPOLOGY_ONLY_GATE_SCREEN_20261205.md)
 - The quality harness now records offscreen command submission and readback in
   addition to GPU timestamps. At matched budgets, ManyMesh was **6.19--7.15%
   faster** in this submit-and-wait diagnostic, but lost **5.38--6.55 dB PSNR**

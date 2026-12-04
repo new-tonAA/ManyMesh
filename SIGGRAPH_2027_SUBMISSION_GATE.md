@@ -28,6 +28,7 @@ The honest deliverables today are:
 | New quality-cost grouping construction | Shared-edge release per projected tile produced 0/2 full gates; armchair matched the prior geometry and bronze regressed | **Closed** |
 | Spatial-scan cluster construction | Spatially sorted scan leaves lost 6.4224 dB PSNR and were 5.38% slower at 1,337 faces | **Closed/0 of 1** |
 | Contour-risk scan cluster construction | Fixed 32-direction normal-flip traversal lost 6.5410 dB PSNR and was 2.66% slower at 1,339 faces | **Closed/0 of 1** |
+| Topology-only quality gate | Armchair/cabinet improved slightly, but bronze lost 8.14 dB at matched faces; no complete-frame timing | **Closed/1 of 3** |
 | Boundary-aware rejected-group retry | Three-axis split enumeration produced identical selected geometry and draw counts on both frozen assets | **Closed/no-op** |
 | Boundary-pressure grouping | Bronze was only 2.57--3.23% faster across two captures but lost 0.698 dB PSNR; armchair was 0.08--0.48% slower with identical quality | **Closed/0 of 2** |
 | Per-triangle tile-footprint grouping | Armchair was identical and 0.10% slower; bronze was 2.37% slower with a 0.073 dB PSNR loss | **Closed/0 of 2** |
@@ -50,7 +51,7 @@ gate.
   benchmark and is not the active method.
 - Scalar/ratio/tier cuts, contour weighting, parent replacement, cluster-size
   sweeps, spatial-scan construction, contour-risk scan construction,
-  grouping-only, boundary-aware retry, boundary-pressure grouping,
+  topology-only gating, grouping-only, boundary-aware retry, boundary-pressure grouping,
   triangle tile-footprint grouping and boundary-preserve construction:
   no full
   quality-cost pass on the tested development assets.

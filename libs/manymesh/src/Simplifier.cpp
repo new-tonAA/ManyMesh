@@ -1238,8 +1238,8 @@ void simplifyClusterInto(std::vector<uint32_t> const& source, Mesh const& mesh,
                     !options.qualityGate || geometryAcceptable(level, options, meshScale);
             bool const attributesOk =
                     !options.qualityGate || attributesAcceptable(level.attributes, options);
-            bool result = !options.qualityGate ||
-                          (topologyOk && geometryOk && attributesOk && boundaryOk);
+            bool const metricOk = options.topologyOnlyGate || (geometryOk && attributesOk);
+            bool result = !options.qualityGate || (topologyOk && metricOk && boundaryOk);
             uint32_t mask = 0;
             if (!topologyOk) {
                 mask |= 1u;

@@ -183,6 +183,10 @@ struct SimplifyOptions {
     //! trading a few triangles for a visible hole.
     bool qualityGate = true;
 
+    //! Research-only variant: retain topology, boundary, and locked-mask checks but do not reject
+    //! a candidate solely for geometric or attribute error. This is not a production default.
+    bool topologyOnlyGate = false;
+
     //! How many times to back off toward the base triangle count before giving up.
     uint32_t qualityAttempts = 4;
 
