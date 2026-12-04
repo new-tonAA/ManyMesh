@@ -488,6 +488,8 @@ asset-load baseline, but Python decode took roughly 3--24 ms and the GPU
 receipt still draws expanded float32 PLYs. It does not establish a complete
 frame-time or phone win, change `.mmb`, or create a SIGGRAPH method. See the
 [attribute-packed screen](tools/mmgeo/CLUSTER_ATTRIBUTE_PACKED_SIDECAR_SCREEN_20261204.md).
+The cabinet quality rows are explicitly zero-normal geometry diagnostics; only
+bronze and armchair support lit-render quality evidence here.
 
 The Android hardware preflight found no `adb`, SDK, NDK, emulator, or physical
 device path on this workstation. Mobile performance therefore remains **not

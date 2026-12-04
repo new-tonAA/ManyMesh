@@ -6,11 +6,14 @@ Packing only positions was limited by the unchanged float32 normal/UV payload.
 This follow-up bit-packs all position, normal, and UV scalars independently
 inside the same 128-face clusters. At 10/12/14 bits it reduces the complete
 attribute PLY payload by **33.28--45.98%** on all three development assets.
-The decoded renders remain close to the exact selected cut at 12 and 14 bits;
-the 10-bit row has the largest but still measurable image perturbation. This
-is a stronger asset-load baseline, not a geometry algorithm or a SIGGRAPH
-result: CPU decode takes about 3--24 ms in this Python prototype, the decoded
-draw still uses float32 attributes, and no complete-frame or phone result is
+The decoded renders remain close to the exact selected cut at 12 and 14 bits
+on the two assets with non-zero normals; the 10-bit row has the largest but
+still measurable image perturbation. The cabinet source used for this screen
+has zero normals in all 4,472 vertices, so its hardware rows are geometry/
+coverage parity diagnostics rather than lit-render evidence. This is a
+stronger asset-load baseline, not a geometry algorithm or a SIGGRAPH result:
+CPU decode takes about 3--24 ms in this Python prototype, the decoded draw
+still uses float32 attributes, and no complete-frame or phone result is
 available.
 
 ## Frozen comparison
@@ -24,7 +27,8 @@ available.
   reconstructed normal vector and emits an ordinary renderer PLY.
 - Quality control: the exact selected PLY for each asset. This isolates
   attribute encoding from the known ManyMesh-versus-meshoptimizer geometry
-  deficit.
+  deficit. The cabinet PLY is explicitly a zero-normal diagnostic and is not
+  a valid lit-render reference.
 - Hardware: Intel Iris Xe, D3D12, 256x256, 4x MSAA, three fixed eyes, 16 frames
   and three batches. GPU timing covers only the decoded PLY draw.
 - Gate: at least 20% complete sidecar payload reduction. No formal image-loss
@@ -53,17 +57,18 @@ timings and must not be read as a production loader budget.
 | Armchair q10 | -0.99% | 47.446 dB | 46.605 dB | 0.002367 | 0.0003103 |
 | Armchair q12 | -0.91% | 51.196 dB | 49.951 dB | 0.001114 | 0.0000712 |
 | Armchair q14 | -0.81% | 61.619 dB | 60.096 dB | 0.000275 | 0.0000356 |
-| Cabinet q10 | +0.90% | 58.972 dB | 56.251 dB | 0.000250 | 0.0001322 |
-| Cabinet q12 | +0.41% | 64.821 dB | 62.743 dB | 0.0000702 | 0.0000203 |
-| Cabinet q14 | -0.27% | exact-view match in one view | 71.006 dB | 0.00000968 | 0 |
+| Cabinet q10 (zero-normal diagnostic) | +0.90% | 58.972 dB | 56.251 dB | 0.000250 | 0.0001322 |
+| Cabinet q12 (zero-normal diagnostic) | +0.41% | 64.821 dB | 62.743 dB | 0.0000702 | 0.0000203 |
+| Cabinet q14 (zero-normal diagnostic) | -0.27% | exact-view match in one view | 71.006 dB | 0.00000968 | 0 |
 
 The GPU deltas are draw-only timing noise at this scale, not a complete-frame
 speedup. The first candidate is the reference in every receipt; an exact-view
 match produces an infinite PSNR in the harness rather than a missing sample.
 The strongest common trade-off in this screen is 12-bit: it clears 37.28%,
 42.51%, and 40.31% byte reduction on bronze, armchair, and cabinet while
-remaining below 0.001 LDR-FLIP on the first and third assets and 0.0012 on the
-armchair calibration.
+remaining below 0.001 LDR-FLIP on the bronze and cabinet diagnostics and
+0.0012 on the armchair calibration. Only the bronze and armchair rows support
+lit-render quality evidence in this screen.
 
 ## Reproduction
 
