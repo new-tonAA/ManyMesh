@@ -83,7 +83,10 @@ coverage. This is a development figure, not a benchmark result. See the
   draw changed by only **-1.47% to -0.50%**, which is below the timing gate and
   not a complete-frame or phone result. The underlying cut remains below
   same-face meshoptimizer, so this is an asset-load engineering baseline, not
-  a format or SIGGRAPH method. [Quantized sidecar screen](tools/mmgeo/CLUSTER_QUANTIZED_SIDECAR_SCREEN_20261204.md)
+  a format or SIGGRAPH method. A three-asset follow-up found the fixed metadata
+  limits bronze ray to 10.29--13.27% and cabinet to 14.74--17.56% reduction.
+  [Quantized sidecar screen](tools/mmgeo/CLUSTER_QUANTIZED_SIDECAR_SCREEN_20261204.md)
+  · [Cross-asset screen](tools/mmgeo/CLUSTER_QUANTIZED_SIDECAR_CROSS_ASSET_20261204.md)
 - The archived WASM simplifier read an incorrect vertex count, so earlier
   experiments using that wrapper retain their measured image scores as
   historical results. [Vertex-count and batch-order audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)

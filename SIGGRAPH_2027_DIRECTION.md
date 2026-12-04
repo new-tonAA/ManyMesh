@@ -900,6 +900,12 @@ asset, a draw-only desktop result, and has no preregistered image-quality
 tolerance. The underlying geometry still trails same-face meshoptimizer, so it
 does not reopen rate-aware DAG construction or supply a SIGGRAPH method; see
 the [quantized sidecar screen](tools/mmgeo/CLUSTER_QUANTIZED_SIDECAR_SCREEN_20261204.md).
+The cross-asset follow-up limits the byte claim: bronze ray reaches only
+10.29--13.27% and cabinet 14.74--17.56% because fixed metadata dominates on
+those meshes. Their decoded cuts remain close to the selected references in
+the same three-view calibration, so this is useful engineering evidence but
+not a general compression or SIGGRAPH result. See the [cross-asset screen]
+(tools/mmgeo/CLUSTER_QUANTIZED_SIDECAR_CROSS_ASSET_20261204.md).
 
 The existing silhouette controls do not justify reopening silhouette-weighted
 geometry as the main method. A 64-view contour-priority QEM control showed

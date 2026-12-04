@@ -475,6 +475,10 @@ or complete-frame result; no formal image-quality tolerance was preregistered.
 The source-relative geometry remains behind same-face meshoptimizer, so this
 reopens only a representation baseline, not the paper method or a second
 branch. See the [quantized sidecar screen](tools/mmgeo/CLUSTER_QUANTIZED_SIDECAR_SCREEN_20261204.md).
+The follow-up on bronze ray and cabinet confirms that the byte gate is not
+universal: their fixed-metadata reductions are only 10.29--13.27% and
+14.74--17.56%, respectively, although their decoded three-view images remain
+close to their exact selected cuts. See the [cross-asset screen](tools/mmgeo/CLUSTER_QUANTIZED_SIDECAR_CROSS_ASSET_20261204.md).
 
 The Android hardware preflight found no `adb`, SDK, NDK, emulator, or physical
 device path on this workstation. Mobile performance therefore remains **not
