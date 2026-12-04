@@ -72,6 +72,7 @@ struct Options {
     uint32_t dagGroupSize = 8;
     bool tileAwareGrouping = false;
     bool qualityCostGrouping = false;
+    bool triangleTileGrouping = false;
     bool boundaryAwareRetry = false;
     bool boundaryPressureGrouping = false;
     uint32_t groupingTileSize = 16;
@@ -173,6 +174,8 @@ Options:
   --grouping-tile N    tile edge length for tile-aware grouping (default: 16)
   --quality-cost-grouping 0|1
                        grow groups by shared-edge release per newly touched tile (research only)
+  --triangle-tile-grouping 0|1
+                       estimate grouping tile footprint from projected triangles (research only)
   --boundary-aware-retry 0|1
                        choose rejected-group splits with the fewest cross-half shared vertices
                        (research only)
@@ -1664,6 +1667,7 @@ int handleArguments(int argc, char* argv[], Options* options) {
         { "tile-aware-grouping", utils::getopt::required_argument, 0, 260 },
         { "grouping-tile", utils::getopt::required_argument, 0, 261 },
         { "quality-cost-grouping", utils::getopt::required_argument, 0, 263 },
+        { "triangle-tile-grouping", utils::getopt::required_argument, 0, 266 },
         { "boundary-aware-retry", utils::getopt::required_argument, 0, 264 },
         { "boundary-pressure-grouping", utils::getopt::required_argument, 0, 265 },
         { "dag-diagnostics", utils::getopt::required_argument, 0, 258 },
@@ -1749,6 +1753,9 @@ int handleArguments(int argc, char* argv[], Options* options) {
             }
             case 263:
                 options->qualityCostGrouping = atoi(arg) != 0;
+                break;
+            case 266:
+                options->triangleTileGrouping = atoi(arg) != 0;
                 break;
             case 264:
                 options->boundaryAwareRetry = atoi(arg) != 0;
@@ -2118,9 +2125,11 @@ int main(int argc, char* argv[]) {
         graphOptions.ratio = options.ratio;
         graphOptions.simplify = simplifyOptions;
         if (options.tileAwareGrouping || options.qualityCostGrouping ||
+                options.triangleTileGrouping ||
                 options.boundaryPressureGrouping) {
             graphOptions.grouping.tileAware = true;
             graphOptions.grouping.qualityCostAware = options.qualityCostGrouping;
+            graphOptions.grouping.triangleTileAware = options.triangleTileGrouping;
             graphOptions.grouping.tileSize = options.groupingTileSize;
             graphOptions.grouping.views = makeTileGroupingViews(camera);
         }

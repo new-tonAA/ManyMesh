@@ -113,6 +113,10 @@ coverage. This is a development figure, not a benchmark result. See the
   metrics; bronze was only **2.57--3.23% faster** across two captures but lost
   **0.698 dB** PSNR, worsened FLIP, and
   rose from 6 to 9 draws. It is closed as a negative control. [Screen](tools/mmgeo/BOUNDARY_PRESSURE_GROUPING_SCREEN_20261204.md)
+- A per-triangle projected tile-footprint construction was also closed: armchair
+  was byte-identical and **0.10% slower**; bronze improved FLIP/SSIM slightly
+  but lost **0.073 dB** PSNR, was **2.37% slower**, and rose from 6 to 9 draws.
+  [Screen](tools/mmgeo/TRIANGLE_TILE_GROUPING_SCREEN_20261204.md)
 - The archived WASM simplifier read an incorrect vertex count, so earlier
   experiments using that wrapper retain their measured image scores as
   historical results. [Vertex-count and batch-order audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)

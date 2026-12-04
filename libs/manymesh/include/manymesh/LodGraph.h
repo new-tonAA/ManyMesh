@@ -136,6 +136,10 @@ struct LodGroupingOptions {
     //! research policy combining a quality-unlocking proxy with the tile-footprint proxy.
     bool qualityCostAware = false;
 
+    //! When true, estimate tile footprint from per-triangle projected bounds instead of node
+    //! bounding spheres. This is an offline research policy for construction-cost screening.
+    bool triangleTileAware = false;
+
     //! When true, rejected groups retry with a boundary-cost-aware contiguous split. This is an
     //! offline research policy; all resulting halves still use the strict quality gates.
     bool boundaryAwareRetry = false;

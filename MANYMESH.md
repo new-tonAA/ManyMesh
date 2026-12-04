@@ -529,6 +529,14 @@ used 9 rather than 6 draws. It therefore passed
 **0/2** complete gates and is closed. See the
 [boundary-pressure screen](tools/mmgeo/BOUNDARY_PRESSURE_GROUPING_SCREEN_20261204.md).
 
+A triangle-footprint tile-cost construction then replaced node bounding spheres
+with conservative projected triangle bounds. Armchair was byte-identical to
+the baseline and **0.10% slower**. Bronze improved FLIP/SSIM slightly, but
+lost **0.073 dB** PSNR, was **2.37% slower**, and rose from 6 to 9 draws. This
+also passed **0/2** complete gates and is closed; the triangle projection is
+retained only as an auditable control. See the [triangle tile screen]
+(tools/mmgeo/TRIANGLE_TILE_GROUPING_SCREEN_20261204.md).
+
 The Android hardware preflight found no `adb`, SDK, NDK, emulator, or physical
 device path on this workstation. Mobile performance therefore remains **not
 measured**; no emulator or software-rendered timing is substituted. See the

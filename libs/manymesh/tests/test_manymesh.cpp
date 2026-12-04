@@ -1213,6 +1213,7 @@ TEST(ManyMesh, TileAwareQualityCostBoundaryRetryAndPressurePreserveLegalCoverage
     options.simplify.qualityGate = true;
     options.grouping.tileAware = true;
     options.grouping.qualityCostAware = true;
+    options.grouping.triangleTileAware = true;
     options.grouping.boundaryAwareRetry = true;
     options.grouping.boundaryPressureAware = true;
     options.grouping.tileSize = 16;

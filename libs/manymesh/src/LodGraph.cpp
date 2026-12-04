@@ -308,16 +308,78 @@ TileRect projectTileRect(Sphere const& sphere, TileProjection const& projection)
     return rect;
 }
 
+bool projectTilePoint(math::float3 const& point, TileProjection const& projection,
+        float* x, float* y) {
+    math::float3 const delta = point - projection.eye;
+    float const depth = dot(delta, projection.forward);
+    if (depth <= projection.near) {
+        return false;
+    }
+    float const screenWidth = float(projection.columns * projection.tileSize);
+    float const screenHeight = float(projection.rows * projection.tileSize);
+    *x = screenWidth * 0.5f + dot(delta, projection.right) * projection.focal / depth;
+    *y = screenHeight * 0.5f - dot(delta, projection.up) * projection.focal / depth;
+    return true;
+}
+
+TileRect projectTriangleTileRect(math::float3 const& a, math::float3 const& b,
+        math::float3 const& c, TileProjection const& projection) {
+    TileRect rect;
+    float x[3] = {};
+    float y[3] = {};
+    if (!projectTilePoint(a, projection, &x[0], &y[0]) ||
+            !projectTilePoint(b, projection, &x[1], &y[1]) ||
+            !projectTilePoint(c, projection, &x[2], &y[2])) {
+        rect.x0 = 0;
+        rect.y0 = 0;
+        rect.x1 = int32_t(projection.columns) - 1;
+        rect.y1 = int32_t(projection.rows) - 1;
+        return rect;
+    }
+    float const minX = std::min({ x[0], x[1], x[2] });
+    float const maxX = std::max({ x[0], x[1], x[2] });
+    float const minY = std::min({ y[0], y[1], y[2] });
+    float const maxY = std::max({ y[0], y[1], y[2] });
+    int32_t const maxTileX = int32_t(projection.columns) - 1;
+    int32_t const maxTileY = int32_t(projection.rows) - 1;
+    rect.x0 = std::clamp(int32_t(std::floor(minX / projection.tileSize)), 0, maxTileX);
+    rect.y0 = std::clamp(int32_t(std::floor(minY / projection.tileSize)), 0, maxTileY);
+    rect.x1 = std::clamp(int32_t(std::floor(maxX / projection.tileSize)), 0, maxTileX);
+    rect.y1 = std::clamp(int32_t(std::floor(maxY / projection.tileSize)), 0, maxTileY);
+    if (rect.x1 < rect.x0 || rect.y1 < rect.y0) {
+        return {};
+    }
+    return rect;
+}
+
 uint64_t tileCostForMembers(LodGraph const& graph, std::vector<uint32_t> const& members,
-        std::vector<TileProjection> const& projections) {
+        std::vector<TileProjection> const& projections,
+        std::vector<math::float3> const* positions, bool triangleAware) {
     uint64_t total = 0;
     for (TileProjection const& projection: projections) {
         std::vector<uint8_t> occupied(size_t(projection.columns) * projection.rows, 0);
         for (uint32_t member: members) {
-            TileRect const rect = projectTileRect(graph.nodes[member].bounds, projection);
-            for (int32_t y = rect.y0; y <= rect.y1; ++y) {
-                for (int32_t x = rect.x0; x <= rect.x1; ++x) {
-                    occupied[size_t(y) * projection.columns + size_t(x)] = 1;
+            std::vector<uint32_t> const& indices = graph.nodes[member].indices;
+            if (!triangleAware || positions == nullptr) {
+                TileRect const rect = projectTileRect(graph.nodes[member].bounds, projection);
+                for (int32_t y = rect.y0; y <= rect.y1; ++y) {
+                    for (int32_t x = rect.x0; x <= rect.x1; ++x) {
+                        occupied[size_t(y) * projection.columns + size_t(x)] = 1;
+                    }
+                }
+                continue;
+            }
+            for (size_t i = 0; i + 2 < indices.size(); i += 3) {
+                if (indices[i] >= positions->size() || indices[i + 1] >= positions->size() ||
+                        indices[i + 2] >= positions->size()) {
+                    continue;
+                }
+                TileRect const rect = projectTriangleTileRect((*positions)[indices[i]],
+                        (*positions)[indices[i + 1]], (*positions)[indices[i + 2]], projection);
+                for (int32_t y = rect.y0; y <= rect.y1; ++y) {
+                    for (int32_t x = rect.x0; x <= rect.x1; ++x) {
+                        occupied[size_t(y) * projection.columns + size_t(x)] = 1;
+                    }
                 }
             }
         }
@@ -328,6 +390,7 @@ uint64_t tileCostForMembers(LodGraph const& graph, std::vector<uint32_t> const& 
 
 std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
         std::vector<uint32_t> const& current, uint32_t clustersPerNode, size_t vertexCount,
+        std::vector<math::float3> const* positions,
         std::vector<uint32_t> const* positionIds, std::vector<int32_t>* lastOwner,
         std::vector<uint32_t>* touchedOwners, LodGroupingOptions const& grouping) {
     std::vector<std::vector<uint32_t>> groups;
@@ -522,7 +585,8 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
             enqueueTileNeighbors(uint32_t(seed));
             while (members.size() < clustersPerNode && !tileCandidates.empty()) {
                 uint64_t const baseCost = useTileAwareGrouping
-                        ? tileCostForMembers(graph, members, projections) : 0;
+                        ? tileCostForMembers(graph, members, projections, positions,
+                                grouping.triangleTileAware) : 0;
                 uint32_t best = UINT32_MAX;
                 uint64_t bestDelta = std::numeric_limits<uint64_t>::max();
                 uint64_t bestSharedEdges = 0;
@@ -537,7 +601,8 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
                     std::vector<uint32_t> trial = members;
                     trial.push_back(current[local]);
                     uint64_t const delta = useTileAwareGrouping
-                            ? tileCostForMembers(graph, trial, projections) - baseCost : 0;
+                            ? tileCostForMembers(graph, trial, projections, positions,
+                                    grouping.triangleTileAware) - baseCost : 0;
                     uint64_t sharedEdges = 0;
                     if (useQualityCostAwareGrouping) {
                         std::vector<uint64_t> overlap;
@@ -1253,7 +1318,8 @@ LodGraph buildLodGraph(Mesh const& mesh, LodGraphOptions const& options,
         auto const groupBuildStart = Clock::now();
         std::vector<std::vector<uint32_t>> groups =
                 groupNodes(graph, current, std::max(2u, options.clustersPerNode), sourceVertexCount,
-                        &graphPositionIds, &groupLastOwner, &groupTouchedOwners, options.grouping);
+                        &graphMesh.positions, &graphPositionIds, &groupLastOwner,
+                        &groupTouchedOwners, options.grouping);
         struct GroupBuildResult {
             bool candidate = false;
             bool promoted = false;

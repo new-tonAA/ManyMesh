@@ -71,6 +71,8 @@ mmgeo <input mesh> [options]
   --dag-group N         children merged into one DAG parent (default: 8)
   --quality-cost-grouping 0|1
                         research-only shared-edge release per projected tile grouping
+  --triangle-tile-grouping 0|1
+                        research-only projected per-triangle tile-footprint grouping
   --boundary-aware-retry 0|1
                         research-only rejected-group split with minimal cross-half shared vertices
   --boundary-pressure-grouping 0|1
