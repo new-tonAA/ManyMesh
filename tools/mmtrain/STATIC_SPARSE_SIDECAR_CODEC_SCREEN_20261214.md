@@ -41,18 +41,20 @@ sidecar cannot refine to another cut without another file or the original MMB.
 
 The strongest valid position-only rows were:
 
-| Cut | Codec | Bits | Bytes | PSNR vs exact cut | SSIM | LDR-FLIP | Topology |
-|---|---|---:|---:|---:|---:|---:|---|
-| Bronze ray | Draco | 20 | 3,328 | exact to measured precision | 1.000000 | 0.000000 | valid |
-| Chinese armchair | Draco | 20 | 5,427 | 80.18 dB | 0.999999 | 0.0000067 | valid |
-| Chinese cabinet | Draco | 20 | 25,079 | 71.01 dB | 0.999994 | 0.0000062 | valid |
+| Cut | Codec | Bits | Bytes | Decode p50 / p95 (ms) | PSNR vs exact cut | SSIM | LDR-FLIP | Topology |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| Bronze ray | Draco | 20 | 3,328 | 0.102 / 0.126 | exact to measured precision | 1.000000 | 0.000000 | valid |
+| Chinese armchair | Draco | 20 | 5,427 | 0.166 / 0.211 | 80.18 dB | 0.999999 | 0.0000067 | valid |
+| Chinese cabinet | Draco | 20 | 25,079 | 0.854 / 1.278 | 71.01 dB | 0.999994 | 0.0000062 | valid |
 
 The 14-bit Draco rows were also topology-valid (2,270, 3,679, and 15,839 B)
 with LDR-FLIP between `0.000060` and `0.000705` against the exact selected
-cut. Eight- and 11-bit rows with invalid topology are retained in the JSON
-receipt but are not quality claims. Draco/meshopt compression is established
-prior art and the codec rows omit the exact attribute payload, so this screen
-does not establish novelty or a production format recommendation.
+cut. Their decode p50 values were 0.090, 0.144, and 0.796 ms respectively.
+These are WSL desktop CPU timings, not phone startup measurements. Eight- and
+11-bit rows with invalid topology are retained in the JSON receipt but are not
+quality claims. Draco/meshopt compression is established prior art and the
+codec rows omit the exact attribute payload, so this screen does not establish
+novelty or a production format recommendation.
 
 ## Decision and limits
 

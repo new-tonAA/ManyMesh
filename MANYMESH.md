@@ -333,8 +333,9 @@ complete sparse meshes. This removed 57.7% of bronze bytes, 62.4% of armchair
 bytes, and 71.8% of the larger cabinet bytes with identical selected geometry.
 That is an asset-load/residency option, not progressive streaming: it drops the
 hierarchy, has no phone or network timing, and Draco/meshopt remain the strong
-static compression baselines. It is engineering evidence, not a SIGGRAPH
-algorithm. See the [sidecar codec screen](tools/mmtrain/STATIC_SPARSE_SIDECAR_CODEC_SCREEN_20261214.md).
+static compression baselines. The 20-bit Draco diagnostic decoded in 0.10--0.85
+ms p50 on the desktop CPU, not on a phone. It is engineering evidence, not a
+SIGGRAPH algorithm. See the [sidecar codec screen](tools/mmtrain/STATIC_SPARSE_SIDECAR_CODEC_SCREEN_20261214.md).
 
 The larger cabinet follow-up confirms the boundary: compaction cut the
 10,184-face ManyMesh payload by 54.7% and improved the upload proxy by 21.63%,

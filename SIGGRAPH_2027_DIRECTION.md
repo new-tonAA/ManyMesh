@@ -46,7 +46,8 @@ sidecar drops progressive hierarchy metadata and Draco/meshopt already provide
 stronger static compression, this is an asset-load engineering option rather
 than a new paper method. It has no network, phone, or power measurement; keep
 the public format unchanged until an attribute-complete range-transfer gate
-passes. See the [sidecar codec screen](tools/mmtrain/STATIC_SPARSE_SIDECAR_CODEC_SCREEN_20261214.md).
+passes. Its 20-bit Draco decode p50 was 0.10--0.85 ms on the desktop CPU only.
+See the [sidecar codec screen](tools/mmtrain/STATIC_SPARSE_SIDECAR_CODEC_SCREEN_20261214.md).
 
 The first whole-asset per-node frontier preflight now materializes and scores
 all 159 targets of the saved armchair DAG. Its exact 1,337-face stored cut is
