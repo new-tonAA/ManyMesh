@@ -349,6 +349,15 @@ mixed-cut cover. Close partition-size-only construction; a surviving method
 must rebuild disjoint regions with locked interfaces. See the [partition
 screen](tools/mmgeo/CLUSTERLOD_PARTITION_SCREEN_20261214.md).
 
+A disjoint-parent research mode then removed the overlapping child links by
+keeping each parent region intact. The graph audit passed, but the first
+1,332-face mixed frontier contained a duplicate geometric face and 142 boundary
+edges; its hardware result was 16.73 dB below the exact-budget stock control.
+This closes naive disjoint grouping. A surviving hierarchy must make the
+simplifier boundary-compatible, not merely make the graph links disjoint. See
+the [disjoint-parent screen]
+(tools/mmgeo/CLUSTERLOD_DISJOINT_GROUP_SCREEN_20261214.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched

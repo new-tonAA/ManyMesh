@@ -166,6 +166,13 @@ form a legal independent mixed-cut cover. Close partition-size-only tuning;
 the remaining construction question is disjoint, boundary-locked regions.
 See the [partition screen](tools/mmgeo/CLUSTERLOD_PARTITION_SCREEN_20261214.md).
 
+A disjoint-parent research mode removed overlapping refinement links by keeping
+each parent region intact. The graph audit passed, but its first 1,332-face
+mixed frontier had one duplicate geometric face and 142 boundary edges and was
+16.73 dB below the exact-budget stock control. Close naive disjoint grouping;
+the remaining construction question is boundary-compatible simplification.
+See the [disjoint-parent screen](tools/mmgeo/CLUSTERLOD_DISJOINT_GROUP_SCREEN_20261214.md).
+
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over
 10 existing graphs and changed the default 64 KiB median by 0%; several small

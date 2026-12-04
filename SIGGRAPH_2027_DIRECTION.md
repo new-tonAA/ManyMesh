@@ -282,6 +282,14 @@ crack-free mixed cut. Close partition-size-only construction; the remaining
 candidate must rebuild disjoint spatial regions and lock their interfaces. See
 the [partition screen](tools/mmgeo/CLUSTERLOD_PARTITION_SCREEN_20261214.md).
 
+A disjoint-parent research mode then removed the overlapping child links by
+keeping each parent region intact. Although the graph audit passed, the first
+1,332-face mixed frontier had a duplicate geometric face and 142 boundary
+edges, and scored 16.73 dB below the exact-budget stock control. Close naive
+disjoint grouping; the remaining candidate needs boundary-compatible
+simplification, not only non-overlapping graph links. See the [disjoint-parent
+screen](tools/mmgeo/CLUSTERLOD_DISJOINT_GROUP_SCREEN_20261214.md).
+
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face
 meshoptimizer control; ratio 0.65 was still 0.3982 dB lower in mean PSNR and
