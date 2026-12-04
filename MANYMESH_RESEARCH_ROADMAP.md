@@ -34,6 +34,12 @@ quality-and-cost gate, so candidate ranking is closed as a local control; the
 next method must change hierarchy construction or representation. See the
 [quality-first candidate screen](tools/mmgeo/QUALITY_FIRST_CANDIDATE_SCREEN_20261205.md).
 
+The current-source regroup diagnostic removed the earlier local repair signal:
+Monkey and Torus had no eligible trials, while Shapes had 37 strict trials and
+zero that reduced assembled triangles without increasing error. This closes
+witness/regroup repair under the current graph and leaves representation or
+objective changes as the next gate. See the [current-source regroup screen](tools/mmgeo/REGROUP_CURRENT_SOURCE_SCREEN_20261205.md).
+
 The pre-registered `tier=maximum` construction control was then screened on the
 same armchair protocol. It had 1/4 image-quality passes, 0/4 cost passes, and
 0/4 full-gate passes; its only quality pass was 6.39% slower than meshoptimizer.
