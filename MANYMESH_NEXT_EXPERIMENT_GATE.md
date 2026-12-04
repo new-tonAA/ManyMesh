@@ -48,6 +48,12 @@ The existing mixed-detail controls also fail the fixed quality-and-cost floor
 against meshoptimizer; see the [quality-cost screen](tools/mmtrain/QUALITY_COST_FLOOR_SCREEN_20261203.md).
 The legal-cut solver is now executable with injectable per-node quality and
 cost receipts; its triangle-proxy pilot is documented in the [selector pilot](tools/mmgeo/QUALITY_COST_SELECTOR_PILOT_20261203.md).
+The first whole-asset per-node receipt preflight materialized all 159 targets
+of the saved armchair DAG and checked them on Iris Xe/D3D12. Its equal-face
+stored cut was 19.42 dB below meshoptimizer, with +0.01223 mean FLIP and
++7.18% p50 GPU time. This validates the receipt plumbing but closes no new
+official-hierarchy method; the [preflight report](tools/mmgeo/NODE_QUALITY_FRONTIER_PREFLIGHT_20261204.md)
+records the distinction and raw hashes.
 The first software-only metric plumbing is recorded in the [quality preflight](tools/mmgeo/QUALITY_PREFLIGHT_20261204.md)
 and carries no hardware-cost claim.
 The first multi-threshold image-quality curve is recorded in the [threshold-cut calibration](tools/mmgeo/QUALITY_CURVE_20261204.md).

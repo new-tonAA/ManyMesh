@@ -70,6 +70,15 @@ margins. The selector contract and smoke test are documented in the
 This is an unvalidated mechanism until it has measured quality and complete
 hardware cost on untouched assets.
 
+The first complete per-node measurement plumbing now exists for the saved
+armchair DAG: all 159 node targets produced legal whole-asset cuts and were
+scored over three Iris Xe/D3D12 views. The stored 1,337-face cut remained far
+behind the official meshoptimizer control (32.82 versus 52.25 dB PSNR, +0.01223
+mean FLIP, and +7.18% p50 GPU time). This is a negative preflight for the
+existing ManyMesh hierarchy, not a test of the still-open official-hierarchy
+controller. See the [per-node frontier preflight]
+(tools/mmgeo/NODE_QUALITY_FRONTIER_PREFLIGHT_20261204.md).
+
 The first Iris Xe/D3D12 hardware quality-cost curve also closes the tested
 threshold/ratio implementation: at 2,756 faces it measured 0.0483 ms with
 32.25 dB PSNR for ManyMesh versus 0.0512 ms and 45.25 dB for same-face

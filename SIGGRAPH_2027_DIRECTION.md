@@ -31,6 +31,13 @@ The same protocol on GlassBrokenWindow loses to same-face meshoptimizer by
 cross-asset development evidence, not held-out confirmation. See the [cross-asset screen
 report](tools/mmgeo/MULTIVIEW_HARDWARE_CROSS_ASSET_20261204.md).
 
+The first whole-asset per-node frontier preflight now materializes and scores
+all 159 targets of the saved armchair DAG. Its exact 1,337-face stored cut is
+19.42 dB below meshoptimizer, has +0.01223 mean FLIP, and is 7.18% slower at
+p50 GPU time. This validates the receipt-generation plumbing but does not test
+the still-open official meshoptimizer-hierarchy controller; see the
+[frontier preflight](tools/mmgeo/NODE_QUALITY_FRONTIER_PREFLIGHT_20261204.md).
+
 The latest offline fitting control starts from meshoptimizer cuts and moves
 vertices with the existing CPU projective-RGB optimizer. It improves same-face
 FLIP on the armchair, but the 699-face fit remains 2.344 dB below the unfit
