@@ -70,6 +70,25 @@ remaining below 0.001 LDR-FLIP on the bronze and cabinet diagnostics and
 0.0012 on the armchair calibration. Only the bronze and armchair rows support
 lit-render quality evidence in this screen.
 
+## Codec accounting check
+
+The repository's existing Draco screen is geometry-only. Adding its recorded
+raw normal/UV/material/submesh bytes gives a conservative attribute-complete
+lower bound, not a decoded Draco comparison:
+
+| Asset | Attribute-packed q12 | Draco geometry + raw-attribute lower bound | Difference |
+| --- | ---: | ---: | ---: |
+| Bronze ray | 21,853 B | 20,184 B | +8.27% |
+| Armchair | 30,709 B | 31,763 B | -3.32% |
+| Cabinet | 183,820 B | 177,191 B | +3.74% |
+
+The existing Draco geometry decode medians are 0.102/0.166/0.854 ms for
+bronze/armchair/cabinet, compared with 3.11/4.61/23.43 ms for this Python
+attribute-packed prototype. That comparison is intentionally inconclusive:
+Draco does not decode the attributes in the cited screen, while this prototype
+does. A production decision requires an attribute-complete Draco or meshopt
+codec, identical materials and topology, and full load/upload timing.
+
 ## Reproduction
 
 ```text

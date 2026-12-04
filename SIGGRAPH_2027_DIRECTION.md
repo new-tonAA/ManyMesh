@@ -916,6 +916,12 @@ asset-load baseline pending a production-loader/transfer test; it is not a
 format change, phone result, or SIGGRAPH algorithm. The cabinet rows use a
 zero-normal source and are geometry/coverage diagnostics, not lit-render
 evidence. See the [attribute-packed screen](tools/mmgeo/CLUSTER_ATTRIBUTE_PACKED_SIDECAR_SCREEN_20261204.md).
+The same report compares against the existing geometry-only Draco receipts plus
+raw attribute bytes: the 12-bit sidecar is within 8.27% on bronze, 3.32%
+smaller on armchair, and 3.74% larger on cabinet, while its Python decode is
+roughly 27--30x slower. Because the Draco rows do not decode attributes, this
+does not establish a codec or performance win; an attribute-complete baseline
+is still required.
 
 The existing silhouette controls do not justify reopening silhouette-weighted
 geometry as the main method. A 64-view contour-priority QEM control showed

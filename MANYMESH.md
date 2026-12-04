@@ -490,6 +490,11 @@ frame-time or phone win, change `.mmb`, or create a SIGGRAPH method. See the
 [attribute-packed screen](tools/mmgeo/CLUSTER_ATTRIBUTE_PACKED_SIDECAR_SCREEN_20261204.md).
 The cabinet quality rows are explicitly zero-normal geometry diagnostics; only
 bronze and armchair support lit-render quality evidence here.
+Against the existing geometry-only Draco receipts plus raw attribute bytes,
+the 12-bit sidecar is within 8.27% (bronze), 3.32% smaller (armchair), and
+3.74% larger (cabinet), but its Python decode is roughly 27--30x slower than
+the geometry-only decode. This is accounting, not a codec win, because Draco's
+attribute decode is still missing.
 
 The Android hardware preflight found no `adb`, SDK, NDK, emulator, or physical
 device path on this workstation. Mobile performance therefore remains **not
