@@ -31,6 +31,11 @@ The same protocol on GlassBrokenWindow loses to same-face meshoptimizer by
 cross-asset development evidence, not held-out confirmation. See the [cross-asset screen
 report](tools/mmgeo/MULTIVIEW_HARDWARE_CROSS_ASSET_20261204.md).
 
+The Android hardware preflight found no `adb`, SDK/NDK, emulator, or physical
+device path on the workstation. Keep mobile performance **not measured** and
+do not substitute emulator or llvmpipe timings; the preflight is recorded in
+[the hardware note](tools/mmtrain/ANDROID_HARDWARE_PREFLIGHT_20261204.md).
+
 The zero-quality-loss cut-local compaction baseline was checked for a transfer
 corollary. At 64 KiB MMB pages, selected node pages cover essentially the full
 node payload on the two small cuts; the larger cabinet leaves only a 4.6%

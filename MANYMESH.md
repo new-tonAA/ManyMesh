@@ -433,6 +433,11 @@ assets. Compression, batching, cache reorder, fixed group-size scheduling, and
 the earlier neural/image-fit controls are reproducible baselines, not active
 branches.
 
+The Android hardware preflight found no `adb`, SDK, NDK, emulator, or physical
+device path on this workstation. Mobile performance therefore remains **not
+measured**; no emulator or software-rendered timing is substituted. See the
+[Android preflight](tools/mmtrain/ANDROID_HARDWARE_PREFLIGHT_20261204.md).
+
 The only remaining experiment that can change this verdict is a genuinely new
 hierarchy/cost construction with frozen per-node, worst-view quality receipts
 on untouched assets, followed by a complete-cost comparison against
