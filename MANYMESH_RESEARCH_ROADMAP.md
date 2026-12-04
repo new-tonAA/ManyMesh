@@ -225,6 +225,10 @@ Iris Xe/D3D12 measured 14.58 dB / 0.848812 SSIM / 0.219688 FLIP at 0.1473 ms
 p50 versus meshoptimizer's 48.41 dB / 0.995762 / 0.001036 at 0.1647 ms.
 Keep only the byte/request accounting; see the [corrected attribute audit]
 (tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md).
+The diagnostic normal repair (4,444 source matches plus 28 area-weighted
+generated normals) reached only 28.47 dB / 0.952933 SSIM / 0.049605 FLIP at
+0.1484 ms. It is useful for isolating the zero-normal failure, but it is not a
+valid per-corner attribute export and does not reopen the quality method.
 The complete cabinet sidecar's source-relative diagnostic is 44.13 dB mean
 PSNR, 0.99514 SSIM, and 0.001422 LDR-FLIP at 7,834 versus 15,668 faces; the
 worst of eight CPU views is 39.46 dB PSNR. Keep this as a quality-floor

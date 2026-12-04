@@ -359,6 +359,11 @@ CPU position-driven diagnostic is not a full-render quality result. On Iris
 Xe/D3D12 it scored only 14.58 dB / 0.848812 SSIM / 0.219688 FLIP at 0.1473 ms
 p50, while the same-face meshoptimizer control scored 48.41 dB / 0.995762 /
 0.001036 at 0.1647 ms. See the [corrected sidecar audit](tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md).
+As a bounded repair diagnostic, copying source normals for 4,444 exact-position
+matches and area-weighting the remaining 28 vertices raised the sidecar to
+28.47 dB / 0.952933 SSIM / 0.049605 FLIP at 0.1484 ms, still far below
+meshoptimizer and not equivalent to preserving per-corner attributes. This
+closes the quality-preserving sidecar path rather than turning it into a method.
 The CPU same-face meshoptimizer control scores 52.63 dB / 0.999145 SSIM /
 0.000514 FLIP, so the sidecar cut is 8.50 dB lower and 0.000908 worse in FLIP.
 This closes any quality-preserving GPU claim for the sidecar; its remaining

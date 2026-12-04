@@ -82,13 +82,19 @@ valid normal/UV/material export.
 ## Hardware correction and decision
 
 The existing Iris Xe/D3D12 harness was run with the source, the schema-only
-sidecar, a recomputed-normal diagnostic, and an exact-face meshoptimizer cut.
+sidecar, two diagnostic normal repairs, and an exact-face meshoptimizer cut.
 The source p50 GPU pass was 0.1921 ms. The schema-only sidecar was 0.1473 ms
 but scored only 14.58 dB mean PSNR, SSIM 0.848812, and LDR-FLIP 0.219688. The
 recomputed-normal diagnostic reached 27.22 dB / 0.936328 / 0.051288 at 0.1480
-ms. The meshoptimizer control reached 48.41 dB / 0.995762 / 0.001036 at
-0.1647 ms. The GPU receipt is a desktop offscreen calibration, not a phone or
-complete-frame result, but it invalidates a quality-preserving sidecar speedup.
+ms. A second diagnostic copied the best source normal at 4,444 exact-position
+matches and generated area normals for the remaining 28 vertices; all output
+norms were unit length, but the result reached only 28.47 dB / 0.952933 /
+0.049605 at 0.1484 ms. The meshoptimizer control reached 48.41 dB / 0.995762 /
+0.001036 at 0.1655 ms. Thus valid-looking normals recover some of the zero-
+normal failure but do not close the quality gap, and they are not a faithful
+replacement for the source's per-corner attributes. The GPU receipt is a
+desktop offscreen calibration, not a phone or complete-frame result, and the
+sidecar still has no quality-preserving speedup claim.
 
 The sidecar byte and loopback request savings remain engineering accounting
 only. A future format experiment must preserve valid normals, UVs, materials,
@@ -120,6 +126,10 @@ python tools/mmtrain/audit_sidecar_gpu_attributes.py \
 python tools/mmgeo/recompute_ply_normals.py \
   out/chinese-cabinet-frontier-20261212/selected_complete.ply \
   out/chinese-cabinet-frontier-20261212/selected_recomputed_normals.ply
+python tools/mmtrain/repair_sidecar_normals.py \
+  --source out/chinese-cabinet-frontier-20261212/source_imported.ply \
+  --sidecar out/chinese-cabinet-frontier-20261212/selected_complete.ply \
+  --output out/chinese-cabinet-frontier-20261212/selected_repaired_normals.ply
 python tools/mmgeo/export_meshopt_ply_from_ply.py \
   out/chinese-cabinet-frontier-20261212/source_imported.ply \
   out/chinese-cabinet-frontier-20261212/meshopt_exact_7834.ply \
@@ -152,4 +162,9 @@ The raw GPU quality receipt hashes are
 `9441CDB045743059BD5122D02933D0673F935AB85E4F860CCE5E014EAD0D9BB6` for
 the schema-only sidecar and
 `8D222388ABB15CDA415C370820ED90A53EB3E4EC7D54B0856E02CE6E64E9AF65` for
-the recomputed-normal diagnostic.
+the recomputed-normal diagnostic. The normal-repair diagnostic script SHA-256
+is `0C32DA8C279010D39F7C180025E0D9A1E12E9291C14C56121531776BB5D15663`;
+its PLY SHA-256 is
+`3786C2B1CBFAB1BBCE141C680A9FC94100E3CDB7131E7FB1A80EC7D46B599F73`, and
+the repaired GPU receipt SHA-256 is
+`772ED761AF3B091F610BF095E5A4E29296B75369079415E87CF3AB5CE3FF82C0`.

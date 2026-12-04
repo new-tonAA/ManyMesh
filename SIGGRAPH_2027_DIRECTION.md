@@ -74,6 +74,10 @@ The GPU audit found zero normals in all sidecar vertices, so its 44.13 dB CPU
 position diagnostic is not lit-render evidence. On Iris Xe/D3D12 it scored
 14.58 dB / 0.848812 SSIM / 0.219688 FLIP at 0.1473 ms p50; meshoptimizer at
 the same faces scored 48.41 dB / 0.995762 / 0.001036 at 0.1647 ms.
+Copying source normals at exact-position matches and generating area normals for
+the remaining 28 vertices raised a diagnostic sidecar to 28.47 dB / 0.952933 /
+0.049605 at 0.1484 ms, but this remains far below meshoptimizer and is not a
+faithful per-corner attribute export.
 Keep the sidecar as an asset-load baseline only; it does not supply the paper's
 quality contribution. Both cuts preserve all 1,112 source directed boundary
 edges and pass the topology check. See the [corrected sidecar audit](tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md).
