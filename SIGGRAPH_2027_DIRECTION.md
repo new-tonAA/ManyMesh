@@ -1,5 +1,10 @@
 # SIGGRAPH 2027 research direction
 
+The current go/no-go evidence is summarized in the
+[SIGGRAPH 2027 submission gate](SIGGRAPH_2027_SUBMISSION_GATE.md). It records
+the closed controls, the missing complete-cost/mobile evidence, and the single
+kind of new hierarchy experiment that could reopen a paper-method claim.
+
 Updated 2026-12-14. The technical paper still needs a method that wins
 against a strong baseline and transfers to untouched assets. The official
 2027 Technical Papers deadlines are 21 January for the submission form,

@@ -126,6 +126,8 @@ and [compute-test record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261126.
 
 ## Research index
 
+[SIGGRAPH submission gate](SIGGRAPH_2027_SUBMISSION_GATE.md)
+
 [Current status and next gate](MANYMESH.md) ·
 [SIGGRAPH 2027 direction](SIGGRAPH_2027_DIRECTION.md) ·
 [Research roadmap](MANYMESH_RESEARCH_ROADMAP.md) ·

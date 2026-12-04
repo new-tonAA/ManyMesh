@@ -1,0 +1,76 @@
+# SIGGRAPH 2027 submission gate (2026-12-04)
+
+## Executive decision
+
+ManyMesh does **not** currently have a SIGGRAPH Technical Papers method.
+The only active research line is a quality-constrained, cost-aware cut over a
+legal meshoptimizer v1.3 hierarchy. It has not produced a repeatable
+quality-preserving complete-cost win on untouched assets. Do not describe the
+codec or sidecar experiments as the paper contribution.
+
+The honest deliverables today are:
+
+1. a reproducible benchmark and negative-result analysis of cluster LOD,
+   anti-aliasing, codec, and cost-model controls; or
+2. a new hierarchy objective that passes the gate below before any production
+   integration or mobile claim.
+
+## Gate matrix
+
+| Requirement | Current evidence | Status |
+| --- | --- | --- |
+| Strong same-budget geometry control | QEM and meshoptimizer controls beat the current ManyMesh cuts on the development cohort | **Fails for current cuts** |
+| Legal spatial mixed cuts | Boundary-preserve graph has topology-valid frontiers | **Passes topology only** |
+| Quality floor at matched budget | 15/24 boundary frontiers pass the image floor | **Incomplete** |
+| Cost floor at matched quality | 0/24 frontiers pass the 5% GPU-pass cost floor; 0/24 pass both | **Fails** |
+| Cross-asset transfer | Bronze, armchair, cabinet and GlassBrokenWindow development screens exist | **No held-out win** |
+| Attribute-complete codec baseline | Draco position/normal/UV baseline is smaller and faster than the Python sidecar on lit-valid assets | **Sidecar closed** |
+| Complete-frame timing | Existing harness measures decoded draw pass only | **Unverified** |
+| Real mobile timing and power | No adb, SDK, emulator, or physical device on this workstation | **Not measured** |
+| Perceptual claim | PSNR/SSIM/LDR-FLIP/silhouette only; no observer study | **Not measured** |
+| Public format/API change | None made | **Correctly deferred** |
+
+The active selector is rejected if a new construction does not reduce complete
+GPU frame time or vertex/triangle bandwidth while remaining within the frozen
+LDR-FLIP, silhouette, SSIM, topology, and boundary margins. A software
+renderer, equal static face count, or CPU-only byte result cannot satisfy that
+gate.
+
+## Closed branches
+
+- Per-pixel neural reconstruction: lost to MSAA/SMAA controls in the existing
+  benchmark and is not the active method.
+- Scalar/ratio/tier cuts, contour weighting, parent replacement, cluster-size
+  sweeps, grouping-only and boundary-preserve construction: no full
+  quality-cost pass on the tested development assets.
+- Position-only and attribute-packed research sidecars: useful byte accounting,
+  but the attribute-complete Draco baseline is smaller/faster; no `.mmb` change
+  is justified. See the [Draco baseline](tools/mmtrain/ATTRIBUTE_DRACO_BASELINE_20261204.md).
+
+## Required next experiment
+
+Only one of these can reopen the paper method:
+
+1. Build a genuinely new, crack-free hierarchy objective that uses measured
+   per-node quality and complete cost, then freeze it before scoring untouched
+   assets; or
+2. On a real phone, compare the frozen geometry cut against meshoptimizer,
+   MSAA/SMAA, and dynamic resolution at equal complete frame time, with a
+   held-out asset set and LDR-FLIP/LPIPS or FLIP plus silhouette diagnostics.
+
+If neither produces a repeatable Pareto improvement, stop calling the work a
+SIGGRAPH method and package the benchmark/negative-result study for a venue
+that accepts analysis and systems measurements. CUDA is not required for this
+gate; the current missing evidence is hierarchy construction and device/full-
+frame measurement, not neural training.
+
+## Local verification boundary
+
+The configured WSL2 distro builds and runs the native CPU suite: 97/98 tests
+pass by default, with one intentional HTTP Range skip; the repository fixture
+makes it 98/98. `compute_test` remains Vulkan 7/7 and OpenGL 6/7 under Mesa
+llvmpipe, so it is not hardware-GPU evidence. Windows executables remain
+unrun under Smart App Control. The D-drive WSL VHDX remains the configured
+84.29 GiB file; no CUDA or Android SDK was installed for this gate.
+
+This page is a decision record, not a claim of paper acceptance or completion.
