@@ -110,7 +110,9 @@ coverage. This is a development figure, not a benchmark result. See the
   on both development cuts, with 68.24/72.10 dB PSNR against the float32 path,
   while the longer Iris Xe GPU p50 deltas were +1.55% and −0.37%. A 10,000-
   instance stress run still changed p50 by only +0.0087%/+0.0033%, so this is
-  a bandwidth result, not a complete-frame or phone performance win.
+  a bandwidth result, not a complete-frame or phone performance win. The
+  640×640 long repeat likewise stayed within ±0.01%; a short −9.9% Bronze
+  capture was not reproducible and is excluded.
   [Packed decode screen](tools/mmgeo/GPU_PACKED_VERTEX_DECODE_SCREEN_20261205.md)
 - The first new quality--cost grouping objective (shared-edge release per
   projected tile) passed build and topology checks but failed **0/2** complete

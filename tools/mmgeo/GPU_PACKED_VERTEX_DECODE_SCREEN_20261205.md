@@ -47,6 +47,13 @@ As a stress check, the same two meshes were rendered as 10,000 instances
 not expose a stable raster-time benefit, so the packed representation is not
 advanced as a performance method on this adapter.
 
+A higher-resolution repeat at 640x640 produced the same conclusion. The long
+samples measured 9.05 ms (float32) versus 9.05 ms (packed) for armchair, a
+−0.0077% delta, and 6.25 ms versus 6.25 ms for bronze, a +0.0042% delta.
+An earlier three-batch bronze capture showed a transient −9.9% value; the
+long paired run did not reproduce it, so that short result is explicitly not
+used as evidence.
+
 ## Limits and next gate
 
 The shader is research-only. It has no `.mmb` loader, Filament integration,
@@ -84,6 +91,17 @@ python -I tools/mmgeo/bench_packed_vertex_gpu.py \
   --input out/bronze-compaction-screen-20261211/selected_fair.ply \
   --output out/packed-vertex-bronze-20261205/instances10000_long.json \
   --asset bronze --frames 48 --batches 5 --columns 100
+
+# Higher-resolution repeat
+python -I tools/mmgeo/bench_packed_vertex_gpu.py \
+  --input out/armchair-compaction-screen-20261211/selected_fair.ply \
+  --output out/packed-vertex-armchair-20261205/instances10000_640_long.json \
+  --asset armchair --size 640 --frames 48 --batches 5 --columns 100
+
+python -I tools/mmgeo/bench_packed_vertex_gpu.py \
+  --input out/bronze-compaction-screen-20261211/selected_fair.ply \
+  --output out/packed-vertex-bronze-20261205/instances10000_640_long.json \
+  --asset bronze --size 640 --frames 48 --batches 5 --columns 100
 ```
 
 | Artifact | SHA-256 |
@@ -93,3 +111,5 @@ python -I tools/mmgeo/bench_packed_vertex_gpu.py \
 | Bronze long receipt | `238544238c675777453ed61ab0a3bbf1c1119b24ca0e06d17afc81bfc434ba86` |
 | Armchair 10,000-instance receipt | `55b45e6db27f36e64b146131096e5f45db5ed20c2c9321d5f72681d6ba4ad43c` |
 | Bronze 10,000-instance receipt | `6a0de37ba045ce7a2fc2125082c70ff25bb034b2bc9df2aaf99fd5f912d32c5b` |
+| Armchair 640px 10,000-instance receipt | `b36b741fdecfc1e39e69f901ccdc8d27c31d33d` |
+| Bronze 640px 10,000-instance receipt | `02e77e7309d3458ffdcda0a81a787a3a5d5d0533f4535fbf5cccf145eb1bb9b3` |
