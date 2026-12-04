@@ -29,7 +29,8 @@ The honest deliverables today are:
 | Boundary-aware rejected-group retry | Three-axis split enumeration produced identical selected geometry and draw counts on both frozen assets | **Closed/no-op** |
 | Boundary-pressure grouping | Bronze was only 2.57--3.23% faster across two captures but lost 0.698 dB PSNR; armchair was 0.08--0.48% slower with identical quality | **Closed/0 of 2** |
 | Per-triangle tile-footprint grouping | Armchair was identical and 0.10% slower; bronze was 2.37% slower with a 0.073 dB PSNR loss | **Closed/0 of 2** |
-| Complete-frame timing | Existing harness measures decoded draw pass only | **Unverified** |
+| Submit-and-wait diagnostic | ManyMesh was 6.19--7.15% faster on two development assets, but lost 5.38--6.55 dB PSNR and every image-quality floor | **Closed/0 of 2** |
+| Complete-frame timing | The diagnostic still has no presentation, swapchain, culling, or windowed frame | **Unverified** |
 | Real mobile timing and power | No adb, SDK, emulator, or physical device on this workstation | **Not measured** |
 | Perceptual claim | PSNR/SSIM/LDR-FLIP/silhouette only; no observer study | **Not measured** |
 | Public format/API change | None made | **Correctly deferred** |
