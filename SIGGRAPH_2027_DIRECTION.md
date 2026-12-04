@@ -69,6 +69,9 @@ The same complete sidecar is 44.13 dB mean PSNR / 0.99514 SSIM / 0.001422
 LDR-FLIP against the original cabinet source over eight CPU diagnostic views
 (worst PSNR 39.46 dB). This confirms that the byte result is not position-only,
 but it is not an equal-face meshoptimizer win or a hardware/mobile result.
+At the same 7,834 faces, the meshoptimizer control is 8.50 dB better and has
+0.000908 lower mean FLIP. Keep the sidecar as an asset-load baseline only; it
+does not supply the paper's quality contribution.
 
 The first whole-asset per-node frontier preflight now materializes and scores
 all 159 targets of the saved armchair DAG. Its exact 1,337-face stored cut is

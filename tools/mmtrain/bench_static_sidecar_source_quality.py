@@ -14,7 +14,10 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bench_stream_rate_distortion_pilot import load_binary_xyz_ply  # noqa: E402
 from cluster_decoder_quality import render  # noqa: E402
-from compare_qem_meshopt_validation_70pct import image_metrics  # noqa: E402
+from compare_qem_meshopt_validation_70pct import (  # noqa: E402
+    image_metrics,
+    meshopt_simplify_raw,
+)
 from make_refinement_pairs import view_basis  # noqa: E402
 
 
@@ -42,6 +45,15 @@ def summarize(rows):
     }
 
 
+def score_geometry(geometry, captured, bases, size, samples, flip_ppd):
+    rows = []
+    for basis, (reference, reference_coverage) in zip(bases, captured):
+        image, coverage = render(*geometry, basis, size, samples)
+        rows.append(image_metrics(reference, image, reference_coverage, coverage,
+                                  flip_ppd))
+    return {"summary": summarize(rows), "per_view": rows}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
@@ -58,12 +70,27 @@ def main():
     source = load_binary_xyz_ply(args.source)
     candidate = load_binary_xyz_ply(args.candidate)
     bases = [view_basis(view, args.views) for view in range(args.views)]
-    rows = []
-    for basis in bases:
-        reference, reference_coverage = render(*source, basis, args.size, args.samples)
-        image, coverage = render(*candidate, basis, args.size, args.samples)
-        rows.append(image_metrics(reference, image, reference_coverage, coverage,
-                                  args.flip_ppd))
+    captured = [render(*source, basis, args.size, args.samples) for basis in bases]
+    sidecar_quality = score_geometry(candidate, captured, bases, args.size,
+                                     args.samples, args.flip_ppd)
+    meshopt_positions, meshopt_triangles, meshopt_info = meshopt_simplify_raw(
+        source[0], source[1], len(candidate[1]), args.output.parent)
+    meshopt_quality = score_geometry(
+        (meshopt_positions, meshopt_triangles), captured, bases, args.size,
+        args.samples, args.flip_ppd)
+    sidecar_mean = sidecar_quality["summary"]["mean"]
+    meshopt_mean = meshopt_quality["summary"]["mean"]
+    quality_delta = {
+        "sidecar_minus_meshoptimizer_psnr_db": (
+            sidecar_mean["psnr_db"] - meshopt_mean["psnr_db"]),
+        "sidecar_minus_meshoptimizer_ssim": (
+            sidecar_mean["ssim"] - meshopt_mean["ssim"]),
+        "sidecar_minus_meshoptimizer_flip": (
+            sidecar_mean["flip"] - meshopt_mean["flip"]),
+        "sidecar_minus_meshoptimizer_silhouette_xor_fraction": (
+            sidecar_mean["silhouette_xor_fraction"] -
+            meshopt_mean["silhouette_xor_fraction"]),
+    }
     report = {
         "status": "static_sidecar_source_quality",
         "protocol": {"views": args.views, "size": args.size,
@@ -74,13 +101,21 @@ def main():
                    "vertices": int(len(source[0])), "faces": int(len(source[1]))},
         "candidate": {"path": str(args.candidate), "sha256": sha256(args.candidate),
                       "vertices": int(len(candidate[0])), "faces": int(len(candidate[1]))},
-        "quality": summarize(rows),
-        "per_view": rows,
+        "quality": sidecar_mean,
+        "methods": {
+            "sidecar": {"vertices": int(len(candidate[0])),
+                         "faces": int(len(candidate[1])),
+                         **sidecar_quality},
+            "meshoptimizer": {"vertices": int(len(meshopt_positions)),
+                              "faces": int(len(meshopt_triangles)),
+                              "simplifier": meshopt_info,
+                              **meshopt_quality},
+        },
+        "quality_delta": quality_delta,
         "environment": {"python": platform.python_version(),
                         "platform": platform.platform()},
         "limitations": [
             "CPU grayscale diagnostic, not Filament hardware or a phone measurement",
-            "source-relative quality does not compare against meshoptimizer at equal faces",
             "the sidecar does not provide progressive refinement",
         ],
     }

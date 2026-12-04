@@ -229,6 +229,9 @@ PSNR, 0.99514 SSIM, and 0.001422 LDR-FLIP at 7,834 versus 15,668 faces; the
 worst of eight CPU views is 39.46 dB PSNR. Keep this as a quality-floor
 baseline only: it does not beat meshoptimizer at equal faces and is not a
 hardware/mobile measurement.
+The same receipt's exact-face meshoptimizer control is 8.50 dB better and has
+0.000908 lower mean FLIP, so this sidecar line is closed as a quality method;
+retain only its byte/request accounting.
 
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over

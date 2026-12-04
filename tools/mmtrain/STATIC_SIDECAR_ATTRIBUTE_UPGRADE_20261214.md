@@ -49,6 +49,13 @@ and `1.02e-5` mean silhouette XOR over eight views. Worst-view PSNR was
 source-relative quality baseline, but it is a CPU grayscale diagnostic and
 does not establish superiority to meshoptimizer at the same face count.
 
+The same receipt generates a pinned meshoptimizer cut at exactly 7,834 faces.
+It scores 52.63 dB mean PSNR, 0.999145 mean SSIM, and 0.000514 mean LDR-FLIP
+(worst-view PSNR 48.70 dB, worst FLIP 0.000924). The sidecar cut is therefore
+8.50 dB lower and 0.000908 higher in mean FLIP. This is a negative result for
+quality improvement, not a failure of the byte measurement: the sidecar keeps
+the selected ManyMesh geometry and only changes its asset-load representation.
+
 ## Local transfer trace
 
 | Path | Requests | Bytes | p50 / p95 wall ms |
@@ -92,6 +99,6 @@ receipt SHA-256 is `b41001e2c9d53cc0b604c31d01fc21bee02ad3ad8720824d9210fb509e08
 the transfer receipt SHA-256 is
 `b1a056fadd7429eec6e310c2013465c128a9b79291ffdb48b9aa73ae2ad063ee`.
 The source-quality script SHA-256 is
-`78e56f6f050626a01c4637a24439bfaed0c09dd38402a8f4ee72456edaf08bbc`, and
+`870239fc67778e55100e7ed62ed5ab8b0536c334d114697c84b9b1a4aa1b4851`, and
 its receipt SHA-256 is
-`26e7e7e8b71cb49b9b08cb15c94381b1ac6e1f406c95961896ecdb91a97d9817`.
+`4d9f399a63b79ae0b08589cde21077d9d58e529c4c098815a7a8b3ef9b2ce330`.

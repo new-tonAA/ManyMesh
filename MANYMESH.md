@@ -358,6 +358,10 @@ Against the original 15,668-face cabinet source, that 7,834-face sidecar scores
 views; worst-view PSNR is 39.46 dB. This is source-relative quality evidence
 for the selected cut, not a meshoptimizer comparison or a hardware/mobile
 result.
+The same-face meshoptimizer control scores 52.63 dB / 0.999145 SSIM /
+0.000514 FLIP, so the sidecar cut is 8.50 dB lower and 0.000908 worse in FLIP.
+This closes any quality-improvement claim for the sidecar; its remaining value
+is only the measured asset-load byte/request reduction.
 
 The larger cabinet follow-up confirms the boundary: compaction cut the
 10,184-face ManyMesh payload by 54.7% and improved the upload proxy by 21.63%,
