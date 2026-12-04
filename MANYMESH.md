@@ -340,6 +340,15 @@ which reached 0.00125 FLIP; the 5,484-face pair was 7.96% slower. Close
 distance-only relaxation as a mechanism. See the [distance quality-floor
 screen](tools/mmgeo/DISTANCE_QUALITY_FLOOR_SCREEN_CHINESE_CABINET_20261213.md).
 
+A pre-registered `partition_size` sweep on the pinned ClusterLOD research copy
+then produced the first spatial-group graph. The only budget-eligible arm
+(`partition_size=8`, 1,335 faces) still lost 0.4998 dB mean PSNR and was 5.99%
+slower than same-face meshoptimizer. Its two coarse groups also share child
+groups, so the stock refinement links do not define a legal independent
+mixed-cut cover. Close partition-size-only construction; a surviving method
+must rebuild disjoint regions with locked interfaces. See the [partition
+screen](tools/mmgeo/CLUSTERLOD_PARTITION_SCREEN_20261214.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched

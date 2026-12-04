@@ -158,6 +158,14 @@ reaching 0.00802 and 0.00878 mean LDR-FLIP respectively. Close distance-only
 relaxation; the active candidate still requires a new quality-preserving
 construction. See the [distance screen](tools/mmgeo/DISTANCE_QUALITY_FLOOR_SCREEN_CHINESE_CABINET_20261213.md).
 
+A pre-registered upstream ClusterLOD `partition_size` sweep then generated a
+spatial-group graph for the first time. The only matched 1,335-face arm
+(`partition_size=8`) lost 0.4998 dB and was 5.99% slower than meshoptimizer;
+its coarse groups share child groups, so the stock refinement links do not
+form a legal independent mixed-cut cover. Close partition-size-only tuning;
+the remaining construction question is disjoint, boundary-locked regions.
+See the [partition screen](tools/mmgeo/CLUSTERLOD_PARTITION_SCREEN_20261214.md).
+
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over
 10 existing graphs and changed the default 64 KiB median by 0%; several small

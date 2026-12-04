@@ -274,6 +274,14 @@ was 6.04% slower than same-face meshoptimizer at 0.00125 FLIP; the 5,484-face
 pair was 7.96% slower. Close distance-only relaxation; screen-space selection
 still needs a new quality-preserving construction. See the [distance screen](tools/mmgeo/DISTANCE_QUALITY_FLOOR_SCREEN_CHINESE_CABINET_20261213.md).
 
+A pre-registered `partition_size` sweep on the pinned ClusterLOD copy finally
+created spatial groups. The only matched 1,335-face arm (`partition_size=8`)
+lost 0.4998 dB mean PSNR and was 5.99% slower than meshoptimizer. Its coarse
+groups share child groups, so the stock links still do not certify a legal
+crack-free mixed cut. Close partition-size-only construction; the remaining
+candidate must rebuild disjoint spatial regions and lock their interfaces. See
+the [partition screen](tools/mmgeo/CLUSTERLOD_PARTITION_SCREEN_20261214.md).
+
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face
 meshoptimizer control; ratio 0.65 was still 0.3982 dB lower in mean PSNR and
