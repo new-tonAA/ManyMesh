@@ -807,11 +807,13 @@ configurations. This is an upper-bound screen on Vulkan llvmpipe, not hardware
 or mobile evidence; see the [protocol and result](tools/mmtrain/FILAMENT_FSR1_DAG_COMPOSITE_ORACLE_RESULT_20261129.md)
 and [independent receipt audit](tools/mmtrain/filament_fsr1_dag_composite_oracle_AUDIT_20261129.json).
 
-Scope decision: **A+B is the sole retained research line.** C is closed as a
-candidate under the measured budget and remains only a comparator question; D
-is parked. No method is currently active or validated. Any next experiment
-must stay within A+B and introduce one distinct, falsifiable mechanism before
-opening a new scoring protocol.
+Scope decision (reconciled 2026-12-14): **the quality-constrained
+cost-aware cut is the sole retained research line.** A+B is a historical
+reconstruction-conditioned fitting family; its tested configurations are
+closed. C is closed as a candidate under the measured budget and D remains
+parked. No method is currently active or validated. Any next experiment must
+introduce one distinct, falsifiable hierarchy/objective mechanism and use the
+same strong meshoptimizer controls before opening a new scoring protocol.
 
 The existing silhouette controls do not justify reopening silhouette-weighted
 geometry as the main method. A 64-view contour-priority QEM control showed
@@ -840,8 +842,8 @@ finds that binary contour XOR contains only 0.66% of ManyMesh's squared linear-
 luminance error after half-resolution MSAA plus FSR1 (95% source-group interval
 0.33%–1.18%); QEM and meshoptimizer are similarly below 0.6%. The XOR pixel
 area grows under FSR1 while the error energy inside it falls. This further
-rejects contour concentration as the motivation for the retained A+B line under
-this operator. It does not prove silhouette errors are perceptually harmless,
+rejects contour concentration as the motivation for the historical A+B fitting
+line under this operator. It does not prove silhouette errors are perceptually harmless,
 nor identify a replacement objective. The next method must be justified by
 post-reconstruction error outside this mask and still beat fitted controls; no
 candidate is active or validated. See the [frozen diagnostic protocol and result](tools/mmtrain/FILAMENT_FSR1_SILHOUETTE_ATTRIBUTION_IRIS_XE_RESULT_20261129.md)
