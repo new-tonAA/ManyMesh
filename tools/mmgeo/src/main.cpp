@@ -96,6 +96,7 @@ struct Options {
     bool cornerSeam = true;
     bool cornerSplitUv = true;
     bool qualityFirst = false;
+    bool globalRoot = false;
     uint32_t streamingPageBytes = 64 * 1024;
 
     uint32_t clusterVertices = 128;
@@ -208,6 +209,7 @@ Options:
                        (default: 1; 0 averages them for A/B only)
   --quality-first 0|1  research-only: prefer lower measured geometric error among
                        acceptable candidates within the triangle slack (default: 0)
+  --global-root 0|1    research-only: add a global coarse parent over the cluster DAG (default: 0)
   --page-bytes N       streaming page size reported for lod_graph.mmb (default: 65536)
   --error-level K      pin every cluster to level K instead of selecting per view
                        (-1, the default, selects from the camera)
@@ -1180,6 +1182,7 @@ void writeDagJson(Mesh const& mesh, LodGraph const& graph, LodGraphSelection con
     file << "  \"cornerSeam\": " << (options.cornerSeam ? "true" : "false") << ",\n";
     file << "  \"cornerSplitUv\": " << (options.cornerSplitUv ? "true" : "false") << ",\n";
     file << "  \"qualityFirst\": " << (options.qualityFirst ? "true" : "false") << ",\n";
+    file << "  \"globalRoot\": " << (options.globalRoot ? "true" : "false") << ",\n";
     file << "  \"tier\": \"" << jsonEscape(options.tierName) << "\",\n";
     file << "  \"targetRatio\": " << options.targetTriangleRatio << ",\n";
     file << "  \"selectedTriangles\": " << selection.selectedTriangles << ",\n";
@@ -1692,6 +1695,7 @@ int handleArguments(int argc, char* argv[], Options* options) {
         { "corner-seam", utils::getopt::required_argument, 0, 'C' },
         { "corner-split-uv", utils::getopt::required_argument, 0, 'X' },
         { "quality-first", utils::getopt::required_argument, 0, 268 },
+        { "global-root", utils::getopt::required_argument, 0, 269 },
         { "page-bytes", utils::getopt::required_argument, 0, 'P' },
         { "error-level", utils::getopt::required_argument, 0, 'K' },
         { "lock-border", utils::getopt::required_argument, 0, 'b' },
@@ -1903,6 +1907,9 @@ int handleArguments(int argc, char* argv[], Options* options) {
                 break;
             case 268:
                 options->qualityFirst = atoi(arg) != 0;
+                break;
+            case 269:
+                options->globalRoot = atoi(arg) != 0;
                 break;
             case 'P':
                 options->streamingPageBytes = std::max(1u, uint32_t(atoi(arg)));
@@ -2163,6 +2170,7 @@ int main(int argc, char* argv[]) {
         }
         graphOptions.grouping.boundaryAwareRetry = options.boundaryAwareRetry;
         graphOptions.grouping.boundaryPressureAware = options.boundaryPressureGrouping;
+        graphOptions.globalRoot = options.globalRoot;
         LodGraphDiagnostics diagnostics;
         if (!options.dagDiagnostics.empty()) graphOptions.diagnostics = &diagnostics;
         graphOptions.diagnosticTriangleBudget = options.dagDiagnosticWork;

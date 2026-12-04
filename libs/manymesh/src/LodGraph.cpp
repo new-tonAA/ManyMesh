@@ -74,6 +74,32 @@ struct GeneratedVertexKeyHash {
     }
 };
 
+using BoundaryEdge = std::pair<uint32_t, uint32_t>;
+
+std::set<BoundaryEdge> boundaryEdgeSet(std::vector<uint32_t> const& indices) {
+    std::map<BoundaryEdge, uint32_t> use;
+    for (size_t i = 0; i + 2 < indices.size(); i += 3) {
+        uint32_t const vertices[3] = { indices[i], indices[i + 1], indices[i + 2] };
+        for (int edge = 0; edge < 3; ++edge) {
+            uint32_t const a = vertices[edge];
+            uint32_t const b = vertices[(edge + 1) % 3];
+            use[{ std::min(a, b), std::max(a, b) }] += 1;
+        }
+    }
+    std::set<BoundaryEdge> result;
+    for (auto const& [edge, count]: use) {
+        if (count == 1) {
+            result.insert(edge);
+        }
+    }
+    return result;
+}
+
+bool preservesBoundaryEdges(std::vector<uint32_t> const& source,
+        std::vector<uint32_t> const& candidate) {
+    return boundaryEdgeSet(source) == boundaryEdgeSet(candidate);
+}
+
 int32_t quantizeGeneratedAttribute(float value) { return int32_t(std::lround(value * 65536.0f)); }
 
 GeneratedVertexKey generatedVertexKey(GeneratedVertex const& vertex) {
@@ -1836,6 +1862,67 @@ LodGraph buildLodGraph(Mesh const& mesh, LodGraphOptions const& options,
         current = std::move(next);
     }
 
+    graph.roots = current.empty() ? graph.leaves : current;
+    if (options.globalRoot && !graph.roots.empty()) {
+        // The ordinary DAG simplifies each cluster independently, which leaves every internal
+        // cluster boundary pinned. This research parent is built from the complete source mesh
+        // instead: its shared boundary is created once by the global simplifier, so it can serve
+        // as a crack-free coarse fallback without changing the existing cluster nodes.
+        size_t const targetFaces = std::max<size_t>(1,
+                size_t(double(mesh.triangleCount()) * double(options.ratio)));
+        size_t const targetIndices = std::min(mesh.indices.size(), targetFaces * 3);
+        SimplifyOptions globalOptions = options.simplify;
+        globalOptions.levels = 1;
+        globalOptions.lockedVertices = nullptr;
+        globalOptions.vertexPositionIds = nullptr;
+        globalOptions.seamCollapse = false;
+        globalOptions.cornerSimplify = false;
+        globalOptions.attributeQem = false;
+        // Keep the global simplifier's ordinary geometric objective. The local cluster path's
+        // quality gate changes candidate ranking and can hide the best whole-mesh cut. Validate
+        // the resulting parent independently below; an invalid parent is simply not installed.
+        globalOptions.qualityGate = false;
+        globalOptions.topologyOnlyGate = false;
+        globalOptions.targetError = std::numeric_limits<float>::max();
+        LodLevel globalLevel;
+        simplifyIndices(mesh, mesh.indices, targetIndices, globalOptions, &globalLevel, nullptr);
+        TopologyStats const sourceTopology = measureTopology(mesh, mesh.indices);
+        globalLevel.topology = measureTopology(mesh, globalLevel.indices);
+        bool const topologyOk = globalLevel.topology.duplicateTriangles == 0 &&
+                globalLevel.topology.degenerateTriangles == 0 &&
+                globalLevel.topology.flippedTriangles == 0 &&
+                globalLevel.topology.nonManifoldEdges <= sourceTopology.nonManifoldEdges &&
+                globalLevel.topology.boundaryEdges <= sourceTopology.boundaryEdges &&
+                globalLevel.topology.minTriangleQuality >=
+                        std::min(globalOptions.minTriangleQuality, sourceTopology.minTriangleQuality) &&
+                preservesBoundaryEdges(mesh.indices, globalLevel.indices);
+        if (globalLevel.simplified && globalLevel.indices.size() < mesh.indices.size() && topologyOk) {
+            LodGraphNode parent;
+            parent.level = graph.levelCount;
+            parent.children = graph.roots;
+            parent.indices = std::move(globalLevel.indices);
+            parent.selfError = globalLevel.worldError;
+            parent.accumulatedError = globalLevel.worldError;
+            parent.topology = measureTopology(mesh, parent.indices);
+            parent.attributes = globalLevel.attributes;
+            parent.simplified = true;
+            parent.baseTriangles = graph.baseTriangles;
+            parent.bounds = graph.nodes[graph.roots.front()].bounds;
+            parent.cone = graph.nodes[graph.roots.front()].cone;
+            for (size_t i = 1; i < graph.roots.size(); ++i) {
+                parent.bounds = mergeSpheres(parent.bounds, graph.nodes[graph.roots[i]].bounds);
+                parent.cone = mergeCones(parent.cone, graph.nodes[graph.roots[i]].cone);
+            }
+            uint32_t const parentId = uint32_t(graph.nodes.size());
+            for (uint32_t child: graph.roots) {
+                graph.nodes[child].parent = parentId;
+            }
+            graph.nodes.push_back(std::move(parent));
+            graph.roots = { parentId };
+            graph.levelCount += 1;
+        }
+    }
+
     // Keep one canonical id per exact position. Source seam duplicates and generated vertices
     // that landed on the same point then compare equal during cut assembly, which is what lets
     // selection drop faces produced twice from different attribute vertices.
@@ -1853,7 +1940,6 @@ LodGraph buildLodGraph(Mesh const& mesh, LodGraphOptions const& options,
         graph.positionIds[vertex] = position != graphPositions.end() ? position->second : vertex;
     }
 
-    graph.roots = current.empty() ? graph.leaves : current;
     if (stats != nullptr) {
         stats->generatedVertices = graph.generatedVertices.size();
         stats->totalSeconds = secondsSince(buildStart);

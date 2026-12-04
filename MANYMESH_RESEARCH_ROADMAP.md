@@ -41,12 +41,20 @@ witness/regroup repair under the current graph and leaves representation or
 objective changes as the next gate. See the [current-source regroup screen](tools/mmgeo/REGROUP_CURRENT_SOURCE_SCREEN_20261205.md).
 
 A matched hardware toggle then checked whether the quality deficit came from an
-overly strict rejection switch. On Chinese armchair, quality-gate-on was 7.95 dB
-below the exact-face meshoptimizer control, while quality-gate-off fell another
-5.36 dB with no meaningful GPU-time improvement. Both outputs passed the native
-topology counters, so gate relaxation is closed and the next candidate must
-change hierarchy construction or objective. See the [quality-gate toggle
+overly strict rejection switch. Using the same `mmgeo` import for every arm on
+Chinese armchair, quality-gate-on was 4.34 dB below the exact-face
+meshoptimizer control, while quality-gate-off fell another 7.23 dB with no
+meaningful GPU-time improvement. Both outputs passed the native topology
+counters, so gate relaxation is closed and the next candidate must change
+hierarchy construction or objective. See the [corrected quality-gate toggle
 screen](tools/mmgeo/QUALITY_GATE_TOGGLE_HARDWARE_SCREEN_20261205.md).
+
+A research-only global parent was then added as a representation diagnostic.
+Independent topology and exact-boundary checks admitted it on armchair, where
+it reproduced the matched meshoptimizer cut at 0.33% lower offscreen GPU p50;
+the same 50% target was rejected on bronze ray and Chinese cabinet. With no 5%
+cost pass and no cross-asset quality result, this is closed as a contribution
+candidate. See the [validated global-root screen](tools/mmgeo/GLOBAL_ROOT_VALIDATED_HARDWARE_SCREEN_20261205.md).
 
 The pre-registered `tier=maximum` construction control was then screened on the
 same armchair protocol. It had 1/4 image-quality passes, 0/4 cost passes, and

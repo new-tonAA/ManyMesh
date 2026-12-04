@@ -180,6 +180,12 @@ struct LodGraphOptions {
 
     //! Additional input-triangle work budget for the whole build; zero records only the ledger.
     uint64_t diagnosticTriangleBudget = 0;
+
+    //! Research-only hybrid path: add one global coarse parent over the completed cluster cut.
+    //! The parent is simplified from the original mesh, so its boundary is shared by construction
+    //! rather than independently approximated by every cluster. The default remains false until
+    //! a matched quality/cost study validates the representation.
+    bool globalRoot = false;
 };
 
 /**

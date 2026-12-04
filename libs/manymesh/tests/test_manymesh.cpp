@@ -1392,6 +1392,25 @@ TEST(ManyMesh, LodGraphRatioSelectionHitsTheRequestedBudget) {
     EXPECT_LE(ratio, 0.75);
 }
 
+TEST(ManyMesh, GlobalRootUsesOneSharedCoarseParent) {
+    Mesh const mesh = makeGrid(16, 16, {}, 1.0f, 0.5f);
+    LodGraphOptions options;
+    options.clusterize.maxVertices = 64;
+    options.clusterize.maxTriangles = 64;
+    options.clustersPerNode = 8;
+    options.levels = 4;
+    options.ratio = 0.5f;
+    options.globalRoot = true;
+    LodGraph const graph = buildLodGraph(mesh, options);
+
+    ASSERT_EQ(graph.roots.size(), 1u);
+    LodGraphNode const& root = graph.nodes[graph.roots.front()];
+    EXPECT_FALSE(root.children.empty());
+    EXPECT_LT(root.triangleCount(), graph.baseTriangles);
+    EXPECT_EQ(root.baseTriangles, graph.baseTriangles);
+    EXPECT_TRUE(root.simplified);
+}
+
 TEST(ManyMesh, DistanceAwareSelectionKeepsNearGeometryDetailed) {
     Mesh const mesh = makeGrid(32, 32, {}, 1.0f, 0.5f);
     LodGraphOptions options;

@@ -11,7 +11,8 @@ boolean option. This is a local diagnostic, not a SIGGRAPH or mobile result.
 
 ## Frozen comparison
 
-- Source: PolyHaven `chinese_armchair/geometry.obj`, 2,675 source triangles.
+- Source: PolyHaven `chinese_armchair/geometry.obj`, 2,675 source triangles,
+  imported by the same `mmgeo` path for every arm.
 - DAG settings: 128 cluster vertices / 128 cluster triangles, `dag-group=8`,
   ten requested levels, ratio 0.55, balanced tier, chart splitting, attribute
   QEM and corner/seam simplification enabled.
@@ -28,16 +29,18 @@ boolean option. This is a local diagnostic, not a SIGGRAPH or mobile result.
 
 | Arm | Faces | Mean PSNR (dB) | Worst PSNR (dB) | Mean SSIM | Mean LDR-FLIP | Mean silhouette XOR | GPU p50 (ms) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| meshoptimizer | 1,337 | **38.4408** | **37.6918** | **0.996235** | **0.0068987** | **0.0010173** | **0.12740** |
-| quality gate on | 1,337 | 30.4922 | 30.1426 | 0.979945 | 0.0254205 | 0.0028534 | 0.13096 |
-| quality gate off | 1,335 | 25.1326 | 22.8058 | 0.956023 | 0.0361117 | 0.0084737 | 0.13083 |
+| meshoptimizer | 1,337 | **37.6165** | **37.2772** | **0.994881** | **0.0097313** | **0.0005239** | **0.12651** |
+| quality gate on | 1,337 | 33.2748 | 33.1121 | 0.991166 | 0.0122433 | 0.0025584 | 0.13042 |
+| quality gate off | 1,335 | 26.0477 | 23.1376 | 0.965857 | 0.0236460 | 0.0081787 | 0.13078 |
 
-At essentially the same face count, the quality-gate-on cut is **7.9486 dB**
-below meshoptimizer and 3.51% slower. Turning the gate off loses another
-**5.3596 dB** and raises mean FLIP by 0.01069; its 0.10% lower face count does
+At essentially the same face count, the quality-gate-on cut is **4.3417 dB**
+below meshoptimizer and 3.09% slower. Turning the gate off loses another
+**7.2271 dB** and raises mean FLIP by 0.01140; its 0.15% lower face count does
 not explain that change. The off arm passed the built-in topology counters, so
 this is evidence that topology cleanliness alone is insufficient for image
-quality.
+quality. These corrected values replace an earlier receipt that compared a
+direct OBJ parser output with the `mmgeo` import and therefore used a mismatched
+reference.
 
 ## Reproduction
 
