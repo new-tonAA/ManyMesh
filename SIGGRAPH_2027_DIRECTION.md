@@ -57,6 +57,15 @@ asset-load engineering trace only; it is not mobile/WAN evidence and does not
 change the decision to keep the public format and paper method closed. See the
 [trace](tools/mmtrain/STATIC_SIDECAR_LOCAL_TRANSFER_TRACE_20261214.md).
 
+The position-only cabinet artifact was not accepted as complete-render
+evidence. Re-exporting the same selected cut with normals, UVs, material, and
+submesh records produced a 307,932 B sidecar; its triangle-position multiset
+matches the old artifact at `1e-6`. It is 60.24% below the full MMB and 55.06%
+below the selected-page bytes; the loopback p50 was 5.65 ms versus 52.45 ms
+for 1 versus 11 requests. This tightens the engineering baseline but remains
+non-mobile, non-WAN evidence and does not reopen a paper method. See the
+[attribute audit](tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md).
+
 The first whole-asset per-node frontier preflight now materializes and scores
 all 159 targets of the saved armchair DAG. Its exact 1,337-face stored cut is
 6.32 dB below the normal-parity meshoptimizer control, has +0.00523 mean FLIP,

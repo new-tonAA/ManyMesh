@@ -345,6 +345,15 @@ sidecar p50 wall time was 69.39--91.11% lower and fetched bytes were 57.70--
 WAN, TLS, radio, power, or startup result, and it does not justify a format or
 SIGGRAPH claim. See the [local transfer trace](tools/mmtrain/STATIC_SIDECAR_LOCAL_TRANSFER_TRACE_20261214.md).
 
+The cabinet sidecar was then re-exported with its full position/normal/UV and
+material/submesh payload. Its 7,834 triangle positions match the old
+position-only sidecar at `1e-6`, while the complete payload is 307,932 B:
+60.24% below the full MMB, or 55.06% below the bytes fetched by its selected
+pages. A ten-repetition loopback trace measured 1 request and 5.65 ms p50 for
+the complete sidecar versus 11 requests and 52.45 ms for those MMB pages. This
+is still localhost asset-load evidence, not a phone/GPU result; see the
+[attribute-upgrade audit](tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md).
+
 The larger cabinet follow-up confirms the boundary: compaction cut the
 10,184-face ManyMesh payload by 54.7% and improved the upload proxy by 21.63%,
 but changed draw p50 by only 0.31%; the same-face meshoptimizer control changed

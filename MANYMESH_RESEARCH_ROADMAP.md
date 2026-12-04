@@ -216,6 +216,15 @@ lower. This is protocol evidence for an asset-load trade only, with no phone,
 WAN, TLS, radio, power, or progressive-refinement claim. See the [local
 transfer trace](tools/mmtrain/STATIC_SIDECAR_LOCAL_TRANSFER_TRACE_20261214.md).
 
+An attribute-complete cabinet re-export corrected the earlier position-only
+sidecar accounting. The 7,834-face geometry matches the old artifact at
+`1e-6`; retaining normals, UVs, material, and submesh fields raises the sidecar
+to 307,932 B (60.24% below full MMB, 55.06% below selected-page bytes). One
+complete GET measured 5.65 ms p50 versus 52.45 ms for 11 selected-page
+requests on WSL loopback. Keep this as a full-attribute asset-load baseline
+only; it is not phone/WAN/GPU evidence or a new branch. See the [attribute
+audit](tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md).
+
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over
 10 existing graphs and changed the default 64 KiB median by 0%; several small
