@@ -496,6 +496,14 @@ the 12-bit sidecar is within 8.27% (bronze), 3.32% smaller (armchair), and
 the geometry-only decode. This is accounting, not a codec win, because Draco's
 attribute decode is still missing.
 
+That missing comparison is now implemented as a research-only attribute Draco
+baseline. On bronze and armchair, 12-bit Draco is 49.4% and 52.9% of the
+attribute-packed sidecar bytes, with 0.70/0.71 ms decode versus 3.11/4.61 ms
+for the Python sidecar. Its matched-cut hardware rows remain close in image
+quality, so the sidecar is closed as the compression-leading option. Cabinet
+is excluded from lit-quality scoring because its source normals are all zero.
+See the [attribute Draco baseline](tools/mmtrain/ATTRIBUTE_DRACO_BASELINE_20261204.md).
+
 The Android hardware preflight found no `adb`, SDK, NDK, emulator, or physical
 device path on this workstation. Mobile performance therefore remains **not
 measured**; no emulator or software-rendered timing is substituted. See the

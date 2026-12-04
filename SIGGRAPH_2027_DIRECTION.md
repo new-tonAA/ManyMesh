@@ -923,6 +923,14 @@ roughly 27--30x slower. Because the Draco rows do not decode attributes, this
 does not establish a codec or performance win; an attribute-complete baseline
 is still required.
 
+The attribute-complete Draco baseline is now available and supersedes the
+sidecar as the strongest static-codec control: at 12 bits it uses 49.4%/52.9%
+of the sidecar bytes on bronze/armchair and decodes in 0.70/0.71 ms versus
+3.11/4.61 ms. The decoded hardware images remain close to the exact selected
+cut, so the sidecar line is closed as a compression-leading method. This is
+still not a SIGGRAPH contribution, and cabinet's zero-normal input remains a
+diagnostic only. See the [Draco baseline](tools/mmtrain/ATTRIBUTE_DRACO_BASELINE_20261204.md).
+
 The existing silhouette controls do not justify reopening silhouette-weighted
 geometry as the main method. A 64-view contour-priority QEM control showed
 +0.167 dB mean PSNR on seven reused development assets, but mixed FLIP and no

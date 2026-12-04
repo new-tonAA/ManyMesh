@@ -94,6 +94,11 @@ coverage. This is a development figure, not a benchmark result. See the
   Python decode took 3--24 ms and the decoded draw was unchanged within timing
   noise. This remains a research-only asset-load baseline, not a production
   format or SIGGRAPH method. [Attribute-packed screen](tools/mmgeo/CLUSTER_ATTRIBUTE_PACKED_SIDECAR_SCREEN_20261204.md)
+- An attribute-complete Draco baseline now encodes position, normal, and UV in
+  one stream. At 12 bits it is **49--53% of the sidecar bytes** and decodes
+  **4--7x faster** on bronze/armchair, with mean LDR-FLIP 0.000273 and 0.001582.
+  This closes the sidecar as a compression-leading method; face-attribute
+  remapping and complete-frame upload are still not measured. [Draco baseline](tools/mmtrain/ATTRIBUTE_DRACO_BASELINE_20261204.md)
 - The archived WASM simplifier read an incorrect vertex count, so earlier
   experiments using that wrapper retain their measured image scores as
   historical results. [Vertex-count and batch-order audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)
