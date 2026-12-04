@@ -124,6 +124,12 @@ small-asset-scale explanation for the current construction. It remains
 development desktop evidence, not held-out or phone evidence. See the
 [Chinese cabinet frontier](tools/mmgeo/MULTI_BUDGET_HARDWARE_FRONTIER_CHINESE_CABINET_20261212.md).
 
+A fixed attribute-QEM-off control on the same cabinet was budget-ineligible:
+all four requested ratios exported the same 10,276-face cut instead of the
+10,184-face 65% control. It is recorded as an eligibility failure, not a
+quality result, and does not reopen the construction. See the [screen]
+(tools/mmgeo/ATTRIBUTE_QEM_OFF_CABINET_BUDGET_SCREEN_20261204.md).
+
 The existing `compactLodSelection` path supplies a strict zero-quality-loss
 engineering baseline: the tested 50% cuts remove 53.0% and 49.5% of vertex
 slots on bronze ray and armchair, respectively. Treat this as transfer/resident

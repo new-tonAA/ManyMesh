@@ -282,6 +282,11 @@ quality-preserving win and does not pass the active floor. This closes the
 current construction's scale explanation; the next candidate must preserve
 quality while reducing complete cost. See the [Chinese cabinet frontier](tools/mmgeo/MULTI_BUDGET_HARDWARE_FRONTIER_CHINESE_CABINET_20261212.md).
 
+A fixed `attribute-qem=0` cabinet control did not produce an eligible matched
+budget: all requested 35--65% cuts collapsed to the same 10,276-face output,
+while the default 65% control has 10,184 faces. No quality or performance
+ranking is reported from this run. See the [budget screen](tools/mmgeo/ATTRIBUTE_QEM_OFF_CABINET_BUDGET_SCREEN_20261204.md).
+
 The existing cut-local compaction path was then measured as a zero-quality-loss
 performance baseline. At the 50% cuts it removes 53.0% of vertex slots on
 `bronze_ray_statue` and 49.5% on `chinese_armchair`, equivalent to 17,120 B and

@@ -225,6 +225,11 @@ development-asset desktop result, not a held-out or phone claim; it closes the
 current construction's scale rescue and leaves quality-preserving cost
 reduction as the only active objective. See the [cabinet frontier receipt](tools/mmgeo/MULTI_BUDGET_HARDWARE_FRONTIER_CHINESE_CABINET_20261212.md).
 
+A fixed attribute-QEM-off control on the same cabinet was budget-ineligible:
+all requested cuts exported 10,276 faces instead of the 10,184-face 65% control.
+It supplies no quality ranking and does not reopen the construction. See the
+[budget screen](tools/mmgeo/ATTRIBUTE_QEM_OFF_CABINET_BUDGET_SCREEN_20261204.md).
+
 Cut-local vertex compaction was measured separately as an engineering control.
 It preserves the exact selected geometry while reducing vertex slots by 53.0%
 on bronze ray and 49.5% on the armchair at the tested cuts. This is useful for
