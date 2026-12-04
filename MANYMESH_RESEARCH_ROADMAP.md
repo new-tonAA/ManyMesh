@@ -34,6 +34,13 @@ effectively unchanged. This is a feasibility receipt, not a lower-face Pareto
 win, and it does not create a second research branch. See the [dated hardware
 screen](tools/mmtrain/FIXED_LOD_PROJECTIVE_FIT_HARDWARE_SCREEN_20261204.md).
 
+The first materialized quality-floor selector cut provides the next negative
+control: its projected-error proxy selected 1,333 armchair faces, but hardware
+was 5.92% slower than the 1,337-face meshoptimizer cut and mean PSNR was 11.34
+dB lower. This closes proxy quality/cost selection, not the broader measured-
+receipt hypothesis. See the [selector hardware recheck]
+(tools/mmgeo/QUALITY_FLOOR_SELECTOR_HARDWARE_RECHECK_ARMCHAIR_20261204.md).
+
 The corrected December hardware screens now use identical area-weighted
 normals for source, meshoptimizer, and ManyMesh. On the untouched
 `bronze_ray_statue` and `chinese_armchair` assets, the current cuts remain

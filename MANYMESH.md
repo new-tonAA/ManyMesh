@@ -41,6 +41,14 @@ quality/cost Pareto win. This is a useful feasibility result, not a second
 branch or a SIGGRAPH claim; details and hashes are in the [hardware screen]
 (tools/mmtrain/FIXED_LOD_PROJECTIVE_FIT_HARDWARE_SCREEN_20261204.md).
 
+The first exported cut from the quality-floor selector was also checked on the
+same development armchair. Its projected-error proxy chose 1,333 faces, but
+the Iris Xe pass was 5.92% slower than the 1,337-face meshoptimizer cut and
+lost 11.34 dB mean PSNR. This closes the proxy selector implementation; only a
+future selector backed by measured per-view quality and complete cost can
+reopen the line. See the [selector hardware recheck]
+(tools/mmgeo/QUALITY_FLOOR_SELECTOR_HARDWARE_RECHECK_ARMCHAIR_20261204.md).
+
 The next implementation uses a worst-view quality floor rather than one
 scalar threshold: a candidate cut is admitted only when every frozen
 calibration view remains within its LDR-FLIP, silhouette, SSIM, and topology

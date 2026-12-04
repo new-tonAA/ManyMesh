@@ -39,6 +39,14 @@ unchanged. This closes fitting as a performance candidate for this protocol,
 while retaining it as a documented feasibility control. It is not a second
 branch, a mobile result, or a SIGGRAPH contribution. See the [fitting hardware
 screen](tools/mmtrain/FIXED_LOD_PROJECTIVE_FIT_HARDWARE_SCREEN_20261204.md).
+
+The first exported quality-floor choice was then re-rendered rather than
+treated as a solver-only result. Its projected-error/triangle-cost proxy chose
+1,333 faces, but the Iris Xe pass was 5.92% slower than the 1,337-face
+meshoptimizer control and lost 11.34 dB mean PSNR. Close this proxy
+implementation; the broader line remains conditional on measured per-view
+quality and complete-cost receipts. See the [selector hardware recheck]
+(tools/mmgeo/QUALITY_FLOOR_SELECTOR_HARDWARE_RECHECK_ARMCHAIR_20261204.md).
 The historical 491-face CPU exception on that asset also loses by 2.71 dB
 mean PSNR under the same hardware protocol and is closed.
 An index-cache reorder preserved all image metrics but was 0.73% slower in a
