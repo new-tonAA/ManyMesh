@@ -52,7 +52,7 @@ coverage. This is a development figure, not a benchmark result. See the
 |---|---|---|
 | Reproducible CPU geometry and image-quality evaluation; fixed-view desktop comparisons; Vulkan and OpenGL compute tests under CPU llvmpipe. | Current ManyMesh cuts lose to matched-face QEM and meshoptimizer under native/full-resolution MSAA. The filtered-boundary proxy supplied enough ranking signal on only 4/18 models. | Equal-complete-frame-time quality, physical-phone performance and power, an untouched asset-held-out optimization win, user preference, and a validated custom temporal-method gain. |
 
-On this laptop, the current D-drive WSL run passed **94/95** `test_manymesh`
+On this laptop, the current D-drive WSL run passed **97/98** `test_manymesh`
 tests; the only skip is the optional HTTP Range test without
 `MANYMESH_HTTP_RANGE_TEST_URL`. The earlier loopback-fixture runner passed the
 same suite including that transport case. The earlier `test_utils` run passed
