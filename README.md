@@ -99,6 +99,12 @@ coverage. This is a development figure, not a benchmark result. See the
   **4--7x faster** on bronze/armchair, with mean LDR-FLIP 0.000273 and 0.001582.
   This closes the sidecar as a compression-leading method; face-attribute
   remapping and complete-frame upload are still not measured. [Draco baseline](tools/mmtrain/ATTRIBUTE_DRACO_BASELINE_20261204.md)
+- A rate-adaptive 8/10/11/12/14-bit sidecar allocation kept the same total
+  bytes as uniform 11-bit streams and improved mean PSNR by **+0.163 dB** on
+  armchair and **+3.618 dB** on bronze ray, with lower FLIP on both. The
+  decoded draw expands to float32, so its GPU p50 was unchanged/slightly slower;
+  this is a two-asset rate--distortion preflight, not a phone or SIGGRAPH result.
+  [Rate-adaptive screen](tools/mmgeo/RATE_ADAPTIVE_ATTRIBUTE_SIDECAR_SCREEN_20261205.md)
 - The first new quality--cost grouping objective (shared-edge release per
   projected tile) passed build and topology checks but failed **0/2** complete
   gates: armchair matched the earlier tile-aware geometry, while bronze was

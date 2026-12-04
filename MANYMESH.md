@@ -512,6 +512,16 @@ quality, so the sidecar is closed as the compression-leading option. Cabinet
 is excluded from lit-quality scoring because its source normals are all zero.
 See the [attribute Draco baseline](tools/mmtrain/ATTRIBUTE_DRACO_BASELINE_20261204.md).
 
+A rate-adaptive follow-up keeps the same cut and byte budget but assigns
+8/10/11/12/14-bit precision per cluster using a fixed three-view projected
+error proxy. Against uniform 11-bit streams, the two development assets gained
+0.163/3.618 dB PSNR and lower FLIP at essentially identical bytes; the decoded
+draw remained within +0.32/+0.72% GPU p50 because both paths expand to float32.
+This is a useful rate--distortion preflight, not a GPU, phone, or SIGGRAPH
+result. A packed GPU/loader implementation and untouched assets are required
+before it can reopen the representation gate. See the [rate-adaptive sidecar
+screen](tools/mmgeo/RATE_ADAPTIVE_ATTRIBUTE_SIDECAR_SCREEN_20261205.md).
+
 The first genuinely new quality--cost construction after the hierarchy
 controls was also screened. `--quality-cost-grouping` grows a parent by the
 number of shared edges it releases per newly touched projected tile. It passed
