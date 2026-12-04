@@ -480,6 +480,15 @@ universal: their fixed-metadata reductions are only 10.29--13.27% and
 14.74--17.56%, respectively, although their decoded three-view images remain
 close to their exact selected cuts. See the [cross-asset screen](tools/mmgeo/CLUSTER_QUANTIZED_SIDECAR_CROSS_ASSET_20261204.md).
 
+A same-line attribute-packed variant then quantized normals and UVs as well as
+positions. It reduced the complete selected-cut payload by 33.28--45.98% on
+all three development assets; the common 12-bit rows had mean LDR-FLIP of
+0.000143/0.001114/0.0000702 for bronze/armchair/cabinet. This is a stronger
+asset-load baseline, but Python decode took roughly 3--24 ms and the GPU
+receipt still draws expanded float32 PLYs. It does not establish a complete
+frame-time or phone win, change `.mmb`, or create a SIGGRAPH method. See the
+[attribute-packed screen](tools/mmgeo/CLUSTER_ATTRIBUTE_PACKED_SIDECAR_SCREEN_20261204.md).
+
 The Android hardware preflight found no `adb`, SDK, NDK, emulator, or physical
 device path on this workstation. Mobile performance therefore remains **not
 measured**; no emulator or software-rendered timing is substituted. See the

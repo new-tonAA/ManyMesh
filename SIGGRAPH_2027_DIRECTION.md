@@ -907,6 +907,15 @@ the same three-view calibration, so this is useful engineering evidence but
 not a general compression or SIGGRAPH result. See the [cross-asset screen]
 (tools/mmgeo/CLUSTER_QUANTIZED_SIDECAR_CROSS_ASSET_20261204.md).
 
+Packing normals and UVs in the same research sidecar removes the fixed-metadata
+limit: 10--14-bit rows reduce the complete selected-cut payload by 33.28--45.98%
+on bronze ray, armchair, and cabinet. The 12-bit rows remain close to the exact
+selected images in the three-view calibration, but Python decode costs roughly
+3--24 ms and the GPU harness expands back to float32. Keep this as an
+asset-load baseline pending a production-loader/transfer test; it is not a
+format change, phone result, or SIGGRAPH algorithm. See the [attribute-packed
+screen](tools/mmgeo/CLUSTER_ATTRIBUTE_PACKED_SIDECAR_SCREEN_20261204.md).
+
 The existing silhouette controls do not justify reopening silhouette-weighted
 geometry as the main method. A 64-view contour-priority QEM control showed
 +0.167 dB mean PSNR on seven reused development assets, but mixed FLIP and no
