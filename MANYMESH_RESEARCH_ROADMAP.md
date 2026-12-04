@@ -40,6 +40,14 @@ zero that reduced assembled triangles without increasing error. This closes
 witness/regroup repair under the current graph and leaves representation or
 objective changes as the next gate. See the [current-source regroup screen](tools/mmgeo/REGROUP_CURRENT_SOURCE_SCREEN_20261205.md).
 
+A matched hardware toggle then checked whether the quality deficit came from an
+overly strict rejection switch. On Chinese armchair, quality-gate-on was 7.95 dB
+below the exact-face meshoptimizer control, while quality-gate-off fell another
+5.36 dB with no meaningful GPU-time improvement. Both outputs passed the native
+topology counters, so gate relaxation is closed and the next candidate must
+change hierarchy construction or objective. See the [quality-gate toggle
+screen](tools/mmgeo/QUALITY_GATE_TOGGLE_HARDWARE_SCREEN_20261205.md).
+
 The pre-registered `tier=maximum` construction control was then screened on the
 same armchair protocol. It had 1/4 image-quality passes, 0/4 cost passes, and
 0/4 full-gate passes; its only quality pass was 6.39% slower than meshoptimizer.

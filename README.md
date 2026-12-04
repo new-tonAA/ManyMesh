@@ -42,6 +42,11 @@ coverage. This is a development figure, not a benchmark result. See the
   threshold/ratio cuts against meshoptimizer: at 2,756 faces ManyMesh was
   0.0483 ms / 32.25 dB, while meshoptimizer was 0.0512 ms / 45.25 dB. This is
   a negative control, not a mobile or SIGGRAPH result. [Hardware curve](tools/mmgeo/HARDWARE_QUALITY_COST_CURVE_20261204.md)
+- A quality-gate toggle on the current Chinese-armchair DAG did not reveal a
+  hidden win: the gate-on cut was 7.95 dB below matched meshoptimizer, and
+  gate-off fell another 5.36 dB with no meaningful GPU-time change. Relaxing
+  the existing rejection switch is closed as a negative control. [Toggle
+  screen](tools/mmgeo/QUALITY_GATE_TOGGLE_HARDWARE_SCREEN_20261205.md)
 - A static cabinet sidecar cut reduced selected-page bytes by 55.06% and
   requests from 11 to 1, but its exported normals were zero. A diagnostic
   normal repair reached only 28.47 dB / 0.952933 SSIM / 0.049605 FLIP at
