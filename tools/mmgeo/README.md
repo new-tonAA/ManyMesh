@@ -69,6 +69,8 @@ mmgeo <input mesh> [options]
   --split-charts 0|1    keep clusters inside connected attribute charts (default: 1)
   --group-size N        clusters merged into one per-cluster unit (default: 1)
   --dag-group N         children merged into one DAG parent (default: 8)
+  --quality-cost-grouping 0|1
+                        research-only shared-edge release per projected tile grouping
   --tier maximum|balanced|aggressive
                         DAG selection tier (default: balanced)
   --target-ratio F      DAG selection: smallest cut reaching this triangle ratio

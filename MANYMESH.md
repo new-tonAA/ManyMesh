@@ -504,6 +504,15 @@ quality, so the sidecar is closed as the compression-leading option. Cabinet
 is excluded from lit-quality scoring because its source normals are all zero.
 See the [attribute Draco baseline](tools/mmtrain/ATTRIBUTE_DRACO_BASELINE_20261204.md).
 
+The first genuinely new quality--cost construction after the hierarchy
+controls was also screened. `--quality-cost-grouping` grows a parent by the
+number of shared edges it releases per newly touched projected tile. It passed
+the build and topology checks but produced **0/2** quality-plus-cost gates:
+armchair was the same geometry as the earlier tile-aware grouping screen and
+bronze was **7.5164 dB** below meshoptimizer and **2.45%** slower. This closes
+the policy; do not tune its ratio or tile size. See the [quality-cost grouping
+screen](tools/mmgeo/QUALITY_COST_GROUPING_SCREEN_20261204.md).
+
 The Android hardware preflight found no `adb`, SDK, NDK, emulator, or physical
 device path on this workstation. Mobile performance therefore remains **not
 measured**; no emulator or software-rendered timing is substituted. See the

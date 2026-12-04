@@ -132,6 +132,10 @@ struct LodGroupingOptions {
     //! When true, prefer adjacent groups with a smaller projected tile footprint.
     bool tileAware = false;
 
+    //! When true, grow groups by shared-edge release per newly touched tile. This is an offline
+    //! research policy combining a quality-unlocking proxy with the tile-footprint proxy.
+    bool qualityCostAware = false;
+
     //! Tile edge length used by the projected footprint proxy.
     uint32_t tileSize = 16;
 

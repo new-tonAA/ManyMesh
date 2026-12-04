@@ -25,6 +25,7 @@ The honest deliverables today are:
 | Cost floor at matched quality | 0/24 frontiers pass the 5% GPU-pass cost floor; 0/24 pass both | **Fails** |
 | Cross-asset transfer | Bronze, armchair, cabinet and GlassBrokenWindow development screens exist | **No held-out win** |
 | Attribute-complete codec baseline | Draco position/normal/UV baseline is smaller and faster than the Python sidecar on lit-valid assets | **Sidecar closed** |
+| New quality-cost grouping construction | Shared-edge release per projected tile produced 0/2 full gates; armchair matched the prior geometry and bronze regressed | **Closed** |
 | Complete-frame timing | Existing harness measures decoded draw pass only | **Unverified** |
 | Real mobile timing and power | No adb, SDK, emulator, or physical device on this workstation | **Not measured** |
 | Perceptual claim | PSNR/SSIM/LDR-FLIP/silhouette only; no observer study | **Not measured** |

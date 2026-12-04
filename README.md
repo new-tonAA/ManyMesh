@@ -99,6 +99,10 @@ coverage. This is a development figure, not a benchmark result. See the
   **4--7x faster** on bronze/armchair, with mean LDR-FLIP 0.000273 and 0.001582.
   This closes the sidecar as a compression-leading method; face-attribute
   remapping and complete-frame upload are still not measured. [Draco baseline](tools/mmtrain/ATTRIBUTE_DRACO_BASELINE_20261204.md)
+- The first new quality--cost grouping objective (shared-edge release per
+  projected tile) passed build and topology checks but failed **0/2** complete
+  gates: armchair matched the earlier tile-aware geometry, while bronze was
+  **7.5164 dB** below meshoptimizer and **2.45%** slower. [Screen](tools/mmgeo/QUALITY_COST_GROUPING_SCREEN_20261204.md)
 - The archived WASM simplifier read an incorrect vertex count, so earlier
   experiments using that wrapper retain their measured image scores as
   historical results. [Vertex-count and batch-order audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)

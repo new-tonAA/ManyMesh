@@ -24,6 +24,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstring>
+#include <iterator>
 #include <limits>
 #include <map>
 #include <queue>
@@ -389,6 +390,39 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
         return result;
     }();
     bool const useTileAwareGrouping = !projections.empty();
+    bool const useQualityCostAwareGrouping = grouping.qualityCostAware && useTileAwareGrouping;
+    std::vector<std::vector<uint64_t>> edgeKeys;
+    if (useQualityCostAwareGrouping) {
+        edgeKeys.resize(count);
+        for (size_t c = 0; c < count; ++c) {
+            std::vector<uint64_t>& edges = edgeKeys[c];
+            std::vector<uint32_t> const& indices = graph.nodes[current[c]].indices;
+            edges.reserve(indices.size());
+            for (size_t i = 0; i + 2 < indices.size(); i += 3) {
+                uint32_t vertices[3] = { indices[i], indices[i + 1], indices[i + 2] };
+                for (uint32_t& vertex: vertices) {
+                    if (positionIds != nullptr && vertex < positionIds->size()) {
+                        vertex = (*positionIds)[vertex];
+                    }
+                }
+                if (vertices[0] == vertices[1] || vertices[1] == vertices[2] ||
+                        vertices[2] == vertices[0]) {
+                    continue;
+                }
+                auto edge = [](uint32_t a, uint32_t b) {
+                    if (a > b) {
+                        std::swap(a, b);
+                    }
+                    return (uint64_t(a) << 32u) | uint64_t(b);
+                };
+                edges.push_back(edge(vertices[0], vertices[1]));
+                edges.push_back(edge(vertices[1], vertices[2]));
+                edges.push_back(edge(vertices[2], vertices[0]));
+            }
+            std::sort(edges.begin(), edges.end());
+            edges.erase(std::unique(edges.begin(), edges.end()), edges.end());
+        }
+    }
     std::vector<uint8_t> assigned(count, 0);
     using Candidate = std::pair<float, uint32_t>;
     std::priority_queue<Candidate, std::vector<Candidate>, std::greater<Candidate>> candidates;
@@ -432,6 +466,18 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
         } else {
             std::vector<uint32_t> tileCandidates;
             std::vector<uint8_t> queued(count, 0);
+            std::vector<uint64_t> groupEdges;
+            if (useQualityCostAwareGrouping) {
+                groupEdges = edgeKeys[seed];
+            }
+            auto mergeEdges = [](std::vector<uint64_t> const& left,
+                                      std::vector<uint64_t> const& right) {
+                std::vector<uint64_t> merged;
+                merged.reserve(left.size() + right.size());
+                std::set_union(left.begin(), left.end(), right.begin(), right.end(),
+                        std::back_inserter(merged));
+                return merged;
+            };
             auto enqueueTileNeighbors = [&](uint32_t local) {
                 LodGraphNode const& node = graph.nodes[current[local]];
                 for (uint32_t neighbor: neighbors[local]) {
@@ -451,6 +497,7 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
                 uint64_t const baseCost = tileCostForMembers(graph, members, projections);
                 uint32_t best = UINT32_MAX;
                 uint64_t bestDelta = std::numeric_limits<uint64_t>::max();
+                uint64_t bestSharedEdges = 0;
                 float bestDistance = std::numeric_limits<float>::infinity();
                 math::float3 const anchor = graph.nodes[members.back()].bounds.center;
                 for (uint32_t local: tileCandidates) {
@@ -460,12 +507,38 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
                     std::vector<uint32_t> trial = members;
                     trial.push_back(current[local]);
                     uint64_t const delta = tileCostForMembers(graph, trial, projections) - baseCost;
+                    uint64_t sharedEdges = 0;
+                    if (useQualityCostAwareGrouping) {
+                        std::vector<uint64_t> overlap;
+                        std::vector<uint64_t> const& candidateEdges = edgeKeys[local];
+                        overlap.reserve(std::min(groupEdges.size(), candidateEdges.size()));
+                        std::set_intersection(groupEdges.begin(), groupEdges.end(),
+                                candidateEdges.begin(), candidateEdges.end(),
+                                std::back_inserter(overlap));
+                        sharedEdges = overlap.size();
+                    }
                     math::float3 const offset = graph.nodes[current[local]].bounds.center - anchor;
                     float const distance = dot(offset, offset);
-                    if (delta < bestDelta || (delta == bestDelta &&
-                            (distance < bestDistance || (distance == bestDistance && local < best)))) {
+                    bool better = false;
+                    if (useQualityCostAwareGrouping) {
+                        // Compare shared-edge release per newly touched tile exactly; no tuned
+                        // scalar weight is introduced into the grouping decision.
+                        uint64_t const left = sharedEdges * (bestDelta + 1);
+                        uint64_t const right = bestSharedEdges * (delta + 1);
+                        better = best == UINT32_MAX || left > right ||
+                                (left == right && (sharedEdges > bestSharedEdges ||
+                                (sharedEdges == bestSharedEdges &&
+                                (delta < bestDelta || (delta == bestDelta &&
+                                (distance < bestDistance ||
+                                (distance == bestDistance && local < best)))))));
+                    } else {
+                        better = delta < bestDelta || (delta == bestDelta &&
+                                (distance < bestDistance || (distance == bestDistance && local < best)));
+                    }
+                    if (better) {
                         best = local;
                         bestDelta = delta;
+                        bestSharedEdges = sharedEdges;
                         bestDistance = distance;
                     }
                 }
@@ -476,6 +549,9 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
                         tileCandidates.end());
                 assigned[best] = 1;
                 members.push_back(current[best]);
+                if (useQualityCostAwareGrouping) {
+                    groupEdges = mergeEdges(groupEdges, edgeKeys[best]);
+                }
                 enqueueTileNeighbors(best);
             }
         }
