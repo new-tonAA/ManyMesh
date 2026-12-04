@@ -118,6 +118,12 @@ coverage. This is a development figure, not a benchmark result. See the
   armchair and bronze stress scenes. GPU p50 moved **+0.579%** and **-0.326%**
   respectively, so the result is an exact-quality bandwidth baseline rather
   than a stable frame-time win. [Index-width screen](tools/mmgeo/INDEX_WIDTH_GPU_SCREEN_20261205.md)
+- A frozen 2x2 vertex/index-width interaction screen combined packed `u16`
+  position/normal records with `uint16` indices. On fair selected meshes the
+  joint arm moved GPU p50 **+0.60%** (armchair) and **-1.37%** (bronze), below
+  the 5% gate; packing quality stayed within 53.7/56.6 dB PSNR against the
+  float32 selected meshes. This closes the interaction as a desktop engineering
+  candidate, not a format or SIGGRAPH method. [Factor screen](tools/mmgeo/VERTEX_INDEX_FACTOR_GPU_SCREEN_20261205.md)
 - The first new quality--cost grouping objective (shared-edge release per
   projected tile) passed build and topology checks but failed **0/2** complete
   gates: armchair matched the earlier tile-aware geometry, while bronze was

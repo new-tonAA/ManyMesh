@@ -533,6 +533,13 @@ required. A 640×640 long repeat also stayed within ±0.01%; the isolated
 short-run Bronze −9.9% value was not reproducible and is excluded. See the
 [packed vertex decode screen](tools/mmgeo/GPU_PACKED_VERTEX_DECODE_SCREEN_20261205.md).
 
+A frozen 2x2 follow-up combined that packed vertex path with a lossless
+`uint16` index path. On the fair selected meshes, the joint arm changed Iris Xe
+GPU p50 by **+0.60%** on armchair and **-1.37%** on bronze, while reducing both
+vertex and index payloads. It remains below the 5% gate and is closed as a
+desktop engineering interaction, not a second algorithmic branch or a public
+format proposal. See the [factor screen](tools/mmgeo/VERTEX_INDEX_FACTOR_GPU_SCREEN_20261205.md).
+
 The first genuinely new quality--cost construction after the hierarchy
 controls was also screened. `--quality-cost-grouping` grows a parent by the
 number of shared edges it releases per newly touched projected tile. It passed
