@@ -437,6 +437,12 @@ topology-valid frontier matched the stock budget. The ineligible diagnostic
 was 5.4777 dB below meshoptimizer and 4.85% slower, so this construction is
 closed as non-transferable rather than promoted from one armchair result.
 
+The full boundary-preserve level curve also found no hidden operating point:
+at near-matched levels it was 1.05--6.98% faster only after losing at least one
+image metric, while the one quality-improving level was 1.65% slower. This
+closes the whole tested level range, not just the 1,337-face point. See the
+[full-level curve](tools/mmgeo/CLUSTERLOD_BOUNDARY_FULL_CURVE_SCREEN_20261214.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched

@@ -61,6 +61,10 @@ coverage. This is a development figure, not a benchmark result. See the
   **0.1651 ms**. This is a geometry-only desktop diagnostic: CPU decode,
   attributes, upload, complete-frame time, and phone performance are outside
   the pass. [Decoded hardware quality screen](tools/mmtrain/GEOMETRY_CODEC_HARDWARE_QUALITY_CABINET_20261205.md)
+- The complete boundary-preserving ClusterLOD curve found no quality-preserving
+  speed point: near-matched levels were **1.05--6.98% faster only after image
+  regressions**, while the only quality-improving level was **1.65% slower**.
+  [Full-level hardware curve](tools/mmgeo/CLUSTERLOD_BOUNDARY_FULL_CURVE_SCREEN_20261214.md)
 - The archived WASM simplifier read an incorrect vertex count, so earlier
   experiments using that wrapper retain their measured image scores as
   historical results. [Vertex-count and batch-order audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)

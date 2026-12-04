@@ -359,6 +359,10 @@ and no topology-valid frontier matched the stock budget. The ineligible raster
 diagnostic was 5.4777 dB below meshoptimizer and 4.85% slower. Close the
 boundary-preserve construction across these two development assets; a new
 candidate must change the hierarchy objective or representation.
+The complete armchair level curve confirms there is no hidden budget point:
+near-matched levels were 1.05--6.98% faster only with image regressions, while
+the only quality-improving level was 1.65% slower. See the [full-level curve]
+(tools/mmgeo/CLUSTERLOD_BOUNDARY_FULL_CURVE_SCREEN_20261214.md).
 
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face
