@@ -37,6 +37,31 @@ backend correctness checks, not hardware-GPU evidence:
 The compute binary SHA-256 is
 `30d2ce0d5d2429e859d99ba915807d4268d985690b9445c565bc23ce9995907a`.
 
+## Iris Xe render smoke
+
+The current `mm_bench` target was rebuilt and run through the WSL D3D12
+translation path with the per-process `libd3d12core.so` preload. Filament
+identified `D3D12 (Intel(R) Iris(R) Xe Graphics)`; the run wrote a 320×180
+Monkey frame and exited normally after 30 warmup and 120 measured frames:
+
+```sh
+GALLIUM_DRIVER=d3d12 LD_PRELOAD=/usr/lib/wsl/lib/libd3d12core.so \
+  /root/ManyMesh-build/samples/mm_bench --headless --api opengl \
+  --feature-level 1 --assets-path /root/ManyMesh-current/assets \
+  --window-size 320x180 --auto-frame --no-shadows --warmup 30 --measure 120 \
+  --out /mnt/e/ManyMesh/out/mm_bench-current-monkey-20261205.png \
+  models/monkey/monkey.obj
+```
+
+The run reported CPU median **2.738 ms** and GPU median **1.777 ms** (p99
+2.811 ms), with exactly 120 CPU/GPU samples. The rebuilt `mm_bench` binary
+SHA-256 is
+`c2d7c7e93682b38411bee3b2bcc6e127eac2c231b310c981e5e07b2f0509ac9c`; the
+PNG SHA-256 is
+`9620ef0e76084046f62fe80e0ad918a60d148a8a32a09fc7804bc812c4895039`.
+This is a renderer/frame-counter smoke check, not a matched-quality
+performance comparison or a mobile result.
+
 ## Boundary of the evidence
 
 This receipt verifies local CPU tests and software compute paths only. It does
