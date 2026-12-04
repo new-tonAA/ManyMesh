@@ -117,6 +117,11 @@ coverage. This is a development figure, not a benchmark result. See the
   was byte-identical and **0.10% slower**; bronze improved FLIP/SSIM slightly
   but lost **0.073 dB** PSNR, was **2.37% slower**, and rose from 6 to 9 draws.
   [Screen](tools/mmgeo/TRIANGLE_TILE_GROUPING_SCREEN_20261204.md)
+- The quality harness now records offscreen command submission and readback in
+  addition to GPU timestamps. At matched budgets, ManyMesh was **6.19--7.15%
+  faster** in this submit-and-wait diagnostic, but lost **5.38--6.55 dB PSNR**
+  and failed every image-quality floor. This is not complete-frame or mobile
+  evidence. [Diagnostic](tools/mmgeo/END_TO_END_SUBMIT_WAIT_SCREEN_20261204.md)
 - The archived WASM simplifier read an incorrect vertex count, so earlier
   experiments using that wrapper retain their measured image scores as
   historical results. [Vertex-count and batch-order audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)

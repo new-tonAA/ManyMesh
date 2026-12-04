@@ -542,6 +542,14 @@ device path on this workstation. Mobile performance therefore remains **not
 measured**; no emulator or software-rendered timing is substituted. See the
 [Android preflight](tools/mmtrain/ANDROID_HARDWARE_PREFLIGHT_20261204.md).
 
+The quality harness now retains the offscreen `submitAndWaitMs` diagnostic
+instead of reporting only GPU timestamps. On the two development assets this
+made ManyMesh 6.19--7.15% faster than same-face meshoptimizer in command
+submission/readback, but it lost 5.38--6.55 dB PSNR and every image-quality
+floor. This is useful cost accounting, not complete-frame, phone, or SIGGRAPH
+evidence. See the [submit-and-wait screen]
+(tools/mmgeo/END_TO_END_SUBMIT_WAIT_SCREEN_20261204.md).
+
 The only remaining experiment that can change this verdict is a genuinely new
 hierarchy/cost construction with frozen per-node, worst-view quality receipts
 on untouched assets, followed by a complete-cost comparison against

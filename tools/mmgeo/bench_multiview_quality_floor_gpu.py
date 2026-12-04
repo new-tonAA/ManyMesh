@@ -40,6 +40,11 @@ def metric_row(reference, candidate, label, path, timing):
         "faces": int(timing["faces"]),
         "p50_gpu_ms": float(np.median(timing["gpu_ms_samples"])),
         "p95_gpu_ms": float(np.percentile(timing["gpu_ms_samples"], 95)),
+        "p50_submit_and_wait_ms": float(np.median(timing["submit_ms_samples"])),
+        "p95_submit_and_wait_ms": float(
+            np.percentile(timing["submit_ms_samples"], 95)),
+        "submit_ms_samples": [
+            float(sample) for sample in timing["submit_ms_samples"]],
         "psnr_db": (float(10.0 * np.log10(1.0 / mse)) if mse else float("inf")),
         "ssim": float(structural_similarity(reference, candidate, data_range=255)),
         "ldr_flip": gray_flip(reference, candidate),
@@ -57,6 +62,10 @@ def summarize(label, path, per_view, all_samples):
         "faces": per_view[0]["faces"],
         "p50_gpu_ms": float(np.median(all_samples)),
         "p95_gpu_ms": float(np.percentile(all_samples, 95)),
+        "p50_submit_and_wait_ms": float(np.median(
+            [sample for row in per_view for sample in row["submit_ms_samples"]])),
+        "p95_submit_and_wait_ms": float(np.percentile(
+            [sample for row in per_view for sample in row["submit_ms_samples"]], 95)),
         "mean_psnr_db": float(np.mean(values("psnr_db"))),
         "worst_psnr_db": float(np.min(values("psnr_db"))),
         "mean_ssim": float(np.mean(values("ssim"))),
@@ -117,13 +126,16 @@ def main():
         timings = {}
         for label, path in entries:
             gpu_samples = []
+            submit_samples = []
             for _ in range(args.batches):
                 result, _ = offscreen.run(meshes[label], "msaa4", args.frames, False)
                 gpu_samples.extend(result["gpuMs"])
+                submit_samples.append(result["submitAndWaitMs"])
             _, image = offscreen.run(meshes[label], "msaa4", 1, True)
             captures[label] = image
             timings[label] = {"faces": len(load_ply(path)[1]) // 3,
-                              "gpu_ms_samples": gpu_samples}
+                              "gpu_ms_samples": gpu_samples,
+                              "submit_ms_samples": submit_samples}
             samples[label].extend(gpu_samples)
         reference = captures[entries[0][0]]
         for label, path in entries:
@@ -150,7 +162,9 @@ def main():
         "limitations": [
             f"{args.asset} development asset unless the caller supplies a clean asset set",
             "first candidate is the reference; this is a calibration receipt, not held-out evidence",
-            "Iris Xe desktop only; not a phone, power, or complete-frame-time result",
+            "submit-and-wait includes offscreen command submission and readback, "
+            "but not presentation, swapchain, culling, or a complete frame",
+            "Iris Xe desktop only; not a phone or power result",
         ],
         "script_sha256": sha256(Path(__file__)),
     }
