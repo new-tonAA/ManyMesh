@@ -48,6 +48,11 @@ coverage. This is a development figure, not a benchmark result. See the
   0.1484 ms on Iris Xe, versus 48.41 dB / 0.995762 / 0.001036 at 0.1655 ms
   for same-face meshoptimizer. Keep this as asset-load accounting, not a
   quality-preserving method. [Corrected sidecar audit](tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md)
+- On eight hash-pinned Thingi10K validation meshes, 20-bit Draco full-mesh
+  payloads used **29.8% fewer bytes** than the paired meshoptimizer codec with
+  identical measured geometry LDR-FLIP; Draco decoded more slowly on five of
+  eight meshes. This is a CPU geometry-payload baseline, excluding materials,
+  GPU upload, phone timing, and complete-frame cost. [Codec rate-distortion screen](tools/mmtrain/GEOMETRY_CODEC_RATE_DISTORTION_20261122.md)
 - The archived WASM simplifier read an incorrect vertex count, so earlier
   experiments using that wrapper retain their measured image scores as
   historical results. [Vertex-count and batch-order audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)
