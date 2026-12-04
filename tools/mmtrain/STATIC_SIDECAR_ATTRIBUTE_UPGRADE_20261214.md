@@ -21,6 +21,9 @@ measuring the complete attribute payload.
 - Quality/codec: the existing `bench_sparse_sidecar_codecs.py` screen, eight
   CPU views at 192x192 and two samples per pixel. Its codec rows remain
   position/index diagnostics and are not full lit-render replacements.
+- Source-relative quality: `tools/mmtrain/bench_static_sidecar_source_quality.py`
+  renders the original imported source and complete sidecar on the same eight
+  fixed CPU views, using the same 192x192, two-sample protocol.
 - Transfer: the existing `bench_static_sidecar_transfer.py`, ten sequential
   fresh HTTP/1.1 loopback requests against the repository Range fixture.
 
@@ -38,6 +41,13 @@ selected cut's geometry; its self-comparison in the codec screen is SSIM
 1.0, LDR-FLIP 0, and silhouette XOR 0 by construction. Those are equality
 checks against the selected cut, not quality claims against the original
 high-resolution source.
+
+Against the original 15,668-face imported source, the 7,834-face complete
+sidecar scored 44.13 dB mean PSNR, 0.995140 mean SSIM, 0.001422 mean LDR-FLIP,
+and `1.02e-5` mean silhouette XOR over eight views. Worst-view PSNR was
+39.46 dB, worst SSIM 0.985427, and worst LDR-FLIP 0.002624. This is a useful
+source-relative quality baseline, but it is a CPU grayscale diagnostic and
+does not establish superiority to meshoptimizer at the same face count.
 
 ## Local transfer trace
 
@@ -66,6 +76,11 @@ SIGGRAPH algorithm.
   --legacy out/chinese-cabinet-frontier-20261212/selected.ply \
   --complete /tmp/cabinet-selected-complete.ply \
   --output /tmp/cabinet-sidecar-attribute-audit.json
+/root/ManyMesh-build/pytorch3d-cpu-venv/bin/python \
+  tools/mmtrain/bench_static_sidecar_source_quality.py \
+  --source out/chinese-cabinet-frontier-20261212/source_imported.ply \
+  --candidate /tmp/cabinet-selected-complete.ply \
+  --output /tmp/cabinet-sidecar-source-quality.json
 ```
 
 The exported complete PLY SHA-256 is
@@ -76,3 +91,7 @@ The codec
 receipt SHA-256 is `b41001e2c9d53cc0b604c31d01fc21bee02ad3ad8720824d9210fb509e086074`;
 the transfer receipt SHA-256 is
 `b1a056fadd7429eec6e310c2013465c128a9b79291ffdb48b9aa73ae2ad063ee`.
+The source-quality script SHA-256 is
+`78e56f6f050626a01c4637a24439bfaed0c09dd38402a8f4ee72456edaf08bbc`, and
+its receipt SHA-256 is
+`26e7e7e8b71cb49b9b08cb15c94381b1ac6e1f406c95961896ecdb91a97d9817`.

@@ -353,6 +353,11 @@ pages. A ten-repetition loopback trace measured 1 request and 5.65 ms p50 for
 the complete sidecar versus 11 requests and 52.45 ms for those MMB pages. This
 is still localhost asset-load evidence, not a phone/GPU result; see the
 [attribute-upgrade audit](tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md).
+Against the original 15,668-face cabinet source, that 7,834-face sidecar scores
+44.13 dB mean PSNR, 0.99514 SSIM, and 0.001422 LDR-FLIP over eight fixed CPU
+views; worst-view PSNR is 39.46 dB. This is source-relative quality evidence
+for the selected cut, not a meshoptimizer comparison or a hardware/mobile
+result.
 
 The larger cabinet follow-up confirms the boundary: compaction cut the
 10,184-face ManyMesh payload by 54.7% and improved the upload proxy by 21.63%,

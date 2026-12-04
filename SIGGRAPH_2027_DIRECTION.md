@@ -65,6 +65,10 @@ below the selected-page bytes; the loopback p50 was 5.65 ms versus 52.45 ms
 for 1 versus 11 requests. This tightens the engineering baseline but remains
 non-mobile, non-WAN evidence and does not reopen a paper method. See the
 [attribute audit](tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md).
+The same complete sidecar is 44.13 dB mean PSNR / 0.99514 SSIM / 0.001422
+LDR-FLIP against the original cabinet source over eight CPU diagnostic views
+(worst PSNR 39.46 dB). This confirms that the byte result is not position-only,
+but it is not an equal-face meshoptimizer win or a hardware/mobile result.
 
 The first whole-asset per-node frontier preflight now materializes and scores
 all 159 targets of the saved armchair DAG. Its exact 1,337-face stored cut is

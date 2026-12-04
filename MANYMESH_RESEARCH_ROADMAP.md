@@ -224,6 +224,11 @@ complete GET measured 5.65 ms p50 versus 52.45 ms for 11 selected-page
 requests on WSL loopback. Keep this as a full-attribute asset-load baseline
 only; it is not phone/WAN/GPU evidence or a new branch. See the [attribute
 audit](tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md).
+The complete cabinet sidecar's source-relative diagnostic is 44.13 dB mean
+PSNR, 0.99514 SSIM, and 0.001422 LDR-FLIP at 7,834 versus 15,668 faces; the
+worst of eight CPU views is 39.46 dB PSNR. Keep this as a quality-floor
+baseline only: it does not beat meshoptimizer at equal faces and is not a
+hardware/mobile measurement.
 
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over
