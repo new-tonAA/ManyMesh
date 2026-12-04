@@ -178,6 +178,19 @@ test record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261204.md),
 [desktop build record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261129.md),
 and [compute-test record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261126.md).
 
+## Mobile validation handoff
+
+An ordinary physical Android phone is sufficient for the first mobile
+baseline; a flagship GPU and CUDA are not required. The minimum useful device
+is Android 10 or newer on ARM64, with Vulkan 1.1 preferred (GLES 3.1 is an
+accepted fallback), at least 4 GB of RAM, and USB debugging that works through
+`adb`. The harness will replay the fixed Monkey/Dragon scenes and camera path,
+then compare ManyMesh with meshoptimizer, MSAA, SMAA, and dynamic resolution at
+the same complete-frame budget. It will record CPU/GPU time when available,
+draws, triangles, memory, screenshots, and thermal observations. Emulator,
+llvmpipe, and desktop timings cannot support a mobile-performance claim. See
+the [device contract and preflight](tools/mmtrain/ANDROID_HARDWARE_PREFLIGHT_20261204.md).
+
 ## Research index
 
 [SIGGRAPH submission gate](SIGGRAPH_2027_SUBMISSION_GATE.md)
