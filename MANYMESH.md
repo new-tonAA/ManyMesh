@@ -318,6 +318,15 @@ found no stable upload or draw speedup. It is standard engineering rather than
 a SIGGRAPH contribution. See the
 [compaction screen](tools/mmgeo/CUT_LOCAL_VERTEX_COMPACTION_SCREEN_20261211.md).
 
+An offline MMB page audit checked whether that remap already implies a
+progressive-streaming win. At the default 64 KiB page size, selected node pages
+still cover 74,836 B of bronze's 74,836 B node payload and 130,480 B of the
+armchair's 130,480 B payload. Smaller pages expose a locality trade (three
+bronze requests / 43,232 B and eight armchair requests / 125,532 B at 16 KiB),
+but this is not a network measurement or a format change. Keep compaction as a
+zero-quality-loss residency baseline and do not call it a streaming or mobile
+gain. See the [streaming audit](tools/mmgeo/STREAM_LOCAL_VERTEX_COMPACTION_AUDIT_20261214.md).
+
 The larger cabinet follow-up confirms the boundary: compaction cut the
 10,184-face ManyMesh payload by 54.7% and improved the upload proxy by 21.63%,
 but changed draw p50 by only 0.31%; the same-face meshoptimizer control changed

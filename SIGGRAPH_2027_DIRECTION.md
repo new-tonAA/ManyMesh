@@ -31,6 +31,14 @@ The same protocol on GlassBrokenWindow loses to same-face meshoptimizer by
 cross-asset development evidence, not held-out confirmation. See the [cross-asset screen
 report](tools/mmgeo/MULTIVIEW_HARDWARE_CROSS_ASSET_20261204.md).
 
+The zero-quality-loss cut-local compaction baseline was checked for a transfer
+corollary. At 64 KiB MMB pages, selected node pages cover essentially the full
+node payload on both current cuts, so the vertex-slot reduction does not imply
+a streaming win. Smaller-page accounting is a locality diagnostic only. It is
+kept as an implementation baseline, not a second research branch or a mobile
+claim; any format change requires a new gate against meshopt/Draco and a real
+range trace. See the [streaming audit](tools/mmgeo/STREAM_LOCAL_VERTEX_COMPACTION_AUDIT_20261214.md).
+
 The first whole-asset per-node frontier preflight now materializes and scores
 all 159 targets of the saved armchair DAG. Its exact 1,337-face stored cut is
 6.32 dB below the normal-parity meshoptimizer control, has +0.00523 mean FLIP,

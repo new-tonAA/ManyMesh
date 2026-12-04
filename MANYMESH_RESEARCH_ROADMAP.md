@@ -190,6 +190,15 @@ topology-valid frontier matched the stock budget. Its ineligible raster
 diagnostic was 5.4777 dB below meshoptimizer and 4.85% slower. Boundary
 preservation is therefore closed across both development assets.
 
+The cut-local compaction baseline was also checked at the serialized-page
+level. It still removes source-vertex residency without changing geometry, but
+at the default 64 KiB page size the selected node pages cover essentially the
+entire node payload on both development cuts. The 16 KiB figures are only an
+offline locality trade with more range requests, not a streaming or mobile
+result. Keep this as an engineering baseline; a future byte claim requires an
+explicit format experiment and a real range-transfer trace. See the
+[streaming audit](tools/mmgeo/STREAM_LOCAL_VERTEX_COMPACTION_AUDIT_20261214.md).
+
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over
 10 existing graphs and changed the default 64 KiB median by 0%; several small
