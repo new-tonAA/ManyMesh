@@ -73,6 +73,10 @@ coverage. This is a development figure, not a benchmark result. See the
   checked: **15** met the image-quality floor, but **0** met the 5% GPU-cost
   gate. The fastest quality-preserving row was still **0.84% slower** than
   stock. [Mixed-frontier hardware screen](tools/mmgeo/CLUSTERLOD_MIXED_FRONTIER_HARDWARE_SCREEN_20261214.md)
+- A preregistered `tier=maximum` hierarchy-selection control passed the full
+  quality bundle at **1/4** matched budgets, the 5% GPU-cost floor at **0/4**,
+  and the combined gate at **0/4**. Its only quality pass was **6.39% slower**
+  than meshoptimizer, so tier-only selection is closed. [Tier hardware screen](tools/mmgeo/TIER_MAXIMUM_HARDWARE_SCREEN_20261204.md)
 - The archived WASM simplifier read an incorrect vertex count, so earlier
   experiments using that wrapper retain their measured image scores as
   historical results. [Vertex-count and batch-order audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)
