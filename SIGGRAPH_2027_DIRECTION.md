@@ -302,6 +302,12 @@ LDR-FLIP, 0.000392 worse in silhouette XOR, and 8.11% slower than stock
 meshoptimizer on Iris Xe/D3D12. Close this mechanism as a negative
 quality/cost result; it is not a SIGGRAPH contribution. See the [boundary
 screen](tools/mmgeo/CLUSTERLOD_BOUNDARY_PRESERVE_SCREEN_20261214.md).
+The same frozen configuration was transferred to `bronze_ray_statue`: its
+graph audit passed, but the exact 922-face frontier had one non-manifold edge
+and no topology-valid frontier matched the stock budget. The ineligible raster
+diagnostic was 5.4777 dB below meshoptimizer and 4.85% slower. Close the
+boundary-preserve construction across these two development assets; a new
+candidate must change the hierarchy objective or representation.
 
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face

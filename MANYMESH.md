@@ -370,6 +370,11 @@ mean PSNR, worsened mean LDR-FLIP by 0.000906 and silhouette XOR by 0.000392, an
 mechanism; boundary compatibility is now a verified topology constraint, not a
 quality/cost win. See the [boundary-preserve screen]
 (tools/mmgeo/CLUSTERLOD_BOUNDARY_PRESERVE_SCREEN_20261214.md).
+The frozen cross-asset check on `bronze_ray_statue` reproduced the disjoint
+graph but its exact 922-face frontier still had one non-manifold edge; no
+topology-valid frontier matched the stock budget. The ineligible diagnostic
+was 5.4777 dB below meshoptimizer and 4.85% slower, so this construction is
+closed as non-transferable rather than promoted from one armchair result.
 
 ## Current verdict
 

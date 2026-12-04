@@ -184,6 +184,11 @@ mean PSNR and was 8.11% slower than the matched stock control; mean LDR-FLIP
 and silhouette XOR also worsened. Close this mechanism and keep the result as
 the topology-versus-quality negative control. See the [boundary-preserve
 screen](tools/mmgeo/CLUSTERLOD_BOUNDARY_PRESERVE_SCREEN_20261214.md).
+The frozen transfer check on `bronze_ray_statue` reproduced the disjoint graph,
+but its exact 922-face frontier retained one non-manifold edge and no
+topology-valid frontier matched the stock budget. Its ineligible raster
+diagnostic was 5.4777 dB below meshoptimizer and 4.85% slower. Boundary
+preservation is therefore closed across both development assets.
 
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over

@@ -117,3 +117,47 @@ and be preregistered against the same stock control; adding another boundary
 weight or cluster-size toggle is not justified. Until a new method passes on
 untouched assets, the honest deliverable is a benchmark/negative-result study,
 not a mobile or neural reconstruction claim.
+
+## Cross-asset transfer check: bronze ray
+
+The same frozen settings were run on the already used PolyHaven
+`bronze_ray_statue` development asset (1,844 source triangles, 922-face stock
+control). The graph audit again found independent refinement links, but the
+exact 922-face `[2,3]` frontier had **one non-manifold edge**, so it is
+ineligible for the strict quality gate. Four of 16 enumerated frontiers passed
+the topology counters, but none matched the 922-face stock budget; the nearest
+topology-valid frontier was 1,081 faces.
+
+For transparency only, the ineligible 922-face raster diagnostic scored 40.4072
+dB mean PSNR versus 45.8849 dB for meshoptimizer (−5.4777 dB), increased mean
+LDR-FLIP by 0.000943 and silhouette XOR by 0.000122, and was 4.85% slower
+(0.114375 versus 0.109089 ms p50). These values are not admitted as a
+quality result because the candidate fails the topology rule; they reinforce
+the decision to close the mechanism rather than retune it.
+
+The cross-asset raw artifacts are retained under
+`out/clusterlod-boundary-screen-20261214/bronze/`:
+
+```text
+CLUSTERLOD_PARTITION_SIZE=8 \
+CLUSTERLOD_DISJOINT_GROUPS=1 \
+CLUSTERLOD_PRESERVE_BOUNDARY_TRIANGLES=1 \
+CLUSTERLOD_JSON=out/clusterlod-boundary-screen-20261214/bronze/hierarchy.json \
+out/research-baselines/meshoptimizer-v1.3-instrumented-linux-build/meshoptdemo \
+  -n out/polyhaven-fresh-asset-pool-20261125/assets/bronze_ray_statue/geometry.obj
+
+python tools/mmgeo/bench_multiview_quality_floor_gpu.py \
+  --candidate source=out/selector-bronze-ray-20261205/source_fair.ply \
+  --candidate meshoptimizer=out/selector-bronze-ray-20261205/meshopt_fair.ply \
+  --candidate boundary_level1=out/clusterlod-boundary-screen-20261214/bronze/level-1.ply \
+  --asset bronze_ray_boundary_preserve \
+  --output out/clusterlod-boundary-screen-20261214/bronze/hardware-level1.json
+```
+
+| artifact | SHA-256 |
+|---|---|
+| hierarchy JSON | `df4179a66de688d0207a05cc5c66ba6d6039141f7f7aabe0d95e0e2bd1e1e19b` |
+| graph audit | `599d8c693301120a5bd8f24070d92f4d119d4ecf914255eb39f03eb1e9672781` |
+| frontier audit | `30c0a004510cd757883149d62e8e3af6d98613166800e73cb1d5bf49972f8649` |
+| 922-face PLY | `071d2ae425505500fb8931bb0f816fbf66cad04b369ac5f4ec129da69ce3e8e4` |
+| diagnostic hardware receipt | `2c991f8baac5cc68a1ec146cd1047100cf83164721f5680912a66e4ea216bb0e` |
