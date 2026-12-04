@@ -114,6 +114,10 @@ coverage. This is a development figure, not a benchmark result. See the
   640×640 long repeat likewise stayed within ±0.01%; a short −9.9% Bronze
   capture was not reproducible and is excluded.
   [Packed decode screen](tools/mmgeo/GPU_PACKED_VERTEX_DECODE_SCREEN_20261205.md)
+- A lossless `uint16` index-buffer screen halved index bytes on 22,500-instance
+  armchair and bronze stress scenes. GPU p50 moved **+0.579%** and **-0.326%**
+  respectively, so the result is an exact-quality bandwidth baseline rather
+  than a stable frame-time win. [Index-width screen](tools/mmgeo/INDEX_WIDTH_GPU_SCREEN_20261205.md)
 - The first new quality--cost grouping objective (shared-edge release per
   projected tile) passed build and topology checks but failed **0/2** complete
   gates: armchair matched the earlier tile-aware geometry, while bronze was
