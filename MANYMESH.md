@@ -450,6 +450,12 @@ meshoptimizer output on the cabinet was already compact and changed by +0.095%.
 Image metrics were identical. This is export hygiene, not a GPU or SIGGRAPH
 method. See the [vertex-fetch layout screen](tools/mmgeo/VERTEX_FETCH_LAYOUT_SCREEN_20261205.md).
 
+All 24 topology-valid mixed frontiers of the boundary-preserve research graph
+were then rendered against the 1,336-face stock control. Fifteen met the four
+quality floors, but none met the 5% cost margin; the fastest quality-floor row
+was still 0.84% slower. This closes mixed selection for that hierarchy, not
+just its native level. See the [mixed-frontier hardware screen](tools/mmgeo/CLUSTERLOD_MIXED_FRONTIER_HARDWARE_SCREEN_20261214.md).
+
 ## Current verdict
 
 No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched

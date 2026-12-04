@@ -69,6 +69,10 @@ coverage. This is a development figure, not a benchmark result. See the
   PLY but changed Iris Xe p50 by only **+0.20--0.34%** and preserved image
   metrics exactly; canonical meshoptimizer output was already compact. This is
   export hygiene, not a frame-time method. [Vertex-fetch screen](tools/mmgeo/VERTEX_FETCH_LAYOUT_SCREEN_20261205.md)
+- All **24** topology-valid mixed frontiers of the boundary-preserve graph were
+  checked: **15** met the image-quality floor, but **0** met the 5% GPU-cost
+  gate. The fastest quality-preserving row was still **0.84% slower** than
+  stock. [Mixed-frontier hardware screen](tools/mmgeo/CLUSTERLOD_MIXED_FRONTIER_HARDWARE_SCREEN_20261214.md)
 - The archived WASM simplifier read an incorrect vertex count, so earlier
   experiments using that wrapper retain their measured image scores as
   historical results. [Vertex-count and batch-order audit](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md)

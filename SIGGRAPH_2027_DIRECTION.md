@@ -368,6 +368,11 @@ but its 28.8% byte reduction came from unused exporter vertices and did not
 reduce Iris Xe p50 (0.20--0.34% slower on armchair; 0.095% slower on cabinet).
 Treat this as export hygiene, not the active algorithm. See the [vertex-fetch
 screen](tools/mmgeo/VERTEX_FETCH_LAYOUT_SCREEN_20261205.md).
+All 24 topology-valid mixed frontiers of the same boundary-preserve graph were
+then scored against stock: 15 met the four quality floors, but none met the 5%
+GPU-cost margin; the fastest quality-floor row was 0.84% slower. This closes
+mixed selection for that construction. See the [mixed-frontier screen]
+(tools/mmgeo/CLUSTERLOD_MIXED_FRONTIER_HARDWARE_SCREEN_20261214.md).
 
 A preregistered extension tested uniform ratios 0.55, 0.60, and 0.65 on the
 same armchair DAG. None reduced Iris Xe p50 time against the 1,337-face
