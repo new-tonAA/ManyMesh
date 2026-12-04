@@ -33,10 +33,19 @@ report](tools/mmgeo/MULTIVIEW_HARDWARE_CROSS_ASSET_20261204.md).
 
 The first whole-asset per-node frontier preflight now materializes and scores
 all 159 targets of the saved armchair DAG. Its exact 1,337-face stored cut is
-19.42 dB below meshoptimizer, has +0.01223 mean FLIP, and is 7.18% slower at
-p50 GPU time. This validates the receipt-generation plumbing but does not test
+6.32 dB below the normal-parity meshoptimizer control, has +0.00523 mean FLIP,
+and is 7.87% slower at p50 GPU time. An older zero-normal receipt is excluded
+as incomparable. This validates the receipt-generation plumbing but does not test
 the still-open official meshoptimizer-hierarchy controller; see the
 [frontier preflight](tools/mmgeo/NODE_QUALITY_FRONTIER_PREFLIGHT_20261204.md).
+The pinned upstream ClusterLOD demo is now exportable as a research-only
+group/cluster refinement graph. Its native level-one cut was 2.995 dB below
+the fair meshoptimizer control and 6.77% slower; this supplies the missing
+hierarchy input but is not yet a quality-aware mixed-cut result. On the checked
+asset the graph is a complete-asset level chain, not a set of independently
+refinable spatial regions, so a partitioned crack-free hierarchy is still a
+hard prerequisite. See the [official ClusterLOD preflight]
+(tools/mmgeo/OFFICIAL_CLUSTERLOD_LEVEL_PREFLIGHT_20261204.md).
 
 The latest offline fitting control starts from meshoptimizer cuts and moves
 vertices with the existing CPU projective-RGB optimizer. It improves same-face
@@ -48,12 +57,14 @@ branch, a mobile result, or a SIGGRAPH contribution. See the [fitting hardware
 screen](tools/mmtrain/FIXED_LOD_PROJECTIVE_FIT_HARDWARE_SCREEN_20261204.md).
 
 The first exported quality-floor choice was then re-rendered rather than
-treated as a solver-only result. Its projected-error/triangle-cost proxy chose
-1,333 faces, but the Iris Xe pass was 5.92% slower than the 1,337-face
-meshoptimizer control and lost 11.34 dB mean PSNR. Close this proxy
-implementation; the broader line remains conditional on measured per-view
-quality and complete-cost receipts. See the [selector hardware recheck]
-(tools/mmgeo/QUALITY_FLOOR_SELECTOR_HARDWARE_RECHECK_ARMCHAIR_20261204.md).
+treated as a solver-only result. Its original receipt used zero normals for the
+source/control, so its 11.34 dB comparison is invalid for a lit render and is
+retained only as a historical audit trail. Close this proxy implementation;
+the broader line remains conditional on measured per-view quality and
+complete-cost receipts. See the [superseded selector hardware recheck]
+(tools/mmgeo/QUALITY_FLOOR_SELECTOR_HARDWARE_RECHECK_ARMCHAIR_20261204.md)
+and the corrected [normal-parity frontier preflight]
+(tools/mmgeo/NODE_QUALITY_FRONTIER_PREFLIGHT_20261204.md).
 The same proxy then failed on `bronze_ray_statue`: 882 faces were only 1.55%
 faster than the 922-face meshoptimizer cut, while mean PSNR was 25.08 dB lower
 and FLIP was 20.1x higher. Close the proxy across both development assets; a

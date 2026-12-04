@@ -50,10 +50,19 @@ The legal-cut solver is now executable with injectable per-node quality and
 cost receipts; its triangle-proxy pilot is documented in the [selector pilot](tools/mmgeo/QUALITY_COST_SELECTOR_PILOT_20261203.md).
 The first whole-asset per-node receipt preflight materialized all 159 targets
 of the saved armchair DAG and checked them on Iris Xe/D3D12. Its equal-face
-stored cut was 19.42 dB below meshoptimizer, with +0.01223 mean FLIP and
-+7.18% p50 GPU time. This validates the receipt plumbing but closes no new
+stored cut was 6.32 dB below the normal-parity meshoptimizer control, with
++0.00523 mean FLIP and +7.87% p50 GPU time. An older zero-normal receipt is
+excluded as incomparable. This validates the receipt plumbing but closes no new
 official-hierarchy method; the [preflight report](tools/mmgeo/NODE_QUALITY_FRONTIER_PREFLIGHT_20261204.md)
 records the distinction and raw hashes.
+The pinned upstream ClusterLOD demo has also been instrumented in a research
+copy to export its group/cluster refinement graph. Its native level-one cut
+was 2.995 dB below the normal-parity fair meshoptimizer control and 6.77%
+slower; this is an input/export preflight, not the active controller result.
+For the checked armchair, the graph is a whole-asset level chain rather than
+independent spatial groups, so legal mixed-cut selection still needs a
+partitioned hierarchy with crack-free boundaries. See the [official ClusterLOD
+preflight](tools/mmgeo/OFFICIAL_CLUSTERLOD_LEVEL_PREFLIGHT_20261204.md).
 The first software-only metric plumbing is recorded in the [quality preflight](tools/mmgeo/QUALITY_PREFLIGHT_20261204.md)
 and carries no hardware-cost claim.
 The first multi-threshold image-quality curve is recorded in the [threshold-cut calibration](tools/mmgeo/QUALITY_CURVE_20261204.md).

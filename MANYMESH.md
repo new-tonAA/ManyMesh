@@ -42,12 +42,14 @@ branch or a SIGGRAPH claim; details and hashes are in the [hardware screen]
 (tools/mmtrain/FIXED_LOD_PROJECTIVE_FIT_HARDWARE_SCREEN_20261204.md).
 
 The first exported cut from the quality-floor selector was also checked on the
-same development armchair. Its projected-error proxy chose 1,333 faces, but
-the Iris Xe pass was 5.92% slower than the 1,337-face meshoptimizer cut and
-lost 11.34 dB mean PSNR. This closes the proxy selector implementation; only a
-future selector backed by measured per-view quality and complete cost can
-reopen the line. See the [selector hardware recheck]
-(tools/mmgeo/QUALITY_FLOOR_SELECTOR_HARDWARE_RECHECK_ARMCHAIR_20261204.md).
+same development armchair. Its original receipt used zero normals for the
+source/control and is therefore not a valid lit-image comparison; it is kept
+only as an audit trail. The proxy selector remains closed, and only a future
+selector backed by measured per-view quality and complete cost can reopen the
+line. See the [superseded selector hardware recheck]
+(tools/mmgeo/QUALITY_FLOOR_SELECTOR_HARDWARE_RECHECK_ARMCHAIR_20261204.md)
+and the corrected [normal-parity frontier preflight]
+(tools/mmgeo/NODE_QUALITY_FRONTIER_PREFLIGHT_20261204.md).
 
 The same proxy was then checked on `bronze_ray_statue`: its 882-face cut was
 only 1.55% faster than the 922-face meshoptimizer cut, while losing 25.08 dB
@@ -73,11 +75,22 @@ hardware cost on untouched assets.
 The first complete per-node measurement plumbing now exists for the saved
 armchair DAG: all 159 node targets produced legal whole-asset cuts and were
 scored over three Iris Xe/D3D12 views. The stored 1,337-face cut remained far
-behind the official meshoptimizer control (32.82 versus 52.25 dB PSNR, +0.01223
-mean FLIP, and +7.18% p50 GPU time). This is a negative preflight for the
+behind the normal-parity meshoptimizer control (32.82 versus 39.15 dB PSNR,
++0.00523 mean FLIP, and +7.87% p50 GPU time). An older zero-normal receipt is
+not comparable and is excluded. This is a negative preflight for the
 existing ManyMesh hierarchy, not a test of the still-open official-hierarchy
 controller. See the [per-node frontier preflight]
 (tools/mmgeo/NODE_QUALITY_FRONTIER_PREFLIGHT_20261204.md).
+
+The pinned upstream ClusterLOD demo has now been instrumented in a research
+copy to export its groups, refinement links, clusters, and hierarchy nodes.
+Its native level-one cut was 2.995 dB below the normal-parity 1,337-face
+meshoptimizer control and 6.77% slower. This supplies the official-hierarchy
+input artifact, but not yet a quality-aware mixed-cut result. On this asset the
+exported graph is a whole-asset level chain, so it does not yet expose legal
+spatial mixed cuts; a spatially partitioned, crack-free hierarchy is a
+prerequisite. See the [official ClusterLOD preflight]
+(tools/mmgeo/OFFICIAL_CLUSTERLOD_LEVEL_PREFLIGHT_20261204.md).
 
 The first Iris Xe/D3D12 hardware quality-cost curve also closes the tested
 threshold/ratio implementation: at 2,756 faces it measured 0.0483 ms with
