@@ -200,6 +200,14 @@ streaming or mobile result. Keep this as an engineering baseline; a future
 byte claim requires an explicit format experiment and a real range-transfer
 trace. See the [streaming audit](tools/mmgeo/STREAM_LOCAL_VERTEX_COMPACTION_AUDIT_20261214.md).
 
+A static-sidecar diagnostic serialized the same selected cuts without their
+progressive hierarchy. Raw bytes fell 57.7% on bronze, 62.4% on armchair, and
+71.8% on cabinet with the selected geometry unchanged. This is a useful
+asset-load/residency option, but Draco/meshopt are the stronger static codec
+baselines and no network or phone timing was measured. Keep it as engineering
+evidence, not a second algorithmic branch; see the [sidecar codec screen]
+(tools/mmtrain/STATIC_SPARSE_SIDECAR_CODEC_SCREEN_20261214.md).
+
 A lossless MMB node-order control was screened against the same streaming goal.
 Level-major order reduced 4 KiB fetched bytes by only 4.25% at the median over
 10 existing graphs and changed the default 64 KiB median by 0%; several small

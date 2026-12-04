@@ -328,6 +328,14 @@ but this is not a network measurement or a format change. Keep compaction as a
 zero-quality-loss residency baseline and do not call it a streaming or mobile
 gain. See the [streaming audit](tools/mmgeo/STREAM_LOCAL_VERTEX_COMPACTION_AUDIT_20261214.md).
 
+A separate static-sidecar screen then serialized the already-selected cuts as
+complete sparse meshes. This removed 57.7% of bronze bytes, 62.4% of armchair
+bytes, and 71.8% of the larger cabinet bytes with identical selected geometry.
+That is an asset-load/residency option, not progressive streaming: it drops the
+hierarchy, has no phone or network timing, and Draco/meshopt remain the strong
+static compression baselines. It is engineering evidence, not a SIGGRAPH
+algorithm. See the [sidecar codec screen](tools/mmtrain/STATIC_SPARSE_SIDECAR_CODEC_SCREEN_20261214.md).
+
 The larger cabinet follow-up confirms the boundary: compaction cut the
 10,184-face ManyMesh payload by 54.7% and improved the upload proxy by 21.63%,
 but changed draw p50 by only 0.31%; the same-face meshoptimizer control changed
