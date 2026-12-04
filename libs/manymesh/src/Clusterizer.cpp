@@ -19,7 +19,9 @@
 #include <meshoptimizer.h>
 
 #include <algorithm>
+#include <array>
 #include <functional>
+#include <map>
 #include <unordered_map>
 #include <utility>
 #include <vector>
@@ -74,6 +76,98 @@ ClusterSet clusterizeSingle(Mesh const& mesh, ClusterizeOptions const& options,
         meshopt_spatialSortTriangles(reorderedIndices.data(), mesh.indices.data(),
                 mesh.indices.size(), positions, vertexCount, vertexStride);
         inputIndices = reorderedIndices.data();
+    } else if (options.buildMode == ClusterBuildMode::ContourScan) {
+        // Build a deterministic adjacency walk. A shared edge receives a larger score when its
+        // two incident normals disagree under many directions on a fixed Fibonacci sphere;
+        // boundary edges are always important. The scan builder then keeps high-score connected
+        // regions together, reducing the chance that a high-contrast seam becomes a cluster lock.
+        size_t const triangleCount = mesh.indices.size() / 3;
+        std::vector<math::float3> normals(triangleCount);
+        for (size_t t = 0; t < triangleCount; ++t) {
+            uint32_t const a = mesh.indices[t * 3 + 0];
+            uint32_t const b = mesh.indices[t * 3 + 1];
+            uint32_t const c = mesh.indices[t * 3 + 2];
+            normals[t] = cross(mesh.positions[b] - mesh.positions[a],
+                    mesh.positions[c] - mesh.positions[a]);
+            float const n = length(normals[t]);
+            if (n > 1e-12f) {
+                normals[t] /= n;
+            }
+        }
+        using Edge = std::pair<uint32_t, uint32_t>;
+        std::map<Edge, std::vector<uint32_t>> edgeTriangles;
+        std::vector<std::vector<uint32_t>> neighbors(triangleCount);
+        for (uint32_t t = 0; t < triangleCount; ++t) {
+            for (uint32_t e = 0; e < 3; ++e) {
+                uint32_t const a = mesh.indices[size_t(t) * 3 + e];
+                uint32_t const b = mesh.indices[size_t(t) * 3 + (e + 1) % 3];
+                edgeTriangles[{ std::min(a, b), std::max(a, b) }].push_back(t);
+            }
+        }
+        std::vector<float> score(triangleCount, 0.0f);
+        constexpr uint32_t directions = 32;
+        constexpr float golden = 2.39996322972865332f;
+        std::array<math::float3, directions> sphere{};
+        for (uint32_t i = 0; i < directions; ++i) {
+            float const y = 1.0f - 2.0f * (float(i) + 0.5f) / float(directions);
+            float const r = std::sqrt(std::max(0.0f, 1.0f - y * y));
+            float const a = golden * float(i);
+            sphere[i] = { r * std::cos(a), y, r * std::sin(a) };
+        }
+        for (auto const& [edge, incident] : edgeTriangles) {
+            (void) edge;
+            if (incident.size() == 1) {
+                score[incident[0]] += 1.0f;
+            } else if (incident.size() == 2) {
+                uint32_t const a = incident[0];
+                uint32_t const b = incident[1];
+                neighbors[a].push_back(b);
+                neighbors[b].push_back(a);
+                float crossings = 0.0f;
+                for (math::float3 const& direction: sphere) {
+                    float const sa = dot(normals[a], direction);
+                    float const sb = dot(normals[b], direction);
+                    crossings += (sa * sb < 0.0f) ? 1.0f : 0.0f;
+                }
+                float const weight = crossings / float(directions);
+                score[a] += weight;
+                score[b] += weight;
+            }
+        }
+        std::vector<uint8_t> visited(triangleCount, 0);
+        reorderedIndices.reserve(mesh.indices.size());
+        for (size_t seedCount = 0; seedCount < triangleCount;) {
+            uint32_t seed = UINT32_MAX;
+            for (uint32_t t = 0; t < triangleCount; ++t) {
+                if (!visited[t] && (seed == UINT32_MAX || score[t] > score[seed])) {
+                    seed = t;
+                }
+            }
+            if (seed == UINT32_MAX) {
+                break;
+            }
+            std::vector<uint32_t> pending = { seed };
+            while (!pending.empty()) {
+                uint32_t const t = pending.back();
+                pending.pop_back();
+                if (visited[t]) {
+                    continue;
+                }
+                visited[t] = 1;
+                ++seedCount;
+                reorderedIndices.push_back(mesh.indices[size_t(t) * 3 + 0]);
+                reorderedIndices.push_back(mesh.indices[size_t(t) * 3 + 1]);
+                reorderedIndices.push_back(mesh.indices[size_t(t) * 3 + 2]);
+                std::sort(neighbors[t].begin(), neighbors[t].end(),
+                        [&score](uint32_t a, uint32_t b) { return score[a] > score[b]; });
+                for (uint32_t neighbor: neighbors[t]) {
+                    if (!visited[neighbor]) {
+                        pending.push_back(neighbor);
+                    }
+                }
+            }
+        }
+        inputIndices = reorderedIndices.data();
     }
 
     size_t meshletCount = 0;
@@ -81,7 +175,8 @@ ClusterSet clusterizeSingle(Mesh const& mesh, ClusterizeOptions const& options,
         meshletCount = meshopt_buildMeshletsScan(meshlets.data(), meshletVertices.data(),
                 meshletTriangles.data(), inputIndices, mesh.indices.size(), vertexCount,
                 maxVertices, maxTriangles);
-    } else if (options.buildMode == ClusterBuildMode::SpatialScan) {
+    } else if (options.buildMode == ClusterBuildMode::SpatialScan ||
+            options.buildMode == ClusterBuildMode::ContourScan) {
         // Spatial sorting is paired with the scan builder intentionally. The scan builder
         // consumes triangle order directly, so this creates spatially coherent leaves instead
         // of merely perturbing the input to the greedy builder (which is often a no-op).

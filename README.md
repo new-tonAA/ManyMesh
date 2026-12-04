@@ -121,6 +121,10 @@ coverage. This is a development figure, not a benchmark result. See the
   (144 nodes) but failed the matched-face gate: it lost **6.4224 dB** PSNR and
   was **5.38% slower** than meshoptimizer at 1,337 faces. It is closed as a
   research control. [Screen](tools/mmgeo/SPATIAL_SCAN_CLUSTER_SCREEN_20261204.md)
+- A contour-risk scan clustered adjacent triangles by normal-flip risk over 32
+  fixed view directions. At an exact 1,339-face budget it lost **6.5410 dB**
+  PSNR and was **2.66% slower** than meshoptimizer, so this hierarchy objective
+  is also closed as a negative control. [Screen](tools/mmgeo/CONTOUR_SCAN_CLUSTER_SCREEN_20261204.md)
 - The quality harness now records offscreen command submission and readback in
   addition to GPU timestamps. At matched budgets, ManyMesh was **6.19--7.15%
   faster** in this submit-and-wait diagnostic, but lost **5.38--6.55 dB PSNR**

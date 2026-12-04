@@ -34,6 +34,9 @@ enum class ClusterBuildMode : uint8_t {
     //! Spatially reorder triangles before the normal greedy meshlet builder.
     //! This is research-only: it changes the hierarchy construction, not the cut selector.
     SpatialScan,
+    //! Traverse triangle adjacency while prioritizing edges likely to become silhouettes.
+    //! This is research-only and uses a fixed view-sphere proxy.
+    ContourScan,
 };
 
 struct ClusterizeOptions {
