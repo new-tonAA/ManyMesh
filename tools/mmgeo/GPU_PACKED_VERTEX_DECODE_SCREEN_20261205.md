@@ -41,6 +41,12 @@ real one-third vertex-attribute bandwidth reduction with non-inferior rendered
 quality, but not a measured frame-time win yet. The 16-bit quantization error
 is far below the visible difference in this fixed-resolution screen.
 
+As a stress check, the same two meshes were rendered as 10,000 instances
+(100x100 grid) with 48 frames and five batches. The GPU p50 deltas were only
++0.0087% for armchair and +0.0033% for bronze. This larger workload still did
+not expose a stable raster-time benefit, so the packed representation is not
+advanced as a performance method on this adapter.
+
 ## Limits and next gate
 
 The shader is research-only. It has no `.mmb` loader, Filament integration,
@@ -67,10 +73,23 @@ python -I tools/mmgeo/bench_packed_vertex_gpu.py \
   --input out/bronze-compaction-screen-20261211/selected_fair.ply \
   --output out/packed-vertex-bronze-20261205/hardware_long.json \
   --asset bronze --frames 48 --batches 5
+
+# 10,000-instance stress variants
+python -I tools/mmgeo/bench_packed_vertex_gpu.py \
+  --input out/armchair-compaction-screen-20261211/selected_fair.ply \
+  --output out/packed-vertex-armchair-20261205/instances10000_long.json \
+  --asset armchair --frames 48 --batches 5 --columns 100
+
+python -I tools/mmgeo/bench_packed_vertex_gpu.py \
+  --input out/bronze-compaction-screen-20261211/selected_fair.ply \
+  --output out/packed-vertex-bronze-20261205/instances10000_long.json \
+  --asset bronze --frames 48 --batches 5 --columns 100
 ```
 
 | Artifact | SHA-256 |
 |---|---|
-| Benchmark script | `808388449e0f6b196bda93eaefed1b7925bdcd40571988079831b2fcd2b0dcf9` |
+| Benchmark script | `f4b6449122ef0f970643881b04509d90bb10aced2e91fb3191e0fd1640258713` |
 | Armchair long receipt | `2550762da461a0f36addbeda8960c6777ec775004bdad3a94bcecaeb0eca197c` |
 | Bronze long receipt | `238544238c675777453ed61ab0a3bbf1c1119b24ca0e06d17afc81bfc434ba86` |
+| Armchair 10,000-instance receipt | `55b45e6db27f36e64b146131096e5f45db5ed20c2c9321d5f72681d6ba4ad43c` |
+| Bronze 10,000-instance receipt | `6a0de37ba045ce7a2fc2125082c70ff25bb034b2bc9df2aaf99fd5f912d32c5b` |

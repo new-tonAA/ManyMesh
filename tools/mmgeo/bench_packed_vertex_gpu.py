@@ -160,17 +160,19 @@ def main():
     parser.add_argument("--size", type=int, default=256)
     parser.add_argument("--frames", type=int, default=16)
     parser.add_argument("--batches", type=int, default=3)
+    parser.add_argument("--columns", type=int, default=1,
+                        help="instances per axis; columns=100 renders 10,000 instances")
     args = parser.parse_args()
-    if args.frames < 2 or args.batches < 1:
-        parser.error("frames must be >= 2 and batches must be positive")
+    if args.frames < 2 or args.batches < 1 or args.columns < 1:
+        parser.error("frames/batches must be positive and columns must be >= 1")
 
     vertices, indices = load_ply(args.input)
     packed, bounds, diagnostics = encode_u16(vertices)
     adapter = select_adapter(args.device, args.backend)
     device = adapter.request_device_sync(required_features=["timestamp-query"])
-    float_offscreen = Offscreen(device, args.size, args.size, 1, False)
-    packed_offscreen = PackedOffscreen(device, args.size, args.size, 1, False)
-    packed_offscreen.configure_packed(1)
+    float_offscreen = Offscreen(device, args.size, args.size, args.columns, False)
+    packed_offscreen = PackedOffscreen(device, args.size, args.size, args.columns, False)
+    packed_offscreen.configure_packed(args.columns)
 
     float_vb = device.create_buffer_with_data(data=np.ascontiguousarray(vertices),
                                               usage=wgpu.BufferUsage.VERTEX)
@@ -211,6 +213,7 @@ def main():
         "input": {"path": str(args.input), "sha256": sha256(args.input)},
         "adapter": dict(adapter.info),
         "size": [args.size, args.size], "frames": args.frames, "batches": args.batches,
+        "columns": args.columns, "instances": args.columns ** 2,
         "eyes": [list(eye) for eye in DEFAULT_EYES],
         "diagnostics": diagnostics,
         "summaries": {

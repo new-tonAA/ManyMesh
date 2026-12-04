@@ -526,9 +526,10 @@ The first packed GPU decode step now keeps position and normals in `u16`
 vertex attributes and reconstructs them in the vertex shader. It cuts vertex
 attribute bytes by 33.3% on the same two development cuts, with 68.24/72.10 dB
 PSNR against float32 and longer Iris Xe GPU p50 deltas of +1.55%/−0.37%.
-This is a bandwidth signal with no complete-frame or phone claim; a production
-loader, cluster-local bounds, and untouched-asset gate are still required. See
-the [packed vertex decode screen](tools/mmgeo/GPU_PACKED_VERTEX_DECODE_SCREEN_20261205.md).
+The 10,000-instance stress run changed GPU p50 by only +0.0087%/+0.0033%, so
+this remains a bandwidth signal with no complete-frame or phone claim. A
+production loader, cluster-local bounds, and untouched-asset gate are still
+required. See the [packed vertex decode screen](tools/mmgeo/GPU_PACKED_VERTEX_DECODE_SCREEN_20261205.md).
 
 The first genuinely new quality--cost construction after the hierarchy
 controls was also screened. `--quality-cost-grouping` grows a parent by the
