@@ -159,6 +159,12 @@ coverage. This is a development figure, not a benchmark result. See the
   dB** on cabinet against the same-face meshoptimizer controls, but lost **8.14
   dB** on bronze ray. It is asset-sensitive, has no complete-frame evidence,
   and is closed as a method. [Screen](tools/mmgeo/TOPOLOGY_ONLY_GATE_SCREEN_20261205.md)
+- An exhaustive scene-level screen of all **128** coarse-asset subsets found a
+  quality-passing joint cut, but its two long Iris Xe repeats were only
+  **-1.49%** and **-6.18%** GPU p50. Because both repeats must clear the 5%
+  cost gate, joint cut selection is closed as a stable performance method;
+  triangle reduction is not additive when it adds draws. [Joint frontier
+  screen](tools/mmgeo/SCENE_JOINT_FRONTIER_SCREEN_20261205.md)
 - The quality harness now records offscreen command submission and readback in
   addition to GPU timestamps. At matched budgets, ManyMesh was **6.19--7.15%
   faster** in this submit-and-wait diagnostic, but lost **5.38--6.55 dB PSNR**

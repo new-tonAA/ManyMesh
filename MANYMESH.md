@@ -90,6 +90,12 @@ two long repeats. The combined cut is non-additive because split draws must be
 amortized. See the [scene marginal cost screen]
 (tools/mmgeo/SCENE_MARGINAL_COST_SCREEN_20261205.md).
 
+The follow-up enumerated all 128 joint subsets rather than adding those
+marginals. A four-asset cut passed the image margins, but its two long Iris Xe
+repeats were only -1.49% and -6.18% GPU p50. The 5% gate therefore remains
+closed; the short -17.11% screen is not a performance claim. See the [joint
+frontier screen](tools/mmgeo/SCENE_JOINT_FRONTIER_SCREEN_20261205.md).
+
 The corrected fair-normal global-chain preflight is now closed as well. On the
 cabinet it reached only 13,566/15,668 faces and was 0.27% faster than the
 same-face meshoptimizer control in the offscreen GPU pass; on the armchair it

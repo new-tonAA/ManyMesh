@@ -44,6 +44,7 @@ The honest deliverables today are:
 | Geometry-only area-loss proxy | Image floor transferred to two scenes; GPU p50 −4.84%/−7.00% and +0.23%/−1.23% | **Quality baseline; no cost pass** |
 | Isolated GPU-saving feature | Positive per-eye cluster2 saving preserved image quality but layered long p50 was −3.42%/−4.46% | **Closed/scene-cost mismatch** |
 | Scene-level asset marginals | 6/7 single-asset cuts slower; Cesium-exclusion control −3.22%/−4.52% with quality margins | **Closed/non-additive cost** |
+| Scene-level joint subset frontier | 128 subsets; best quality-passing cut was -1.49%/-6.18% in two long repeats | **Closed/unstable cost** |
 | Boundary-aware rejected-group retry | Three-axis split enumeration produced identical selected geometry and draw counts on both frozen assets | **Closed/no-op** |
 | Boundary-pressure grouping | Bronze was only 2.57--3.23% faster across two captures but lost 0.698 dB PSNR; armchair was 0.08--0.48% slower with identical quality | **Closed/0 of 2** |
 | Per-triangle tile-footprint grouping | Armchair was identical and 0.10% slower; bronze was 2.37% slower with a 0.073 dB PSNR loss | **Closed/0 of 2** |
