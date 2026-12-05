@@ -67,16 +67,22 @@ def main():
             ref = linear_gray_to_srgb(high.reshape(720, 2, 1280, 2).mean(axis=(1, 3)))
             raster.run(source_plan, "msaa4", min(4, args.frames), False)
             raster.run(cluster_plan, "msaa4", min(4, args.frames), False)
-            samples = []
+            source_samples = []
+            cluster_samples = []
             for _ in range(args.batches):
+                timing, _ = raster.run(source_plan, "msaa4", args.frames, False)
+                source_samples.extend(float(value) for value in timing["gpuMs"])
                 timing, _ = raster.run(cluster_plan, "msaa4", args.frames, False)
-                samples.extend(float(value) for value in timing["gpuMs"])
+                cluster_samples.extend(float(value) for value in timing["gpuMs"])
             _, image = raster.run(cluster_plan, "msaa4", 1, True)
             candidate = linear_gray_to_srgb(image)
             quality = score(ref, candidate)
             per_view.append({
                 "eye": list(eye),
-                "p50_gpu_ms": float(np.median(samples)),
+                "source_p50_gpu_ms": float(np.median(source_samples)),
+                "cluster2_p50_gpu_ms": float(np.median(cluster_samples)),
+                "estimated_gpu_saving_ms": float(
+                    np.median(source_samples) - np.median(cluster_samples)),
                 "quality": quality,
             })
         rows[asset] = {
@@ -86,7 +92,12 @@ def main():
             "mean_psnr_db": float(np.mean([row["quality"]["psnr_db"] for row in per_view])),
             "mean_ssim": float(np.mean([row["quality"]["ssim"] for row in per_view])),
             "mean_ldr_flip": float(np.mean([row["quality"]["flip"] for row in per_view])),
-            "mean_p50_gpu_ms": float(np.mean([row["p50_gpu_ms"] for row in per_view])),
+            "mean_source_p50_gpu_ms": float(np.mean(
+                [row["source_p50_gpu_ms"] for row in per_view])),
+            "mean_cluster2_p50_gpu_ms": float(np.mean(
+                [row["cluster2_p50_gpu_ms"] for row in per_view])),
+            "mean_estimated_gpu_saving_ms": float(np.mean(
+                [row["estimated_gpu_saving_ms"] for row in per_view])),
         }
         transform_buffer.destroy()
 

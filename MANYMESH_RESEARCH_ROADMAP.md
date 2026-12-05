@@ -74,6 +74,11 @@ layered-aisles were +0.23%/-1.23%. Keep it as a quality-transfer baseline, not
 the paper method. See the [geometry proxy screen]
 (tools/mmgeo/GEOMETRY_PROXY_POLICY_SCREEN_20261205.md).
 
+An isolated GPU-saving feature was then added to the proxy. It preserved image
+quality but left layered-aisles at -3.42%/-4.46% in long repeats, below the
+cost gate. Mixed-scene draw/batching cost must be measured directly; isolated
+asset timing is insufficient.
+
 A frozen quality-first tie-break was also screened on the two pinned PolyHaven
 development assets. It improved armchair PSNR by only 0.1229 dB while worsening
 FLIP and silhouette error, and improved bronze-ray PSNR by 0.7162 dB while still

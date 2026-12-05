@@ -85,6 +85,8 @@ def main():
     parser.add_argument("--absolute-threshold", type=float, required=True)
     parser.add_argument("--reference-scale", type=float, default=None)
     parser.add_argument("--scale-exponent", type=float, default=2.0)
+    parser.add_argument("--cost-receipt", type=Path,
+                        help="optional isolated receipt with measured GPU savings")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.absolute_threshold < 0 or args.scale_exponent <= 0:
@@ -120,6 +122,17 @@ def main():
         else:
             cap = reference_scale * (args.absolute_threshold / risk) ** (1.0 / args.scale_exponent)
         caps[asset] = min(reference_scale, cap)
+    cost_savings = None
+    if args.cost_receipt is not None:
+        cost_payload = json.loads(args.cost_receipt.read_text(encoding="utf-8"))
+        cost_savings = {asset: float(min(view["estimated_gpu_saving_ms"]
+                                         for view in row["views"]))
+                        for asset, row in cost_payload["rows"].items()}
+        if not set(cost_savings) <= set(assets):
+            raise ValueError("cost receipt contains an unknown asset")
+        for asset, saving in cost_savings.items():
+            if saving <= 0:
+                caps[asset] = 0.0
     result = {
         "status": "geometry_proxy_policy_derived",
         "receipt": {"path": str(args.receipt), "sha256": sha(args.receipt)},
@@ -142,6 +155,9 @@ def main():
             "held-out assets must be rendered before any quality or cost claim",
         ],
     }
+    if cost_savings is not None:
+        result["mean_estimated_gpu_saving_ms"] = cost_savings
+        result["cost_rule"] = "retain coarse cap only when every isolated view has positive cluster2 GPU saving"
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"status": result["status"],

@@ -91,6 +91,11 @@ but not a stable GPU saving. The next candidate must add a measured cost
 feature (tile fan-out, vertex work, or bytes) without losing this quality
 transfer; otherwise this remains a negative quality-model result.
 
+The isolated-cost safety control is closed: requiring positive source-to-cluster
+GPU saving per eye preserved quality but still failed the layered-aisles cost
+gate. The next cost feature must be scene-level (draw count, tile fan-out, or
+vertex work), not another isolated asset timing rule.
+
 The fixed-tree rechecks already close the two cheapest proxy variants: the
 stored cut is the exact minimax projected-error cut, and a bounding-sphere tile
 fan-out proxy produces only a monotone trade. See the [tree optimum recheck](tools/mmgeo/TREE_CUT_OPTIMUM_RECHECK_20261203.md)

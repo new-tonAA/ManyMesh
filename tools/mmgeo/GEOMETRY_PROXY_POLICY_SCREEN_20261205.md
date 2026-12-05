@@ -48,6 +48,17 @@ The image metrics are inside the current development margins, but neither
 scene has two long repeats above the 5% GPU-cost gate. CPU selection, upload,
 presentation, power, phone timing, and LPIPS remain unmeasured.
 
+## Isolated-cost safety control
+
+The sensitivity prepass was extended to measure source and cluster2 GPU p50 at
+each eye. A cost-aware policy retained the geometry cap only when **every**
+isolated eye showed a positive cluster2 saving; Lantern was kept at source
+because one eye measured a negative saving. This did not recover a scene-level
+cost pass: display-wall short was `-6.9064%`, while layered-aisles long repeats
+were `-3.4176%` and `-4.4550%`. Image metrics stayed inside the same margins
+(layered PSNR `-0.002560` dB, FLIP `+0.00004223`). Independent-asset GPU saving
+is therefore not a sufficient predictor of mixed-scene draw and batching cost.
+
 ## Reproduction
 
 ```powershell
@@ -73,6 +84,11 @@ to `display-wall` or `layered-aisles`, and output suffixes matching the table.
 | Layered-aisles short | `5d4c83874e5a1e428433149ab899864c7df194004bd6c2607b1a4abef3625704` |
 | Layered-aisles long A | `c283207b42f96d97bf7d9310772c696710f9b246e94d074e05f1386b0d0b1638` |
 | Layered-aisles long B | `763685369ddbcea5eb8167494ca59842f150f5c937c7bbb6a905d16965828af0` |
+| Mixed cost sensitivity receipt | `fbfc965da7ad40a16535a9511ef6595244a2ee25b4928e66a5bdebec5733315e` |
+| Cost-aware policy | `39490e3371e3b8cc114c83d025a8abb5d14bfda364af8529f8ea5de38edc7c6b` |
+| Display-wall cost short | `4ea1650e7b981017572a394431eac672fbadd274052bd629046dff2baaecc836` |
+| Layered-aisles cost long A | `4cf7e0c8fd906099a9790f794161956d56c259dad11268f0c2174aab1c61c5bb` |
+| Layered-aisles cost long B | `ac50289314d62126738beec9d121b44600a86e05b2e51849816f58ed5061d525` |
 
 Raw receipts remain under ignored `out/` paths. The source script and this
 decision record are the reviewed artifacts.

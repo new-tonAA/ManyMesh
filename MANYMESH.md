@@ -78,6 +78,11 @@ the image floor to both scenes, but not the cost floor: display-wall measured
 -4.84%/-7.00% and layered-aisles +0.23%/-1.23% in long repeats. See the
 [geometry proxy screen](tools/mmgeo/GEOMETRY_PROXY_POLICY_SCREEN_20261205.md).
 
+Adding isolated source-versus-cluster2 GPU p50 as a safety feature did not fix
+scene cost: the display-wall short control was -6.91%, while layered-aisles
+long repeats were -3.42% and -4.46%. The image floor remained stable, so this
+closes isolated-asset cost as an adequate predictor of mixed-scene performance.
+
 The corrected fair-normal global-chain preflight is now closed as well. On the
 cabinet it reached only 13,566/15,668 faces and was 0.27% faster than the
 same-face meshoptimizer control in the offscreen GPU pass; on the armchair it
