@@ -82,6 +82,10 @@ PSNR and +0.00035373 FLIP. A surviving candidate must learn or measure its
 quality model on calibration assets and then pass a separately licensed,
 scene-held-out set without changing the rule.
 
+Keeping every unseen asset at source protects the image floor but is not a
+stable cost win; the two display-wall repeats were -7.69% and -3.21%. A small
+face-count fallback was only -1.04% and worsened FLIP, closing that shortcut.
+
 The fixed-tree rechecks already close the two cheapest proxy variants: the
 stored cut is the exact minimax projected-error cut, and a bounding-sphere tile
 fan-out proxy produces only a monotone trade. See the [tree optimum recheck](tools/mmgeo/TREE_CUT_OPTIMUM_RECHECK_20261203.md)

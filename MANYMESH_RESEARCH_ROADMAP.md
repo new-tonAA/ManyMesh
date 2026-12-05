@@ -62,6 +62,11 @@ applied unchanged to display-wall lost 0.066155 dB PSNR and added 0.00035373
 FLIP despite a 6.30% short-run speedup. The positive display-wall result is
 therefore scene-calibrated development evidence only.
 
+The conservative unseen-asset fallback restored image quality but straddled the
+cost gate (-7.69%/-3.21% in two long repeats). A face-count-only exception also
+failed to recover cost, so the active line still lacks a transferable quality
+model.
+
 A frozen quality-first tie-break was also screened on the two pinned PolyHaven
 development assets. It improved armchair PSNR by only 0.1229 dB while worsening
 FLIP and silhouette error, and improved bronze-ray PSNR by 0.7162 dB while still

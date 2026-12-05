@@ -70,6 +70,15 @@ added 0.00009187 silhouette XOR. This fails the quality floor. The display-wall
 positive result therefore depends on scene-local calibration and is not a
 held-out transfer result.
 
+An explicit conservative fallback was then tested: assets absent from the
+mixed-scale policy (`Avocado`, `FlightHelmet`, `WaterBottle`) were forced to
+source. This restored the short-run quality margin (`-0.005374` dB PSNR,
+`+0.00002081` FLIP), but the long repeats were `-7.6910%` and `-3.2129%` GPU
+p50. The quality-safe policy is therefore cost-inconclusive, not a pass. A
+diagnostic that allowed only the small unknown `WaterBottle` to coarse-render
+was just `-1.0443%` faster and still added `+0.00006192` FLIP; face count is not
+a sufficient fallback model.
+
 ## Reproduction
 
 ```powershell
@@ -108,6 +117,10 @@ and a 16-frame, two-batch output.
 | Layered-aisles long B control | `c1bd01a4e1618b229fd8d8810a10061e72984c3d757fcec5fa0c4100b55ea69a` |
 | Mixed-scale-derived transfer policy | `e7ef206ccb7fdc36c7b4d782d6ab45b03e43a87d45cbb9bc35c22f42dc04ce33` |
 | Cross-scene transfer short | `bb9060adee8df3d71c3ba5b406ed848b9872682c9ed96093ab4946154eb6a985` |
+| Unknown-source transfer short | `41fb6e3544edcd284c47f1bd1388bd75a7fbbd84505d1d4c1b890ebc91586a1e` |
+| Unknown-source transfer long A | `91308ffb67a9fb2ac8e5d2574a7519fd4998664a9e66cfbca5d8e7451a3f72e0` |
+| Unknown-source transfer long B | `d905945a589e92d98d2651b1f24adbd63626fc2f228c014533dc3628303baf9d` |
+| WaterBottle fallback short | `97383c57d453efa800398e0a17054a74b949121223df9a3da6b2f2c3ec38ebac` |
 
 Raw receipts remain under ignored `out/` paths. The source scripts and this
 decision record are the reviewed artifacts.

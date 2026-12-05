@@ -67,6 +67,11 @@ applied unchanged to display-wall was 6.30% faster in a short run but lost
 0.066155 dB PSNR and added 0.00035373 FLIP. The display-wall gain therefore
 requires scene-local calibration and is not held-out evidence.
 
+Forcing unseen assets to source restored the cross-scene image margin, but its
+two long timing repeats were -7.69% and -3.21%, so the safe fallback is not a
+cost pass. Allowing only the small unseen WaterBottle to coarse-render was just
+-1.04% faster and added 0.00006192 FLIP; face count is not a reliable fallback.
+
 The corrected fair-normal global-chain preflight is now closed as well. On the
 cabinet it reached only 13,566/15,668 faces and was 0.27% faster than the
 same-face meshoptimizer control in the offscreen GPU pass; on the armchair it
