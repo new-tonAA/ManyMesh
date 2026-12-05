@@ -56,6 +56,16 @@ single-parent cut, with identical PSNR/SSIM/FLIP/silhouette and +0.10% GPU p50.
 The chain is closed and is not a second active branch. See the [fallback-chain
 receipt](tools/mmgeo/GLOBAL_ROOT_CHAIN_PREFLIGHT_20261205.md).
 
+The chart-domain merge preflight then changed hierarchy geometry by joining
+same-material chart components within a world-space distance, with a bounded
+mutual-nearest control. At the frozen 1,337-face armchair cut, the best
+distance closure reached 35.8354 dB PSNR and 0.131589 ms GPU p50 versus the
+39.1457 dB / 0.125990 ms meshoptimizer control; the bounded pairing reached
+32.7622 dB / 0.129245 ms. A pure-QEM unsplit diagnostic reached 36.2710 dB /
+0.130182 ms. All three missed the quality floor and were slower, so chart-domain
+merging is closed and no prototype/API change remains. See the [chart-domain
+preflight](tools/mmgeo/CHART_DOMAIN_MERGE_PREFLIGHT_20261214.md).
+
 The earlier FSR1 final-image fitting and differentiable fixed-topology/DAG
 experiments remain in this document as dated negative controls. They are not
 parallel active directions and are not a SIGGRAPH contribution claim.

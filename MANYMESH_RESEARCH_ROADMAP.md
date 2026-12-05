@@ -68,6 +68,15 @@ same armchair screen only the first parent was legal; it reproduced the
 single-parent geometry exactly and changed GPU p50 by +0.10% with no quality
 change. See the [fallback-chain preflight](tools/mmgeo/GLOBAL_ROOT_CHAIN_PREFLIGHT_20261205.md).
 
+A chart-domain merge preflight next changed hierarchy geometry by joining
+nearby same-material chart components. At the frozen 1,337-face armchair cut,
+the best distance closure was 3.3103 dB below meshoptimizer and measured
+0.131589 ms versus 0.125990 ms GPU p50; a bounded mutual-nearest pairing was
+6.3835 dB below, and a pure-QEM unsplit diagnostic was 2.8748 dB below. None
+passed the declared quality floor or reduced GPU cost. Close this mechanism;
+the repository still has one active line. See the [chart-domain preflight]
+(tools/mmgeo/CHART_DOMAIN_MERGE_PREFLIGHT_20261214.md).
+
 The pre-registered `tier=maximum` construction control was then screened on the
 same armchair protocol. It had 1/4 image-quality passes, 0/4 cost passes, and
 0/4 full-gate passes; its only quality pass was 6.39% slower than meshoptimizer.
