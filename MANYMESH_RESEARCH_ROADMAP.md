@@ -77,6 +77,13 @@ passed the declared quality floor or reduced GPU cost. Close this mechanism;
 the repository still has one active line. See the [chart-domain preflight]
 (tools/mmgeo/CHART_DOMAIN_MERGE_PREFLIGHT_20261214.md).
 
+Combining cross-chart clustering with the research-only `quality-first`
+candidate ranking produced 37.5014 dB at 1,337 armchair faces, 1.6444 dB
+below meshoptimizer, and was 4.53% slower. It also worsened FLIP and
+silhouette error, so this objective/geometry combination is closed rather than
+treated as a second branch. See the [quality-first screen]
+(tools/mmgeo/UNSPLIT_QUALITY_FIRST_ARMCHAIR_SCREEN_20261205.md).
+
 The pre-registered `tier=maximum` construction control was then screened on the
 same armchair protocol. It had 1/4 image-quality passes, 0/4 cost passes, and
 0/4 full-gate passes; its only quality pass was 6.39% slower than meshoptimizer.

@@ -33,6 +33,7 @@ The honest deliverables today are:
 | Global-context DAG at every level | Strict and topology-only 1,337-face armchair cuts remained 6.32 and 6.16 dB below meshoptimizer and 2.88%/2.81% slower | **Closed/0 of 2** |
 | Multi-level global-root fallback chain | Only one legal parent; byte-identical 1,337-face armchair cut and +0.10% GPU p50 | **Closed/0 of 1** |
 | Chart-domain proximity merge | Best 35.8354 dB at 1,337 faces versus 39.1457 dB meshoptimizer; 0.131589 ms versus 0.125990 ms GPU p50 | **Closed/0 of 3** |
+| Unsplit chart + quality-first objective | 37.5014 dB at 1,337 faces versus 39.1457 dB meshoptimizer; 4.53% slower and worse FLIP/silhouette | **Closed/0 of 1** |
 | Boundary-aware rejected-group retry | Three-axis split enumeration produced identical selected geometry and draw counts on both frozen assets | **Closed/no-op** |
 | Boundary-pressure grouping | Bronze was only 2.57--3.23% faster across two captures but lost 0.698 dB PSNR; armchair was 0.08--0.48% slower with identical quality | **Closed/0 of 2** |
 | Per-triangle tile-footprint grouping | Armchair was identical and 0.10% slower; bronze was 2.37% slower with a 0.073 dB PSNR loss | **Closed/0 of 2** |

@@ -66,6 +66,13 @@ distance closure reached 35.8354 dB PSNR and 0.131589 ms GPU p50 versus the
 merging is closed and no prototype/API change remains. See the [chart-domain
 preflight](tools/mmgeo/CHART_DOMAIN_MERGE_PREFLIGHT_20261214.md).
 
+A follow-up combined the closed cross-chart construction with the
+`quality-first` simplifier ranking. It reached 37.5014 dB at the frozen
+1,337-face armchair cut, still 1.6444 dB below meshoptimizer, with higher FLIP
+and silhouette error and 4.53% slower GPU p50. The small +0.17 dB recovery
+over unsplit charts does not reopen either mechanism. See the [quality-first
+screen](tools/mmgeo/UNSPLIT_QUALITY_FIRST_ARMCHAIR_SCREEN_20261205.md).
+
 The earlier FSR1 final-image fitting and differentiable fixed-topology/DAG
 experiments remain in this document as dated negative controls. They are not
 parallel active directions and are not a SIGGRAPH contribution claim.
