@@ -26,6 +26,13 @@ The current WSL CPU/software verification is recorded separately and does not
 change this algorithmic decision. See the [active direction](SIGGRAPH_2027_DIRECTION.md),
 [next gate](MANYMESH_NEXT_EXPERIMENT_GATE.md), and [hardware control](tools/mmgeo/HARDWARE_QUALITY_COST_CURVE_20261204.md).
 
+A compact 12-byte vertex-layout control was also screened under the existing
+22,500-instance Iris Xe stress. It halved vertex bytes but was 3.91% slower on
+armchair and neutral on bronze, so the extra octahedral-normal decode is not a
+cost win. Close this engineering control and keep the single quality-floor
+controller as the only active line. See the [compact layout screen]
+(tools/mmgeo/COMPACT_VERTEX_LAYOUT_SCREEN_20261205.md).
+
 A frozen quality-first tie-break was also screened on the two pinned PolyHaven
 development assets. It improved armchair PSNR by only 0.1229 dB while worsening
 FLIP and silhouette error, and improved bronze-ray PSNR by 0.7162 dB while still

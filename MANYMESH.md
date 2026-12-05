@@ -28,6 +28,13 @@ is required before making a mobile claim. If no cost reduction survives the
 floor on untouched assets, this candidate closes and the repository remains a
 benchmark/negative-result study.
 
+A research-only compact vertex-layout control halved the resident vertex bytes
+with 12-byte `u16` position plus octahedral-normal records, but it was 3.91%
+slower on the 22,500-instance armchair stress and neutral (-0.09%) on bronze.
+Its decoded image stayed close to float32, so the failure is decode cost rather
+than quantization quality; it is closed as a standalone performance method.
+See the [compact layout screen](tools/mmgeo/COMPACT_VERTEX_LAYOUT_SCREEN_20261205.md).
+
 The corrected fair-normal global-chain preflight is now closed as well. On the
 cabinet it reached only 13,566/15,668 faces and was 0.27% faster than the
 same-face meshoptimizer control in the offscreen GPU pass; on the armchair it
