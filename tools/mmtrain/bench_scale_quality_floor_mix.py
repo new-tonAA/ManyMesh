@@ -28,7 +28,7 @@ from bench_mixed_scenes import (
 from bench_sparse_silhouette_guide import score
 
 
-SCENE = "mixed-scale"
+DEFAULT_SCENE = "mixed-scale"
 DEFAULT_THRESHOLDS = (0.0, 0.55, 0.70, 0.85, 1.00, 1.20)
 
 
@@ -36,9 +36,9 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def dense_scale_instances(count):
+def dense_scale_instances(scene, count):
     """Return a fixed-footprint dense grid with a frozen scale distribution."""
-    assets = SCENES[SCENE][0]
+    assets = SCENES[scene][0]
     columns = math.ceil(math.sqrt(count * 18.0 / 13.0))
     rows = math.ceil(count / columns)
     xs = np.linspace(-9.0, 9.0, columns, dtype=np.float32)
@@ -104,6 +104,7 @@ def main():
     parser.add_argument("--stock", type=Path, required=True)
     parser.add_argument("--shader-root", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--scene", choices=tuple(SCENES), default=DEFAULT_SCENE)
     parser.add_argument("--frames", type=int, default=16)
     parser.add_argument("--batches", type=int, default=2)
     parser.add_argument("--dense-count", type=int, default=0,
@@ -130,16 +131,17 @@ def main():
     excluded_assets = set(args.exclude_coarse_assets)
     if args.sensitivity_policy is not None:
         policy = json.loads(args.sensitivity_policy.read_text(encoding="utf-8"))
-        excluded_assets.update(policy.get("retained_source_assets", []))
+        excluded_assets.update(policy.get("retained_source_assets_all",
+                                          policy.get("retained_source_assets", [])))
     adapter = select_adapter("Iris(R) Xe", "D3D12")
     device = adapter.request_device_sync(required_features=["timestamp-query"])
     if args.dense_count:
         if args.dense_count < 1:
             parser.error("dense-count must be positive")
-        groups = dense_scale_instances(args.dense_count)
-        eyes = SCENES[SCENE][2]
+        groups = dense_scale_instances(args.scene, args.dense_count)
+        eyes = SCENES[args.scene][2]
     else:
-        groups, eyes = scene_instances(SCENE)
+        groups, eyes = scene_instances(args.scene)
     raster = SceneRaster(device, 1280, 720, args.shader_root)
     reference = SceneReference(device, 2560, 1440, 1, False)
     buffers = load_asset_buffers(device, args.meshes, manifest, args.stock, stock)
@@ -195,7 +197,7 @@ def main():
 
     report = {
         "status": "scale_quality_floor_mix_screen",
-        "scene": SCENE,
+        "scene": args.scene,
         "instance_count": int(sum(len(values) for values in groups.values())),
         "protocol": "mixed-scale source/cluster2 split by authored scale",
         "manifest": {"path": str(args.manifest), "sha256": sha(args.manifest)},

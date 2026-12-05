@@ -60,6 +60,14 @@ split, include CPU selection/upload/presentation cost, and compare against
 QEM/meshoptimizer and the declared AA controls before this line can advance.
 See the [policy screen](tools/mmgeo/SCALE_SENSITIVITY_MIX_POLICY_SCREEN_20261205.md).
 
+The first migration check is deliberately recorded as unresolved: on the
+independent `display-wall` scene, the default sensitivity rule failed the image
+floor, while a declared absolute FLIP floor recovered quality but straddled the
+5% cost margin in two long repeats (`-4.7552%`, `-5.4837%`). Do not promote a
+threshold sweep or call this a SIGGRAPH result. The next gate is a new licensed
+split with complete selection/upload/presentation cost and a predeclared floor.
+See the [display-wall transfer record](tools/mmgeo/SCALE_SENSITIVITY_DISPLAY_WALL_TRANSFER_20261205.md).
+
 The fixed-tree rechecks already close the two cheapest proxy variants: the
 stored cut is the exact minimax projected-error cut, and a bounding-sphere tile
 fan-out proxy produces only a monotone trade. See the [tree optimum recheck](tools/mmgeo/TREE_CUT_OPTIMUM_RECHECK_20261203.md)

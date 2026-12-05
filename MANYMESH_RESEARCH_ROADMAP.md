@@ -42,6 +42,13 @@ held-out confirmation: the next gate must apply the frozen prepass to a new
 licensed asset split and include complete selection/upload/frame cost. See the
 [policy screen](tools/mmgeo/SCALE_SENSITIVITY_MIX_POLICY_SCREEN_20261205.md).
 
+The first transfer check exposed why that gate is still open. On the independent
+`display-wall` scene, the default calibration rule failed the quality floor;
+an absolute FLIP floor of `0.000100` restored image metrics but produced only
+`-4.7552%` and `-5.4837%` GPU-p50 in two long repeats. This is not a transfer
+pass or a SIGGRAPH claim. See the [display-wall transfer screen]
+(tools/mmgeo/SCALE_SENSITIVITY_DISPLAY_WALL_TRANSFER_20261205.md).
+
 A frozen quality-first tie-break was also screened on the two pinned PolyHaven
 development assets. It improved armchair PSNR by only 0.1229 dB while worsening
 FLIP and silhouette error, and improved bronze-ray PSNR by 0.7162 dB while still

@@ -44,6 +44,15 @@ asset confirmation remain open. See the [policy screen]
 (tools/mmgeo/SCALE_SENSITIVITY_MIX_POLICY_SCREEN_20261205.md) and the earlier
 [exploratory screen](tools/mmgeo/SCALE_SENSITIVITY_MIX_EXPLORATORY_SCREEN_20261205.md).
 
+The first transfer check on the independent `display-wall` scene did not pass.
+The default calibration rule was 5.74% faster in a short run but lost 0.070317
+dB PSNR and added 0.0003726 FLIP. A predeclared absolute FLIP floor of 0.000100
+recovered the image margins, yet its two long repeats measured -4.7552% and
+-5.4837% GPU p50, so the 5% cost gate is inconclusive. This keeps the line in
+development: the next run must use a new licensed split and complete
+selection/upload/presentation accounting. See the [display-wall transfer
+screen](tools/mmgeo/SCALE_SENSITIVITY_DISPLAY_WALL_TRANSFER_20261205.md).
+
 The corrected fair-normal global-chain preflight is now closed as well. On the
 cabinet it reached only 13,566/15,668 faces and was 0.27% faster than the
 same-face meshoptimizer control in the offscreen GPU pass; on the armchair it

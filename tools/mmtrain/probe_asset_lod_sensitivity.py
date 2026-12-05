@@ -30,6 +30,7 @@ def main():
     parser.add_argument("--stock", type=Path, required=True)
     parser.add_argument("--shader-root", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--scene", choices=tuple(SCENES), default="mixed-scale")
     parser.add_argument("--scale", type=float, default=0.48)
     parser.add_argument("--frames", type=int, default=4)
     parser.add_argument("--batches", type=int, default=1)
@@ -43,13 +44,13 @@ def main():
     stock = json.loads(stock_bytes)
     if stock["manifest_sha256"] != hashlib.sha256(manifest_bytes).hexdigest():
         raise ValueError("stock cuts do not match the frozen manifest")
-    assets = tuple(SCENES["mixed-scale"][0])
+    assets = tuple(SCENES[args.scene][0])
     adapter = select_adapter("Iris(R) Xe", "D3D12")
     device = adapter.request_device_sync(required_features=["timestamp-query"])
     raster = SceneRaster(device, 1280, 720, args.shader_root)
     reference = SceneReference(device, 2560, 1440, 1, False)
     buffers = load_asset_buffers(device, args.meshes, manifest, args.stock, stock)
-    eyes = SCENES["mixed-scale"][2]
+    eyes = SCENES[args.scene][2]
     rows = {}
 
     for asset in assets:
@@ -91,7 +92,7 @@ def main():
 
     report = {
         "status": "isolated_asset_lod_sensitivity",
-        "scene": "mixed-scale",
+        "scene": args.scene,
         "scale": args.scale,
         "assets": list(assets),
         "manifest": {"path": str(args.manifest), "sha256": sha(args.manifest)},
