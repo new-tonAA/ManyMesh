@@ -96,6 +96,10 @@ GPU saving per eye preserved quality but still failed the layered-aisles cost
 gate. The next cost feature must be scene-level (draw count, tile fan-out, or
 vertex work), not another isolated asset timing rule.
 
+Single-asset scene marginals are also closed: they are non-additive and mostly
+slower because each coarse subset adds a split draw. The next implementation
+must select a combined cut and measure its complete scene cost directly.
+
 The fixed-tree rechecks already close the two cheapest proxy variants: the
 stored cut is the exact minimax projected-error cut, and a bounding-sphere tile
 fan-out proxy produces only a monotone trade. See the [tree optimum recheck](tools/mmgeo/TREE_CUT_OPTIMUM_RECHECK_20261203.md)

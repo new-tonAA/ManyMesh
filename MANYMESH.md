@@ -83,6 +83,13 @@ scene cost: the display-wall short control was -6.91%, while layered-aisles
 long repeats were -3.42% and -4.46%. The image floor remained stable, so this
 closes isolated-asset cost as an adequate predictor of mixed-scene performance.
 
+A scene-level marginal screen then measured one-asset-at-a-time cluster2 cuts.
+Six of seven assets were slower; the only near-neutral asset was ToyCar. A
+Cesium exclusion control preserved quality but reached only -3.22%/-4.52% in
+two long repeats. The combined cut is non-additive because split draws must be
+amortized. See the [scene marginal cost screen]
+(tools/mmgeo/SCENE_MARGINAL_COST_SCREEN_20261205.md).
+
 The corrected fair-normal global-chain preflight is now closed as well. On the
 cabinet it reached only 13,566/15,668 faces and was 0.27% faster than the
 same-face meshoptimizer control in the offscreen GPU pass; on the armchair it

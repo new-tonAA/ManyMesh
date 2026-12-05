@@ -79,6 +79,12 @@ quality but left layered-aisles at -3.42%/-4.46% in long repeats, below the
 cost gate. Mixed-scene draw/batching cost must be measured directly; isolated
 asset timing is insufficient.
 
+A scene-level marginal screen confirms the mismatch: six of seven single-asset
+coarsenings were slower, and excluding the worst Cesium candidate still gave
+only -3.22%/-4.52% in long repeats. Combined cuts must be scored jointly with
+draw and batching features. See the [scene marginal cost screen]
+(tools/mmgeo/SCENE_MARGINAL_COST_SCREEN_20261205.md).
+
 A frozen quality-first tie-break was also screened on the two pinned PolyHaven
 development assets. It improved armchair PSNR by only 0.1229 dB while worsening
 FLIP and silhouette error, and improved bronze-ray PSNR by 0.7162 dB while still
