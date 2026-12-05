@@ -73,6 +73,14 @@ and silhouette error and 4.53% slower GPU p50. The small +0.17 dB recovery
 over unsplit charts does not reopen either mechanism. See the [quality-first
 screen](tools/mmgeo/UNSPLIT_QUALITY_FIRST_ARMCHAIR_SCREEN_20261205.md).
 
+The chain CLI also had a concrete option-wiring bug: `--corner-seam` was not
+being copied into `SimplifyOptions::cornerSimplify` in chain mode, although the
+DAG path already did so. The fix is retained, but the corrected chain-plus-
+corner configuration is not a method: it gains 2.058 dB and 0.21% GPU p50 on
+the 1,471-face armchair cut, loses 2.079 dB and 0.53% GPU p50 on bronze at 922
+faces, and is mixed at the lower armchair budget. See the [wiring screen]
+(tools/mmgeo/GLOBAL_CHAIN_CORNER_FIX_SCREEN_20261205.md).
+
 The earlier FSR1 final-image fitting and differentiable fixed-topology/DAG
 experiments remain in this document as dated negative controls. They are not
 parallel active directions and are not a SIGGRAPH contribution claim.

@@ -2103,6 +2103,7 @@ int main(int argc, char* argv[]) {
         simplifyOptions.maxNormalErrorDegrees = options.maxNormalErrorDegrees;
         simplifyOptions.maxUvError = options.maxUvError;
         simplifyOptions.attributeQem = options.attributeQem;
+        simplifyOptions.cornerSimplify = options.cornerSeam;
         simplifyOptions.cornerSplitDivergentUv = options.cornerSplitUv;
         simplifyOptions.qualityFirst = options.qualityFirst;
 

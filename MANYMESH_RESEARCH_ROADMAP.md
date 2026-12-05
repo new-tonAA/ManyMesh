@@ -84,6 +84,15 @@ silhouette error, so this objective/geometry combination is closed rather than
 treated as a second branch. See the [quality-first screen]
 (tools/mmgeo/UNSPLIT_QUALITY_FIRST_ARMCHAIR_SCREEN_20261205.md).
 
+The chain CLI was then corrected so `--corner-seam` reaches
+`SimplifyOptions::cornerSimplify`, matching the DAG path. This is an option
+correctness fix, not a new branch. The corrected chain won +2.058 dB at 1,471
+armchair faces with a 0.21% GPU-p50 reduction, but lost 2.079 dB and was 0.53%
+slower on bronze at 922 faces; the 809-face armchair result was mixed. Close
+the chain-plus-corner configuration under the transfer gate and retain only
+the wiring fix. See the [wiring screen]
+(tools/mmgeo/GLOBAL_CHAIN_CORNER_FIX_SCREEN_20261205.md).
+
 The pre-registered `tier=maximum` construction control was then screened on the
 same armchair protocol. It had 1/4 image-quality passes, 0/4 cost passes, and
 0/4 full-gate passes; its only quality pass was 6.39% slower than meshoptimizer.
