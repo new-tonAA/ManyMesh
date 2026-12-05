@@ -72,6 +72,12 @@ two long timing repeats were -7.69% and -3.21%, so the safe fallback is not a
 cost pass. Allowing only the small unseen WaterBottle to coarse-render was just
 -1.04% faster and added 0.00006192 FLIP; face count is not a reliable fallback.
 
+The geometry-only follow-up uses source/cluster2 triangle-area loss and a
+conservative calibration envelope, including for unseen assets. It transfers
+the image floor to both scenes, but not the cost floor: display-wall measured
+-4.84%/-7.00% and layered-aisles +0.23%/-1.23% in long repeats. See the
+[geometry proxy screen](tools/mmgeo/GEOMETRY_PROXY_POLICY_SCREEN_20261205.md).
+
 The corrected fair-normal global-chain preflight is now closed as well. On the
 cabinet it reached only 13,566/15,668 faces and was 0.27% faster than the
 same-face meshoptimizer control in the offscreen GPU pass; on the armchair it

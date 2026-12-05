@@ -86,6 +86,11 @@ Keeping every unseen asset at source protects the image floor but is not a
 stable cost win; the two display-wall repeats were -7.69% and -3.21%. A small
 face-count fallback was only -1.04% and worsened FLIP, closing that shortcut.
 
+The geometry-only area-loss predictor transfers image quality to both scenes,
+but not a stable GPU saving. The next candidate must add a measured cost
+feature (tile fan-out, vertex work, or bytes) without losing this quality
+transfer; otherwise this remains a negative quality-model result.
+
 The fixed-tree rechecks already close the two cheapest proxy variants: the
 stored cut is the exact minimax projected-error cut, and a bounding-sphere tile
 fan-out proxy produces only a monotone trade. See the [tree optimum recheck](tools/mmgeo/TREE_CUT_OPTIMUM_RECHECK_20261203.md)

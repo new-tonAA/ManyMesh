@@ -67,6 +67,13 @@ cost gate (-7.69%/-3.21% in two long repeats). A face-count-only exception also
 failed to recover cost, so the active line still lacks a transferable quality
 model.
 
+The geometry-only area-loss proxy is the first quality model that transfers to
+both development scenes without a scene-local asset list. It still fails the
+performance gate: display-wall long repeats were -4.84%/-7.00%, while
+layered-aisles were +0.23%/-1.23%. Keep it as a quality-transfer baseline, not
+the paper method. See the [geometry proxy screen]
+(tools/mmgeo/GEOMETRY_PROXY_POLICY_SCREEN_20261205.md).
+
 A frozen quality-first tie-break was also screened on the two pinned PolyHaven
 development assets. It improved armchair PSNR by only 0.1229 dB while worsening
 FLIP and silhouette error, and improved bronze-ray PSNR by 0.7162 dB while still

@@ -41,6 +41,7 @@ The honest deliverables today are:
 | Area-aware sensitivity cap | Display-wall: −7.41%/−6.86% p50 with −0.010944 dB PSNR and +0.00006450 FLIP; layered-aisles failed quality | **Development signal; no generalization pass** |
 | Area-cap cross-scene transfer | Mixed-scale-derived policy on display-wall: −6.30% short-run p50, −0.066155 dB PSNR, +0.00035373 FLIP | **Closed/quality transfer failure** |
 | Unknown-source safety fallback | Image margin restored, but long p50 deltas were −7.69%/−3.21%; face-count exception only −1.04% | **Incomplete/cost unstable** |
+| Geometry-only area-loss proxy | Image floor transferred to two scenes; GPU p50 −4.84%/−7.00% and +0.23%/−1.23% | **Quality baseline; no cost pass** |
 | Boundary-aware rejected-group retry | Three-axis split enumeration produced identical selected geometry and draw counts on both frozen assets | **Closed/no-op** |
 | Boundary-pressure grouping | Bronze was only 2.57--3.23% faster across two captures but lost 0.698 dB PSNR; armchair was 0.08--0.48% slower with identical quality | **Closed/0 of 2** |
 | Per-triangle tile-footprint grouping | Armchair was identical and 0.10% slower; bronze was 2.37% slower with a 0.073 dB PSNR loss | **Closed/0 of 2** |
