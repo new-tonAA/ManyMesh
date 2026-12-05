@@ -35,6 +35,15 @@ Its decoded image stayed close to float32, so the failure is decode cost rather
 than quantization quality; it is closed as a standalone performance method.
 See the [compact layout screen](tools/mmgeo/COMPACT_VERTEX_LAYOUT_SCREEN_20261205.md).
 
+An isolated sensitivity prepass now derives the source-retention rule instead
+of naming an asset after scoring. On a fixed 200-instance dense scene, the
+generated policy was 5.36% and 8.18% faster in two long repeats, with 0.0083 dB
+lower PSNR and +0.000050 FLIP. This passes the local development gate only;
+the pool is reused and complete selection/upload/frame cost plus independent
+asset confirmation remain open. See the [policy screen]
+(tools/mmgeo/SCALE_SENSITIVITY_MIX_POLICY_SCREEN_20261205.md) and the earlier
+[exploratory screen](tools/mmgeo/SCALE_SENSITIVITY_MIX_EXPLORATORY_SCREEN_20261205.md).
+
 The corrected fair-normal global-chain preflight is now closed as well. On the
 cabinet it reached only 13,566/15,668 faces and was 0.27% faster than the
 same-face meshoptimizer control in the offscreen GPU pass; on the armchair it

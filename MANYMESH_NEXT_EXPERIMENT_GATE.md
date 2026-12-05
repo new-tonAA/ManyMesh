@@ -49,6 +49,17 @@ mobile claim.
 This is a hypothesis, not a SIGGRAPH contribution yet. If the controller does
 not reduce measured cost at the fixed quality floor against official v1.3, the
 candidate closes and the project remains a benchmark/negative-result study.
+
+The first calibration-derived mixed-instance screen now supplies a local
+development pass: an isolated LDR-FLIP sensitivity prepass set the source
+retention rule, and the resulting scale-threshold policy was 5.36% and 8.18%
+faster in two dense Iris Xe repeats while losing only 0.0083 dB PSNR and adding
+0.000050 FLIP. This is not held-out confirmation or a complete-frame result.
+The next experiment must repeat the prepass and policy on a new licensed asset
+split, include CPU selection/upload/presentation cost, and compare against
+QEM/meshoptimizer and the declared AA controls before this line can advance.
+See the [policy screen](tools/mmgeo/SCALE_SENSITIVITY_MIX_POLICY_SCREEN_20261205.md).
+
 The fixed-tree rechecks already close the two cheapest proxy variants: the
 stored cut is the exact minimax projected-error cut, and a bounding-sphere tile
 fan-out proxy produces only a monotone trade. See the [tree optimum recheck](tools/mmgeo/TREE_CUT_OPTIMUM_RECHECK_20261203.md)

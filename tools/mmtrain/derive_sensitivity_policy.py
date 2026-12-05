@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Derive a source-retention policy from a calibration sensitivity receipt."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("receipt", type=Path)
+    parser.add_argument("--calibration-assets", nargs="+", required=True)
+    parser.add_argument("--heldout-assets", nargs="+", required=True)
+    parser.add_argument("--margin", type=float, default=0.10)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    if args.margin < 0:
+        parser.error("margin must be non-negative")
+    payload = json.loads(args.receipt.read_text(encoding="utf-8"))
+    rows = payload["rows"]
+    calibration = set(args.calibration_assets)
+    heldout = set(args.heldout_assets)
+    if calibration & heldout:
+        parser.error("calibration and held-out assets must be disjoint")
+    if not calibration <= set(rows) or not heldout <= set(rows):
+        parser.error("all requested assets must appear in the receipt")
+    calibration_values = {asset: float(rows[asset]["mean_ldr_flip"])
+                          for asset in sorted(calibration)}
+    floor = max(calibration_values.values())
+    threshold = floor * (1.0 + args.margin)
+    heldout_values = {asset: float(rows[asset]["mean_ldr_flip"])
+                      for asset in sorted(heldout)}
+    retained_source = sorted(asset for asset, value in heldout_values.items()
+                             if value > threshold)
+    result = {
+        "status": "sensitivity_policy_derived",
+        "receipt": {"path": str(args.receipt), "sha256": sha(args.receipt)},
+        "calibration_assets": sorted(calibration),
+        "heldout_assets": sorted(heldout),
+        "calibration_mean_ldr_flip": calibration_values,
+        "calibration_max_mean_ldr_flip": floor,
+        "margin": args.margin,
+        "threshold": threshold,
+        "heldout_mean_ldr_flip": heldout_values,
+        "retained_source_assets": retained_source,
+        "coarse_eligible_assets": sorted(heldout - set(retained_source)),
+        "rule": "retain source when isolated mean LDR-FLIP exceeds calibration max times (1+margin)",
+    }
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

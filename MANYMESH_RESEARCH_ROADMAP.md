@@ -33,6 +33,15 @@ cost win. Close this engineering control and keep the single quality-floor
 controller as the only active line. See the [compact layout screen]
 (tools/mmgeo/COMPACT_VERTEX_LAYOUT_SCREEN_20261205.md).
 
+The active line now has a calibration-derived positive development result from
+a dense mixed scene. An isolated source-versus-cluster2 sensitivity prepass
+automatically retained `StainedGlassLamp`; the resulting scale `<= 0.48`
+policy was 5.36% and 8.18% faster in two long Iris Xe repeats while losing
+0.0083 dB PSNR and adding 0.000050 FLIP. This is a local development pass, not
+held-out confirmation: the next gate must apply the frozen prepass to a new
+licensed asset split and include complete selection/upload/frame cost. See the
+[policy screen](tools/mmgeo/SCALE_SENSITIVITY_MIX_POLICY_SCREEN_20261205.md).
+
 A frozen quality-first tie-break was also screened on the two pinned PolyHaven
 development assets. It improved armchair PSNR by only 0.1229 dB while worsening
 FLIP and silhouette error, and improved bronze-ray PSNR by 0.7162 dB while still
