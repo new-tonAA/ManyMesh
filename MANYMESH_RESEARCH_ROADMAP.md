@@ -57,6 +57,11 @@ the quality floor. Keep this as a conditional development result; it is not a
 SIGGRAPH or cross-asset claim. See the [area-policy screen]
 (tools/mmgeo/SCALE_SENSITIVITY_AREA_POLICY_SCREEN_20261205.md).
 
+The actual cross-scene transfer was then falsified: mixed-scale-derived caps
+applied unchanged to display-wall lost 0.066155 dB PSNR and added 0.00035373
+FLIP despite a 6.30% short-run speedup. The positive display-wall result is
+therefore scene-calibrated development evidence only.
+
 A frozen quality-first tie-break was also screened on the two pinned PolyHaven
 development assets. It improved armchair PSNR by only 0.1229 dB while worsening
 FLIP and silhouette error, and improved bronze-ray PSNR by 0.7162 dB while still

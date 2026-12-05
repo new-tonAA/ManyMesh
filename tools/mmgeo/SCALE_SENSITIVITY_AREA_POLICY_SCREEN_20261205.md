@@ -60,6 +60,16 @@ This control fails both the quality-and-cost gate even though one timing repeat
 exceeds 5%; it is retained to prevent promoting the display-wall result as a
 general method.
 
+## Cross-scene transfer
+
+To test generalization without scene-local calibration, the mixed-scale
+sensitivity receipt was used to derive the same floor/exponent-2 policy and
+then applied unchanged to display-wall. The short screen was 6.3027% faster,
+but lost 0.066155 dB PSNR, lost 0.00032286 SSIM, added 0.00035373 FLIP, and
+added 0.00009187 silhouette XOR. This fails the quality floor. The display-wall
+positive result therefore depends on scene-local calibration and is not a
+held-out transfer result.
+
 ## Reproduction
 
 ```powershell
@@ -82,6 +92,11 @@ python tools/mmtrain/bench_scale_quality_floor_mix.py `
 
 Repeat B uses the same command with output suffix `long-b`.
 
+The cross-scene check used the mixed-scale receipt and the same derivation
+arguments, then ran the display-wall command with
+`--sensitivity-policy out/asset-lod-sensitivity-mixed-area-transfer-policy-20261205.json`
+and a 16-frame, two-batch output.
+
 | Artifact | SHA-256 |
 |---|---|
 | Display-wall area policy | `c6184c55b138a684b5f41ca93867bf4edd5187b09ca0e9c39b650acfa9604b86` |
@@ -91,6 +106,8 @@ Repeat B uses the same command with output suffix `long-b`.
 | Layered-aisles area policy | `9ea1977c25d021297c85ad82ec91209e90fcbc5ceeab2e926bb6d4d69fa4722d` |
 | Layered-aisles long A control | `ffc31e9b89758f651d7754b9d7fa812ab38efc53770365244bc36c51c7609b0d` |
 | Layered-aisles long B control | `c1bd01a4e1618b229fd8d8810a10061e72984c3d757fcec5fa0c4100b55ea69a` |
+| Mixed-scale-derived transfer policy | `e7ef206ccb7fdc36c7b4d782d6ab45b03e43a87d45cbb9bc35c22f42dc04ce33` |
+| Cross-scene transfer short | `bb9060adee8df3d71c3ba5b406ed848b9872682c9ed96093ab4946154eb6a985` |
 
 Raw receipts remain under ignored `out/` paths. The source scripts and this
 decision record are the reviewed artifacts.

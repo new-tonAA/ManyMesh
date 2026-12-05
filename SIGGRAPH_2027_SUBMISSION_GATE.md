@@ -39,6 +39,7 @@ The honest deliverables today are:
 | Scale/sensitivity mixed LOD | Calibration-derived policy: −5.36%/−8.18% p50 in two dense repeats, −0.0083 dB PSNR, +0.000050 FLIP | **Development pass; held-out confirmation and complete cost pending** |
 | Scale/sensitivity transfer | Display-wall default rule failed the quality floor; absolute FLIP floor recovered quality but measured −4.7552%/−5.4837% p50 in two long repeats | **Incomplete; no transfer or SIGGRAPH pass** |
 | Area-aware sensitivity cap | Display-wall: −7.41%/−6.86% p50 with −0.010944 dB PSNR and +0.00006450 FLIP; layered-aisles failed quality | **Development signal; no generalization pass** |
+| Area-cap cross-scene transfer | Mixed-scale-derived policy on display-wall: −6.30% short-run p50, −0.066155 dB PSNR, +0.00035373 FLIP | **Closed/quality transfer failure** |
 | Boundary-aware rejected-group retry | Three-axis split enumeration produced identical selected geometry and draw counts on both frozen assets | **Closed/no-op** |
 | Boundary-pressure grouping | Bronze was only 2.57--3.23% faster across two captures but lost 0.698 dB PSNR; armchair was 0.08--0.48% slower with identical quality | **Closed/0 of 2** |
 | Per-triangle tile-footprint grouping | Armchair was identical and 0.10% slower; bronze was 2.37% slower with a 0.073 dB PSNR loss | **Closed/0 of 2** |

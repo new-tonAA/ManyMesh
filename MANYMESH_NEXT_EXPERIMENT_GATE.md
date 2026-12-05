@@ -76,6 +76,12 @@ licensed split and include complete selection/upload/presentation cost; do not
 promote the single-scene speedup. See the [area-policy record]
 (tools/mmgeo/SCALE_SENSITIVITY_AREA_POLICY_SCREEN_20261205.md).
 
+The first no-recalibration transfer is closed: mixed-scale-derived caps applied
+to display-wall were 6.30% faster but failed the image floor by -0.066155 dB
+PSNR and +0.00035373 FLIP. A surviving candidate must learn or measure its
+quality model on calibration assets and then pass a separately licensed,
+scene-held-out set without changing the rule.
+
 The fixed-tree rechecks already close the two cheapest proxy variants: the
 stored cut is the exact minimax projected-error cut, and a bounding-sphere tile
 fan-out proxy produces only a monotone trade. See the [tree optimum recheck](tools/mmgeo/TREE_CUT_OPTIMUM_RECHECK_20261203.md)

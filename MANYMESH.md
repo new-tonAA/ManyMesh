@@ -62,6 +62,11 @@ were 0.48), where the quality floor failed. This is one positive development
 scene, not a generalization or SIGGRAPH pass. See the [area-policy screen]
 (tools/mmgeo/SCALE_SENSITIVITY_AREA_POLICY_SCREEN_20261205.md).
 
+The true cross-scene check is negative: a policy derived from mixed-scale and
+applied unchanged to display-wall was 6.30% faster in a short run but lost
+0.066155 dB PSNR and added 0.00035373 FLIP. The display-wall gain therefore
+requires scene-local calibration and is not held-out evidence.
+
 The corrected fair-normal global-chain preflight is now closed as well. On the
 cabinet it reached only 13,566/15,668 faces and was 0.27% faster than the
 same-face meshoptimizer control in the offscreen GPU pass; on the armchair it
