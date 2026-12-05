@@ -53,6 +53,15 @@ development: the next run must use a new licensed split and complete
 selection/upload/presentation accounting. See the [display-wall transfer
 screen](tools/mmgeo/SCALE_SENSITIVITY_DISPLAY_WALL_TRANSFER_20261205.md).
 
+The next controlled extension makes the sensitivity rule scale-aware instead
+of retaining an entire asset at source. With a frozen projected-area exponent
+of 2 and the same `0.000100` FLIP floor, display-wall improved to 7.41% and
+6.86% faster in two long repeats, with -0.010944 dB PSNR and +0.00006450 FLIP.
+The identical rule reduced to the failed default on layered-aisles (all caps
+were 0.48), where the quality floor failed. This is one positive development
+scene, not a generalization or SIGGRAPH pass. See the [area-policy screen]
+(tools/mmgeo/SCALE_SENSITIVITY_AREA_POLICY_SCREEN_20261205.md).
+
 The corrected fair-normal global-chain preflight is now closed as well. On the
 cabinet it reached only 13,566/15,668 faces and was 0.27% faster than the
 same-face meshoptimizer control in the offscreen GPU pass; on the armchair it

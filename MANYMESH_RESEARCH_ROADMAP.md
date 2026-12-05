@@ -49,6 +49,14 @@ an absolute FLIP floor of `0.000100` restored image metrics but produced only
 pass or a SIGGRAPH claim. See the [display-wall transfer screen]
 (tools/mmgeo/SCALE_SENSITIVITY_DISPLAY_WALL_TRANSFER_20261205.md).
 
+An area-aware extension now converts the isolated sensitivity into a per-asset
+coarse-scale cap using a frozen exponent of 2. It passed two display-wall long
+repeats at -7.41%/-6.86% GPU p50 with -0.010944 dB PSNR and +0.00006450 FLIP,
+but the same rule collapsed to the failed default on layered-aisles and lost
+the quality floor. Keep this as a conditional development result; it is not a
+SIGGRAPH or cross-asset claim. See the [area-policy screen]
+(tools/mmgeo/SCALE_SENSITIVITY_AREA_POLICY_SCREEN_20261205.md).
+
 A frozen quality-first tie-break was also screened on the two pinned PolyHaven
 development assets. It improved armchair PSNR by only 0.1229 dB while worsening
 FLIP and silhouette error, and improved bronze-ray PSNR by 0.7162 dB while still

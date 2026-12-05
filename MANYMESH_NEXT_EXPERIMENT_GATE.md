@@ -68,6 +68,14 @@ threshold sweep or call this a SIGGRAPH result. The next gate is a new licensed
 split with complete selection/upload/presentation cost and a predeclared floor.
 See the [display-wall transfer record](tools/mmgeo/SCALE_SENSITIVITY_DISPLAY_WALL_TRANSFER_20261205.md).
 
+The frozen follow-up is an area-aware cap, not a threshold sweep: with
+reference scale `0.48`, absolute FLIP floor `0.000100`, and exponent `2`, it
+passed two display-wall development repeats but reduced to the failed default
+on layered-aisles. The next gate must test this exact rule on an untouched
+licensed split and include complete selection/upload/presentation cost; do not
+promote the single-scene speedup. See the [area-policy record]
+(tools/mmgeo/SCALE_SENSITIVITY_AREA_POLICY_SCREEN_20261205.md).
+
 The fixed-tree rechecks already close the two cheapest proxy variants: the
 stored cut is the exact minimax projected-error cut, and a bounding-sphere tile
 fan-out proxy produces only a monotone trade. See the [tree optimum recheck](tools/mmgeo/TREE_CUT_OPTIMUM_RECHECK_20261203.md)

@@ -55,13 +55,19 @@ def dense_scale_instances(scene, count):
             for asset, values in groups.items()}
 
 
-def split_plan(device, buffers, groups, threshold, excluded_assets=()):
+def split_plan(device, buffers, groups, threshold, excluded_assets=(), policy=None):
     """Create source/cluster2 draws and return their transform buffers."""
     draws = []
     transform_buffers = []
+    scale_caps = {} if policy is None else policy.get("coarse_scale_max_by_asset", {})
     for asset, values in groups.items():
-        near = values if asset in excluded_assets else values[values[:, 3] > threshold]
-        far = values[values[:, 3] <= threshold] if asset not in excluded_assets else values[:0]
+        if asset in scale_caps:
+            cap = float(scale_caps[asset])
+            near = values[values[:, 3] > cap]
+            far = values[values[:, 3] <= cap]
+        else:
+            near = values if asset in excluded_assets else values[values[:, 3] > threshold]
+            far = values[values[:, 3] <= threshold] if asset not in excluded_assets else values[:0]
         for kind, selected in (("source", near), ("cluster2", far)):
             if len(selected) == 0:
                 continue
@@ -156,7 +162,7 @@ def main():
     candidates = {"source": (source, source_transform_buffers)}
     for threshold in args.thresholds:
         candidates[f"mix_le_{threshold:g}"] = split_plan(
-            device, buffers, groups, threshold, excluded_assets)
+            device, buffers, groups, threshold, excluded_assets, policy)
     rows = {}
     for eye_index, eye in enumerate(eyes):
         raster.camera_at(eye)
