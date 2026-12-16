@@ -95,6 +95,45 @@ preference, or real-time rendering. Its handling of wild inputs is relevant
 prior art; this result does not establish that its implementation reproduces
 the paper's method.
 
+## Follow-up implementation-conformance audit
+
+The eight strictly eligible assets all entered the port's simplifier as one
+physical connected component and generated zero virtual edges. Therefore this
+quality screen did not exercise the paper's triangle-distance virtual-edge
+construction for joining disconnected components. The radius heuristic is
+present in the port, but it had no effect on the eight ranked outputs. The
+source receipt reports `componentCount: 1` and `generatedVirtualEdges: 0` for
+each of them.
+
+Across all 14 receipt entries, four inputs generated virtual edges:
+`Drill_01` (2,261 edges, 22 components), `brass_vase_04` (293, 2),
+`bronze_ray_statue` (29, 3), and `ceramic_vase_04` (944, 2). None passed the
+strict gate. `brass_vase_04` reached its exact 1,380-face target but changed
+the boundary; `Drill_01` had 16 non-manifold edges, changed the boundary, and
+missed the target by one; the other two changed the boundary and missed by one.
+Thus the screen has **0/4 strict-eligible virtual-edge outputs**, while all
+eight ranked outputs have zero virtual edges. The reported image-quality
+ranking cannot be used as evidence for or against the paper's defining
+multi-component operation. These are outcomes for this community port and
+asset/budget configuration, not the authors' method.
+
+The inspected code does implement the paper's broad quadric pattern: accumulated
+plane quadrics are combined across collapses, while a boundary area quadric is
+computed for each candidate rather than accumulated into the vertex state.
+The port also adds sliver-collapse rejection with its own scale-invariant
+threshold. The published score does not isolate how much that extra guard
+changes the collapse history. See the pinned
+[candidate and area-quadric code](https://github.com/illusioneering/textured-mesh-simplification/blob/3b9195cb75cf32014bf7a0ff0b1e42f94ecc5fe9/src/simplification/simplifier.ts),
+[quadric accumulation code](https://github.com/illusioneering/textured-mesh-simplification/blob/3b9195cb75cf32014bf7a0ff0b1e42f94ecc5fe9/src/simplification/mesh.ts),
+and [port-specific adaptations](https://github.com/illusioneering/textured-mesh-simplification/blob/3b9195cb75cf32014bf7a0ff0b1e42f94ecc5fe9/README.md).
+
+The author publication page inspected for this audit links the paper and
+publisher but lists no source-code artifact; the paper PDF likewise contains
+no code link. This is a bounded public-source check, not proof that no private
+or unindexed implementation exists. Treat the current result as a comparison
+against this identified third-party configuration, not as a reproduction of
+the complete 2025 method or evidence about its defining virtual-edge mechanism.
+
 ## Reproduction and hashes
 
 See the [frozen protocol](WILD_MESH_BASELINE_PROTOCOL_20261217.md) and the
