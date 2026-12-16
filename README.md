@@ -22,6 +22,14 @@ coverage. This is a development figure, not a benchmark result. See the
 | **26.155 ms to 6.657 ms** raster interval at 10,000 instances | Standard meshoptimizer cut on BarramundiFish, 1280×720, 4× MSAA, Iris Xe. Single-view desktop raster timing. [Instance-scale report](tools/mmtrain/INSTANCE_SCALE_BARRAMUNDIFISH_SCREEN_20261125.md) |
 
 ## Current findings
+**External simplification baseline (2026-12-17).** Among the eight outputs
+  passing exact-face, topology, and boundary checks, the pinned third-party
+  Wild Mesh implementation scored **+9.56 dB PSNR** over current ManyMesh and
+  **+4.54 dB** over preserve-border QEM. It does not dominate meshoptimizer:
+  PSNR is uncertain, 1024 px SSIM favors meshoptimizer, and only LDR-FLIP has
+  a small stable advantage. Six of 14 outputs were ineligible. This is exposed,
+  geometry-only development evidence, not a new method or rendering result.
+  [Protocol](tools/mmtrain/WILD_MESH_BASELINE_PROTOCOL_20261217.md) | [results](tools/mmtrain/WILD_MESH_BASELINE_RESULT_20261217.md) | [raw receipt](tools/mmtrain/wild_mesh_baseline_result_20261217.json)
 
 - On eight matching models at 640×360, 4× MSAA and equal faces, giving
   independent groups the face quotas found by a global locked solve added
