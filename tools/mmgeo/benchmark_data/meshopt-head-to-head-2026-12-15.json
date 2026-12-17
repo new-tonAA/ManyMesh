@@ -1,0 +1,268 @@
+{
+  "scope": "same source, per-view exact face count; geometry-only filtered coverage+depth SSE, 128px, 3x raster, Gaussian sigma .9; not color/perceptual quality",
+  "meshoptimizer_helper": "tools\\mmtrain\\meshopt_simplify.cjs",
+  "assets": {
+    "monkey": {
+      "requested_faces": 15696,
+      "frames": [
+        {
+          "frame": 0,
+          "angle": 2.13,
+          "equal_budget": true,
+          "methods": {
+            "corner": {
+              "faces": 15696,
+              "sse": 0.05092374001868614
+            },
+            "cumulative": {
+              "faces": 15696,
+              "sse": 3.1711932085508116e-05
+            },
+            "meshoptimizer": {
+              "faces": 15696,
+              "sse": 0.0,
+              "requested_faces": 15696,
+              "reported_error": 0
+            }
+          }
+        },
+        {
+          "frame": 1,
+          "angle": 2.1999999999999997,
+          "equal_budget": true,
+          "methods": {
+            "corner": {
+              "faces": 15696,
+              "sse": 0.00013915936170531224
+            },
+            "cumulative": {
+              "faces": 15696,
+              "sse": 1.9043797111018304e-06
+            },
+            "meshoptimizer": {
+              "faces": 15696,
+              "sse": 0.0,
+              "requested_faces": 15696,
+              "reported_error": 0
+            }
+          }
+        },
+        {
+          "frame": 2,
+          "angle": 2.27,
+          "equal_budget": true,
+          "methods": {
+            "corner": {
+              "faces": 15696,
+              "sse": 0.010491986542333728
+            },
+            "cumulative": {
+              "faces": 15696,
+              "sse": 2.465744062757533e-06
+            },
+            "meshoptimizer": {
+              "faces": 15696,
+              "sse": 0.0,
+              "requested_faces": 15696,
+              "reported_error": 0
+            }
+          }
+        },
+        {
+          "frame": 3,
+          "angle": 2.34,
+          "equal_budget": true,
+          "methods": {
+            "corner": {
+              "faces": 15696,
+              "sse": 0.003366096098221021
+            },
+            "cumulative": {
+              "faces": 15696,
+              "sse": 7.90435014109149e-06
+            },
+            "meshoptimizer": {
+              "faces": 15696,
+              "sse": 0.0,
+              "requested_faces": 15696,
+              "reported_error": 0
+            }
+          }
+        },
+        {
+          "frame": 4,
+          "angle": 2.41,
+          "equal_budget": true,
+          "methods": {
+            "corner": {
+              "faces": 15696,
+              "sse": 0.03531524715614742
+            },
+            "cumulative": {
+              "faces": 15696,
+              "sse": 7.883033673855646e-06
+            },
+            "meshoptimizer": {
+              "faces": 15696,
+              "sse": 0.0,
+              "requested_faces": 15696,
+              "reported_error": 0
+            }
+          }
+        },
+        {
+          "frame": 5,
+          "angle": 2.48,
+          "equal_budget": true,
+          "methods": {
+            "corner": {
+              "faces": 15696,
+              "sse": 0.004727009100467697
+            },
+            "cumulative": {
+              "faces": 15696,
+              "sse": 4.276847087830279e-06
+            },
+            "meshoptimizer": {
+              "faces": 15696,
+              "sse": 0.0,
+              "requested_faces": 15696,
+              "reported_error": 0
+            }
+          }
+        }
+      ]
+    },
+    "pirate": {
+      "requested_faces": 4962,
+      "frames": [
+        {
+          "frame": 0,
+          "angle": 2.13,
+          "equal_budget": true,
+          "methods": {
+            "corner": {
+              "faces": 4962,
+              "sse": 0.24149486433962075
+            },
+            "cumulative": {
+              "faces": 4962,
+              "sse": 0.00043333799720314916
+            },
+            "meshoptimizer": {
+              "faces": 4962,
+              "sse": 2.513088993755285e-09,
+              "requested_faces": 4962,
+              "reported_error": 0
+            }
+          }
+        },
+        {
+          "frame": 1,
+          "angle": 2.1999999999999997,
+          "equal_budget": true,
+          "methods": {
+            "corner": {
+              "faces": 4962,
+              "sse": 0.38099370099453433
+            },
+            "cumulative": {
+              "faces": 4962,
+              "sse": 2.1362348903838915e-05
+            },
+            "meshoptimizer": {
+              "faces": 4962,
+              "sse": 1.853019892409811e-08,
+              "requested_faces": 4962,
+              "reported_error": 0
+            }
+          }
+        },
+        {
+          "frame": 2,
+          "angle": 2.27,
+          "equal_budget": true,
+          "methods": {
+            "corner": {
+              "faces": 4962,
+              "sse": 0.1995085235676883
+            },
+            "cumulative": {
+              "faces": 4962,
+              "sse": 3.700402179336386e-05
+            },
+            "meshoptimizer": {
+              "faces": 4962,
+              "sse": 2.420915383187394e-09,
+              "requested_faces": 4962,
+              "reported_error": 0
+            }
+          }
+        },
+        {
+          "frame": 3,
+          "angle": 2.34,
+          "equal_budget": true,
+          "methods": {
+            "corner": {
+              "faces": 4962,
+              "sse": 1.250157693103779
+            },
+            "cumulative": {
+              "faces": 4962,
+              "sse": 0.026833386987497196
+            },
+            "meshoptimizer": {
+              "faces": 4962,
+              "sse": 0.0017759304047379205,
+              "requested_faces": 4962,
+              "reported_error": 0
+            }
+          }
+        },
+        {
+          "frame": 4,
+          "angle": 2.41,
+          "equal_budget": true,
+          "methods": {
+            "corner": {
+              "faces": 4962,
+              "sse": 0.17738577154988489
+            },
+            "cumulative": {
+              "faces": 4962,
+              "sse": 0.00034437583451616256
+            },
+            "meshoptimizer": {
+              "faces": 4962,
+              "sse": 7.1557951898953334e-09,
+              "requested_faces": 4962,
+              "reported_error": 0
+            }
+          }
+        },
+        {
+          "frame": 5,
+          "angle": 2.48,
+          "equal_budget": true,
+          "methods": {
+            "corner": {
+              "faces": 4962,
+              "sse": 0.48583281845260173
+            },
+            "cumulative": {
+              "faces": 4962,
+              "sse": 0.4726705910597765
+            },
+            "meshoptimizer": {
+              "faces": 4962,
+              "sse": 2.303543039534737e-09,
+              "requested_faces": 4962,
+              "reported_error": 0
+            }
+          }
+        }
+      ]
+    }
+  }
+}
