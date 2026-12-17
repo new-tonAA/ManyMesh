@@ -1,0 +1,15 @@
+{
+  "time_screen_candidate_assets": [
+    "Avocado",
+    "BarramundiFish",
+    "GlassVaseFlowers",
+    "IridescenceLamp",
+    "Lantern",
+    "SheenChair",
+    "SheenCloth",
+    "ToyCar",
+    "WaterBottle"
+  ],
+  "original_preflight_sha256": "48ec81a65fb13690943b179917b4c42fe0016ce9cce0254b80f64cfee8996d10",
+  "strict_exact_face_topology_boundary_assets": []
+}

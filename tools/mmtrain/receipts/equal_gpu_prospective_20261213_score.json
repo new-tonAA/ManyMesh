@@ -1,0 +1,173 @@
+{
+  "status": "prospective_desktop_development_screen_scored",
+  "decision": "close_cluster2_msaa4_equal_gpu_time_configuration",
+  "protocol_sha256": "6f3241f537a1cd706a0c9fc5d841b1929b76067b014647fb034302922631ab1a",
+  "preflight_sha256": "af7e7c79a856a86fafce249b9bbd52705ade606bd9a925575d8f81c95bd87d95",
+  "capture_sha256": "ba74374f744cd41eb6b0e4fdb1828f8ccbeeb620e615c5b1b9511f6561c1abfe",
+  "capture_runner_sha256": "d8c35a7970e825552025116b18cf538c94acd809200e08359ce52e31d49c2c41",
+  "adapter": {
+    "vendor": "31.0.101.4502",
+    "architecture": "",
+    "device": "Intel(R) Iris(R) Xe Graphics",
+    "description": "",
+    "stackgroup_min_size": 4,
+    "stackgroup_max_size": 128,
+    "vendor_id": 32902,
+    "device_id": 42912,
+    "adapter_type": "IntegratedGPU",
+    "backend_type": "D3D12"
+  },
+  "quality_margins": {
+    "psnr_db": -0.1,
+    "ssim": -0.001,
+    "flip": -0.0001,
+    "silhouette_xor_fraction": 0.0001
+  },
+  "time_match_ratio": [
+    0.9523809523809523,
+    1.05
+  ],
+  "matched_pair_count_all_source_modes": 0,
+  "matched_view_count_best_source_control": 0,
+  "all_metric_wins_best_source_control": 0,
+  "pass_rate_best_source_control": 0.0,
+  "layouts_passing_quality_majority": 0,
+  "layouts_passing_timing_stability_majority": 0,
+  "layout_results": {
+    "display-wall": {
+      "matched_views": 0,
+      "wins": 0,
+      "majority_pass": false,
+      "stable_matched_views": 0,
+      "timing_stable_majority": false
+    },
+    "layered-aisles": {
+      "matched_views": 0,
+      "wins": 0,
+      "majority_pass": false,
+      "stable_matched_views": 0,
+      "timing_stable_majority": false
+    },
+    "mixed-scale": {
+      "matched_views": 0,
+      "wins": 0,
+      "majority_pass": false,
+      "stable_matched_views": 0,
+      "timing_stable_majority": false
+    },
+    "mixed-scale-alt": {
+      "matched_views": 0,
+      "wins": 0,
+      "majority_pass": false,
+      "stable_matched_views": 0,
+      "timing_stable_majority": false
+    }
+  },
+  "best_control_per_view": [
+    {
+      "scene": "display-wall",
+      "view_index": 0,
+      "matched": false,
+      "all_metric_win": false,
+      "candidate_gpu_p50_ms": 0.552838528169632,
+      "candidate_batch_spread": 0.03143887925783628
+    },
+    {
+      "scene": "display-wall",
+      "view_index": 1,
+      "matched": false,
+      "all_metric_win": false,
+      "candidate_gpu_p50_ms": 0.5717447777080535,
+      "candidate_batch_spread": 0.13474048128098998
+    },
+    {
+      "scene": "display-wall",
+      "view_index": 2,
+      "matched": false,
+      "all_metric_win": false,
+      "candidate_gpu_p50_ms": 0.5198958206405639,
+      "candidate_batch_spread": 0.03187490602916867
+    },
+    {
+      "scene": "layered-aisles",
+      "view_index": 0,
+      "matched": false,
+      "all_metric_win": false,
+      "candidate_gpu_p50_ms": 0.5233854038887025,
+      "candidate_batch_spread": 0.0754877014418999
+    },
+    {
+      "scene": "layered-aisles",
+      "view_index": 1,
+      "matched": false,
+      "all_metric_win": false,
+      "candidate_gpu_p50_ms": 0.5645833195495605,
+      "candidate_batch_spread": 0.14026501685211704
+    },
+    {
+      "scene": "layered-aisles",
+      "view_index": 2,
+      "matched": false,
+      "all_metric_win": false,
+      "candidate_gpu_p50_ms": 0.5462239449977875,
+      "candidate_batch_spread": 0.07929767641585954
+    },
+    {
+      "scene": "mixed-scale",
+      "view_index": 0,
+      "matched": false,
+      "all_metric_win": false,
+      "candidate_gpu_p50_ms": 0.7324218571186065,
+      "candidate_batch_spread": 0.037468746698594915
+    },
+    {
+      "scene": "mixed-scale",
+      "view_index": 1,
+      "matched": false,
+      "all_metric_win": false,
+      "candidate_gpu_p50_ms": 0.6953906080226898,
+      "candidate_batch_spread": 0.1186707673842923
+    },
+    {
+      "scene": "mixed-scale",
+      "view_index": 2,
+      "matched": false,
+      "all_metric_win": false,
+      "candidate_gpu_p50_ms": 0.7117708159561157,
+      "candidate_batch_spread": 0.12023774365032479
+    },
+    {
+      "scene": "mixed-scale-alt",
+      "view_index": 0,
+      "matched": false,
+      "all_metric_win": false,
+      "candidate_gpu_p50_ms": 0.7812499809265137,
+      "candidate_batch_spread": 0.09465322742140043
+    },
+    {
+      "scene": "mixed-scale-alt",
+      "view_index": 1,
+      "matched": false,
+      "all_metric_win": false,
+      "candidate_gpu_p50_ms": 0.6784114417705536,
+      "candidate_batch_spread": 0.0581750667233977
+    },
+    {
+      "scene": "mixed-scale-alt",
+      "view_index": 2,
+      "matched": false,
+      "all_metric_win": false,
+      "candidate_gpu_p50_ms": 0.6702083169708252,
+      "candidate_batch_spread": 0.03512444754594095
+    }
+  ],
+  "all_matched_source_pairs": [],
+  "limits": [
+    "Reused development assets and overlapping synthetic layouts, not independent asset samples.",
+    "Whole-layout flat-grayscale captures do not support per-asset image-quality attribution.",
+    "GPU pass times exclude CPU selection, submission, presentation, power, and complete frame cost.",
+    "The preflight permits boundary-edge count preservation rather than exact boundary-edge identity; no crack-free guarantee is established.",
+    "This is a geometry/AA baseline screen, not a novel algorithm or a mobile result.",
+    "LPIPS, temporal metrics, and human preference were not measured."
+  ]
+}
