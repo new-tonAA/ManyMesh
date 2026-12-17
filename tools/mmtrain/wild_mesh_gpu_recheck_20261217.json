@@ -1,0 +1,3521 @@
+{
+  "status": "complete",
+  "protocol_sha256": "5a97c47cf0376c695842308c96e76620454165be7e92916e73857b576264c085",
+  "aggregator_sha256": "4d46b415ca3b396ac46b26f08a568dd43b59f12293a6b6b491cc4cb87bdd92a1",
+  "input_manifest_sha256": "9e8fcc31b34a7e4f82b0c109991372bda8c80e6dca63fd366d73a7502ff69bd3",
+  "driver": {
+    "vendor": "31.0.101.4502",
+    "architecture": "",
+    "device": "Intel(R) Iris(R) Xe Graphics",
+    "description": "",
+    "stackgroup_min_size": 4,
+    "stackgroup_max_size": 128,
+    "vendor_id": 32902,
+    "device_id": 42912,
+    "adapter_type": "IntegratedGPU",
+    "backend_type": "D3D12"
+  },
+  "capture_settings": {
+    "size": [
+      256,
+      256
+    ],
+    "eyes": [
+      [
+        1.3,
+        0.55,
+        2.8
+      ],
+      [
+        -1.3,
+        0.55,
+        2.8
+      ],
+      [
+        0.0,
+        1.4,
+        2.8
+      ]
+    ],
+    "frames": 16,
+    "batches": 3,
+    "msaa": 4
+  },
+  "metric_definition": "Each simplified candidate is compared to the same normalized full-source render per asset/view; reported paired deltas are Wild Mesh minus meshoptimizer after averaging its three views within each asset.",
+  "aggregate": {
+    "assets": 8,
+    "gpu_ratio_geometric_mean": 1.0073856350268937,
+    "gpu_ratio_geometric_mean_asset_bootstrap_95pct_ci": [
+      0.9990451919339985,
+      1.015795707593558
+    ],
+    "assets_at_least_5pct_faster": 0,
+    "assets_faster": 2,
+    "paired_mean_deltas": {
+      "psnr_db": {
+        "mean": -1.3654334349055137,
+        "asset_bootstrap_95pct_ci": [
+          -1.9476282998899919,
+          -0.8021074841451892
+        ],
+        "wins": 0
+      },
+      "ssim": {
+        "mean": -0.0026058903854405957,
+        "asset_bootstrap_95pct_ci": [
+          -0.004294323653695642,
+          -0.0010810448713527848
+        ],
+        "wins": 0
+      },
+      "ldr_flip": {
+        "mean": 0.0012349923121672199,
+        "asset_bootstrap_95pct_ci": [
+          0.0006434635801307626,
+          0.0018976167874995482
+        ],
+        "wins": 0
+      },
+      "silhouette_xor_fraction": {
+        "mean": 7.629394531250003e-05,
+        "asset_bootstrap_95pct_ci": [
+          -1.716613769531251e-05,
+          0.0001710255940755208
+        ],
+        "wins": 4
+      }
+    },
+    "frozen_gate": {
+      "gpu_ratio_geometric_mean_max": 0.95,
+      "assets_at_least_5pct_faster_min": 6,
+      "minimum_quality_deltas": {
+        "psnr_db": -0.1,
+        "ssim": -0.001,
+        "ldr_flip": -0.0001,
+        "silhouette_xor_fraction": -0.0001
+      }
+    }
+  },
+  "decision": "fail",
+  "per_asset": [
+    {
+      "asset": "carved_wooden_elephant",
+      "faces": 1376,
+      "wild_mesh_gpu_p50_ms": 0.14765624639511107,
+      "meshoptimizer_gpu_p50_ms": 0.14979166300964356,
+      "wild_over_meshoptimizer_gpu_ratio": 0.9857440890125173,
+      "wild_minus_meshoptimizer": {
+        "psnr_db": -0.9098294356114636,
+        "ssim": -0.00036355662323039883,
+        "ldr_flip": 0.0005565782475642975,
+        "silhouette_xor_fraction": 0.00023905436197916696
+      }
+    },
+    {
+      "asset": "ceramic_vase_01",
+      "faces": 5144,
+      "wild_mesh_gpu_p50_ms": 0.18851562039756775,
+      "meshoptimizer_gpu_p50_ms": 0.1850520788154602,
+      "wild_over_meshoptimizer_gpu_ratio": 1.018716577540107,
+      "wild_minus_meshoptimizer": {
+        "psnr_db": -2.3762113365330038,
+        "ssim": -0.003729129348423843,
+        "ldr_flip": 0.0016686228264696755,
+        "silhouette_xor_fraction": 0.00020345052083333337
+      }
+    },
+    {
+      "asset": "ceramic_vase_02",
+      "faces": 5562,
+      "wild_mesh_gpu_p50_ms": 0.24460936902809144,
+      "meshoptimizer_gpu_p50_ms": 0.24307291073226928,
+      "wild_over_meshoptimizer_gpu_ratio": 1.0063209770730663,
+      "wild_minus_meshoptimizer": {
+        "psnr_db": -0.18167623633514296,
+        "ssim": -0.0072561474014926075,
+        "ldr_flip": 0.002827704174590131,
+        "silhouette_xor_fraction": -5.594889322916674e-05
+      }
+    },
+    {
+      "asset": "ceramic_vase_03",
+      "faces": 5568,
+      "wild_mesh_gpu_p50_ms": 0.1927604119606018,
+      "meshoptimizer_gpu_p50_ms": 0.19041666201782226,
+      "wild_over_meshoptimizer_gpu_ratio": 1.0123085339168492,
+      "wild_minus_meshoptimizer": {
+        "psnr_db": -2.1122388274236954,
+        "ssim": -0.00023943677601168112,
+        "ldr_flip": 5.869027983584777e-05,
+        "silhouette_xor_fraction": -1.0172526041666658e-05
+      }
+    },
+    {
+      "asset": "cross_pein_hammer",
+      "faces": 1060,
+      "wild_mesh_gpu_p50_ms": 0.12156249703216553,
+      "meshoptimizer_gpu_p50_ms": 0.11833333044433594,
+      "wild_over_meshoptimizer_gpu_ratio": 1.027288732394366,
+      "wild_minus_meshoptimizer": {
+        "psnr_db": -1.4153995980148508,
+        "ssim": -0.00043418445224452373,
+        "ldr_flip": 0.0009586073989343714,
+        "silhouette_xor_fraction": -0.0001068115234375
+      }
+    },
+    {
+      "asset": "crowbar_01",
+      "faces": 1148,
+      "wild_mesh_gpu_p50_ms": 0.10643228906822205,
+      "meshoptimizer_gpu_p50_ms": 0.1060416640777588,
+      "wild_over_meshoptimizer_gpu_ratio": 1.0036836935166995,
+      "wild_minus_meshoptimizer": {
+        "psnr_db": -0.806883742664283,
+        "ssim": -0.000999244899571039,
+        "ldr_flip": 0.000694107286790261,
+        "silhouette_xor_fraction": -5.086263020833333e-05
+      }
+    },
+    {
+      "asset": "sweet_potato",
+      "faces": 1020,
+      "wild_mesh_gpu_p50_ms": 0.15640624618148802,
+      "meshoptimizer_gpu_p50_ms": 0.1571093711643219,
+      "wild_over_meshoptimizer_gpu_ratio": 0.9955246146195922,
+      "wild_minus_meshoptimizer": {
+        "psnr_db": -0.5818873226935466,
+        "ssim": -0.004087102214280436,
+        "ldr_flip": 0.0006862156894043049,
+        "silhouette_xor_fraction": 0.0001831054687499999
+      }
+    },
+    {
+      "asset": "wooden_cutting_board",
+      "faces": 1744,
+      "wild_mesh_gpu_p50_ms": 0.12781249687957763,
+      "meshoptimizer_gpu_p50_ms": 0.12653645524406432,
+      "wild_over_meshoptimizer_gpu_ratio": 1.0100843795019552,
+      "wild_minus_meshoptimizer": {
+        "psnr_db": -2.5393409799681237,
+        "ssim": -0.0037383213682702365,
+        "ldr_flip": 0.002429412593748871,
+        "silhouette_xor_fraction": 0.00020853678385416666
+      }
+    }
+  ],
+  "raw_captures": [
+    {
+      "asset": "carved_wooden_elephant",
+      "capture_sha256": "551ce66892e8a822732b5e195ab3991c993e1895955696f846364b4b76adbde9",
+      "capture": {
+        "status": "hardware_multiview_quality_floor_calibration",
+        "adapter": {
+          "vendor": "31.0.101.4502",
+          "architecture": "",
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "description": "",
+          "stackgroup_min_size": 4,
+          "stackgroup_max_size": 128,
+          "vendor_id": 32902,
+          "device_id": 42912,
+          "adapter_type": "IntegratedGPU",
+          "backend_type": "D3D12"
+        },
+        "eyes": [
+          [
+            1.3,
+            0.55,
+            2.8
+          ],
+          [
+            -1.3,
+            0.55,
+            2.8
+          ],
+          [
+            0.0,
+            1.4,
+            2.8
+          ]
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "frames": 16,
+        "batches": 3,
+        "reference": "source",
+        "per_view": [
+          {
+            "label": "source",
+            "mesh_sha256": "0b30a881f5b67c3fc54bf4849658ee22c55f412ad93ad7577fe2f6d3654efac5",
+            "faces": 2752,
+            "p50_gpu_ms": 0.18111978724479677,
+            "p95_gpu_ms": 0.18268749553985594,
+            "p50_submit_and_wait_ms": 5.99439995130524,
+            "p95_submit_and_wait_ms": 48.865090019535266,
+            "submit_ms_samples": [
+              53.62850002711639,
+              5.879499949514866,
+              5.99439995130524
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "source",
+            "mesh_sha256": "0b30a881f5b67c3fc54bf4849658ee22c55f412ad93ad7577fe2f6d3654efac5",
+            "faces": 2752,
+            "p50_gpu_ms": 0.17229166246032715,
+            "p95_gpu_ms": 0.1782838498140335,
+            "p50_submit_and_wait_ms": 5.937799985986203,
+            "p95_submit_and_wait_ms": 6.284480006434023,
+            "submit_ms_samples": [
+              5.937799985986203,
+              6.323000008706003,
+              5.441399989649653
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "source",
+            "mesh_sha256": "0b30a881f5b67c3fc54bf4849658ee22c55f412ad93ad7577fe2f6d3654efac5",
+            "faces": 2752,
+            "p50_gpu_ms": 0.17398437075233458,
+            "p95_gpu_ms": 0.17847916230926514,
+            "p50_submit_and_wait_ms": 5.824799998663366,
+            "p95_submit_and_wait_ms": 5.897159973392263,
+            "submit_ms_samples": [
+              5.905199970584363,
+              5.824799998663366,
+              5.606300022918731
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "63c77b2a4ae753719e99de6bcbddf58f6ce1c9df2bac7d20aef7351121f92150",
+            "faces": 1376,
+            "p50_gpu_ms": 0.15848957946395875,
+            "p95_gpu_ms": 0.15947655860652923,
+            "p50_submit_and_wait_ms": 4.945399996358901,
+            "p95_submit_and_wait_ms": 5.881219997536391,
+            "submit_ms_samples": [
+              4.945399996358901,
+              5.985199997667223,
+              4.862400004640222
+            ],
+            "psnr_db": 32.37386388906274,
+            "ssim": 0.9744103989493986,
+            "ldr_flip": 0.033307190756786495,
+            "silhouette_xor_fraction": 0.002227783203125,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "63c77b2a4ae753719e99de6bcbddf58f6ce1c9df2bac7d20aef7351121f92150",
+            "faces": 1376,
+            "p50_gpu_ms": 0.14973957967758178,
+            "p95_gpu_ms": 0.15830207946853636,
+            "p50_submit_and_wait_ms": 5.170200020074844,
+            "p95_submit_and_wait_ms": 5.51535002887249,
+            "submit_ms_samples": [
+              5.170200020074844,
+              5.553700029850006,
+              4.877300001680851
+            ],
+            "psnr_db": 31.74213007305236,
+            "ssim": 0.971076301301737,
+            "ldr_flip": 0.029781254812450295,
+            "silhouette_xor_fraction": 0.00250244140625,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "63c77b2a4ae753719e99de6bcbddf58f6ce1c9df2bac7d20aef7351121f92150",
+            "faces": 1376,
+            "p50_gpu_ms": 0.14864582970428467,
+            "p95_gpu_ms": 0.14957812134819032,
+            "p50_submit_and_wait_ms": 5.030200001783669,
+            "p95_submit_and_wait_ms": 5.2381900139153,
+            "submit_ms_samples": [
+              4.74999996367842,
+              5.261300015263259,
+              5.030200001783669
+            ],
+            "psnr_db": 32.46200994640601,
+            "ssim": 0.9724757764925104,
+            "ldr_flip": 0.031647667184077924,
+            "silhouette_xor_fraction": 0.0021209716796875,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "adb766a9c9676ae4e8a524db5d2fc95e17cc71a247a94510db7e37b0c066ff51",
+            "faces": 1376,
+            "p50_gpu_ms": 0.15789062114524843,
+            "p95_gpu_ms": 0.1595260377719879,
+            "p50_submit_and_wait_ms": 4.985200008377433,
+            "p95_submit_and_wait_ms": 5.06062000640668,
+            "submit_ms_samples": [
+              4.855600011069328,
+              4.985200008377433,
+              5.069000006187707
+            ],
+            "psnr_db": 30.79257197282804,
+            "ssim": 0.9712973943543731,
+            "ldr_flip": 0.03443146169296474,
+            "silhouette_xor_fraction": 0.0027618408203125,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "adb766a9c9676ae4e8a524db5d2fc95e17cc71a247a94510db7e37b0c066ff51",
+            "faces": 1376,
+            "p50_gpu_ms": 0.14703124641036988,
+            "p95_gpu_ms": 0.14902864219493864,
+            "p50_submit_and_wait_ms": 4.898699990008026,
+            "p95_submit_and_wait_ms": 5.005079961847514,
+            "submit_ms_samples": [
+              4.898699990008026,
+              5.016899958718568,
+              4.751900036353618
+            ],
+            "psnr_db": 31.6443854139769,
+            "ssim": 0.9736631676717855,
+            "ldr_flip": 0.028930862933895282,
+            "silhouette_xor_fraction": 0.002197265625,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "adb766a9c9676ae4e8a524db5d2fc95e17cc71a247a94510db7e37b0c066ff51",
+            "faces": 1376,
+            "p50_gpu_ms": 0.14703124641036988,
+            "p95_gpu_ms": 0.1483072880458832,
+            "p50_submit_and_wait_ms": 4.614300036337227,
+            "p95_submit_and_wait_ms": 5.179229989880696,
+            "submit_ms_samples": [
+              5.241999984718859,
+              4.614300036337227,
+              4.5476999948732555
+            ],
+            "psnr_db": 31.41155821488178,
+            "ssim": 0.971911244847796,
+            "ldr_flip": 0.033043522869147586,
+            "silhouette_xor_fraction": 0.0026092529296875,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "3dad156f941cc8ae92a727b0bfe708075a2528afd7e3c821255d1bbaf9db0aa9",
+            "faces": 1376,
+            "p50_gpu_ms": 0.15447916289520264,
+            "p95_gpu_ms": 0.15978124609909058,
+            "p50_submit_and_wait_ms": 4.827399970963597,
+            "p95_submit_and_wait_ms": 4.9330599897075444,
+            "submit_ms_samples": [
+              4.944799991790205,
+              4.827399970963597,
+              4.815299995243549
+            ],
+            "psnr_db": 28.252692575304266,
+            "ssim": 0.9621393535197127,
+            "ldr_flip": 0.042507449011977574,
+            "silhouette_xor_fraction": 0.0035247802734375,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "3dad156f941cc8ae92a727b0bfe708075a2528afd7e3c821255d1bbaf9db0aa9",
+            "faces": 1376,
+            "p50_gpu_ms": 0.15080728798484802,
+            "p95_gpu_ms": 0.15157812129936218,
+            "p50_submit_and_wait_ms": 4.854800004977733,
+            "p95_submit_and_wait_ms": 5.098880029981956,
+            "submit_ms_samples": [
+              4.696899966802448,
+              5.126000032760203,
+              4.854800004977733
+            ],
+            "psnr_db": 29.19364032482388,
+            "ssim": 0.9602197700314774,
+            "ldr_flip": 0.03779985652532191,
+            "silhouette_xor_fraction": 0.0032806396484375,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "3dad156f941cc8ae92a727b0bfe708075a2528afd7e3c821255d1bbaf9db0aa9",
+            "faces": 1376,
+            "p50_gpu_ms": 0.15447916289520264,
+            "p95_gpu_ms": 0.16076562107505799,
+            "p50_submit_and_wait_ms": 4.912000033073127,
+            "p95_submit_and_wait_ms": 4.931709973607212,
+            "submit_ms_samples": [
+              4.933899966999888,
+              4.76469995919615,
+              4.912000033073127
+            ],
+            "psnr_db": 29.04363465625257,
+            "ssim": 0.9614857747886635,
+            "ldr_flip": 0.041161608282343415,
+            "silhouette_xor_fraction": 0.0032806396484375,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          }
+        ],
+        "summaries": [
+          {
+            "label": "source",
+            "mesh_sha256": "0b30a881f5b67c3fc54bf4849658ee22c55f412ad93ad7577fe2f6d3654efac5",
+            "faces": 2752,
+            "p50_gpu_ms": 0.17481770406532288,
+            "p95_gpu_ms": 0.1821640580526352,
+            "p50_submit_and_wait_ms": 5.905199970584363,
+            "p95_submit_and_wait_ms": 34.70630001975222,
+            "mean_psnr_db": "Infinity",
+            "worst_psnr_db": "Infinity",
+            "mean_ssim": 1.0,
+            "worst_ssim": 1.0,
+            "mean_ldr_flip": 0.0,
+            "worst_ldr_flip": 0.0,
+            "mean_silhouette_xor_fraction": 0.0,
+            "worst_silhouette_xor_fraction": 0.0,
+            "relative_p50_gpu_ms": 1.0
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "63c77b2a4ae753719e99de6bcbddf58f6ce1c9df2bac7d20aef7351121f92150",
+            "faces": 1376,
+            "p50_gpu_ms": 0.14979166300964356,
+            "p95_gpu_ms": 0.15901041278457642,
+            "p50_submit_and_wait_ms": 5.030200001783669,
+            "p95_submit_and_wait_ms": 5.812600010540336,
+            "mean_psnr_db": 32.192667969507035,
+            "worst_psnr_db": 31.74213007305236,
+            "mean_ssim": 0.9726541589145486,
+            "worst_ssim": 0.971076301301737,
+            "mean_ldr_flip": 0.03157870425110491,
+            "worst_ldr_flip": 0.033307190756786495,
+            "mean_silhouette_xor_fraction": 0.0022837320963541665,
+            "worst_silhouette_xor_fraction": 0.00250244140625,
+            "relative_p50_gpu_ms": 0.8568449277521227
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "adb766a9c9676ae4e8a524db5d2fc95e17cc71a247a94510db7e37b0c066ff51",
+            "faces": 1376,
+            "p50_gpu_ms": 0.14765624639511107,
+            "p95_gpu_ms": 0.15877864195690156,
+            "p50_submit_and_wait_ms": 4.898699990008026,
+            "p95_submit_and_wait_ms": 5.172799993306398,
+            "mean_psnr_db": 31.28283853389557,
+            "worst_psnr_db": 30.79257197282804,
+            "mean_ssim": 0.9722906022913183,
+            "worst_ssim": 0.9712973943543731,
+            "mean_ldr_flip": 0.032135282498669204,
+            "worst_ldr_flip": 0.03443146169296474,
+            "mean_silhouette_xor_fraction": 0.0025227864583333335,
+            "worst_silhouette_xor_fraction": 0.0027618408203125,
+            "relative_p50_gpu_ms": 0.8446298227320125
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "3dad156f941cc8ae92a727b0bfe708075a2528afd7e3c821255d1bbaf9db0aa9",
+            "faces": 1376,
+            "p50_gpu_ms": 0.15411457957077027,
+            "p95_gpu_ms": 0.15974218360004425,
+            "p50_submit_and_wait_ms": 4.854800004977733,
+            "p95_submit_and_wait_ms": 5.053520016372204,
+            "mean_psnr_db": 28.82998918546024,
+            "worst_psnr_db": 28.252692575304266,
+            "mean_ssim": 0.9612816327799512,
+            "worst_ssim": 0.9602197700314774,
+            "mean_ldr_flip": 0.04048963793988097,
+            "worst_ldr_flip": 0.042507449011977574,
+            "mean_silhouette_xor_fraction": 0.0033620198567708335,
+            "worst_silhouette_xor_fraction": 0.0035247802734375,
+            "relative_p50_gpu_ms": 0.8815730671830776
+          }
+        ],
+        "limitations": [
+          "carved_wooden_elephant development asset unless the caller supplies a clean asset set",
+          "first candidate is the reference; this is a calibration receipt, not held-out evidence",
+          "submit-and-wait includes offscreen command submission and readback, but not presentation, swapchain, culling, or a complete frame",
+          "Iris Xe desktop only; not a phone or power result"
+        ],
+        "script_sha256": "63d05e4cb6e27da02bb6932b9aeb28e10a493f5349bf65ddd52a29c3e5408fbd"
+      }
+    },
+    {
+      "asset": "ceramic_vase_01",
+      "capture_sha256": "f5a44c1abdda3244c23bd6f39019f984d65b049dd424dfdcfae229a30850ddca",
+      "capture": {
+        "status": "hardware_multiview_quality_floor_calibration",
+        "adapter": {
+          "vendor": "31.0.101.4502",
+          "architecture": "",
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "description": "",
+          "stackgroup_min_size": 4,
+          "stackgroup_max_size": 128,
+          "vendor_id": 32902,
+          "device_id": 42912,
+          "adapter_type": "IntegratedGPU",
+          "backend_type": "D3D12"
+        },
+        "eyes": [
+          [
+            1.3,
+            0.55,
+            2.8
+          ],
+          [
+            -1.3,
+            0.55,
+            2.8
+          ],
+          [
+            0.0,
+            1.4,
+            2.8
+          ]
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "frames": 16,
+        "batches": 3,
+        "reference": "source",
+        "per_view": [
+          {
+            "label": "source",
+            "mesh_sha256": "f860c57003b4e82e71789be27661d3913b6bdcd732cbd8078c7a44151f0baf34",
+            "faces": 10296,
+            "p50_gpu_ms": 0.22515624450302124,
+            "p95_gpu_ms": 0.2307630151994705,
+            "p50_submit_and_wait_ms": 7.017999945674092,
+            "p95_submit_and_wait_ms": 50.965089985402294,
+            "submit_ms_samples": [
+              55.848099989816546,
+              7.017999945674092,
+              6.977199984248728
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "source",
+            "mesh_sha256": "f860c57003b4e82e71789be27661d3913b6bdcd732cbd8078c7a44151f0baf34",
+            "faces": 10296,
+            "p50_gpu_ms": 0.22476561951255797,
+            "p95_gpu_ms": 0.22740103611488344,
+            "p50_submit_and_wait_ms": 7.226900022942573,
+            "p95_submit_and_wait_ms": 7.505449996097013,
+            "submit_ms_samples": [
+              7.226900022942573,
+              7.536399993114173,
+              6.6633999813348055
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "source",
+            "mesh_sha256": "f860c57003b4e82e71789be27661d3913b6bdcd732cbd8078c7a44151f0baf34",
+            "faces": 10296,
+            "p50_gpu_ms": 0.22388020286750793,
+            "p95_gpu_ms": 0.22459895284996031,
+            "p50_submit_and_wait_ms": 6.8373000249266624,
+            "p95_submit_and_wait_ms": 7.426800008397549,
+            "submit_ms_samples": [
+              6.8373000249266624,
+              7.492300006560981,
+              6.4285999978892505
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "cb8f574e711b8f4a01922eb311383cef86515725388814ba69c92cd541d94577",
+            "faces": 5144,
+            "p50_gpu_ms": 0.18513020381355286,
+            "p95_gpu_ms": 0.18954687037239074,
+            "p50_submit_and_wait_ms": 5.847099993843585,
+            "p95_submit_and_wait_ms": 5.969140032539144,
+            "submit_ms_samples": [
+              5.607399973087013,
+              5.982700036838651,
+              5.847099993843585
+            ],
+            "psnr_db": 42.11748271367335,
+            "ssim": 0.9947868144642191,
+            "ldr_flip": 0.010444855449034835,
+            "silhouette_xor_fraction": 0.0004730224609375,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "cb8f574e711b8f4a01922eb311383cef86515725388814ba69c92cd541d94577",
+            "faces": 5144,
+            "p50_gpu_ms": 0.18596353712654112,
+            "p95_gpu_ms": 0.19084374534072876,
+            "p50_submit_and_wait_ms": 5.779999948572367,
+            "p95_submit_and_wait_ms": 6.438169983448461,
+            "submit_ms_samples": [
+              5.7196999550797045,
+              6.511299987323582,
+              5.779999948572367
+            ],
+            "psnr_db": 41.67553334621236,
+            "ssim": 0.9946933738924656,
+            "ldr_flip": 0.009341672014115367,
+            "silhouette_xor_fraction": 0.000518798828125,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "cb8f574e711b8f4a01922eb311383cef86515725388814ba69c92cd541d94577",
+            "faces": 5144,
+            "p50_gpu_ms": 0.18205728722190856,
+            "p95_gpu_ms": 0.18311978719596864,
+            "p50_submit_and_wait_ms": 5.777999991551042,
+            "p95_submit_and_wait_ms": 5.809140019118786,
+            "submit_ms_samples": [
+              5.777999991551042,
+              5.8126000221818686,
+              5.514099961146712
+            ],
+            "psnr_db": 42.28342468566443,
+            "ssim": 0.995408405467832,
+            "ldr_flip": 0.009939386499116125,
+            "silhouette_xor_fraction": 0.00042724609375,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "385e5fa34b977f9dc6338b115e4ce44ca39294775e8f138a9112d10ebfe995c6",
+            "faces": 5144,
+            "p50_gpu_ms": 0.188463537065506,
+            "p95_gpu_ms": 0.18961718287067414,
+            "p50_submit_and_wait_ms": 5.642700009047985,
+            "p95_submit_and_wait_ms": 5.850240017753094,
+            "submit_ms_samples": [
+              5.642700009047985,
+              5.873300018720329,
+              5.593199981376529
+            ],
+            "psnr_db": 41.071851854311355,
+            "ssim": 0.9914851221512478,
+            "ldr_flip": 0.012192454642022177,
+            "silhouette_xor_fraction": 0.000579833984375,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "385e5fa34b977f9dc6338b115e4ce44ca39294775e8f138a9112d10ebfe995c6",
+            "faces": 5144,
+            "p50_gpu_ms": 0.18968749536895751,
+            "p95_gpu_ms": 0.1976458285079956,
+            "p50_submit_and_wait_ms": 5.93519996618852,
+            "p95_submit_and_wait_ms": 6.134820019360632,
+            "submit_ms_samples": [
+              5.857999960426241,
+              5.93519996618852,
+              6.157000025268644
+            ],
+            "psnr_db": 39.483217684650164,
+            "ssim": 0.9907868503632972,
+            "ldr_flip": 0.010776456203669769,
+            "silhouette_xor_fraction": 0.000701904296875,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "385e5fa34b977f9dc6338b115e4ce44ca39294775e8f138a9112d10ebfe995c6",
+            "faces": 5144,
+            "p50_gpu_ms": 0.18640624544906617,
+            "p95_gpu_ms": 0.19129687032966614,
+            "p50_submit_and_wait_ms": 5.529499961994588,
+            "p95_submit_and_wait_ms": 5.538769980194047,
+            "submit_ms_samples": [
+              5.529499961994588,
+              5.539799982216209,
+              5.440499982796609
+            ],
+            "psnr_db": 38.39273719698958,
+            "ssim": 0.9914292332647003,
+            "ldr_flip": 0.01176287159598341,
+            "silhouette_xor_fraction": 0.0007476806640625,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "6faf4caffbd61d5a17046c7a4374feabe4e79acdf086b5818b556a6e4b6d65d4",
+            "faces": 5144,
+            "p50_gpu_ms": 0.21062499485778807,
+            "p95_gpu_ms": 0.21173436983070373,
+            "p50_submit_and_wait_ms": 6.107900000642985,
+            "p95_submit_and_wait_ms": 6.202399986796081,
+            "submit_ms_samples": [
+              6.107900000642985,
+              6.091099989134818,
+              6.212899985257536
+            ],
+            "psnr_db": 32.225923288565056,
+            "ssim": 0.9701565400980334,
+            "ldr_flip": 0.028348398211231057,
+            "silhouette_xor_fraction": 0.0027313232421875,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "6faf4caffbd61d5a17046c7a4374feabe4e79acdf086b5818b556a6e4b6d65d4",
+            "faces": 5144,
+            "p50_gpu_ms": 0.20484374499893188,
+            "p95_gpu_ms": 0.20565884914569854,
+            "p50_submit_and_wait_ms": 6.213099986780435,
+            "p95_submit_and_wait_ms": 6.2491899996530265,
+            "submit_ms_samples": [
+              6.253200001083314,
+              6.213099986780435,
+              6.121799990069121
+            ],
+            "psnr_db": 33.322787528955686,
+            "ssim": 0.9717484426354808,
+            "ldr_flip": 0.0244482134503827,
+            "silhouette_xor_fraction": 0.002227783203125,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "6faf4caffbd61d5a17046c7a4374feabe4e79acdf086b5818b556a6e4b6d65d4",
+            "faces": 5144,
+            "p50_gpu_ms": 0.21289061980247498,
+            "p95_gpu_ms": 0.21710416136627197,
+            "p50_submit_and_wait_ms": 6.217000016476959,
+            "p95_submit_and_wait_ms": 6.260739982826635,
+            "submit_ms_samples": [
+              6.217000016476959,
+              6.26559997908771,
+              6.098999991081655
+            ],
+            "psnr_db": 32.105956332459364,
+            "ssim": 0.9690785710105974,
+            "ldr_flip": 0.026560525637316326,
+            "silhouette_xor_fraction": 0.0029754638671875,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          }
+        ],
+        "summaries": [
+          {
+            "label": "source",
+            "mesh_sha256": "f860c57003b4e82e71789be27661d3913b6bdcd732cbd8078c7a44151f0baf34",
+            "faces": 10296,
+            "p50_gpu_ms": 0.22453124451828002,
+            "p95_gpu_ms": 0.22833072359218598,
+            "p50_submit_and_wait_ms": 7.017999945674092,
+            "p95_submit_and_wait_ms": 36.52341999113558,
+            "mean_psnr_db": "Infinity",
+            "worst_psnr_db": "Infinity",
+            "mean_ssim": 1.0,
+            "worst_ssim": 1.0,
+            "mean_ldr_flip": 0.0,
+            "worst_ldr_flip": 0.0,
+            "mean_silhouette_xor_fraction": 0.0,
+            "worst_silhouette_xor_fraction": 0.0,
+            "relative_p50_gpu_ms": 1.0
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "cb8f574e711b8f4a01922eb311383cef86515725388814ba69c92cd541d94577",
+            "faces": 5144,
+            "p50_gpu_ms": 0.1850520788154602,
+            "p95_gpu_ms": 0.187492182922554,
+            "p50_submit_and_wait_ms": 5.779999948572367,
+            "p95_submit_and_wait_ms": 6.29986000712961,
+            "mean_psnr_db": 42.02548024851671,
+            "worst_psnr_db": 41.67553334621236,
+            "mean_ssim": 0.9949628646081723,
+            "worst_ssim": 0.9946933738924656,
+            "mean_ldr_flip": 0.009908637987422109,
+            "worst_ldr_flip": 0.010444855449034835,
+            "mean_silhouette_xor_fraction": 0.0004730224609375,
+            "worst_silhouette_xor_fraction": 0.000518798828125,
+            "relative_p50_gpu_ms": 0.8241707260496405
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "385e5fa34b977f9dc6338b115e4ce44ca39294775e8f138a9112d10ebfe995c6",
+            "faces": 5144,
+            "p50_gpu_ms": 0.18851562039756775,
+            "p95_gpu_ms": 0.19190103698158262,
+            "p50_submit_and_wait_ms": 5.642700009047985,
+            "p95_submit_and_wait_ms": 6.0682800016365945,
+            "mean_psnr_db": 39.649268911983704,
+            "worst_psnr_db": 38.39273719698958,
+            "mean_ssim": 0.9912337352597484,
+            "worst_ssim": 0.9907868503632972,
+            "mean_ldr_flip": 0.011577260813891785,
+            "worst_ldr_flip": 0.012192454642022177,
+            "mean_silhouette_xor_fraction": 0.0006764729817708334,
+            "worst_silhouette_xor_fraction": 0.0007476806640625,
+            "relative_p50_gpu_ms": 0.8395963813500348
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "6faf4caffbd61d5a17046c7a4374feabe4e79acdf086b5818b556a6e4b6d65d4",
+            "faces": 5144,
+            "p50_gpu_ms": 0.21062499485778807,
+            "p95_gpu_ms": 0.21380728644676208,
+            "p50_submit_and_wait_ms": 6.212899985257536,
+            "p95_submit_and_wait_ms": 6.260639987885952,
+            "mean_psnr_db": 32.55155571666003,
+            "worst_psnr_db": 32.105956332459364,
+            "mean_ssim": 0.9703278512480372,
+            "worst_ssim": 0.9690785710105974,
+            "mean_ldr_flip": 0.02645237909964336,
+            "worst_ldr_flip": 0.028348398211231057,
+            "mean_silhouette_xor_fraction": 0.0026448567708333335,
+            "worst_silhouette_xor_fraction": 0.0029754638671875,
+            "relative_p50_gpu_ms": 0.9380654140570633
+          }
+        ],
+        "limitations": [
+          "ceramic_vase_01 development asset unless the caller supplies a clean asset set",
+          "first candidate is the reference; this is a calibration receipt, not held-out evidence",
+          "submit-and-wait includes offscreen command submission and readback, but not presentation, swapchain, culling, or a complete frame",
+          "Iris Xe desktop only; not a phone or power result"
+        ],
+        "script_sha256": "63d05e4cb6e27da02bb6932b9aeb28e10a493f5349bf65ddd52a29c3e5408fbd"
+      }
+    },
+    {
+      "asset": "ceramic_vase_02",
+      "capture_sha256": "22b480441dfb016aa45fa8480347c85f069c1bd9555b319a14c9bf9d8eeb0baf",
+      "capture": {
+        "status": "hardware_multiview_quality_floor_calibration",
+        "adapter": {
+          "vendor": "31.0.101.4502",
+          "architecture": "",
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "description": "",
+          "stackgroup_min_size": 4,
+          "stackgroup_max_size": 128,
+          "vendor_id": 32902,
+          "device_id": 42912,
+          "adapter_type": "IntegratedGPU",
+          "backend_type": "D3D12"
+        },
+        "eyes": [
+          [
+            1.3,
+            0.55,
+            2.8
+          ],
+          [
+            -1.3,
+            0.55,
+            2.8
+          ],
+          [
+            0.0,
+            1.4,
+            2.8
+          ]
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "frames": 16,
+        "batches": 3,
+        "reference": "source",
+        "per_view": [
+          {
+            "label": "source",
+            "mesh_sha256": "e5a9abb008b5a44e75542efd0dda983653633d67862d953afcecffc501cbe62d",
+            "faces": 11128,
+            "p50_gpu_ms": 0.28945311793327333,
+            "p95_gpu_ms": 0.2906406179042816,
+            "p50_submit_and_wait_ms": 9.211700002197176,
+            "p95_submit_and_wait_ms": 40.25674997246824,
+            "submit_ms_samples": [
+              43.70619996916503,
+              9.211700002197176,
+              8.824800024740398
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "source",
+            "mesh_sha256": "e5a9abb008b5a44e75542efd0dda983653633d67862d953afcecffc501cbe62d",
+            "faces": 11128,
+            "p50_gpu_ms": 0.28989582625579835,
+            "p95_gpu_ms": 0.29089843039798735,
+            "p50_submit_and_wait_ms": 8.491299988236278,
+            "p95_submit_and_wait_ms": 8.684079989325255,
+            "submit_ms_samples": [
+              8.705499989446253,
+              8.491299988236278,
+              8.121499966364354
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "source",
+            "mesh_sha256": "e5a9abb008b5a44e75542efd0dda983653633d67862d953afcecffc501cbe62d",
+            "faces": 11128,
+            "p50_gpu_ms": 0.2944791594772339,
+            "p95_gpu_ms": 0.30212759679050444,
+            "p50_submit_and_wait_ms": 9.469399985391647,
+            "p95_submit_and_wait_ms": 9.558500035200268,
+            "submit_ms_samples": [
+              8.837000001221895,
+              9.469399985391647,
+              9.56840004073456
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "1b2cd90a47fdb873519581647bdd3f778d28a2be4bd09cb44b283342ed376add",
+            "faces": 5562,
+            "p50_gpu_ms": 0.24343749405670165,
+            "p95_gpu_ms": 0.2444609315317154,
+            "p50_submit_and_wait_ms": 7.417800021357834,
+            "p95_submit_and_wait_ms": 7.538220047717914,
+            "submit_ms_samples": [
+              7.551600050646812,
+              7.417800021357834,
+              7.24950002040714
+            ],
+            "psnr_db": 37.963404843843655,
+            "ssim": 0.9891707467519995,
+            "ldr_flip": 0.02125218230418592,
+            "silhouette_xor_fraction": 0.000885009765625,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "1b2cd90a47fdb873519581647bdd3f778d28a2be4bd09cb44b283342ed376add",
+            "faces": 5562,
+            "p50_gpu_ms": 0.24299478573417665,
+            "p95_gpu_ms": 0.24394009821109772,
+            "p50_submit_and_wait_ms": 6.913699966389686,
+            "p95_submit_and_wait_ms": 7.135999982710928,
+            "submit_ms_samples": [
+              6.894799997098744,
+              7.160699984524399,
+              6.913699966389686
+            ],
+            "psnr_db": 39.2110879634585,
+            "ssim": 0.9908479945099815,
+            "ldr_flip": 0.01638984211102268,
+            "silhouette_xor_fraction": 0.0008544921875,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "1b2cd90a47fdb873519581647bdd3f778d28a2be4bd09cb44b283342ed376add",
+            "faces": 5562,
+            "p50_gpu_ms": 0.24234374408340453,
+            "p95_gpu_ms": 0.25090624387435917,
+            "p50_submit_and_wait_ms": 7.313399983104318,
+            "p95_submit_and_wait_ms": 7.667730009416118,
+            "submit_ms_samples": [
+              7.313399983104318,
+              7.707100012339652,
+              7.242899970151484
+            ],
+            "psnr_db": 37.53800087183828,
+            "ssim": 0.9883032050653561,
+            "ldr_flip": 0.020200448477898494,
+            "silhouette_xor_fraction": 0.0006561279296875,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "1ebe4bb1729e9b3199a94e6b504c9cb80b29f92b76e7fe7a7991b7dda00b1521",
+            "faces": 5562,
+            "p50_gpu_ms": 0.24421874403762817,
+            "p95_gpu_ms": 0.2492109314157486,
+            "p50_submit_and_wait_ms": 7.074400025885552,
+            "p95_submit_and_wait_ms": 7.116790034342557,
+            "submit_ms_samples": [
+              7.121500035282224,
+              7.0038000121712685,
+              7.074400025885552
+            ],
+            "psnr_db": 38.36270122171405,
+            "ssim": 0.9837040189013188,
+            "ldr_flip": 0.02170025760033971,
+            "silhouette_xor_fraction": 0.0006561279296875,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "1ebe4bb1729e9b3199a94e6b504c9cb80b29f92b76e7fe7a7991b7dda00b1521",
+            "faces": 5562,
+            "p50_gpu_ms": 0.24549478567314148,
+            "p95_gpu_ms": 0.24633593148593902,
+            "p50_submit_and_wait_ms": 6.939000042621046,
+            "p95_submit_and_wait_ms": 7.102439977461472,
+            "submit_ms_samples": [
+              6.939000042621046,
+              6.936899968422949,
+              7.1205999702215195
+            ],
+            "psnr_db": 38.45482457949162,
+            "ssim": 0.982761658112872,
+            "ldr_flip": 0.019489531625893564,
+            "silhouette_xor_fraction": 0.0008697509765625,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "1ebe4bb1729e9b3199a94e6b504c9cb80b29f92b76e7fe7a7991b7dda00b1521",
+            "faces": 5562,
+            "p50_gpu_ms": 0.24427082736968994,
+            "p95_gpu_ms": 0.2453984315088272,
+            "p50_submit_and_wait_ms": 7.377600006293505,
+            "p95_submit_and_wait_ms": 7.870349986478686,
+            "submit_ms_samples": [
+              7.321900047827512,
+              7.377600006293505,
+              7.92509998427704
+            ],
+            "psnr_db": 37.34993916892934,
+            "ssim": 0.9800878271086684,
+            "ldr_flip": 0.025135796190644207,
+            "silhouette_xor_fraction": 0.000701904296875,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "9b6632f8b76585aeb73f0a4dfd173eb90772555ed07044ab180ce74f4741bf7a",
+            "faces": 5562,
+            "p50_gpu_ms": 0.2581770770301819,
+            "p95_gpu_ms": 0.26827082678375247,
+            "p50_submit_and_wait_ms": 7.543099985923618,
+            "p95_submit_and_wait_ms": 7.550119986990467,
+            "submit_ms_samples": [
+              7.4767000041902065,
+              7.5508999871090055,
+              7.543099985923618
+            ],
+            "psnr_db": 32.52670864330497,
+            "ssim": 0.9637792866033456,
+            "ldr_flip": 0.04593206424514389,
+            "silhouette_xor_fraction": 0.001861572265625,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "9b6632f8b76585aeb73f0a4dfd173eb90772555ed07044ab180ce74f4741bf7a",
+            "faces": 5562,
+            "p50_gpu_ms": 0.24294270240211485,
+            "p95_gpu_ms": 0.24402343154239656,
+            "p50_submit_and_wait_ms": 6.908999988809228,
+            "p95_submit_and_wait_ms": 7.273949991213158,
+            "submit_ms_samples": [
+              7.314499991480261,
+              6.860700028482825,
+              6.908999988809228
+            ],
+            "psnr_db": 31.777316562570164,
+            "ssim": 0.9670267908988098,
+            "ldr_flip": 0.03669762570145939,
+            "silhouette_xor_fraction": 0.002044677734375,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "9b6632f8b76585aeb73f0a4dfd173eb90772555ed07044ab180ce74f4741bf7a",
+            "faces": 5562,
+            "p50_gpu_ms": 0.25447916045379637,
+            "p95_gpu_ms": 0.2566953062330246,
+            "p50_submit_and_wait_ms": 7.451599987689406,
+            "p95_submit_and_wait_ms": 7.457720034290105,
+            "submit_ms_samples": [
+              7.458400039467961,
+              7.451599987689406,
+              7.354100001975894
+            ],
+            "psnr_db": 30.32486832763685,
+            "ssim": 0.9563807076024301,
+            "ldr_flip": 0.04703844305676283,
+            "silhouette_xor_fraction": 0.0018463134765625,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          }
+        ],
+        "summaries": [
+          {
+            "label": "source",
+            "mesh_sha256": "e5a9abb008b5a44e75542efd0dda983653633d67862d953afcecffc501cbe62d",
+            "faces": 11128,
+            "p50_gpu_ms": 0.2901041595840454,
+            "p95_gpu_ms": 0.2981692635538101,
+            "p50_submit_and_wait_ms": 8.837000001221895,
+            "p95_submit_and_wait_ms": 30.051079997792826,
+            "mean_psnr_db": "Infinity",
+            "worst_psnr_db": "Infinity",
+            "mean_ssim": 1.0,
+            "worst_ssim": 1.0,
+            "mean_ldr_flip": 0.0,
+            "worst_ldr_flip": 0.0,
+            "mean_silhouette_xor_fraction": 0.0,
+            "worst_silhouette_xor_fraction": 0.0,
+            "relative_p50_gpu_ms": 1.0
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "1b2cd90a47fdb873519581647bdd3f778d28a2be4bd09cb44b283342ed376add",
+            "faces": 5562,
+            "p50_gpu_ms": 0.24307291073226928,
+            "p95_gpu_ms": 0.24592968149585723,
+            "p50_submit_and_wait_ms": 7.24950002040714,
+            "p95_submit_and_wait_ms": 7.644900027662516,
+            "mean_psnr_db": 38.237497893046815,
+            "worst_psnr_db": 37.53800087183828,
+            "mean_ssim": 0.989440648775779,
+            "worst_ssim": 0.9883032050653561,
+            "mean_ldr_flip": 0.019280824297702365,
+            "worst_ldr_flip": 0.02125218230418592,
+            "mean_silhouette_xor_fraction": 0.0007985432942708334,
+            "worst_silhouette_xor_fraction": 0.000885009765625,
+            "relative_p50_gpu_ms": 0.8378815080789946
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "1ebe4bb1729e9b3199a94e6b504c9cb80b29f92b76e7fe7a7991b7dda00b1521",
+            "faces": 5562,
+            "p50_gpu_ms": 0.24460936902809144,
+            "p95_gpu_ms": 0.2462942648202896,
+            "p50_submit_and_wait_ms": 7.1205999702215195,
+            "p95_submit_and_wait_ms": 7.706099993083626,
+            "mean_psnr_db": 38.05582165671167,
+            "worst_psnr_db": 37.34993916892934,
+            "mean_ssim": 0.9821845013742864,
+            "worst_ssim": 0.9800878271086684,
+            "mean_ldr_flip": 0.022108528472292496,
+            "worst_ldr_flip": 0.025135796190644207,
+            "mean_silhouette_xor_fraction": 0.0007425944010416666,
+            "worst_silhouette_xor_fraction": 0.0008697509765625,
+            "relative_p50_gpu_ms": 0.8431777378815082
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "9b6632f8b76585aeb73f0a4dfd173eb90772555ed07044ab180ce74f4741bf7a",
+            "faces": 5562,
+            "p50_gpu_ms": 0.25447916045379637,
+            "p95_gpu_ms": 0.2605338478059769,
+            "p50_submit_and_wait_ms": 7.451599987689406,
+            "p95_submit_and_wait_ms": 7.5477799866348505,
+            "mean_psnr_db": 31.542964511170663,
+            "worst_psnr_db": 30.32486832763685,
+            "mean_ssim": 0.9623955950348618,
+            "worst_ssim": 0.9563807076024301,
+            "mean_ldr_flip": 0.04322271100112204,
+            "worst_ldr_flip": 0.04703844305676283,
+            "mean_silhouette_xor_fraction": 0.0019175211588541667,
+            "worst_silhouette_xor_fraction": 0.002044677734375,
+            "relative_p50_gpu_ms": 0.8771992818671455
+          }
+        ],
+        "limitations": [
+          "ceramic_vase_02 development asset unless the caller supplies a clean asset set",
+          "first candidate is the reference; this is a calibration receipt, not held-out evidence",
+          "submit-and-wait includes offscreen command submission and readback, but not presentation, swapchain, culling, or a complete frame",
+          "Iris Xe desktop only; not a phone or power result"
+        ],
+        "script_sha256": "63d05e4cb6e27da02bb6932b9aeb28e10a493f5349bf65ddd52a29c3e5408fbd"
+      }
+    },
+    {
+      "asset": "ceramic_vase_03",
+      "capture_sha256": "689c9c0696aef4dd05d539fc7a9c2a7fc683e35d0f7bec38e0a6fcb0535771da",
+      "capture": {
+        "status": "hardware_multiview_quality_floor_calibration",
+        "adapter": {
+          "vendor": "31.0.101.4502",
+          "architecture": "",
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "description": "",
+          "stackgroup_min_size": 4,
+          "stackgroup_max_size": 128,
+          "vendor_id": 32902,
+          "device_id": 42912,
+          "adapter_type": "IntegratedGPU",
+          "backend_type": "D3D12"
+        },
+        "eyes": [
+          [
+            1.3,
+            0.55,
+            2.8
+          ],
+          [
+            -1.3,
+            0.55,
+            2.8
+          ],
+          [
+            0.0,
+            1.4,
+            2.8
+          ]
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "frames": 16,
+        "batches": 3,
+        "reference": "source",
+        "per_view": [
+          {
+            "label": "source",
+            "mesh_sha256": "938cf58f9b8828387604e02d1b8868541788c0af036b3c1cee539db8379bc660",
+            "faces": 11136,
+            "p50_gpu_ms": 0.2119010364933014,
+            "p95_gpu_ms": 0.21552603640480042,
+            "p50_submit_and_wait_ms": 7.805800007190555,
+            "p95_submit_and_wait_ms": 49.16746000526472,
+            "submit_ms_samples": [
+              53.76320000505075,
+              6.548200035467744,
+              7.805800007190555
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "source",
+            "mesh_sha256": "938cf58f9b8828387604e02d1b8868541788c0af036b3c1cee539db8379bc660",
+            "faces": 11136,
+            "p50_gpu_ms": 0.2136458281173706,
+            "p95_gpu_ms": 0.2171432238653183,
+            "p50_submit_and_wait_ms": 6.649099988862872,
+            "p95_submit_and_wait_ms": 7.071290008025244,
+            "submit_ms_samples": [
+              7.118200010154396,
+              6.649099988862872,
+              6.30419998196885
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "source",
+            "mesh_sha256": "938cf58f9b8828387604e02d1b8868541788c0af036b3c1cee539db8379bc660",
+            "faces": 11136,
+            "p50_gpu_ms": 0.20062499510192872,
+            "p95_gpu_ms": 0.20159634924488068,
+            "p50_submit_and_wait_ms": 6.5122999949380755,
+            "p95_submit_and_wait_ms": 6.726500001968816,
+            "submit_ms_samples": [
+              6.750300002750009,
+              6.5122999949380755,
+              6.286200019530952
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "87b5b6b1c5f73f7825f6b3e3cdfa8da2ab66821afb473a9dcbcba6b535af12f1",
+            "faces": 5568,
+            "p50_gpu_ms": 0.19091145367240905,
+            "p95_gpu_ms": 0.1916666619873047,
+            "p50_submit_and_wait_ms": 5.7539999834261835,
+            "p95_submit_and_wait_ms": 6.273750012042001,
+            "submit_ms_samples": [
+              5.7539999834261835,
+              6.331500015221536,
+              5.66720002098009
+            ],
+            "psnr_db": 53.57579361482205,
+            "ssim": 0.9994252811789324,
+            "ldr_flip": 0.0023347354254125955,
+            "silhouette_xor_fraction": 0.0001068115234375,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "87b5b6b1c5f73f7825f6b3e3cdfa8da2ab66821afb473a9dcbcba6b535af12f1",
+            "faces": 5568,
+            "p50_gpu_ms": 0.1906770786781311,
+            "p95_gpu_ms": 0.19163020365486144,
+            "p50_submit_and_wait_ms": 5.887600011192262,
+            "p95_submit_and_wait_ms": 6.4576600037980825,
+            "submit_ms_samples": [
+              5.887600011192262,
+              6.521000002976507,
+              5.784799985121936
+            ],
+            "psnr_db": 50.77378952652274,
+            "ssim": 0.999352463255025,
+            "ldr_flip": 0.0018261094929255416,
+            "silhouette_xor_fraction": 0.000152587890625,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "87b5b6b1c5f73f7825f6b3e3cdfa8da2ab66821afb473a9dcbcba6b535af12f1",
+            "faces": 5568,
+            "p50_gpu_ms": 0.17708332901000978,
+            "p95_gpu_ms": 0.18244009971256256,
+            "p50_submit_and_wait_ms": 5.677900044247508,
+            "p95_submit_and_wait_ms": 6.221409991849214,
+            "submit_ms_samples": [
+              5.677900044247508,
+              6.281799986027181,
+              5.481400003191084
+            ],
+            "psnr_db": 52.37620056324474,
+            "ssim": 0.9994764943419928,
+            "ldr_flip": 0.00209416988807982,
+            "silhouette_xor_fraction": 3.0517578125e-05,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "40f882992f79fb354a14944cf1c465fab53ed68159ad713b60a303f91d6f8cc0",
+            "faces": 5568,
+            "p50_gpu_ms": 0.19281249529266356,
+            "p95_gpu_ms": 0.193679682771492,
+            "p50_submit_and_wait_ms": 5.851600028108805,
+            "p95_submit_and_wait_ms": 6.078850029734895,
+            "submit_ms_samples": [
+              5.851600028108805,
+              6.104100029915571,
+              5.829299974720925
+            ],
+            "psnr_db": 50.85070565856679,
+            "ssim": 0.9990804735096438,
+            "ldr_flip": 0.002160647785959704,
+            "silhouette_xor_fraction": 0.0001373291015625,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "40f882992f79fb354a14944cf1c465fab53ed68159ad713b60a303f91d6f8cc0",
+            "faces": 5568,
+            "p50_gpu_ms": 0.19328124528121948,
+            "p95_gpu_ms": 0.19449218275165558,
+            "p50_submit_and_wait_ms": 5.758500017691404,
+            "p95_submit_and_wait_ms": 5.788020032923669,
+            "submit_ms_samples": [
+              5.660200025886297,
+              5.7913000346161425,
+              5.758500017691404
+            ],
+            "psnr_db": 49.29817930171772,
+            "ssim": 0.998963484425623,
+            "ldr_flip": 0.0019838440883392615,
+            "silhouette_xor_fraction": 9.1552734375e-05,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "40f882992f79fb354a14944cf1c465fab53ed68159ad713b60a303f91d6f8cc0",
+            "faces": 5568,
+            "p50_gpu_ms": 0.1820052038898468,
+            "p95_gpu_ms": 0.20361197419567106,
+            "p50_submit_and_wait_ms": 5.81229996168986,
+            "p95_submit_and_wait_ms": 5.863779986975715,
+            "submit_ms_samples": [
+              5.754200043156743,
+              5.869499989785254,
+              5.81229996168986
+            ],
+            "psnr_db": 50.240182262033926,
+            "ssim": 0.9994919705126488,
+            "ldr_flip": 0.0022865937716265356,
+            "silhouette_xor_fraction": 3.0517578125e-05,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "a3bc7adfd3989616324ef943661a2fa775771d1614449cc57ca21531288fe875",
+            "faces": 5568,
+            "p50_gpu_ms": 0.19859374515151978,
+            "p95_gpu_ms": 0.1999114534526825,
+            "p50_submit_and_wait_ms": 5.841100006364286,
+            "p95_submit_and_wait_ms": 5.898070021066815,
+            "submit_ms_samples": [
+              5.824299994856119,
+              5.841100006364286,
+              5.904400022700429
+            ],
+            "psnr_db": 42.95808815128466,
+            "ssim": 0.9969017065712104,
+            "ldr_flip": 0.005481188484525104,
+            "silhouette_xor_fraction": 0.00042724609375,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "a3bc7adfd3989616324ef943661a2fa775771d1614449cc57ca21531288fe875",
+            "faces": 5568,
+            "p50_gpu_ms": 0.20052082843780517,
+            "p95_gpu_ms": 0.211182286510849,
+            "p50_submit_and_wait_ms": 5.910499952733517,
+            "p95_submit_and_wait_ms": 6.085909978719428,
+            "submit_ms_samples": [
+              5.898000032175332,
+              5.910499952733517,
+              6.105399981606752
+            ],
+            "psnr_db": 43.982538469989485,
+            "ssim": 0.9972814829733395,
+            "ldr_flip": 0.004318289524008879,
+            "silhouette_xor_fraction": 0.0003509521484375,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "a3bc7adfd3989616324ef943661a2fa775771d1614449cc57ca21531288fe875",
+            "faces": 5568,
+            "p50_gpu_ms": 0.20328124503707887,
+            "p95_gpu_ms": 0.20494791166305543,
+            "p50_submit_and_wait_ms": 6.095200020354241,
+            "p95_submit_and_wait_ms": 6.154690001858398,
+            "submit_ms_samples": [
+              6.161299999803305,
+              6.095200020354241,
+              6.061899999622256
+            ],
+            "psnr_db": 41.76352068230025,
+            "ssim": 0.9972826077641117,
+            "ldr_flip": 0.005532905640504644,
+            "silhouette_xor_fraction": 0.0003814697265625,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          }
+        ],
+        "summaries": [
+          {
+            "label": "source",
+            "mesh_sha256": "938cf58f9b8828387604e02d1b8868541788c0af036b3c1cee539db8379bc660",
+            "faces": 11136,
+            "p50_gpu_ms": 0.2119010364933014,
+            "p95_gpu_ms": 0.21522916141204834,
+            "p50_submit_and_wait_ms": 6.649099988862872,
+            "p95_submit_and_wait_ms": 35.38024000590666,
+            "mean_psnr_db": "Infinity",
+            "worst_psnr_db": "Infinity",
+            "mean_ssim": 1.0,
+            "worst_ssim": 1.0,
+            "mean_ldr_flip": 0.0,
+            "worst_ldr_flip": 0.0,
+            "mean_silhouette_xor_fraction": 0.0,
+            "worst_silhouette_xor_fraction": 0.0,
+            "relative_p50_gpu_ms": 1.0
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "87b5b6b1c5f73f7825f6b3e3cdfa8da2ab66821afb473a9dcbcba6b535af12f1",
+            "faces": 5568,
+            "p50_gpu_ms": 0.19041666201782226,
+            "p95_gpu_ms": 0.1916666619873047,
+            "p50_submit_and_wait_ms": 5.784799985121936,
+            "p95_submit_and_wait_ms": 6.445200007874519,
+            "mean_psnr_db": 52.24192790152984,
+            "worst_psnr_db": 50.77378952652274,
+            "mean_ssim": 0.9994180795919835,
+            "worst_ssim": 0.999352463255025,
+            "mean_ldr_flip": 0.002085004935472652,
+            "worst_ldr_flip": 0.0023347354254125955,
+            "mean_silhouette_xor_fraction": 9.663899739583333e-05,
+            "worst_silhouette_xor_fraction": 0.000152587890625,
+            "relative_p50_gpu_ms": 0.8986112817991889
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "40f882992f79fb354a14944cf1c465fab53ed68159ad713b60a303f91d6f8cc0",
+            "faces": 5568,
+            "p50_gpu_ms": 0.1927604119606018,
+            "p95_gpu_ms": 0.19487239107570647,
+            "p50_submit_and_wait_ms": 5.81229996168986,
+            "p95_submit_and_wait_ms": 6.010260013863444,
+            "mean_psnr_db": 50.129689074106146,
+            "worst_psnr_db": 49.29817930171772,
+            "mean_ssim": 0.9991786428159718,
+            "worst_ssim": 0.998963484425623,
+            "mean_ldr_flip": 0.0021436952153085,
+            "worst_ldr_flip": 0.0022865937716265356,
+            "mean_silhouette_xor_fraction": 8.646647135416667e-05,
+            "worst_silhouette_xor_fraction": 0.0001373291015625,
+            "relative_p50_gpu_ms": 0.9096718692392775
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "a3bc7adfd3989616324ef943661a2fa775771d1614449cc57ca21531288fe875",
+            "faces": 5568,
+            "p50_gpu_ms": 0.20062499510192872,
+            "p95_gpu_ms": 0.20508072415981293,
+            "p50_submit_and_wait_ms": 5.910499952733517,
+            "p95_submit_and_wait_ms": 6.1389399925246835,
+            "mean_psnr_db": 42.901382434524805,
+            "worst_psnr_db": 41.76352068230025,
+            "mean_ssim": 0.9971552657695538,
+            "worst_ssim": 0.9969017065712104,
+            "mean_ldr_flip": 0.0051107945496795424,
+            "worst_ldr_flip": 0.005532905640504644,
+            "mean_silhouette_xor_fraction": 0.0003865559895833333,
+            "worst_silhouette_xor_fraction": 0.00042724609375,
+            "relative_p50_gpu_ms": 0.9467862848715743
+          }
+        ],
+        "limitations": [
+          "ceramic_vase_03 development asset unless the caller supplies a clean asset set",
+          "first candidate is the reference; this is a calibration receipt, not held-out evidence",
+          "submit-and-wait includes offscreen command submission and readback, but not presentation, swapchain, culling, or a complete frame",
+          "Iris Xe desktop only; not a phone or power result"
+        ],
+        "script_sha256": "63d05e4cb6e27da02bb6932b9aeb28e10a493f5349bf65ddd52a29c3e5408fbd"
+      }
+    },
+    {
+      "asset": "cross_pein_hammer",
+      "capture_sha256": "01726544a3fd45f7e03e80957bf00d7da9242e68c24d29c88da24ca0ec1247f0",
+      "capture": {
+        "status": "hardware_multiview_quality_floor_calibration",
+        "adapter": {
+          "vendor": "31.0.101.4502",
+          "architecture": "",
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "description": "",
+          "stackgroup_min_size": 4,
+          "stackgroup_max_size": 128,
+          "vendor_id": 32902,
+          "device_id": 42912,
+          "adapter_type": "IntegratedGPU",
+          "backend_type": "D3D12"
+        },
+        "eyes": [
+          [
+            1.3,
+            0.55,
+            2.8
+          ],
+          [
+            -1.3,
+            0.55,
+            2.8
+          ],
+          [
+            0.0,
+            1.4,
+            2.8
+          ]
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "frames": 16,
+        "batches": 3,
+        "reference": "source",
+        "per_view": [
+          {
+            "label": "source",
+            "mesh_sha256": "458e1883b9b760f6c1bfa20eb2a7be621d61b4a27578b67615bd7552c5059f6a",
+            "faces": 2124,
+            "p50_gpu_ms": 0.12348958031845093,
+            "p95_gpu_ms": 0.1246171844575882,
+            "p50_submit_and_wait_ms": 4.469199979212135,
+            "p95_submit_and_wait_ms": 47.12397997500374,
+            "submit_ms_samples": [
+              51.86339997453615,
+              4.469199979212135,
+              4.403500002808869
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "source",
+            "mesh_sha256": "458e1883b9b760f6c1bfa20eb2a7be621d61b4a27578b67615bd7552c5059f6a",
+            "faces": 2124,
+            "p50_gpu_ms": 0.12414062196922301,
+            "p95_gpu_ms": 0.12503385111408233,
+            "p50_submit_and_wait_ms": 4.266200005076826,
+            "p95_submit_and_wait_ms": 4.426040017278865,
+            "submit_ms_samples": [
+              4.266200005076826,
+              4.443800018634647,
+              4.063100030180067
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "source",
+            "mesh_sha256": "458e1883b9b760f6c1bfa20eb2a7be621d61b4a27578b67615bd7552c5059f6a",
+            "faces": 2124,
+            "p50_gpu_ms": 0.12572916359710692,
+            "p95_gpu_ms": 0.13103385096759795,
+            "p50_submit_and_wait_ms": 5.103299976326525,
+            "p95_submit_and_wait_ms": 5.519370001275092,
+            "submit_ms_samples": [
+              5.565600004047155,
+              5.103299976326525,
+              4.8540999996475875
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "3348d60c49bc5f96cf4b0511cbd1364ede5a7e3b3f19b08cf0824a6a914ba505",
+            "faces": 1060,
+            "p50_gpu_ms": 0.11960937207984924,
+            "p95_gpu_ms": 0.12103905954494476,
+            "p50_submit_and_wait_ms": 4.273900005500764,
+            "p95_submit_and_wait_ms": 4.88472999422811,
+            "submit_ms_samples": [
+              4.125300038140267,
+              4.273900005500764,
+              4.952599992975593
+            ],
+            "psnr_db": 46.10402443752327,
+            "ssim": 0.9990515016911791,
+            "ldr_flip": 0.003329043474823762,
+            "silhouette_xor_fraction": 0.0001373291015625,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "3348d60c49bc5f96cf4b0511cbd1364ede5a7e3b3f19b08cf0824a6a914ba505",
+            "faces": 1060,
+            "p50_gpu_ms": 0.11815103878211974,
+            "p95_gpu_ms": 0.11914583042449951,
+            "p50_submit_and_wait_ms": 3.999600012321025,
+            "p95_submit_and_wait_ms": 4.257179982960224,
+            "submit_ms_samples": [
+              3.9475999656133354,
+              4.285799979697913,
+              3.999600012321025
+            ],
+            "psnr_db": 44.82434525455577,
+            "ssim": 0.9986518975821195,
+            "ldr_flip": 0.003389553237580771,
+            "silhouette_xor_fraction": 0.000152587890625,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "3348d60c49bc5f96cf4b0511cbd1364ede5a7e3b3f19b08cf0824a6a914ba505",
+            "faces": 1060,
+            "p50_gpu_ms": 0.11747395546531678,
+            "p95_gpu_ms": 0.12086458038253785,
+            "p50_submit_and_wait_ms": 4.424799990374595,
+            "p95_submit_and_wait_ms": 4.433890007203445,
+            "submit_ms_samples": [
+              4.434900009073317,
+              4.3620000360533595,
+              4.424799990374595
+            ],
+            "psnr_db": 45.72461193965062,
+            "ssim": 0.9988078650428106,
+            "ldr_flip": 0.003539869171126014,
+            "silhouette_xor_fraction": 0.0002593994140625,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "869759243f62a2d76a4cc2bc3cf6b02e2096591a1ca1766903960f2cbe1a3945",
+            "faces": 1060,
+            "p50_gpu_ms": 0.11882812209892274,
+            "p95_gpu_ms": 0.12545051777057648,
+            "p50_submit_and_wait_ms": 4.019099986180663,
+            "p95_submit_and_wait_ms": 4.204499983461574,
+            "submit_ms_samples": [
+              4.019099986180663,
+              3.947200020775199,
+              4.225099983159453
+            ],
+            "psnr_db": 44.87123894066937,
+            "ssim": 0.9988179712375863,
+            "ldr_flip": 0.0042948453743694,
+            "silhouette_xor_fraction": 9.1552734375e-05,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "869759243f62a2d76a4cc2bc3cf6b02e2096591a1ca1766903960f2cbe1a3945",
+            "faces": 1060,
+            "p50_gpu_ms": 0.12218749701690673,
+            "p95_gpu_ms": 0.12326301782398223,
+            "p50_submit_and_wait_ms": 4.044399945996702,
+            "p95_submit_and_wait_ms": 4.317009978694841,
+            "submit_ms_samples": [
+              3.9401999674737453,
+              4.044399945996702,
+              4.347299982327968
+            ],
+            "psnr_db": 43.77601030788132,
+            "ssim": 0.9980455182825823,
+            "ldr_flip": 0.004306020745967381,
+            "silhouette_xor_fraction": 6.103515625e-05,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "869759243f62a2d76a4cc2bc3cf6b02e2096591a1ca1766903960f2cbe1a3945",
+            "faces": 1060,
+            "p50_gpu_ms": 0.12216145535087586,
+            "p95_gpu_ms": 0.12536458027267455,
+            "p50_submit_and_wait_ms": 4.303900001104921,
+            "p95_submit_and_wait_ms": 4.322529985802248,
+            "submit_ms_samples": [
+              4.080499988049269,
+              4.324599984101951,
+              4.303900001104921
+            ],
+            "psnr_db": 43.75953358913443,
+            "ssim": 0.9983452214392065,
+            "ldr_flip": 0.00453342195999688,
+            "silhouette_xor_fraction": 7.62939453125e-05,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "7c275c7589e8adc85fd115cf65b7effa809930a90fbb8a166985b5582aec4156",
+            "faces": 1060,
+            "p50_gpu_ms": 0.12166666369628906,
+            "p95_gpu_ms": 0.12256770534095764,
+            "p50_submit_and_wait_ms": 4.3329999898560345,
+            "p95_submit_and_wait_ms": 4.825210018316284,
+            "submit_ms_samples": [
+              4.3329999898560345,
+              4.879900021478534,
+              4.3255999917164445
+            ],
+            "psnr_db": 39.2616486715955,
+            "ssim": 0.9961328651980308,
+            "ldr_flip": 0.006198295124249597,
+            "silhouette_xor_fraction": 0.000518798828125,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "7c275c7589e8adc85fd115cf65b7effa809930a90fbb8a166985b5582aec4156",
+            "faces": 1060,
+            "p50_gpu_ms": 0.12234374701309204,
+            "p95_gpu_ms": 0.12328124699020386,
+            "p50_submit_and_wait_ms": 3.9909000042825937,
+            "p95_submit_and_wait_ms": 4.079639998963103,
+            "submit_ms_samples": [
+              3.9909000042825937,
+              3.970899968408048,
+              4.089499998372048
+            ],
+            "psnr_db": 40.40647982645367,
+            "ssim": 0.9963957585858924,
+            "ldr_flip": 0.005843773970758777,
+            "silhouette_xor_fraction": 0.0004425048828125,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "7c275c7589e8adc85fd115cf65b7effa809930a90fbb8a166985b5582aec4156",
+            "faces": 1060,
+            "p50_gpu_ms": 0.12656249691009522,
+            "p95_gpu_ms": 0.13603905917873382,
+            "p50_submit_and_wait_ms": 4.426900006365031,
+            "p95_submit_and_wait_ms": 4.512129974318668,
+            "submit_ms_samples": [
+              4.426900006365031,
+              4.521599970757961,
+              4.410599998664111
+            ],
+            "psnr_db": 39.870928034157885,
+            "ssim": 0.9965098275606473,
+            "ldr_flip": 0.006567441286186782,
+            "silhouette_xor_fraction": 0.0003662109375,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          }
+        ],
+        "summaries": [
+          {
+            "label": "source",
+            "mesh_sha256": "458e1883b9b760f6c1bfa20eb2a7be621d61b4a27578b67615bd7552c5059f6a",
+            "faces": 2124,
+            "p50_gpu_ms": 0.12434895529747009,
+            "p95_gpu_ms": 0.1290729135154724,
+            "p50_submit_and_wait_ms": 4.469199979212135,
+            "p95_submit_and_wait_ms": 33.34427998634054,
+            "mean_psnr_db": "Infinity",
+            "worst_psnr_db": "Infinity",
+            "mean_ssim": 1.0,
+            "worst_ssim": 1.0,
+            "mean_ldr_flip": 0.0,
+            "worst_ldr_flip": 0.0,
+            "mean_silhouette_xor_fraction": 0.0,
+            "worst_silhouette_xor_fraction": 0.0,
+            "relative_p50_gpu_ms": 1.0
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "3348d60c49bc5f96cf4b0511cbd1364ede5a7e3b3f19b08cf0824a6a914ba505",
+            "faces": 1060,
+            "p50_gpu_ms": 0.11833333044433594,
+            "p95_gpu_ms": 0.12072916371917725,
+            "p50_submit_and_wait_ms": 4.285799979697913,
+            "p95_submit_and_wait_ms": 4.745519999414682,
+            "mean_psnr_db": 45.55099387724322,
+            "worst_psnr_db": 44.82434525455577,
+            "mean_ssim": 0.9988370881053696,
+            "worst_ssim": 0.9986518975821195,
+            "mean_ldr_flip": 0.0034194886278435155,
+            "worst_ldr_flip": 0.003539869171126014,
+            "mean_silhouette_xor_fraction": 0.00018310546875,
+            "worst_silhouette_xor_fraction": 0.0002593994140625,
+            "relative_p50_gpu_ms": 0.9516230366492148
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "869759243f62a2d76a4cc2bc3cf6b02e2096591a1ca1766903960f2cbe1a3945",
+            "faces": 1060,
+            "p50_gpu_ms": 0.12156249703216553,
+            "p95_gpu_ms": 0.12523958027572632,
+            "p50_submit_and_wait_ms": 4.080499988049269,
+            "p95_submit_and_wait_ms": 4.338219983037561,
+            "mean_psnr_db": 44.13559427922837,
+            "worst_psnr_db": 43.75953358913443,
+            "mean_ssim": 0.9984029036531251,
+            "worst_ssim": 0.9980455182825823,
+            "mean_ldr_flip": 0.004378096026777887,
+            "worst_ldr_flip": 0.00453342195999688,
+            "mean_silhouette_xor_fraction": 7.62939453125e-05,
+            "worst_silhouette_xor_fraction": 9.1552734375e-05,
+            "relative_p50_gpu_ms": 0.9775916230366493
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "7c275c7589e8adc85fd115cf65b7effa809930a90fbb8a166985b5582aec4156",
+            "faces": 1060,
+            "p50_gpu_ms": 0.12244791367721558,
+            "p95_gpu_ms": 0.12749999688720703,
+            "p50_submit_and_wait_ms": 4.3329999898560345,
+            "p95_submit_and_wait_ms": 4.736580001190305,
+            "mean_psnr_db": 39.84635217740235,
+            "worst_psnr_db": 39.2616486715955,
+            "mean_ssim": 0.9963461504481902,
+            "worst_ssim": 0.9961328651980308,
+            "mean_ldr_flip": 0.006203170127065053,
+            "worst_ldr_flip": 0.006567441286186782,
+            "mean_silhouette_xor_fraction": 0.0004425048828125,
+            "worst_silhouette_xor_fraction": 0.000518798828125,
+            "relative_p50_gpu_ms": 0.9847120418848169
+          }
+        ],
+        "limitations": [
+          "cross_pein_hammer development asset unless the caller supplies a clean asset set",
+          "first candidate is the reference; this is a calibration receipt, not held-out evidence",
+          "submit-and-wait includes offscreen command submission and readback, but not presentation, swapchain, culling, or a complete frame",
+          "Iris Xe desktop only; not a phone or power result"
+        ],
+        "script_sha256": "63d05e4cb6e27da02bb6932b9aeb28e10a493f5349bf65ddd52a29c3e5408fbd"
+      }
+    },
+    {
+      "asset": "crowbar_01",
+      "capture_sha256": "ab041f82c6919a7f86092a3df5b4d8b12ac490b2f1b4788d79da29140dde9eff",
+      "capture": {
+        "status": "hardware_multiview_quality_floor_calibration",
+        "adapter": {
+          "vendor": "31.0.101.4502",
+          "architecture": "",
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "description": "",
+          "stackgroup_min_size": 4,
+          "stackgroup_max_size": 128,
+          "vendor_id": 32902,
+          "device_id": 42912,
+          "adapter_type": "IntegratedGPU",
+          "backend_type": "D3D12"
+        },
+        "eyes": [
+          [
+            1.3,
+            0.55,
+            2.8
+          ],
+          [
+            -1.3,
+            0.55,
+            2.8
+          ],
+          [
+            0.0,
+            1.4,
+            2.8
+          ]
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "frames": 16,
+        "batches": 3,
+        "reference": "source",
+        "per_view": [
+          {
+            "label": "source",
+            "mesh_sha256": "8bffecd9c82f08f51e48c081155fbe22fa75e88d5faa73a462d68bcf61e0517d",
+            "faces": 2300,
+            "p50_gpu_ms": 0.11718749713897705,
+            "p95_gpu_ms": 0.11862760127048493,
+            "p50_submit_and_wait_ms": 4.198400012683123,
+            "p95_submit_and_wait_ms": 41.56972995842807,
+            "submit_ms_samples": [
+              45.72209995239973,
+              4.198400012683123,
+              4.190900013782084
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "source",
+            "mesh_sha256": "8bffecd9c82f08f51e48c081155fbe22fa75e88d5faa73a462d68bcf61e0517d",
+            "faces": 2300,
+            "p50_gpu_ms": 0.13151041345596312,
+            "p95_gpu_ms": 0.13270312176017762,
+            "p50_submit_and_wait_ms": 4.608599992934614,
+            "p95_submit_and_wait_ms": 4.688430024543777,
+            "submit_ms_samples": [
+              4.608599992934614,
+              4.697300028055906,
+              4.305900016333908
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "source",
+            "mesh_sha256": "8bffecd9c82f08f51e48c081155fbe22fa75e88d5faa73a462d68bcf61e0517d",
+            "faces": 2300,
+            "p50_gpu_ms": 0.12229166368103027,
+            "p95_gpu_ms": 0.12312499699401855,
+            "p50_submit_and_wait_ms": 4.492100037168711,
+            "p95_submit_and_wait_ms": 4.524770023999736,
+            "submit_ms_samples": [
+              4.492100037168711,
+              4.528400022536516,
+              4.191800020635128
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "837cadb9d2e7f1356413c9ef96b36940b57b79fb894c27a7ceb1ecfbdca34371",
+            "faces": 1148,
+            "p50_gpu_ms": 0.10557291408920289,
+            "p95_gpu_ms": 0.10621353907356262,
+            "p50_submit_and_wait_ms": 3.7132000434212387,
+            "p95_submit_and_wait_ms": 3.961509995860979,
+            "submit_ms_samples": [
+              3.7132000434212387,
+              3.9890999905765057,
+              3.6675999872386456
+            ],
+            "psnr_db": 39.20853921704701,
+            "ssim": 0.9979285008686876,
+            "ldr_flip": 0.005718481314021627,
+            "silhouette_xor_fraction": 0.000335693359375,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "837cadb9d2e7f1356413c9ef96b36940b57b79fb894c27a7ceb1ecfbdca34371",
+            "faces": 1148,
+            "p50_gpu_ms": 0.1063281224040985,
+            "p95_gpu_ms": 0.11284374724502563,
+            "p50_submit_and_wait_ms": 4.098500008694828,
+            "p95_submit_and_wait_ms": 4.19579001609236,
+            "submit_ms_samples": [
+              4.05359995784238,
+              4.098500008694828,
+              4.206600016914308
+            ],
+            "psnr_db": 38.479047083577534,
+            "ssim": 0.9975366695130903,
+            "ldr_flip": 0.0042966653946846425,
+            "silhouette_xor_fraction": 3.0517578125e-05,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "837cadb9d2e7f1356413c9ef96b36940b57b79fb894c27a7ceb1ecfbdca34371",
+            "faces": 1148,
+            "p50_gpu_ms": 0.10640624740219116,
+            "p95_gpu_ms": 0.10728905988063812,
+            "p50_submit_and_wait_ms": 3.766200039535761,
+            "p95_submit_and_wait_ms": 4.079580015968531,
+            "submit_ms_samples": [
+              3.6119999713264406,
+              4.11440001334995,
+              3.766200039535761
+            ],
+            "psnr_db": 36.95214880265415,
+            "ssim": 0.9971041755490105,
+            "ldr_flip": 0.0054268602236732175,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "724f944e943d69cbfd1b3b10e347dcd2a26ca85655289762d81852bc55f4445a",
+            "faces": 1148,
+            "p50_gpu_ms": 0.1036197891368866,
+            "p95_gpu_ms": 0.10440885161762237,
+            "p50_submit_and_wait_ms": 3.6049000336788595,
+            "p95_submit_and_wait_ms": 3.608950012130663,
+            "submit_ms_samples": [
+              3.6049000336788595,
+              3.548499953467399,
+              3.6094000097364187
+            ],
+            "psnr_db": 38.8129316805084,
+            "ssim": 0.9974857980075187,
+            "ldr_flip": 0.006135361092463974,
+            "silhouette_xor_fraction": 0.000152587890625,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "724f944e943d69cbfd1b3b10e347dcd2a26ca85655289762d81852bc55f4445a",
+            "faces": 1148,
+            "p50_gpu_ms": 0.1085677056827545,
+            "p95_gpu_ms": 0.10937239316310883,
+            "p50_submit_and_wait_ms": 3.74989997362718,
+            "p95_submit_and_wait_ms": 3.8477299851365387,
+            "submit_ms_samples": [
+              3.74989997362718,
+              3.8585999864153564,
+              3.6515999818220735
+            ],
+            "psnr_db": 37.05034458201255,
+            "ssim": 0.9957639096537323,
+            "ldr_flip": 0.005379152820918004,
+            "silhouette_xor_fraction": 6.103515625e-05,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "724f944e943d69cbfd1b3b10e347dcd2a26ca85655289762d81852bc55f4445a",
+            "faces": 1148,
+            "p50_gpu_ms": 0.10643228906822205,
+            "p95_gpu_ms": 0.10765624737167358,
+            "p50_submit_and_wait_ms": 3.5912999883294106,
+            "p95_submit_and_wait_ms": 3.59210999449715,
+            "submit_ms_samples": [
+              3.5912999883294106,
+              3.5735000274144113,
+              3.5921999951824546
+            ],
+            "psnr_db": 36.355807612764885,
+            "ssim": 0.9963219035708242,
+            "ldr_flip": 0.006009814879368292,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "c62b9b41299f43e3a1730771f0aa630f4d527700268137adce6069122f6c7dfa",
+            "faces": 1148,
+            "p50_gpu_ms": 0.1100520806465149,
+            "p95_gpu_ms": 0.11163020560798645,
+            "p50_submit_and_wait_ms": 3.6376999923959374,
+            "p95_submit_and_wait_ms": 4.1817499964963645,
+            "submit_ms_samples": [
+              3.631300001870841,
+              3.6376999923959374,
+              4.2421999969519675
+            ],
+            "psnr_db": 37.752663979578315,
+            "ssim": 0.9959294323627896,
+            "ldr_flip": 0.006523424349650626,
+            "silhouette_xor_fraction": 0.0008697509765625,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "c62b9b41299f43e3a1730771f0aa630f4d527700268137adce6069122f6c7dfa",
+            "faces": 1148,
+            "p50_gpu_ms": 0.10895833067321778,
+            "p95_gpu_ms": 0.11032551813983918,
+            "p50_submit_and_wait_ms": 3.6643999628722668,
+            "p95_submit_and_wait_ms": 3.6787999677471817,
+            "submit_ms_samples": [
+              3.680399968288839,
+              3.6643999628722668,
+              3.5767999943345785
+            ],
+            "psnr_db": 37.99547428502459,
+            "ssim": 0.9963660676998171,
+            "ldr_flip": 0.004843990811464695,
+            "silhouette_xor_fraction": 0.0002593994140625,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "c62b9b41299f43e3a1730771f0aa630f4d527700268137adce6069122f6c7dfa",
+            "faces": 1148,
+            "p50_gpu_ms": 0.10973958065414428,
+            "p95_gpu_ms": 0.11083333062744141,
+            "p50_submit_and_wait_ms": 3.718600026331842,
+            "p95_submit_and_wait_ms": 3.7392999744042754,
+            "submit_ms_samples": [
+              3.718600026331842,
+              3.741599968634546,
+              3.6462999996729195
+            ],
+            "psnr_db": 36.40472833670445,
+            "ssim": 0.9962205577046479,
+            "ldr_flip": 0.005667530224618595,
+            "silhouette_xor_fraction": 0.00042724609375,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          }
+        ],
+        "summaries": [
+          {
+            "label": "source",
+            "mesh_sha256": "8bffecd9c82f08f51e48c081155fbe22fa75e88d5faa73a462d68bcf61e0517d",
+            "faces": 2300,
+            "p50_gpu_ms": 0.12229166368103027,
+            "p95_gpu_ms": 0.13238020510139464,
+            "p50_submit_and_wait_ms": 4.492100037168711,
+            "p95_submit_and_wait_ms": 29.312179982662187,
+            "mean_psnr_db": "Infinity",
+            "worst_psnr_db": "Infinity",
+            "mean_ssim": 1.0,
+            "worst_ssim": 1.0,
+            "mean_ldr_flip": 0.0,
+            "worst_ldr_flip": 0.0,
+            "mean_silhouette_xor_fraction": 0.0,
+            "worst_silhouette_xor_fraction": 0.0,
+            "relative_p50_gpu_ms": 1.0
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "837cadb9d2e7f1356413c9ef96b36940b57b79fb894c27a7ceb1ecfbdca34371",
+            "faces": 1148,
+            "p50_gpu_ms": 0.1060416640777588,
+            "p95_gpu_ms": 0.10903645567131043,
+            "p50_submit_and_wait_ms": 3.9890999905765057,
+            "p95_submit_and_wait_ms": 4.169720015488565,
+            "mean_psnr_db": 38.21324503442623,
+            "worst_psnr_db": 36.95214880265415,
+            "mean_ssim": 0.9975231153102628,
+            "worst_ssim": 0.9971041755490105,
+            "mean_ldr_flip": 0.0051473356441264955,
+            "worst_ldr_flip": 0.005718481314021627,
+            "mean_silhouette_xor_fraction": 0.0001220703125,
+            "worst_silhouette_xor_fraction": 0.000335693359375,
+            "relative_p50_gpu_ms": 0.8671209540034073
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "724f944e943d69cbfd1b3b10e347dcd2a26ca85655289762d81852bc55f4445a",
+            "faces": 1148,
+            "p50_gpu_ms": 0.10643228906822205,
+            "p95_gpu_ms": 0.1090624973373413,
+            "p50_submit_and_wait_ms": 3.6049000336788595,
+            "p95_submit_and_wait_ms": 3.815119981300086,
+            "mean_psnr_db": 37.40636129176195,
+            "worst_psnr_db": 36.355807612764885,
+            "mean_ssim": 0.9965238704106918,
+            "worst_ssim": 0.9957639096537323,
+            "mean_ldr_flip": 0.0058414429309167565,
+            "worst_ldr_flip": 0.006135361092463974,
+            "mean_silhouette_xor_fraction": 7.120768229166667e-05,
+            "worst_silhouette_xor_fraction": 0.000152587890625,
+            "relative_p50_gpu_ms": 0.8703151618398638
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "c62b9b41299f43e3a1730771f0aa630f4d527700268137adce6069122f6c7dfa",
+            "faces": 1148,
+            "p50_gpu_ms": 0.10973958065414428,
+            "p95_gpu_ms": 0.11108593478794097,
+            "p50_submit_and_wait_ms": 3.6643999628722668,
+            "p95_submit_and_wait_ms": 4.041959985624999,
+            "mean_psnr_db": 37.384288867102455,
+            "worst_psnr_db": 36.40472833670445,
+            "mean_ssim": 0.9961720192557516,
+            "worst_ssim": 0.9959294323627896,
+            "mean_ldr_flip": 0.005678315128577972,
+            "worst_ldr_flip": 0.006523424349650626,
+            "mean_silhouette_xor_fraction": 0.000518798828125,
+            "worst_silhouette_xor_fraction": 0.0008697509765625,
+            "relative_p50_gpu_ms": 0.897359454855196
+          }
+        ],
+        "limitations": [
+          "crowbar_01 development asset unless the caller supplies a clean asset set",
+          "first candidate is the reference; this is a calibration receipt, not held-out evidence",
+          "submit-and-wait includes offscreen command submission and readback, but not presentation, swapchain, culling, or a complete frame",
+          "Iris Xe desktop only; not a phone or power result"
+        ],
+        "script_sha256": "63d05e4cb6e27da02bb6932b9aeb28e10a493f5349bf65ddd52a29c3e5408fbd"
+      }
+    },
+    {
+      "asset": "sweet_potato",
+      "capture_sha256": "0c119d25fc95fef136c2cf8214240cfd16ceaa3aa4c9e78cfb07dbf9617dc506",
+      "capture": {
+        "status": "hardware_multiview_quality_floor_calibration",
+        "adapter": {
+          "vendor": "31.0.101.4502",
+          "architecture": "",
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "description": "",
+          "stackgroup_min_size": 4,
+          "stackgroup_max_size": 128,
+          "vendor_id": 32902,
+          "device_id": 42912,
+          "adapter_type": "IntegratedGPU",
+          "backend_type": "D3D12"
+        },
+        "eyes": [
+          [
+            1.3,
+            0.55,
+            2.8
+          ],
+          [
+            -1.3,
+            0.55,
+            2.8
+          ],
+          [
+            0.0,
+            1.4,
+            2.8
+          ]
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "frames": 16,
+        "batches": 3,
+        "reference": "source",
+        "per_view": [
+          {
+            "label": "source",
+            "mesh_sha256": "09853db95a7d1578839da50bd0a2f11ae81634f9637f1c6acb1a5689ccfdc394",
+            "faces": 2042,
+            "p50_gpu_ms": 0.17489582906341553,
+            "p95_gpu_ms": 0.1761093707004547,
+            "p50_submit_and_wait_ms": 5.762699991464615,
+            "p95_submit_and_wait_ms": 42.295229993760586,
+            "submit_ms_samples": [
+              46.354399994015694,
+              5.673900013789535,
+              5.762699991464615
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "source",
+            "mesh_sha256": "09853db95a7d1578839da50bd0a2f11ae81634f9637f1c6acb1a5689ccfdc394",
+            "faces": 2042,
+            "p50_gpu_ms": 0.1718489541378021,
+            "p95_gpu_ms": 0.17889582896575928,
+            "p50_submit_and_wait_ms": 5.819600017275661,
+            "p95_submit_and_wait_ms": 5.854609969537705,
+            "submit_ms_samples": [
+              5.858499964233488,
+              5.706599971745163,
+              5.819600017275661
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "source",
+            "mesh_sha256": "09853db95a7d1578839da50bd0a2f11ae81634f9637f1c6acb1a5689ccfdc394",
+            "faces": 2042,
+            "p50_gpu_ms": 0.17111978748893736,
+            "p95_gpu_ms": 0.17220051662921906,
+            "p50_submit_and_wait_ms": 5.5810000048950315,
+            "p95_submit_and_wait_ms": 5.637700017541647,
+            "submit_ms_samples": [
+              5.5810000048950315,
+              5.6440000189468265,
+              5.128199991304427
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "ae74a0b43e58bc86426fb3f3a44cae6b86e14e5255b8f4b3a0daba67678ef357",
+            "faces": 1020,
+            "p50_gpu_ms": 0.1615885377216339,
+            "p95_gpu_ms": 0.16317447518291472,
+            "p50_submit_and_wait_ms": 5.150299984961748,
+            "p95_submit_and_wait_ms": 5.365670000901446,
+            "submit_ms_samples": [
+              5.150299984961748,
+              5.389600002672523,
+              4.932399955578148
+            ],
+            "psnr_db": 38.13305730802068,
+            "ssim": 0.9863246861569882,
+            "ldr_flip": 0.02612423077858153,
+            "silhouette_xor_fraction": 0.0006256103515625,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "ae74a0b43e58bc86426fb3f3a44cae6b86e14e5255b8f4b3a0daba67678ef357",
+            "faces": 1020,
+            "p50_gpu_ms": 0.15638020451545714,
+            "p95_gpu_ms": 0.17014843334598542,
+            "p50_submit_and_wait_ms": 6.093000003602356,
+            "p95_submit_and_wait_ms": 7.329599990043789,
+            "submit_ms_samples": [
+              5.224500026088208,
+              7.466999988537282,
+              6.093000003602356
+            ],
+            "psnr_db": 39.536628558472856,
+            "ssim": 0.9883622707416913,
+            "ldr_flip": 0.01938389335954096,
+            "silhouette_xor_fraction": 0.0008087158203125,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "ae74a0b43e58bc86426fb3f3a44cae6b86e14e5255b8f4b3a0daba67678ef357",
+            "faces": 1020,
+            "p50_gpu_ms": 0.1561718711872101,
+            "p95_gpu_ms": 0.15711718366413116,
+            "p50_submit_and_wait_ms": 5.0675999955274165,
+            "p95_submit_and_wait_ms": 5.153729970334098,
+            "submit_ms_samples": [
+              4.705399973317981,
+              5.16329996753484,
+              5.0675999955274165
+            ],
+            "psnr_db": 37.50404177172059,
+            "ssim": 0.9850608051181673,
+            "ldr_flip": 0.024283389465060777,
+            "silhouette_xor_fraction": 0.001007080078125,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "4e29dab671e36359fe15706b7784cce1ec354e8fa47fcef0b463784e054b8d46",
+            "faces": 1020,
+            "p50_gpu_ms": 0.16156249605560302,
+            "p95_gpu_ms": 0.17398957908554077,
+            "p50_submit_and_wait_ms": 4.924700013361871,
+            "p95_submit_and_wait_ms": 5.020640010479838,
+            "submit_ms_samples": [
+              5.031300010159612,
+              4.924700013361871,
+              4.87589999102056
+            ],
+            "psnr_db": 37.34460547293481,
+            "ssim": 0.9817180538200031,
+            "ldr_flip": 0.027049350380899354,
+            "silhouette_xor_fraction": 0.0009765625,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "4e29dab671e36359fe15706b7784cce1ec354e8fa47fcef0b463784e054b8d46",
+            "faces": 1020,
+            "p50_gpu_ms": 0.15317707959365845,
+            "p95_gpu_ms": 0.16961718335895537,
+            "p50_submit_and_wait_ms": 5.375700013246387,
+            "p95_submit_and_wait_ms": 7.537590025458485,
+            "submit_ms_samples": [
+              5.375700013246387,
+              5.291199951898307,
+              7.777800026815385
+            ],
+            "psnr_db": 38.832437573571426,
+            "ssim": 0.983844040022636,
+            "ldr_flip": 0.020057711977681535,
+            "silhouette_xor_fraction": 0.0011444091796875,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "4e29dab671e36359fe15706b7784cce1ec354e8fa47fcef0b463784e054b8d46",
+            "faces": 1020,
+            "p50_gpu_ms": 0.15604166285705567,
+            "p95_gpu_ms": 0.1617265585515976,
+            "p50_submit_and_wait_ms": 4.8967000329867005,
+            "p95_submit_and_wait_ms": 4.899129999103025,
+            "submit_ms_samples": [
+              4.8967000329867005,
+              4.712000023573637,
+              4.899399995338172
+            ],
+            "psnr_db": 37.25102262362725,
+            "ssim": 0.9819243615313665,
+            "ldr_flip": 0.024743098312815286,
+            "silhouette_xor_fraction": 0.0008697509765625,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "80de13028b9425c4b774de9de67645758887d63180e0dca721c01d64ace30d06",
+            "faces": 1020,
+            "p50_gpu_ms": 0.1569531211681366,
+            "p95_gpu_ms": 0.15803645447502135,
+            "p50_submit_and_wait_ms": 4.825300013180822,
+            "p95_submit_and_wait_ms": 4.850049992091954,
+            "submit_ms_samples": [
+              4.825300013180822,
+              4.806899989489466,
+              4.852799989748746
+            ],
+            "psnr_db": 31.432382226688947,
+            "ssim": 0.9694769178886978,
+            "ldr_flip": 0.03725606705265867,
+            "silhouette_xor_fraction": 0.00262451171875,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "80de13028b9425c4b774de9de67645758887d63180e0dca721c01d64ace30d06",
+            "faces": 1020,
+            "p50_gpu_ms": 0.15458332955932616,
+            "p95_gpu_ms": 0.15673176700687408,
+            "p50_submit_and_wait_ms": 5.173199984710664,
+            "p95_submit_and_wait_ms": 5.241239978931844,
+            "submit_ms_samples": [
+              5.173199984710664,
+              5.004200036637485,
+              5.248799978289753
+            ],
+            "psnr_db": 34.68743743941034,
+            "ssim": 0.9750618249794394,
+            "ldr_flip": 0.030206840436482765,
+            "silhouette_xor_fraction": 0.0016326904296875,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "80de13028b9425c4b774de9de67645758887d63180e0dca721c01d64ace30d06",
+            "faces": 1020,
+            "p50_gpu_ms": 0.15364582958221434,
+            "p95_gpu_ms": 0.1545104128944397,
+            "p50_submit_and_wait_ms": 4.793800006154925,
+            "p95_submit_and_wait_ms": 4.84599998453632,
+            "submit_ms_samples": [
+              4.725799954030663,
+              4.793800006154925,
+              4.851799982134253
+            ],
+            "psnr_db": 31.510274153432807,
+            "ssim": 0.9675887996623128,
+            "ldr_flip": 0.037534842108045224,
+            "silhouette_xor_fraction": 0.002838134765625,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          }
+        ],
+        "summaries": [
+          {
+            "label": "source",
+            "mesh_sha256": "09853db95a7d1578839da50bd0a2f11ae81634f9637f1c6acb1a5689ccfdc394",
+            "faces": 2042,
+            "p50_gpu_ms": 0.17195312080192565,
+            "p95_gpu_ms": 0.17604166236877442,
+            "p50_submit_and_wait_ms": 5.706599971745163,
+            "p95_submit_and_wait_ms": 30.156039982102797,
+            "mean_psnr_db": "Infinity",
+            "worst_psnr_db": "Infinity",
+            "mean_ssim": 1.0,
+            "worst_ssim": 1.0,
+            "mean_ldr_flip": 0.0,
+            "worst_ldr_flip": 0.0,
+            "mean_silhouette_xor_fraction": 0.0,
+            "worst_silhouette_xor_fraction": 0.0,
+            "relative_p50_gpu_ms": 1.0
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "ae74a0b43e58bc86426fb3f3a44cae6b86e14e5255b8f4b3a0daba67678ef357",
+            "faces": 1020,
+            "p50_gpu_ms": 0.1571093711643219,
+            "p95_gpu_ms": 0.1672604125831604,
+            "p50_submit_and_wait_ms": 5.16329996753484,
+            "p95_submit_and_wait_ms": 6.917399994563311,
+            "mean_psnr_db": 38.391242546071375,
+            "worst_psnr_db": 37.50404177172059,
+            "mean_ssim": 0.986582587338949,
+            "worst_ssim": 0.9850608051181673,
+            "mean_ldr_flip": 0.023263837867727757,
+            "worst_ldr_flip": 0.02612423077858153,
+            "mean_silhouette_xor_fraction": 0.0008138020833333334,
+            "worst_silhouette_xor_fraction": 0.001007080078125,
+            "relative_p50_gpu_ms": 0.9136756019990913
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "4e29dab671e36359fe15706b7784cce1ec354e8fa47fcef0b463784e054b8d46",
+            "faces": 1020,
+            "p50_gpu_ms": 0.15640624618148802,
+            "p95_gpu_ms": 0.16722916258392334,
+            "p50_submit_and_wait_ms": 4.924700013361871,
+            "p95_submit_and_wait_ms": 6.816960021387785,
+            "mean_psnr_db": 37.80935522337783,
+            "worst_psnr_db": 37.25102262362725,
+            "mean_ssim": 0.9824954851246686,
+            "worst_ssim": 0.9817180538200031,
+            "mean_ldr_flip": 0.02395005355713206,
+            "worst_ldr_flip": 0.027049350380899354,
+            "mean_silhouette_xor_fraction": 0.0009969075520833333,
+            "worst_silhouette_xor_fraction": 0.0011444091796875,
+            "relative_p50_gpu_ms": 0.9095865515674693
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "80de13028b9425c4b774de9de67645758887d63180e0dca721c01d64ace30d06",
+            "faces": 1020,
+            "p50_gpu_ms": 0.15463541289138794,
+            "p95_gpu_ms": 0.15780468364734648,
+            "p50_submit_and_wait_ms": 4.851799982134253,
+            "p95_submit_and_wait_ms": 5.218559980858117,
+            "mean_psnr_db": 32.5433646065107,
+            "worst_psnr_db": 31.432382226688947,
+            "mean_ssim": 0.9707091808434835,
+            "worst_ssim": 0.9675887996623128,
+            "mean_ldr_flip": 0.03499924986572889,
+            "worst_ldr_flip": 0.037534842108045224,
+            "mean_silhouette_xor_fraction": 0.0023651123046875,
+            "worst_silhouette_xor_fraction": 0.002838134765625,
+            "relative_p50_gpu_ms": 0.8992882023322732
+          }
+        ],
+        "limitations": [
+          "sweet_potato development asset unless the caller supplies a clean asset set",
+          "first candidate is the reference; this is a calibration receipt, not held-out evidence",
+          "submit-and-wait includes offscreen command submission and readback, but not presentation, swapchain, culling, or a complete frame",
+          "Iris Xe desktop only; not a phone or power result"
+        ],
+        "script_sha256": "63d05e4cb6e27da02bb6932b9aeb28e10a493f5349bf65ddd52a29c3e5408fbd"
+      }
+    },
+    {
+      "asset": "wooden_cutting_board",
+      "capture_sha256": "449d813bd7ad3b3648881e4bea34d1cb5312cd818fbd25ba3b140c9499b5193e",
+      "capture": {
+        "status": "hardware_multiview_quality_floor_calibration",
+        "adapter": {
+          "vendor": "31.0.101.4502",
+          "architecture": "",
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "description": "",
+          "stackgroup_min_size": 4,
+          "stackgroup_max_size": 128,
+          "vendor_id": 32902,
+          "device_id": 42912,
+          "adapter_type": "IntegratedGPU",
+          "backend_type": "D3D12"
+        },
+        "eyes": [
+          [
+            1.3,
+            0.55,
+            2.8
+          ],
+          [
+            -1.3,
+            0.55,
+            2.8
+          ],
+          [
+            0.0,
+            1.4,
+            2.8
+          ]
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "frames": 16,
+        "batches": 3,
+        "reference": "source",
+        "per_view": [
+          {
+            "label": "source",
+            "mesh_sha256": "09386396fcf6ad52736881052ef38f923bd378cc8d1281aa8e473ddb7d779b6b",
+            "faces": 3520,
+            "p50_gpu_ms": 0.14158853820991518,
+            "p95_gpu_ms": 0.1427395798484802,
+            "p50_submit_and_wait_ms": 5.355799978133291,
+            "p95_submit_and_wait_ms": 43.56907999608666,
+            "submit_ms_samples": [
+              47.814999998081475,
+              5.261100013740361,
+              5.355799978133291
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "source",
+            "mesh_sha256": "09386396fcf6ad52736881052ef38f923bd378cc8d1281aa8e473ddb7d779b6b",
+            "faces": 3520,
+            "p50_gpu_ms": 0.1439322881526947,
+            "p95_gpu_ms": 0.14472135063343047,
+            "p50_submit_and_wait_ms": 5.171200027689338,
+            "p95_submit_and_wait_ms": 5.534170015016571,
+            "submit_ms_samples": [
+              5.171200027689338,
+              5.5745000136084855,
+              4.658699966967106
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "source",
+            "mesh_sha256": "09386396fcf6ad52736881052ef38f923bd378cc8d1281aa8e473ddb7d779b6b",
+            "faces": 3520,
+            "p50_gpu_ms": 0.15703124616622924,
+            "p95_gpu_ms": 0.16097916273651122,
+            "p50_submit_and_wait_ms": 5.493099975865334,
+            "p95_submit_and_wait_ms": 5.525410012342036,
+            "submit_ms_samples": [
+              5.529000016395003,
+              5.493099975865334,
+              4.859200038481504
+            ],
+            "psnr_db": "Infinity",
+            "ssim": 1.0,
+            "ldr_flip": 0.0,
+            "silhouette_xor_fraction": 0.0,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "27d79933c2ec8d516c1d41fcf84a6156912961c85797bd098b2e3cf60ac12b28",
+            "faces": 1744,
+            "p50_gpu_ms": 0.12526041360855103,
+            "p95_gpu_ms": 0.12674999690551758,
+            "p50_submit_and_wait_ms": 4.371599992737174,
+            "p95_submit_and_wait_ms": 5.620800022734329,
+            "submit_ms_samples": [
+              4.371599992737174,
+              5.759600026067346,
+              4.189200000837445
+            ],
+            "psnr_db": 44.732656131402244,
+            "ssim": 0.996770039685417,
+            "ldr_flip": 0.005565501893027723,
+            "silhouette_xor_fraction": 0.000152587890625,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "27d79933c2ec8d516c1d41fcf84a6156912961c85797bd098b2e3cf60ac12b28",
+            "faces": 1744,
+            "p50_gpu_ms": 0.12619791358566285,
+            "p95_gpu_ms": 0.1334192675760269,
+            "p50_submit_and_wait_ms": 4.407599975820631,
+            "p95_submit_and_wait_ms": 5.016450001858175,
+            "submit_ms_samples": [
+              4.407599975820631,
+              5.084100004751235,
+              4.401399986818433
+            ],
+            "psnr_db": 45.158475105283614,
+            "ssim": 0.9972559401172846,
+            "ldr_flip": 0.005007067957700577,
+            "silhouette_xor_fraction": 0.0001983642578125,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "27d79933c2ec8d516c1d41fcf84a6156912961c85797bd098b2e3cf60ac12b28",
+            "faces": 1744,
+            "p50_gpu_ms": 0.13630208000564575,
+            "p95_gpu_ms": 0.14937239218654633,
+            "p50_submit_and_wait_ms": 5.576799972914159,
+            "p95_submit_and_wait_ms": 5.596419965149835,
+            "submit_ms_samples": [
+              5.598599964287132,
+              5.576799972914159,
+              4.3604999664239585
+            ],
+            "psnr_db": 44.24190797074413,
+            "ssim": 0.9967044539306278,
+            "ldr_flip": 0.0072625864754210425,
+            "silhouette_xor_fraction": 4.57763671875e-05,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "02d1eb3234df29a5ecc99b95256f458bb0052a4c7591eaa27dbb8058a851f337",
+            "faces": 1744,
+            "p50_gpu_ms": 0.12713541356277466,
+            "p95_gpu_ms": 0.12893489268550873,
+            "p50_submit_and_wait_ms": 4.830599995329976,
+            "p95_submit_and_wait_ms": 4.862280027009547,
+            "submit_ms_samples": [
+              4.830599995329976,
+              4.865800030529499,
+              4.345200024545193
+            ],
+            "psnr_db": 41.975728780734414,
+            "ssim": 0.9933855599616643,
+            "ldr_flip": 0.0077292935033550884,
+            "silhouette_xor_fraction": 0.0004425048828125,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "02d1eb3234df29a5ecc99b95256f458bb0052a4c7591eaa27dbb8058a851f337",
+            "faces": 1744,
+            "p50_gpu_ms": 0.12747395522117616,
+            "p95_gpu_ms": 0.1290937468482971,
+            "p50_submit_and_wait_ms": 4.298799962271005,
+            "p95_submit_and_wait_ms": 4.43055997020565,
+            "submit_ms_samples": [
+              4.298799962271005,
+              4.445199971087277,
+              4.259300010744482
+            ],
+            "psnr_db": 43.010624455595675,
+            "ssim": 0.9942481343410388,
+            "ldr_flip": 0.0070397675223515185,
+            "silhouette_xor_fraction": 0.000335693359375,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "02d1eb3234df29a5ecc99b95256f458bb0052a4c7591eaa27dbb8058a851f337",
+            "faces": 1744,
+            "p50_gpu_ms": 0.14078124656295776,
+            "p95_gpu_ms": 0.14730468390369417,
+            "p50_submit_and_wait_ms": 5.0823999918065965,
+            "p95_submit_and_wait_ms": 5.770179990213364,
+            "submit_ms_samples": [
+              5.846599990036339,
+              5.0823999918065965,
+              4.743400029838085
+            ],
+            "psnr_db": 41.52866303119552,
+            "ssim": 0.9918817753258159,
+            "ldr_flip": 0.01035433308168935,
+            "silhouette_xor_fraction": 0.000244140625,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "f38ae8f9632b344788210af10ad3471f63cefc05b38519ad38c4a01b63120480",
+            "faces": 1744,
+            "p50_gpu_ms": 0.15520832954406738,
+            "p95_gpu_ms": 0.16273957936019898,
+            "p50_submit_and_wait_ms": 4.868999996688217,
+            "p95_submit_and_wait_ms": 4.9148099787998945,
+            "submit_ms_samples": [
+              4.919899976812303,
+              4.704199964180589,
+              4.868999996688217
+            ],
+            "psnr_db": 38.3665055960782,
+            "ssim": 0.9904487390518182,
+            "ldr_flip": 0.008530870084801273,
+            "silhouette_xor_fraction": 0.0009918212890625,
+            "view_index": 0,
+            "eye": [
+              1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "f38ae8f9632b344788210af10ad3471f63cefc05b38519ad38c4a01b63120480",
+            "faces": 1744,
+            "p50_gpu_ms": 0.1503906213283539,
+            "p95_gpu_ms": 0.15173437129554748,
+            "p50_submit_and_wait_ms": 4.978100012522191,
+            "p95_submit_and_wait_ms": 5.028950033010915,
+            "submit_ms_samples": [
+              4.731699998956174,
+              5.03460003528744,
+              4.978100012522191
+            ],
+            "psnr_db": 37.78443264390636,
+            "ssim": 0.9925668709939657,
+            "ldr_flip": 0.007177762637375088,
+            "silhouette_xor_fraction": 0.000701904296875,
+            "view_index": 1,
+            "eye": [
+              -1.3,
+              0.55,
+              2.8
+            ]
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "f38ae8f9632b344788210af10ad3471f63cefc05b38519ad38c4a01b63120480",
+            "faces": 1744,
+            "p50_gpu_ms": 0.16265624602890014,
+            "p95_gpu_ms": 0.1685390583852768,
+            "p50_submit_and_wait_ms": 5.244300002232194,
+            "p95_submit_and_wait_ms": 5.546069995034486,
+            "submit_ms_samples": [
+              5.244300002232194,
+              5.579599994234741,
+              5.167600000277162
+            ],
+            "psnr_db": 37.78353327131218,
+            "ssim": 0.9895467062737399,
+            "ldr_flip": 0.01162610391920137,
+            "silhouette_xor_fraction": 0.00054931640625,
+            "view_index": 2,
+            "eye": [
+              0.0,
+              1.4,
+              2.8
+            ]
+          }
+        ],
+        "summaries": [
+          {
+            "label": "source",
+            "mesh_sha256": "09386396fcf6ad52736881052ef38f923bd378cc8d1281aa8e473ddb7d779b6b",
+            "faces": 3520,
+            "p50_gpu_ms": 0.1439322881526947,
+            "p95_gpu_ms": 0.1591510377811432,
+            "p50_submit_and_wait_ms": 5.355799978133291,
+            "p95_submit_and_wait_ms": 30.918800004292265,
+            "mean_psnr_db": "Infinity",
+            "worst_psnr_db": "Infinity",
+            "mean_ssim": 1.0,
+            "worst_ssim": 1.0,
+            "mean_ldr_flip": 0.0,
+            "worst_ldr_flip": 0.0,
+            "mean_silhouette_xor_fraction": 0.0,
+            "worst_silhouette_xor_fraction": 0.0,
+            "relative_p50_gpu_ms": 1.0
+          },
+          {
+            "label": "meshoptimizer",
+            "mesh_sha256": "27d79933c2ec8d516c1d41fcf84a6156912961c85797bd098b2e3cf60ac12b28",
+            "faces": 1744,
+            "p50_gpu_ms": 0.12653645524406432,
+            "p95_gpu_ms": 0.14376562149009703,
+            "p50_submit_and_wait_ms": 4.407599975820631,
+            "p95_submit_and_wait_ms": 5.695200001355261,
+            "mean_psnr_db": 44.71101306914333,
+            "worst_psnr_db": 44.24190797074413,
+            "mean_ssim": 0.9969101445777765,
+            "worst_ssim": 0.9967044539306278,
+            "mean_ldr_flip": 0.0059450521087164475,
+            "worst_ldr_flip": 0.0072625864754210425,
+            "mean_silhouette_xor_fraction": 0.00013224283854166666,
+            "worst_silhouette_xor_fraction": 0.0001983642578125,
+            "relative_p50_gpu_ms": 0.8791387732947348
+          },
+          {
+            "label": "wild_mesh",
+            "mesh_sha256": "02d1eb3234df29a5ecc99b95256f458bb0052a4c7591eaa27dbb8058a851f337",
+            "faces": 1744,
+            "p50_gpu_ms": 0.12781249687957763,
+            "p95_gpu_ms": 0.1443359339761734,
+            "p50_submit_and_wait_ms": 4.743400029838085,
+            "p95_submit_and_wait_ms": 5.540919990744442,
+            "mean_psnr_db": 42.1716720891752,
+            "worst_psnr_db": 41.52866303119552,
+            "mean_ssim": 0.9931718232095063,
+            "worst_ssim": 0.9918817753258159,
+            "mean_ldr_flip": 0.008374464702465318,
+            "worst_ldr_flip": 0.01035433308168935,
+            "mean_silhouette_xor_fraction": 0.0003407796223958333,
+            "worst_silhouette_xor_fraction": 0.0004425048828125,
+            "relative_p50_gpu_ms": 0.8880043423195223
+          },
+          {
+            "label": "current_manymesh",
+            "mesh_sha256": "f38ae8f9632b344788210af10ad3471f63cefc05b38519ad38c4a01b63120480",
+            "faces": 1744,
+            "p50_gpu_ms": 0.15531249620819093,
+            "p95_gpu_ms": 0.16652082926788328,
+            "p50_submit_and_wait_ms": 4.978100012522191,
+            "p95_submit_and_wait_ms": 5.445479997433722,
+            "mean_psnr_db": 37.97815717043225,
+            "worst_psnr_db": 37.78353327131218,
+            "mean_ssim": 0.9908541054398413,
+            "worst_ssim": 0.9895467062737399,
+            "mean_ldr_flip": 0.009111578880459244,
+            "worst_ldr_flip": 0.01162610391920137,
+            "mean_silhouette_xor_fraction": 0.0007476806640625,
+            "worst_silhouette_xor_fraction": 0.0009918212890625,
+            "relative_p50_gpu_ms": 1.0790664013026958
+          }
+        ],
+        "limitations": [
+          "wooden_cutting_board development asset unless the caller supplies a clean asset set",
+          "first candidate is the reference; this is a calibration receipt, not held-out evidence",
+          "submit-and-wait includes offscreen command submission and readback, but not presentation, swapchain, culling, or a complete frame",
+          "Iris Xe desktop only; not a phone or power result"
+        ],
+        "script_sha256": "63d05e4cb6e27da02bb6932b9aeb28e10a493f5349bf65ddd52a29c3e5408fbd"
+      }
+    }
+  ],
+  "known_environment_warning": "The workstation Python emitted a SciPy warning that detected NumPy 2.5.4 is outside the declared <2.5 range; PSNR, FLIP, silhouette and GPU timing do not depend on SciPy SSIM. SSIM is reported as a diagnostic and should be recomputed in a pinned compatible environment before relying on that metric."
+}
