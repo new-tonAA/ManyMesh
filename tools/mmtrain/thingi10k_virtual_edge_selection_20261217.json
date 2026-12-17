@@ -1,0 +1,181 @@
+{
+  "purpose": "geometry-only feasibility screen; no image-quality scoring",
+  "seed": "ManyMesh-WildMesh-VirtualEdges-2027-v1",
+  "selection": {
+    "per_stratum": 3,
+    "strata": [
+      "2-4_components_1k-5k_faces",
+      "2-4_components_5k-20k_faces",
+      "5-16_components_1k-5k_faces",
+      "5-16_components_5k-20k_faces"
+    ],
+    "licenses": [
+      "Creative Commons - Attribution",
+      "Creative Commons - Attribution - Share Alike",
+      "Public Domain"
+    ],
+    "unique_thing_ids": true,
+    "metadata_topology_filter": [
+      "no duplicated faces",
+      "edge manifold",
+      "vertex manifold",
+      "no degenerate faces"
+    ]
+  },
+  "metadata_sha256": {
+    "input_summary.csv": "191e0f8c1b423f0d243a8aee5e4d7bae43b710c1b42ec715adc69aa31a8154cf",
+    "geometry_data.csv": "b12c8d2289125a0d3af3f344a4c5dcfa2114d67a951312505e94210d1cfdbc2f"
+  },
+  "available_per_stratum": {
+    "2-4_components_1k-5k_faces": 99,
+    "2-4_components_5k-20k_faces": 69,
+    "5-16_components_1k-5k_faces": 45,
+    "5-16_components_5k-20k_faces": 24
+  },
+  "items": [
+    {
+      "selection_hash": "01b69255ca757b7a35a33d6f771f6b2254658f94840aa60b98e41d982e7295b5",
+      "file_id": 574283,
+      "thing_id": 326395,
+      "components_metadata": 3,
+      "faces_metadata": 3222,
+      "license": "Creative Commons - Attribution - Share Alike",
+      "source_url": "https://thingiverse-production-new.s3.amazonaws.com/assets/32/96/f2/ac/8c/mombal.stl",
+      "mirror_url": "https://huggingface.co/datasets/Thingi10K/Thingi10K/resolve/1e52df627995ba43b7b91143af4bed86f570037a/raw_meshes/574283.stl",
+      "mirror_revision": "1e52df627995ba43b7b91143af4bed86f570037a",
+      "stratum": "2-4_components_1k-5k_faces"
+    },
+    {
+      "selection_hash": "03984b82e8918bbe71680376233b56a857c05d53da8f2f134d7ab820bdb529aa",
+      "file_id": 250042,
+      "thing_id": 121456,
+      "components_metadata": 2,
+      "faces_metadata": 3704,
+      "license": "Creative Commons - Attribution - Share Alike",
+      "source_url": "https://thingiverse-production-new.s3.amazonaws.com/assets/94/6d/b4/8b/2b/2_worm_wheels.stl",
+      "mirror_url": "https://huggingface.co/datasets/Thingi10K/Thingi10K/resolve/1e52df627995ba43b7b91143af4bed86f570037a/raw_meshes/250042.stl",
+      "mirror_revision": "1e52df627995ba43b7b91143af4bed86f570037a",
+      "stratum": "2-4_components_1k-5k_faces"
+    },
+    {
+      "selection_hash": "05dad1da2e3384987929b521f8cc27f387dcccc621755c3d978ec078bf100c6d",
+      "file_id": 1120768,
+      "thing_id": 697480,
+      "components_metadata": 3,
+      "faces_metadata": 1800,
+      "license": "Creative Commons - Attribution - Share Alike",
+      "source_url": "https://thingiverse-production-new.s3.amazonaws.com/assets/13/b3/e5/90/72/BMO_Logo_Right.stl",
+      "mirror_url": "https://huggingface.co/datasets/Thingi10K/Thingi10K/resolve/1e52df627995ba43b7b91143af4bed86f570037a/raw_meshes/1120768.stl",
+      "mirror_revision": "1e52df627995ba43b7b91143af4bed86f570037a",
+      "stratum": "2-4_components_1k-5k_faces"
+    },
+    {
+      "selection_hash": "03abcbd3ed26cab83ab9c44f4f8c9e5c2c98ac6bcd2308496b6ed348b5931dab",
+      "file_id": 60223,
+      "thing_id": 18665,
+      "components_metadata": 2,
+      "faces_metadata": 8838,
+      "license": "Creative Commons - Attribution - Share Alike",
+      "source_url": "https://thingiverse-production-new.s3.amazonaws.com/assets/b4/69/99/a4/12/claw7withbase.stl",
+      "mirror_url": "https://huggingface.co/datasets/Thingi10K/Thingi10K/resolve/1e52df627995ba43b7b91143af4bed86f570037a/raw_meshes/60223.stl",
+      "mirror_revision": "1e52df627995ba43b7b91143af4bed86f570037a",
+      "stratum": "2-4_components_5k-20k_faces"
+    },
+    {
+      "selection_hash": "0baf80877df01dc3f2ecf3415e9e8e3f4069dfbacb5adcff84b54d66283df492",
+      "file_id": 242224,
+      "thing_id": 116571,
+      "components_metadata": 2,
+      "faces_metadata": 19436,
+      "license": "Creative Commons - Attribution",
+      "source_url": "https://thingiverse-production-new.s3.amazonaws.com/assets/33/be/47/28/c9/L_Thigh.stl",
+      "mirror_url": "https://huggingface.co/datasets/Thingi10K/Thingi10K/resolve/1e52df627995ba43b7b91143af4bed86f570037a/raw_meshes/242224.stl",
+      "mirror_revision": "1e52df627995ba43b7b91143af4bed86f570037a",
+      "stratum": "2-4_components_5k-20k_faces"
+    },
+    {
+      "selection_hash": "0cb9357a6f21490af7806982c398672fa96b34f2a93f92fdb4640aec34cbf9c7",
+      "file_id": 105690,
+      "thing_id": 37084,
+      "components_metadata": 2,
+      "faces_metadata": 19328,
+      "license": "Creative Commons - Attribution - Share Alike",
+      "source_url": "https://thingiverse-production-new.s3.amazonaws.com/assets/a5/72/95/01/ae/mini_end.stl",
+      "mirror_url": "https://huggingface.co/datasets/Thingi10K/Thingi10K/resolve/1e52df627995ba43b7b91143af4bed86f570037a/raw_meshes/105690.stl",
+      "mirror_revision": "1e52df627995ba43b7b91143af4bed86f570037a",
+      "stratum": "2-4_components_5k-20k_faces"
+    },
+    {
+      "selection_hash": "0adc1d48f70f514e136e531dfc942b4b776de664ee1e447107438e9cf58bcfe7",
+      "file_id": 129289,
+      "thing_id": 48041,
+      "components_metadata": 5,
+      "faces_metadata": 1304,
+      "license": "Creative Commons - Attribution - Share Alike",
+      "source_url": "https://thingiverse-production-new.s3.amazonaws.com/assets/f7/6d/90/33/6e/ribbon.stl",
+      "mirror_url": "https://huggingface.co/datasets/Thingi10K/Thingi10K/resolve/1e52df627995ba43b7b91143af4bed86f570037a/raw_meshes/129289.stl",
+      "mirror_revision": "1e52df627995ba43b7b91143af4bed86f570037a",
+      "stratum": "5-16_components_1k-5k_faces"
+    },
+    {
+      "selection_hash": "0c6f84e18fab0e9d35e2719f2bb9ca7b7209c19e71bc97f9d657fecd00dd54e5",
+      "file_id": 83649,
+      "thing_id": 28221,
+      "components_metadata": 13,
+      "faces_metadata": 4670,
+      "license": "Creative Commons - Attribution",
+      "source_url": "https://thingiverse-production-new.s3.amazonaws.com/assets/40/50/b5/53/ea/countersPD.stl",
+      "mirror_url": "https://huggingface.co/datasets/Thingi10K/Thingi10K/resolve/1e52df627995ba43b7b91143af4bed86f570037a/raw_meshes/83649.stl",
+      "mirror_revision": "1e52df627995ba43b7b91143af4bed86f570037a",
+      "stratum": "5-16_components_1k-5k_faces"
+    },
+    {
+      "selection_hash": "0fff0ad78400031706bdb13c15277c2eb75fa30321ab12ae4cf098619bbb850f",
+      "file_id": 492896,
+      "thing_id": 272234,
+      "components_metadata": 5,
+      "faces_metadata": 1128,
+      "license": "Creative Commons - Attribution - Share Alike",
+      "source_url": "https://thingiverse-production-new.s3.amazonaws.com/assets/6a/6e/65/aa/c8/cover.stl",
+      "mirror_url": "https://huggingface.co/datasets/Thingi10K/Thingi10K/resolve/1e52df627995ba43b7b91143af4bed86f570037a/raw_meshes/492896.stl",
+      "mirror_revision": "1e52df627995ba43b7b91143af4bed86f570037a",
+      "stratum": "5-16_components_1k-5k_faces"
+    },
+    {
+      "selection_hash": "1dad9f57be72d3aa59d4b8a467396c28e547bf42dff119c1c1d8c57ba5ee702e",
+      "file_id": 88566,
+      "thing_id": 28976,
+      "components_metadata": 8,
+      "faces_metadata": 5344,
+      "license": "Creative Commons - Attribution - Share Alike",
+      "source_url": "https://thingiverse-production-new.s3.amazonaws.com/assets/bd/ab/4f/b7/89/panels.stl",
+      "mirror_url": "https://huggingface.co/datasets/Thingi10K/Thingi10K/resolve/1e52df627995ba43b7b91143af4bed86f570037a/raw_meshes/88566.stl",
+      "mirror_revision": "1e52df627995ba43b7b91143af4bed86f570037a",
+      "stratum": "5-16_components_5k-20k_faces"
+    },
+    {
+      "selection_hash": "1fa33d16ddaa317fa224b33fd3294bc463eaf098800ac1b4d4df7fd6b9452ab9",
+      "file_id": 102028,
+      "thing_id": 32037,
+      "components_metadata": 8,
+      "faces_metadata": 19752,
+      "license": "Creative Commons - Attribution - Share Alike",
+      "source_url": "https://thingiverse-production-new.s3.amazonaws.com/assets/fb/7e/b4/7e/45/keypins12.stl",
+      "mirror_url": "https://huggingface.co/datasets/Thingi10K/Thingi10K/resolve/1e52df627995ba43b7b91143af4bed86f570037a/raw_meshes/102028.stl",
+      "mirror_revision": "1e52df627995ba43b7b91143af4bed86f570037a",
+      "stratum": "5-16_components_5k-20k_faces"
+    },
+    {
+      "selection_hash": "390e2f5e129537879a261776770d6205eb9b42942c5b99514d20f4a2957e1cbb",
+      "file_id": 102249,
+      "thing_id": 35668,
+      "components_metadata": 8,
+      "faces_metadata": 18080,
+      "license": "Creative Commons - Attribution",
+      "source_url": "https://thingiverse-production-new.s3.amazonaws.com/assets/6c/79/9e/7f/a8/8021-P01x8.STL",
+      "mirror_url": "https://huggingface.co/datasets/Thingi10K/Thingi10K/resolve/1e52df627995ba43b7b91143af4bed86f570037a/raw_meshes/102249.stl",
+      "mirror_revision": "1e52df627995ba43b7b91143af4bed86f570037a",
+      "stratum": "5-16_components_5k-20k_faces"
+    }
+  ]
+}

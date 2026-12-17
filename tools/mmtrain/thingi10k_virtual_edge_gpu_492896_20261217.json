@@ -1,0 +1,1013 @@
+{
+  "status": "hardware_multiview_quality_floor_calibration",
+  "adapter": {
+    "vendor": "31.0.101.4502",
+    "architecture": "",
+    "device": "Intel(R) Iris(R) Xe Graphics",
+    "description": "",
+    "stackgroup_min_size": 4,
+    "stackgroup_max_size": 128,
+    "vendor_id": 32902,
+    "device_id": 42912,
+    "adapter_type": "IntegratedGPU",
+    "backend_type": "D3D12"
+  },
+  "eyes": [
+    [
+      1.1190273554396348,
+      2.5666666666666664,
+      0.0
+    ],
+    [
+      -1.3656262731397586,
+      2.0999999999999996,
+      1.2510255321576829
+    ],
+    [
+      0.1988281304944876,
+      1.633333333333333,
+      -2.265543995764878
+    ],
+    [
+      1.5486996872142305,
+      1.1666666666666665,
+      2.02000449695327
+    ],
+    [
+      -2.6696452505887622,
+      0.7,
+      -0.4722226551203005
+    ],
+    [
+      2.354297357705775,
+      0.23333333333333342,
+      -1.497611267003277
+    ],
+    [
+      -0.7243637258768392,
+      -0.23333333333333311,
+      2.6945969546834605
+    ],
+    [
+      -1.2495596616054225,
+      -0.7,
+      -2.4059510909593618
+    ],
+    [
+      2.3909166411074536,
+      -1.1666666666666667,
+      0.8731589226276854
+    ],
+    [
+      -2.1021947424830922,
+      -1.633333333333333,
+      0.8677554303481299
+    ],
+    [
+      0.78497376796124,
+      -2.0999999999999996,
+      -1.6774433473631034
+    ],
+    [
+      0.33490683135550003,
+      -2.566666666666667,
+      1.0677357522035307
+    ]
+  ],
+  "size": [
+    256,
+    256
+  ],
+  "frames": 16,
+  "batches": 3,
+  "reference": "source",
+  "per_view": [
+    {
+      "label": "source",
+      "mesh_sha256": "0f249a5e813efa745be2fb90b9737dd584c6a4877214a1857c475406831463ed",
+      "faces": 1128,
+      "p50_gpu_ms": 0.10661458073043824,
+      "p95_gpu_ms": 0.10777603903541565,
+      "p50_submit_and_wait_ms": 4.083899955730885,
+      "p95_submit_and_wait_ms": 50.91063002473674,
+      "submit_ms_samples": [
+        56.113600032404065,
+        4.083899955730885,
+        4.068000009283423
+      ],
+      "psnr_db": Infinity,
+      "ssim": 1.0,
+      "ldr_flip": 0.0,
+      "silhouette_xor_fraction": 0.0,
+      "view_index": 0,
+      "eye": [
+        1.1190273554396348,
+        2.5666666666666664,
+        0.0
+      ]
+    },
+    {
+      "label": "source",
+      "mesh_sha256": "0f249a5e813efa745be2fb90b9737dd584c6a4877214a1857c475406831463ed",
+      "faces": 1128,
+      "p50_gpu_ms": 0.1435677048282623,
+      "p95_gpu_ms": 0.1444947881389618,
+      "p50_submit_and_wait_ms": 4.9851000076159835,
+      "p95_submit_and_wait_ms": 5.149440001696348,
+      "submit_ms_samples": [
+        4.9851000076159835,
+        5.167700001038611,
+        4.6882000169716775
+      ],
+      "psnr_db": Infinity,
+      "ssim": 1.0,
+      "ldr_flip": 0.0,
+      "silhouette_xor_fraction": 0.0,
+      "view_index": 1,
+      "eye": [
+        -1.3656262731397586,
+        2.0999999999999996,
+        1.2510255321576829
+      ]
+    },
+    {
+      "label": "source",
+      "mesh_sha256": "0f249a5e813efa745be2fb90b9737dd584c6a4877214a1857c475406831463ed",
+      "faces": 1128,
+      "p50_gpu_ms": 0.15242187127876283,
+      "p95_gpu_ms": 0.1536770795814514,
+      "p50_submit_and_wait_ms": 5.25230000494048,
+      "p95_submit_and_wait_ms": 5.489629978546873,
+      "submit_ms_samples": [
+        5.25230000494048,
+        5.51599997561425,
+        4.926200024783611
+      ],
+      "psnr_db": Infinity,
+      "ssim": 1.0,
+      "ldr_flip": 0.0,
+      "silhouette_xor_fraction": 0.0,
+      "view_index": 2,
+      "eye": [
+        0.1988281304944876,
+        1.633333333333333,
+        -2.265543995764878
+      ]
+    },
+    {
+      "label": "source",
+      "mesh_sha256": "0f249a5e813efa745be2fb90b9737dd584c6a4877214a1857c475406831463ed",
+      "faces": 1128,
+      "p50_gpu_ms": 0.1516666629638672,
+      "p95_gpu_ms": 0.15628124618453978,
+      "p50_submit_and_wait_ms": 5.4911000188440084,
+      "p95_submit_and_wait_ms": 5.75588004430756,
+      "submit_ms_samples": [
+        5.785300047136843,
+        5.4911000188440084,
+        4.9088000087067485
+      ],
+      "psnr_db": Infinity,
+      "ssim": 1.0,
+      "ldr_flip": 0.0,
+      "silhouette_xor_fraction": 0.0,
+      "view_index": 3,
+      "eye": [
+        1.5486996872142305,
+        1.1666666666666665,
+        2.02000449695327
+      ]
+    },
+    {
+      "label": "source",
+      "mesh_sha256": "0f249a5e813efa745be2fb90b9737dd584c6a4877214a1857c475406831463ed",
+      "faces": 1128,
+      "p50_gpu_ms": 0.13161458012008667,
+      "p95_gpu_ms": 0.1327942675912857,
+      "p50_submit_and_wait_ms": 4.946900007780641,
+      "p95_submit_and_wait_ms": 5.186750000575557,
+      "submit_ms_samples": [
+        5.2133999997749925,
+        4.411400004755706,
+        4.946900007780641
+      ],
+      "psnr_db": Infinity,
+      "ssim": 1.0,
+      "ldr_flip": 0.0,
+      "silhouette_xor_fraction": 0.0,
+      "view_index": 4,
+      "eye": [
+        -2.6696452505887622,
+        0.7,
+        -0.4722226551203005
+      ]
+    },
+    {
+      "label": "source",
+      "mesh_sha256": "0f249a5e813efa745be2fb90b9737dd584c6a4877214a1857c475406831463ed",
+      "faces": 1128,
+      "p50_gpu_ms": 0.14997395467185975,
+      "p95_gpu_ms": 0.16053385024738312,
+      "p50_submit_and_wait_ms": 5.065899982582778,
+      "p95_submit_and_wait_ms": 5.646490002982318,
+      "submit_ms_samples": [
+        5.065899982582778,
+        5.046799953561276,
+        5.711000005248934
+      ],
+      "psnr_db": Infinity,
+      "ssim": 1.0,
+      "ldr_flip": 0.0,
+      "silhouette_xor_fraction": 0.0,
+      "view_index": 5,
+      "eye": [
+        2.354297357705775,
+        0.23333333333333342,
+        -1.497611267003277
+      ]
+    },
+    {
+      "label": "source",
+      "mesh_sha256": "0f249a5e813efa745be2fb90b9737dd584c6a4877214a1857c475406831463ed",
+      "faces": 1128,
+      "p50_gpu_ms": 0.1544270795631409,
+      "p95_gpu_ms": 0.15579426702976226,
+      "p50_submit_and_wait_ms": 4.856200015638024,
+      "p95_submit_and_wait_ms": 5.13538004597649,
+      "submit_ms_samples": [
+        5.1664000493474305,
+        4.856200015638024,
+        4.848900018259883
+      ],
+      "psnr_db": Infinity,
+      "ssim": 1.0,
+      "ldr_flip": 0.0,
+      "silhouette_xor_fraction": 0.0,
+      "view_index": 6,
+      "eye": [
+        -0.7243637258768392,
+        -0.23333333333333311,
+        2.6945969546834605
+      ]
+    },
+    {
+      "label": "source",
+      "mesh_sha256": "0f249a5e813efa745be2fb90b9737dd584c6a4877214a1857c475406831463ed",
+      "faces": 1128,
+      "p50_gpu_ms": 0.15539062120628355,
+      "p95_gpu_ms": 0.15612760035495757,
+      "p50_submit_and_wait_ms": 4.9217999912798405,
+      "p95_submit_and_wait_ms": 5.251829989720136,
+      "submit_ms_samples": [
+        5.288499989546835,
+        4.9159000045619905,
+        4.9217999912798405
+      ],
+      "psnr_db": Infinity,
+      "ssim": 1.0,
+      "ldr_flip": 0.0,
+      "silhouette_xor_fraction": 0.0,
+      "view_index": 7,
+      "eye": [
+        -1.2495596616054225,
+        -0.7,
+        -2.4059510909593618
+      ]
+    },
+    {
+      "label": "source",
+      "mesh_sha256": "0f249a5e813efa745be2fb90b9737dd584c6a4877214a1857c475406831463ed",
+      "faces": 1128,
+      "p50_gpu_ms": 0.1380989549617767,
+      "p95_gpu_ms": 0.13991145491752624,
+      "p50_submit_and_wait_ms": 4.723699996247888,
+      "p95_submit_and_wait_ms": 4.924310004571453,
+      "submit_ms_samples": [
+        4.946600005496293,
+        4.513499967288226,
+        4.723699996247888
+      ],
+      "psnr_db": Infinity,
+      "ssim": 1.0,
+      "ldr_flip": 0.0,
+      "silhouette_xor_fraction": 0.0,
+      "view_index": 8,
+      "eye": [
+        2.3909166411074536,
+        -1.1666666666666667,
+        0.8731589226276854
+      ]
+    },
+    {
+      "label": "source",
+      "mesh_sha256": "0f249a5e813efa745be2fb90b9737dd584c6a4877214a1857c475406831463ed",
+      "faces": 1128,
+      "p50_gpu_ms": 0.1376822883052826,
+      "p95_gpu_ms": 0.13879687161140442,
+      "p50_submit_and_wait_ms": 4.426900006365031,
+      "p95_submit_and_wait_ms": 4.7558500489685684,
+      "submit_ms_samples": [
+        4.792400053702295,
+        4.348099988419563,
+        4.426900006365031
+      ],
+      "psnr_db": Infinity,
+      "ssim": 1.0,
+      "ldr_flip": 0.0,
+      "silhouette_xor_fraction": 0.0,
+      "view_index": 9,
+      "eye": [
+        -2.1021947424830922,
+        -1.633333333333333,
+        0.8677554303481299
+      ]
+    },
+    {
+      "label": "source",
+      "mesh_sha256": "0f249a5e813efa745be2fb90b9737dd584c6a4877214a1857c475406831463ed",
+      "faces": 1128,
+      "p50_gpu_ms": 0.1487760380344391,
+      "p95_gpu_ms": 0.15554947536907196,
+      "p50_submit_and_wait_ms": 4.990599991288036,
+      "p95_submit_and_wait_ms": 5.323690013028681,
+      "submit_ms_samples": [
+        5.3607000154443085,
+        4.909600014798343,
+        4.990599991288036
+      ],
+      "psnr_db": Infinity,
+      "ssim": 1.0,
+      "ldr_flip": 0.0,
+      "silhouette_xor_fraction": 0.0,
+      "view_index": 10,
+      "eye": [
+        0.78497376796124,
+        -2.0999999999999996,
+        -1.6774433473631034
+      ]
+    },
+    {
+      "label": "source",
+      "mesh_sha256": "0f249a5e813efa745be2fb90b9737dd584c6a4877214a1857c475406831463ed",
+      "faces": 1128,
+      "p50_gpu_ms": 0.13705728832054137,
+      "p95_gpu_ms": 0.14002343408145904,
+      "p50_submit_and_wait_ms": 4.970399953890592,
+      "p95_submit_and_wait_ms": 5.380890041124076,
+      "submit_ms_samples": [
+        4.970399953890592,
+        5.426500050816685,
+        4.815599997527897
+      ],
+      "psnr_db": Infinity,
+      "ssim": 1.0,
+      "ldr_flip": 0.0,
+      "silhouette_xor_fraction": 0.0,
+      "view_index": 11,
+      "eye": [
+        0.33490683135550003,
+        -2.566666666666667,
+        1.0677357522035307
+      ]
+    },
+    {
+      "label": "wild_mesh",
+      "mesh_sha256": "75d995153869f7b9b76fccd78cce1eee3a90d8d4ffa52fe27894e81e8a13d3a9",
+      "faces": 564,
+      "p50_gpu_ms": 0.10151041418838501,
+      "p95_gpu_ms": 0.10286458082199097,
+      "p50_submit_and_wait_ms": 3.596399968955666,
+      "p95_submit_and_wait_ms": 3.9095999964047223,
+      "submit_ms_samples": [
+        3.596399968955666,
+        3.9443999994546175,
+        3.5656000254675746
+      ],
+      "psnr_db": 48.129213465931485,
+      "ssim": 0.9998704942558612,
+      "ldr_flip": 0.0037257639154193016,
+      "silhouette_xor_fraction": 0.0,
+      "view_index": 0,
+      "eye": [
+        1.1190273554396348,
+        2.5666666666666664,
+        0.0
+      ]
+    },
+    {
+      "label": "wild_mesh",
+      "mesh_sha256": "75d995153869f7b9b76fccd78cce1eee3a90d8d4ffa52fe27894e81e8a13d3a9",
+      "faces": 564,
+      "p50_gpu_ms": 0.13354166340637208,
+      "p95_gpu_ms": 0.13698957998886108,
+      "p50_submit_and_wait_ms": 4.5492000062949955,
+      "p95_submit_and_wait_ms": 4.667730018263683,
+      "submit_ms_samples": [
+        4.5492000062949955,
+        4.680900019593537,
+        4.4451000285334885
+      ],
+      "psnr_db": 27.457459434788134,
+      "ssim": 0.9548869844325149,
+      "ldr_flip": 0.04798143325872194,
+      "silhouette_xor_fraction": 0.0027618408203125,
+      "view_index": 1,
+      "eye": [
+        -1.3656262731397586,
+        2.0999999999999996,
+        1.2510255321576829
+      ]
+    },
+    {
+      "label": "wild_mesh",
+      "mesh_sha256": "75d995153869f7b9b76fccd78cce1eee3a90d8d4ffa52fe27894e81e8a13d3a9",
+      "faces": 564,
+      "p50_gpu_ms": 0.14494791312789918,
+      "p95_gpu_ms": 0.1504791629928589,
+      "p50_submit_and_wait_ms": 4.734600021038204,
+      "p95_submit_and_wait_ms": 5.621369963046163,
+      "submit_ms_samples": [
+        4.734600021038204,
+        5.719899956602603,
+        4.670800000894815
+      ],
+      "psnr_db": 30.627341706538097,
+      "ssim": 0.9737411736932412,
+      "ldr_flip": 0.017343313903274465,
+      "silhouette_xor_fraction": 0.0034942626953125,
+      "view_index": 2,
+      "eye": [
+        0.1988281304944876,
+        1.633333333333333,
+        -2.265543995764878
+      ]
+    },
+    {
+      "label": "wild_mesh",
+      "mesh_sha256": "75d995153869f7b9b76fccd78cce1eee3a90d8d4ffa52fe27894e81e8a13d3a9",
+      "faces": 564,
+      "p50_gpu_ms": 0.14083332989501954,
+      "p95_gpu_ms": 0.14784374639053344,
+      "p50_submit_and_wait_ms": 4.877700004726648,
+      "p95_submit_and_wait_ms": 5.042490002233535,
+      "submit_ms_samples": [
+        5.0608000019565225,
+        4.721300036180764,
+        4.877700004726648
+      ],
+      "psnr_db": 27.118588947187675,
+      "ssim": 0.940941234485526,
+      "ldr_flip": 0.05955560463585049,
+      "silhouette_xor_fraction": 0.0050811767578125,
+      "view_index": 3,
+      "eye": [
+        1.5486996872142305,
+        1.1666666666666665,
+        2.02000449695327
+      ]
+    },
+    {
+      "label": "wild_mesh",
+      "mesh_sha256": "75d995153869f7b9b76fccd78cce1eee3a90d8d4ffa52fe27894e81e8a13d3a9",
+      "faces": 564,
+      "p50_gpu_ms": 0.1216145803642273,
+      "p95_gpu_ms": 0.12817187187080384,
+      "p50_submit_and_wait_ms": 4.17799997376278,
+      "p95_submit_and_wait_ms": 4.181510000489652,
+      "submit_ms_samples": [
+        4.181900003459305,
+        4.17799997376278,
+        4.058899998199195
+      ],
+      "psnr_db": 33.873427171560394,
+      "ssim": 0.9856726073537714,
+      "ldr_flip": 0.015886209869461362,
+      "silhouette_xor_fraction": 0.00054931640625,
+      "view_index": 4,
+      "eye": [
+        -2.6696452505887622,
+        0.7,
+        -0.4722226551203005
+      ]
+    },
+    {
+      "label": "wild_mesh",
+      "mesh_sha256": "75d995153869f7b9b76fccd78cce1eee3a90d8d4ffa52fe27894e81e8a13d3a9",
+      "faces": 564,
+      "p50_gpu_ms": 0.14286457984542844,
+      "p95_gpu_ms": 0.14904426719455718,
+      "p50_submit_and_wait_ms": 5.422600021120161,
+      "p95_submit_and_wait_ms": 5.5727200116962194,
+      "submit_ms_samples": [
+        5.589400010649115,
+        5.422600021120161,
+        5.408000026363879
+      ],
+      "psnr_db": 31.47728692174352,
+      "ssim": 0.9763010467557854,
+      "ldr_flip": 0.01634928965893972,
+      "silhouette_xor_fraction": 0.0034942626953125,
+      "view_index": 5,
+      "eye": [
+        2.354297357705775,
+        0.23333333333333342,
+        -1.497611267003277
+      ]
+    },
+    {
+      "label": "wild_mesh",
+      "mesh_sha256": "75d995153869f7b9b76fccd78cce1eee3a90d8d4ffa52fe27894e81e8a13d3a9",
+      "faces": 564,
+      "p50_gpu_ms": 0.14557291311264037,
+      "p95_gpu_ms": 0.14699478807792662,
+      "p50_submit_and_wait_ms": 4.560100031085312,
+      "p95_submit_and_wait_ms": 4.718860035063699,
+      "submit_ms_samples": [
+        4.556700005196035,
+        4.560100031085312,
+        4.736500035505742
+      ],
+      "psnr_db": 25.902240350088505,
+      "ssim": 0.9305310031486894,
+      "ldr_flip": 0.06932261596064446,
+      "silhouette_xor_fraction": 0.0070343017578125,
+      "view_index": 6,
+      "eye": [
+        -0.7243637258768392,
+        -0.23333333333333311,
+        2.6945969546834605
+      ]
+    },
+    {
+      "label": "wild_mesh",
+      "mesh_sha256": "75d995153869f7b9b76fccd78cce1eee3a90d8d4ffa52fe27894e81e8a13d3a9",
+      "faces": 564,
+      "p50_gpu_ms": 0.14773437139320372,
+      "p95_gpu_ms": 0.14878385053424836,
+      "p50_submit_and_wait_ms": 4.748900013510138,
+      "p95_submit_and_wait_ms": 4.76141000399366,
+      "submit_ms_samples": [
+        4.748900013510138,
+        4.635600023902953,
+        4.762800002936274
+      ],
+      "psnr_db": 30.447125187638516,
+      "ssim": 0.9555649234004862,
+      "ldr_flip": 0.018155758805628256,
+      "silhouette_xor_fraction": 0.0058135986328125,
+      "view_index": 7,
+      "eye": [
+        -1.2495596616054225,
+        -0.7,
+        -2.4059510909593618
+      ]
+    },
+    {
+      "label": "wild_mesh",
+      "mesh_sha256": "75d995153869f7b9b76fccd78cce1eee3a90d8d4ffa52fe27894e81e8a13d3a9",
+      "faces": 564,
+      "p50_gpu_ms": 0.12843749686431885,
+      "p95_gpu_ms": 0.13068228847618105,
+      "p50_submit_and_wait_ms": 4.440499993506819,
+      "p95_submit_and_wait_ms": 4.455350001808256,
+      "submit_ms_samples": [
+        4.457000002730638,
+        4.440499993506819,
+        4.215999972075224
+      ],
+      "psnr_db": 31.131842542341317,
+      "ssim": 0.973400673082942,
+      "ldr_flip": 0.03115311267397761,
+      "silhouette_xor_fraction": 0.0008392333984375,
+      "view_index": 8,
+      "eye": [
+        2.3909166411074536,
+        -1.1666666666666667,
+        0.8731589226276854
+      ]
+    },
+    {
+      "label": "wild_mesh",
+      "mesh_sha256": "75d995153869f7b9b76fccd78cce1eee3a90d8d4ffa52fe27894e81e8a13d3a9",
+      "faces": 564,
+      "p50_gpu_ms": 0.12880208018875122,
+      "p95_gpu_ms": 0.1426536423505783,
+      "p50_submit_and_wait_ms": 4.551799967885017,
+      "p95_submit_and_wait_ms": 4.8529400082770735,
+      "submit_ms_samples": [
+        4.88640001276508,
+        4.161500022746623,
+        4.551799967885017
+      ],
+      "psnr_db": 30.414940685528098,
+      "ssim": 0.9737723353932076,
+      "ldr_flip": 0.03226569051283919,
+      "silhouette_xor_fraction": 0.0016937255859375,
+      "view_index": 9,
+      "eye": [
+        -2.1021947424830922,
+        -1.633333333333333,
+        0.8677554303481299
+      ]
+    },
+    {
+      "label": "wild_mesh",
+      "mesh_sha256": "75d995153869f7b9b76fccd78cce1eee3a90d8d4ffa52fe27894e81e8a13d3a9",
+      "faces": 564,
+      "p50_gpu_ms": 0.1400781215801239,
+      "p95_gpu_ms": 0.14091666322631835,
+      "p50_submit_and_wait_ms": 4.66699997195974,
+      "p95_submit_and_wait_ms": 4.812979983398691,
+      "submit_ms_samples": [
+        4.56029997440055,
+        4.66699997195974,
+        4.829199984669685
+      ],
+      "psnr_db": 31.181418075116344,
+      "ssim": 0.9625566444874046,
+      "ldr_flip": 0.01830344522525472,
+      "silhouette_xor_fraction": 0.0042572021484375,
+      "view_index": 10,
+      "eye": [
+        0.78497376796124,
+        -2.0999999999999996,
+        -1.6774433473631034
+      ]
+    },
+    {
+      "label": "wild_mesh",
+      "mesh_sha256": "75d995153869f7b9b76fccd78cce1eee3a90d8d4ffa52fe27894e81e8a13d3a9",
+      "faces": 564,
+      "p50_gpu_ms": 0.12723958022689819,
+      "p95_gpu_ms": 0.13366666340332028,
+      "p50_submit_and_wait_ms": 4.521599970757961,
+      "p95_submit_and_wait_ms": 4.692780016921461,
+      "submit_ms_samples": [
+        4.521599970757961,
+        4.390500020235777,
+        4.711800022050738
+      ],
+      "psnr_db": 30.254925362619183,
+      "ssim": 0.9707260012746379,
+      "ldr_flip": 0.03856060897124301,
+      "silhouette_xor_fraction": 0.001495361328125,
+      "view_index": 11,
+      "eye": [
+        0.33490683135550003,
+        -2.566666666666667,
+        1.0677357522035307
+      ]
+    },
+    {
+      "label": "meshoptimizer",
+      "mesh_sha256": "735b48d4ae9f77e6d36ef2194a81307d86587aaf26cabab51ae5d5470eae754c",
+      "faces": 564,
+      "p50_gpu_ms": 0.10192708084487916,
+      "p95_gpu_ms": 0.10285937248878478,
+      "p50_submit_and_wait_ms": 3.5641000140458345,
+      "p95_submit_and_wait_ms": 3.5698600055184215,
+      "submit_ms_samples": [
+        3.5641000140458345,
+        3.570500004570931,
+        3.541700018104166
+      ],
+      "psnr_db": 48.9093033567082,
+      "ssim": 0.9998893663901254,
+      "ldr_flip": 0.003584111670236371,
+      "silhouette_xor_fraction": 0.0,
+      "view_index": 0,
+      "eye": [
+        1.1190273554396348,
+        2.5666666666666664,
+        0.0
+      ]
+    },
+    {
+      "label": "meshoptimizer",
+      "mesh_sha256": "735b48d4ae9f77e6d36ef2194a81307d86587aaf26cabab51ae5d5470eae754c",
+      "faces": 564,
+      "p50_gpu_ms": 0.1348177050418854,
+      "p95_gpu_ms": 0.13635416333770753,
+      "p50_submit_and_wait_ms": 4.796700028236955,
+      "p95_submit_and_wait_ms": 4.873830039286986,
+      "submit_ms_samples": [
+        4.796700028236955,
+        4.331700038164854,
+        4.882400040514767
+      ],
+      "psnr_db": 30.681348589574803,
+      "ssim": 0.9688618078908766,
+      "ldr_flip": 0.038857479242730676,
+      "silhouette_xor_fraction": 0.0013275146484375,
+      "view_index": 1,
+      "eye": [
+        -1.3656262731397586,
+        2.0999999999999996,
+        1.2510255321576829
+      ]
+    },
+    {
+      "label": "meshoptimizer",
+      "mesh_sha256": "735b48d4ae9f77e6d36ef2194a81307d86587aaf26cabab51ae5d5470eae754c",
+      "faces": 564,
+      "p50_gpu_ms": 0.1445833298034668,
+      "p95_gpu_ms": 0.14603124643478393,
+      "p50_submit_and_wait_ms": 4.654499993193895,
+      "p95_submit_and_wait_ms": 4.765379999298602,
+      "submit_ms_samples": [
+        4.654499993193895,
+        4.5359000214375556,
+        4.777699999976903
+      ],
+      "psnr_db": 35.43315813357906,
+      "ssim": 0.9872149342218929,
+      "ldr_flip": 0.012263219434406444,
+      "silhouette_xor_fraction": 0.0020294189453125,
+      "view_index": 2,
+      "eye": [
+        0.1988281304944876,
+        1.633333333333333,
+        -2.265543995764878
+      ]
+    },
+    {
+      "label": "meshoptimizer",
+      "mesh_sha256": "735b48d4ae9f77e6d36ef2194a81307d86587aaf26cabab51ae5d5470eae754c",
+      "faces": 564,
+      "p50_gpu_ms": 0.14130207988357543,
+      "p95_gpu_ms": 0.14702603807716366,
+      "p50_submit_and_wait_ms": 4.7910999855957925,
+      "p95_submit_and_wait_ms": 4.871110018575564,
+      "submit_ms_samples": [
+        4.7910999855957925,
+        4.880000022239983,
+        4.731299995910376
+      ],
+      "psnr_db": 29.685307039418216,
+      "ssim": 0.9567020830812056,
+      "ldr_flip": 0.05005514884200181,
+      "silhouette_xor_fraction": 0.002105712890625,
+      "view_index": 3,
+      "eye": [
+        1.5486996872142305,
+        1.1666666666666665,
+        2.02000449695327
+      ]
+    },
+    {
+      "label": "meshoptimizer",
+      "mesh_sha256": "735b48d4ae9f77e6d36ef2194a81307d86587aaf26cabab51ae5d5470eae754c",
+      "faces": 564,
+      "p50_gpu_ms": 0.12276041366958618,
+      "p95_gpu_ms": 0.1285390593618393,
+      "p50_submit_and_wait_ms": 4.038000013679266,
+      "p95_submit_and_wait_ms": 4.748370026936755,
+      "submit_ms_samples": [
+        4.038000013679266,
+        4.827300028409809,
+        4.01649996638298
+      ],
+      "psnr_db": 36.1385357449162,
+      "ssim": 0.9899146326464184,
+      "ldr_flip": 0.013653290909593847,
+      "silhouette_xor_fraction": 0.0003814697265625,
+      "view_index": 4,
+      "eye": [
+        -2.6696452505887622,
+        0.7,
+        -0.4722226551203005
+      ]
+    },
+    {
+      "label": "meshoptimizer",
+      "mesh_sha256": "735b48d4ae9f77e6d36ef2194a81307d86587aaf26cabab51ae5d5470eae754c",
+      "faces": 564,
+      "p50_gpu_ms": 0.14164062154197693,
+      "p95_gpu_ms": 0.14624999642944336,
+      "p50_submit_and_wait_ms": 5.334799992851913,
+      "p95_submit_and_wait_ms": 5.365670018363744,
+      "submit_ms_samples": [
+        5.334799992851913,
+        5.369100021198392,
+        4.781899973750114
+      ],
+      "psnr_db": 36.48332617981555,
+      "ssim": 0.9906036801561451,
+      "ldr_flip": 0.011157743221312175,
+      "silhouette_xor_fraction": 0.001739501953125,
+      "view_index": 5,
+      "eye": [
+        2.354297357705775,
+        0.23333333333333342,
+        -1.497611267003277
+      ]
+    },
+    {
+      "label": "meshoptimizer",
+      "mesh_sha256": "735b48d4ae9f77e6d36ef2194a81307d86587aaf26cabab51ae5d5470eae754c",
+      "faces": 564,
+      "p50_gpu_ms": 0.14640624642562866,
+      "p95_gpu_ms": 0.14725520473823547,
+      "p50_submit_and_wait_ms": 4.586700000800192,
+      "p95_submit_and_wait_ms": 4.643129959004,
+      "submit_ms_samples": [
+        4.586700000800192,
+        4.649399954359978,
+        4.526900011114776
+      ],
+      "psnr_db": 28.761541268133325,
+      "ssim": 0.9497968344568133,
+      "ldr_flip": 0.05929305369399947,
+      "silhouette_xor_fraction": 0.0027618408203125,
+      "view_index": 6,
+      "eye": [
+        -0.7243637258768392,
+        -0.23333333333333311,
+        2.6945969546834605
+      ]
+    },
+    {
+      "label": "meshoptimizer",
+      "mesh_sha256": "735b48d4ae9f77e6d36ef2194a81307d86587aaf26cabab51ae5d5470eae754c",
+      "faces": 564,
+      "p50_gpu_ms": 0.1479687463874817,
+      "p95_gpu_ms": 0.14947395468406677,
+      "p50_submit_and_wait_ms": 4.796600027475506,
+      "p95_submit_and_wait_ms": 4.948519979370758,
+      "submit_ms_samples": [
+        4.965399974025786,
+        4.706300038378686,
+        4.796600027475506
+      ],
+      "psnr_db": 36.70820623861291,
+      "ssim": 0.9814987974597477,
+      "ldr_flip": 0.011585612363058361,
+      "silhouette_xor_fraction": 0.00213623046875,
+      "view_index": 7,
+      "eye": [
+        -1.2495596616054225,
+        -0.7,
+        -2.4059510909593618
+      ]
+    },
+    {
+      "label": "meshoptimizer",
+      "mesh_sha256": "735b48d4ae9f77e6d36ef2194a81307d86587aaf26cabab51ae5d5470eae754c",
+      "faces": 564,
+      "p50_gpu_ms": 0.13059895514488218,
+      "p95_gpu_ms": 0.13177083011627197,
+      "p50_submit_and_wait_ms": 4.2508000042289495,
+      "p95_submit_and_wait_ms": 4.472920019179583,
+      "submit_ms_samples": [
+        4.497600020840764,
+        4.239799978677183,
+        4.2508000042289495
+      ],
+      "psnr_db": 32.73694023792232,
+      "ssim": 0.9797948939931791,
+      "ldr_flip": 0.026410854607721062,
+      "silhouette_xor_fraction": 0.0008087158203125,
+      "view_index": 8,
+      "eye": [
+        2.3909166411074536,
+        -1.1666666666666667,
+        0.8731589226276854
+      ]
+    },
+    {
+      "label": "meshoptimizer",
+      "mesh_sha256": "735b48d4ae9f77e6d36ef2194a81307d86587aaf26cabab51ae5d5470eae754c",
+      "faces": 564,
+      "p50_gpu_ms": 0.1290104135169983,
+      "p95_gpu_ms": 0.13024218432025908,
+      "p50_submit_and_wait_ms": 4.385799984447658,
+      "p95_submit_and_wait_ms": 4.517199989641085,
+      "submit_ms_samples": [
+        4.385799984447658,
+        4.531799990218133,
+        4.218999994918704
+      ],
+      "psnr_db": 32.15603713766029,
+      "ssim": 0.9806928996643498,
+      "ldr_flip": 0.028877868140939837,
+      "silhouette_xor_fraction": 0.0008087158203125,
+      "view_index": 9,
+      "eye": [
+        -2.1021947424830922,
+        -1.633333333333333,
+        0.8677554303481299
+      ]
+    },
+    {
+      "label": "meshoptimizer",
+      "mesh_sha256": "735b48d4ae9f77e6d36ef2194a81307d86587aaf26cabab51ae5d5470eae754c",
+      "faces": 564,
+      "p50_gpu_ms": 0.1405729132347107,
+      "p95_gpu_ms": 0.14140364238109587,
+      "p50_submit_and_wait_ms": 4.493999993428588,
+      "p95_submit_and_wait_ms": 4.626840009586886,
+      "submit_ms_samples": [
+        4.493999993428588,
+        4.491200030315667,
+        4.641600011382252
+      ],
+      "psnr_db": 37.37325400936872,
+      "ssim": 0.9857257517547962,
+      "ldr_flip": 0.011986817832104356,
+      "silhouette_xor_fraction": 0.00201416015625,
+      "view_index": 10,
+      "eye": [
+        0.78497376796124,
+        -2.0999999999999996,
+        -1.6774433473631034
+      ]
+    },
+    {
+      "label": "meshoptimizer",
+      "mesh_sha256": "735b48d4ae9f77e6d36ef2194a81307d86587aaf26cabab51ae5d5470eae754c",
+      "faces": 564,
+      "p50_gpu_ms": 0.12773437188148498,
+      "p95_gpu_ms": 0.13341145507621766,
+      "p50_submit_and_wait_ms": 4.470699990633875,
+      "p95_submit_and_wait_ms": 4.538919986225665,
+      "submit_ms_samples": [
+        4.5464999857358634,
+        4.470699990633875,
+        4.4593000202439725
+      ],
+      "psnr_db": 31.57401737471846,
+      "ssim": 0.9758977009090977,
+      "ldr_flip": 0.03395191251464246,
+      "silhouette_xor_fraction": 0.0010986328125,
+      "view_index": 11,
+      "eye": [
+        0.33490683135550003,
+        -2.566666666666667,
+        1.0677357522035307
+      ]
+    }
+  ],
+  "summaries": [
+    {
+      "label": "source",
+      "mesh_sha256": "0f249a5e813efa745be2fb90b9737dd584c6a4877214a1857c475406831463ed",
+      "faces": 1128,
+      "p50_gpu_ms": 0.1476302047290802,
+      "p95_gpu_ms": 0.15572916286468505,
+      "p50_submit_and_wait_ms": 4.946750006638467,
+      "p95_submit_and_wait_ms": 5.729575015720911,
+      "mean_psnr_db": Infinity,
+      "worst_psnr_db": Infinity,
+      "mean_ssim": 1.0,
+      "worst_ssim": 1.0,
+      "mean_ldr_flip": 0.0,
+      "worst_ldr_flip": 0.0,
+      "mean_silhouette_xor_fraction": 0.0,
+      "worst_silhouette_xor_fraction": 0.0,
+      "relative_p50_gpu_ms": 1.0
+    },
+    {
+      "label": "wild_mesh",
+      "mesh_sha256": "75d995153869f7b9b76fccd78cce1eee3a90d8d4ffa52fe27894e81e8a13d3a9",
+      "faces": 564,
+      "p50_gpu_ms": 0.13942707992935183,
+      "p95_gpu_ms": 0.14817707971572877,
+      "p50_submit_and_wait_ms": 4.597949999151751,
+      "p95_submit_and_wait_ms": 5.464300018502399,
+      "mean_psnr_db": 31.50131748759011,
+      "worst_psnr_db": 25.902240350088505,
+      "mean_ssim": 0.966497093480339,
+      "worst_ssim": 0.9305310031486894,
+      "mean_ldr_flip": 0.03071690394927121,
+      "worst_ldr_flip": 0.06932261596064446,
+      "mean_silhouette_xor_fraction": 0.0030428568522135415,
+      "worst_silhouette_xor_fraction": 0.0070343017578125,
+      "relative_p50_gpu_ms": 0.9444346445581233
+    },
+    {
+      "label": "meshoptimizer",
+      "mesh_sha256": "735b48d4ae9f77e6d36ef2194a81307d86587aaf26cabab51ae5d5470eae754c",
+      "faces": 564,
+      "p50_gpu_ms": 0.13921874660110473,
+      "p95_gpu_ms": 0.14798176722049713,
+      "p50_submit_and_wait_ms": 4.5412000035867095,
+      "p95_submit_and_wait_ms": 5.057749978732318,
+      "mean_psnr_db": 34.720081275869006,
+      "worst_psnr_db": 28.761541268133325,
+      "mean_ssim": 0.9788827818853872,
+      "worst_ssim": 0.9497968344568133,
+      "mean_ldr_flip": 0.025139759372728904,
+      "worst_ldr_flip": 0.05929305369399947,
+      "mean_silhouette_xor_fraction": 0.001434326171875,
+      "worst_silhouette_xor_fraction": 0.0027618408203125,
+      "relative_p50_gpu_ms": 0.9430234609278532
+    }
+  ],
+  "limitations": [
+    "thingi10k-492896 development asset unless the caller supplies a clean asset set",
+    "first candidate is the reference; this is a calibration receipt, not held-out evidence",
+    "submit-and-wait includes offscreen command submission and readback, but not presentation, swapchain, culling, or a complete frame",
+    "Iris Xe desktop only; not a phone or power result"
+  ],
+  "script_sha256": "63d05e4cb6e27da02bb6932b9aeb28e10a493f5349bf65ddd52a29c3e5408fbd"
+}

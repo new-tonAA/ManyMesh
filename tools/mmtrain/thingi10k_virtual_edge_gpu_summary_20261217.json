@@ -1,0 +1,38 @@
+{
+  "status": "exploratory_hardware_quality_cost_screen",
+  "manifest_sha256": "d42dac6b4af1f8051f3956ccd8f062425a24d993a6cf0328df98542091416ff4",
+  "benchmark_sha256": "63d05e4cb6e27da02bb6932b9aeb28e10a493f5349bf65ddd52a29c3e5408fbd",
+  "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]",
+  "assets": [
+    {
+      "file_id": 492896,
+      "wild_mesh_minus_meshoptimizer": {
+        "mean_psnr_db": -3.2187637882788955,
+        "mean_ssim": -0.012385688405048279,
+        "mean_ldr_flip": 0.005577144576542306,
+        "mean_silhouette_xor_fraction": 0.0016085306803385415,
+        "p50_gpu_ms_ratio": 1.0014964459408906
+      }
+    },
+    {
+      "file_id": 88566,
+      "wild_mesh_minus_meshoptimizer": {
+        "mean_psnr_db": 0.6424392856152608,
+        "mean_ssim": 0.0007727313709293693,
+        "mean_ldr_flip": -0.0004353658456721617,
+        "mean_silhouette_xor_fraction": -5.086263020833332e-06,
+        "p50_gpu_ms_ratio": 1.0161608684924748
+      }
+    },
+    {
+      "file_id": 102249,
+      "wild_mesh_minus_meshoptimizer": {
+        "mean_psnr_db": 1.6597865914503345,
+        "mean_ssim": 0.0012347314115177532,
+        "mean_ldr_flip": -0.0014008305585225065,
+        "mean_silhouette_xor_fraction": -3.6875406901041664e-05,
+        "p50_gpu_ms_ratio": 1.0013686577378043
+      }
+    }
+  ]
+}

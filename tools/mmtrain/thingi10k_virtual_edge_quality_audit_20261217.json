@@ -1,0 +1,52 @@
+{
+  "status": "audit_passed_gate_failed",
+  "selection_sha256": "9d0dde1d7e3e857a945a31cded9d831398a6d4bd4e11eb757c0af1fcb31a3b46",
+  "eligibility_sha256": "ad7f31f167c6e297145819e0fc258c10e4df7bea520a42837a86ca944e4c12df",
+  "prepared_manifest_sha256": "d42dac6b4af1f8051f3956ccd8f062425a24d993a6cf0328df98542091416ff4",
+  "asset_count": 3,
+  "per_asset": [
+    {
+      "file_id": 492896,
+      "deltas": {
+        "mean_psnr_db": -3.2187637882788955,
+        "mean_ssim": -0.012385688405048279,
+        "mean_ldr_flip": 0.005577144576542306,
+        "mean_silhouette_xor_fraction": 0.0016085306803385415,
+        "p50_gpu_ms_ratio": 1.0014964459408906
+      }
+    },
+    {
+      "file_id": 88566,
+      "deltas": {
+        "mean_psnr_db": 0.6424392856152608,
+        "mean_ssim": 0.0007727313709293693,
+        "mean_ldr_flip": -0.0004353658456721617,
+        "mean_silhouette_xor_fraction": -5.086263020833332e-06,
+        "p50_gpu_ms_ratio": 1.0161608684924748
+      }
+    },
+    {
+      "file_id": 102249,
+      "deltas": {
+        "mean_psnr_db": 1.6597865914503345,
+        "mean_ssim": 0.0012347314115177532,
+        "mean_ldr_flip": -0.0014008305585225065,
+        "mean_silhouette_xor_fraction": -3.6875406901041664e-05,
+        "p50_gpu_ms_ratio": 1.0013686577378043
+      }
+    }
+  ],
+  "mean_asset_deltas_unweighted": {
+    "mean_psnr_db": -0.3055126370711001,
+    "mean_ssim": -0.003459408540867052,
+    "mean_ldr_flip": 0.0012469827241158792,
+    "mean_silhouette_xor_fraction": 0.0005221896701388889
+  },
+  "geometric_mean_p50_gpu_ms_ratio": 1.0063181159924428,
+  "assets_with_lower_flip": 2,
+  "regression_gate_assets": [
+    492896
+  ],
+  "advancement_gate_passed": false,
+  "confidence_intervals": "not estimated; three development assets only"
+}
