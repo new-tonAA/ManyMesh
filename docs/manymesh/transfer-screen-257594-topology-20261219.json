@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "method": "exact float32 xyz welding; duplicate, degenerate, nonmanifold, edge-orientation, and source-boundary checks",
+  "limitations": [
+    "does not detect self-intersections",
+    "does not establish semantic or perceptual correctness"
+  ],
+  "source": {
+    "path": "out\\cwf-runs\\thingi-257594-r11182\\lod0.ply",
+    "sha256": "eaa7a6c45bc83df49f60f7f9908eab710bd46ee95d13c7a71fefbe1e2ee60082",
+    "faces": 34448,
+    "boundary_edges": 0
+  },
+  "candidates": [
+    {
+      "path": "out\\cwf-runs\\thingi-257594-r11182\\lod1.ply",
+      "sha256": "476593c3b06fb989870b2f7487599dff973aba0a6b4340c0efda2abb8044911e",
+      "faces": 3842,
+      "export_vertices": 1923,
+      "welded_vertices": 1923,
+      "duplicate_geometric_faces": 0,
+      "faces_with_repeated_welded_vertex": 0,
+      "zero_area_faces": 0,
+      "nonmanifold_edges": 0,
+      "inconsistently_oriented_edges": 0,
+      "boundary_edges": 0,
+      "source_boundary_edges": 0,
+      "missing_source_boundary_edges": 0,
+      "extra_boundary_edges": 0,
+      "boundary_match_source": true,
+      "min_double_area": 0.003292544577396587,
+      "topology_status": "pass"
+    },
+    {
+      "path": "out\\cwf-runs\\thingi-257594-r11182\\meshopt-3842.ply",
+      "sha256": "a3aed8212a54eccefbaf74b487424ec522cdab144c192cb6a40a07f8b49aee11",
+      "faces": 3842,
+      "export_vertices": 17226,
+      "welded_vertices": 17226,
+      "duplicate_geometric_faces": 3,
+      "faces_with_repeated_welded_vertex": 0,
+      "zero_area_faces": 0,
+      "nonmanifold_edges": 3,
+      "inconsistently_oriented_edges": 0,
+      "boundary_edges": 0,
+      "source_boundary_edges": 0,
+      "missing_source_boundary_edges": 0,
+      "extra_boundary_edges": 0,
+      "boundary_match_source": true,
+      "min_double_area": 0.009764026458908726,
+      "topology_status": "fail"
+    }
+  ]
+}
