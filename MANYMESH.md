@@ -7,6 +7,13 @@ comparison that framed the last phase used a full-resolution reference. On the
 same cohort the upscaler's own MSE was 22 to 406 times the LOD residual. The
 standard per-asset ranking matched native sampling in five of 21 assets.
 
+**Moving-camera TAAU screen (2026-12-18):** a 48-sample Bronze path with
+matched 922-face cuts left ManyMesh 12.35 dB and 0.00353 LDR-FLIP behind
+meshoptimizer under native MSAA; under TAAU at 0.75 scale it remained 12.07 dB
+and 0.00388 LDR-FLIP behind. This one-asset screen does not pass the
+quality-constrained-cost gate. See the [screen and reproduction scripts]
+(tools/mmtrain/FILAMENT_TAAU_MOTION_SCREEN_20261218.md).
+
 ## One active direction: quality-constrained cost-aware cuts
 
 This is a performance-first research line: the objective is to remove GPU,
