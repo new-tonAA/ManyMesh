@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "method": "exact float32 xyz welding; duplicate, degenerate, nonmanifold, edge-orientation, and source-boundary checks",
+  "limitations": [
+    "does not detect self-intersections",
+    "does not establish semantic or perceptual correctness"
+  ],
+  "source": {
+    "path": "out\\cwf-runs\\84736-current-obj-20261219\\lod0.ply",
+    "sha256": "e99969d726d7aa8a3eee22fcd53b49c5c199c64ab03a249f37aac57ab5efb22f",
+    "faces": 10580,
+    "boundary_edges": 0
+  },
+  "candidates": [
+    {
+      "path": "out\\cwf-runs\\84736-current-obj-20261219\\eqquality-080\\lod1.ply",
+      "sha256": "1f5234a5ac9a1ca875a9425bffbfa4c2e3d5762adb698b40261fdd66d675057e",
+      "faces": 726,
+      "export_vertices": 363,
+      "welded_vertices": 363,
+      "duplicate_geometric_faces": 0,
+      "faces_with_repeated_welded_vertex": 0,
+      "zero_area_faces": 0,
+      "nonmanifold_edges": 0,
+      "inconsistently_oriented_edges": 0,
+      "boundary_edges": 0,
+      "source_boundary_edges": 0,
+      "missing_source_boundary_edges": 0,
+      "extra_boundary_edges": 0,
+      "boundary_match_source": true,
+      "min_double_area": 1.5829014996935389,
+      "topology_status": "pass"
+    },
+    {
+      "path": "out\\cwf-runs\\84736-512-poisson\\meshopt-1024.ply",
+      "sha256": "4b50430087268810031377805e0ad1455017dbef3905d592a67ccac158c88e4d",
+      "faces": 1024,
+      "export_vertices": 5290,
+      "welded_vertices": 5290,
+      "duplicate_geometric_faces": 0,
+      "faces_with_repeated_welded_vertex": 0,
+      "zero_area_faces": 0,
+      "nonmanifold_edges": 0,
+      "inconsistently_oriented_edges": 0,
+      "boundary_edges": 0,
+      "source_boundary_edges": 0,
+      "missing_source_boundary_edges": 0,
+      "extra_boundary_edges": 0,
+      "boundary_match_source": true,
+      "min_double_area": 1.0195859582308913,
+      "topology_status": "pass"
+    }
+  ]
+}

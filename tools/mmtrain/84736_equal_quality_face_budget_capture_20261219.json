@@ -1,0 +1,1377 @@
+{
+  "status": "capture_complete",
+  "asset": "Thingi10K 84736 reused development asset",
+  "adapter": {
+    "vendor": "31.0.101.4502",
+    "architecture": "",
+    "device": "Intel(R) Iris(R) Xe Graphics",
+    "description": "",
+    "stackgroup_min_size": 4,
+    "stackgroup_max_size": 128,
+    "vendor_id": 32902,
+    "device_id": 42912,
+    "adapter_type": "IntegratedGPU",
+    "backend_type": "D3D12"
+  },
+  "renderer": "repository bench_component_gpu Offscreen, D3D12, 4x MSAA",
+  "size": [
+    512,
+    512
+  ],
+  "views": [
+    {
+      "eye": [
+        2.5376618037026195,
+        -1.1833311328739584,
+        0.0
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 49.596648921011344,
+          "ssim": 0.9986712452883969,
+          "ldr_flip": 0.0015087748179212213,
+          "silhouette_xor": 3.0517578125e-05
+        },
+        "meshoptimizer": {
+          "psnr_db": 48.69767841045403,
+          "ssim": 0.9984923481156014,
+          "ldr_flip": 0.0018503902247175574,
+          "silhouette_xor": 2.6702880859375e-05
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.2596354103279114,
+            "gpuMs_p95": 0.2610859311258316
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.14111978822135923,
+            "gpuMs_p95": 0.1499166630065918
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.14388020482063293,
+            "gpuMs_p95": 0.15061197548961638
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.1445833298034668,
+            "gpuMs_p95": 0.14857812137260437
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.14088541322708129,
+            "gpuMs_p95": 0.14485676729679106
+          },
+          "source": {
+            "gpuMs_p50": 0.19130207866287233,
+            "gpuMs_p95": 0.19526301606616975
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "06a3743ca0d5ecdf16af82c677835cbfb5570787f5e8db1845b6867f5da9985d",
+        "manymesh": "9c452725dd5cf19bc7a59f16995f662caae98b63dfeea03688160e85f55888b2",
+        "meshoptimizer": "2f73e29fcf57a93725814368e65b68cb831e2c017510c60326c29d8d201924ad"
+      }
+    },
+    {
+      "eye": [
+        1.7943978697562077,
+        -1.1833311328739584,
+        1.7943978697562077
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 36.28368595321775,
+          "ssim": 0.9850102763436673,
+          "ldr_flip": 0.005972413346171379,
+          "silhouette_xor": 0.000370025634765625
+        },
+        "meshoptimizer": {
+          "psnr_db": 38.25770753707624,
+          "ssim": 0.9930103192416354,
+          "ldr_flip": 0.004068871960043907,
+          "silhouette_xor": 0.0004730224609375
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.3515104080848694,
+            "gpuMs_p95": 0.35284113721904753
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.17473957906723023,
+            "gpuMs_p95": 0.17588541237258912
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.1794270789527893,
+            "gpuMs_p95": 0.18028905809841156
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.17890624563217164,
+            "gpuMs_p95": 0.180124995602417
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.17468749573516845,
+            "gpuMs_p95": 0.17562499571228027
+          },
+          "source": {
+            "gpuMs_p50": 0.2584114520244598,
+            "gpuMs_p95": 0.259210931171608
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "f80d82b00dfe2a710458d203f0951b977c47a7227bd9d7d4122d51f21607af1d",
+        "manymesh": "6db422c07920d4277f4036670a8758f8c08574b5f7e895263402af51f2a5441f",
+        "meshoptimizer": "09351c7135d79221e8867be97baf246bd4ab17973969d1036e1265d6db7dd71c"
+      }
+    },
+    {
+      "eye": [
+        1.553869702611456e-16,
+        -1.1833311328739584,
+        2.5376618037026195
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 35.339187054311026,
+          "ssim": 0.9797521010220877,
+          "ldr_flip": 0.007099689915776253,
+          "silhouette_xor": 0.00048828125
+        },
+        "meshoptimizer": {
+          "psnr_db": 37.629888336010566,
+          "ssim": 0.9909770066751081,
+          "ldr_flip": 0.004240445792675018,
+          "silhouette_xor": 0.0005645751953125
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.36486978275871274,
+            "gpuMs_p95": 0.3664947827190399
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.24575520233345033,
+            "gpuMs_p95": 0.24675520230903625
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.2546093687839508,
+            "gpuMs_p95": 0.2559739520839691
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.2541666604614258,
+            "gpuMs_p95": 0.25596613958415987
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.24567707733535765,
+            "gpuMs_p95": 0.24697916063690187
+          },
+          "source": {
+            "gpuMs_p50": 0.36492186609077454,
+            "gpuMs_p95": 0.36666665771484375
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "d44c74843e9de721fd730c315596268c0021ae7148fff2e1fc58dddda10f26aa",
+        "manymesh": "0ec56d335be96c5818b3437a6498ce763fc9ee32470e9b770a1b9e62941d93fc",
+        "meshoptimizer": "ef23f87b0d4bfd0411bf0a43559d5c7a3c874ebef8095c8cbacab1e8b2e0fee1"
+      }
+    },
+    {
+      "eye": [
+        -1.7943978697562075,
+        -1.1833311328739584,
+        1.7943978697562077
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 36.74182381074732,
+          "ssim": 0.9856890365955456,
+          "ldr_flip": 0.005187903065234423,
+          "silhouette_xor": 0.00040435791015625
+        },
+        "meshoptimizer": {
+          "psnr_db": 38.8049796419182,
+          "ssim": 0.9943893217660581,
+          "ldr_flip": 0.0031245416030287743,
+          "silhouette_xor": 0.000507354736328125
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.4025781151714325,
+            "gpuMs_p95": 0.40489582344818115
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.2690624934310913,
+            "gpuMs_p95": 0.2703046809007645
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.27690103490638734,
+            "gpuMs_p95": 0.2783854098701477
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.27703124323654177,
+            "gpuMs_p95": 0.278630201530838
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.26885416010284424,
+            "gpuMs_p95": 0.26999999340820313
+          },
+          "source": {
+            "gpuMs_p50": 0.4031770734901428,
+            "gpuMs_p95": 0.405481760933876
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "6d031f2d9b7bb24360c349130da4c89882bf31de0e84f5ef1d3f68d3f983cf9e",
+        "manymesh": "54211251e7351858901f332d375a25a0196fc12c00ee43944ce26d6346502e51",
+        "meshoptimizer": "4641f292df386d2ce689b64f7577353935f5e4c9569448448746d6d317b64aec"
+      }
+    },
+    {
+      "eye": [
+        -2.5376618037026195,
+        -1.1833311328739584,
+        3.107739405222912e-16
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 53.88181933326407,
+          "ssim": 0.9996571079027685,
+          "ldr_flip": 0.0003610688145272434,
+          "silhouette_xor": 1.1444091796875e-05
+        },
+        "meshoptimizer": {
+          "psnr_db": 54.64872919850236,
+          "ssim": 0.9997955601546445,
+          "ldr_flip": 0.00028005504282191396,
+          "silhouette_xor": 1.52587890625e-05
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.34364582494354246,
+            "gpuMs_p95": 0.3460416582183838
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.24874999392700195,
+            "gpuMs_p95": 0.2500729105613709
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.25393228546714786,
+            "gpuMs_p95": 0.25524478543510437
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.253671868806839,
+            "gpuMs_p95": 0.2553775979318619
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.24822916060638428,
+            "gpuMs_p95": 0.24966405640468597
+          },
+          "source": {
+            "gpuMs_p50": 0.3437760332736969,
+            "gpuMs_p95": 0.3454973873983383
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "1f9439bda60af776f87410bca79733813c713c5b78c9574065f42682090fa653",
+        "manymesh": "5f3c44dd1ddfae082cbbe820a1f3aacde461f806a052c4343a493354bb9ab145",
+        "meshoptimizer": "80e4d80e5698a96d5820d8bb9cd01c2d4483feb30417b53d1ec8fb8aa432f6ba"
+      }
+    },
+    {
+      "eye": [
+        -1.7943978697562082,
+        -1.1833311328739584,
+        -1.7943978697562075
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 43.33987694165419,
+          "ssim": 0.9969082250596202,
+          "ldr_flip": 0.0013891513226553798,
+          "silhouette_xor": 0.000392913818359375
+        },
+        "meshoptimizer": {
+          "psnr_db": 42.363919362909584,
+          "ssim": 0.9965741076747952,
+          "ldr_flip": 0.0015455888351425529,
+          "silhouette_xor": 0.00048828125
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.298697909374237,
+            "gpuMs_p95": 0.30002082600860597
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.15208332962036133,
+            "gpuMs_p95": 0.15296874626541138
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.15591145452690125,
+            "gpuMs_p95": 0.15671093367404937
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.1558333295288086,
+            "gpuMs_p95": 0.15677082950592042
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.1515104129676819,
+            "gpuMs_p95": 0.152604162940979
+          },
+          "source": {
+            "gpuMs_p50": 0.22656249446868895,
+            "gpuMs_p95": 0.2276562444419861
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "ed41631e6e9ded1fff7f8275be991570dc8ded9344e67cf3e64674e6e305e350",
+        "manymesh": "3cf03075c4e9c034d47588da04ee32285f72cf355e5657cc3fbee61696035e64",
+        "meshoptimizer": "9ef2480c6cef3f9fa4cd0bb706f9f9c6cf6754d35d7cfbe93e9d3fa2f5730f04"
+      }
+    },
+    {
+      "eye": [
+        -4.661609107834368e-16,
+        -1.1833311328739584,
+        -2.5376618037026195
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 42.32746564693145,
+          "ssim": 0.9958397603287467,
+          "ldr_flip": 0.0018744453554973006,
+          "silhouette_xor": 0.000469207763671875
+        },
+        "meshoptimizer": {
+          "psnr_db": 41.36647367608119,
+          "ssim": 0.9960864454614695,
+          "ldr_flip": 0.0019729784689843655,
+          "silhouette_xor": 0.000560760498046875
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.3856770739173889,
+            "gpuMs_p95": 0.38806509469242095
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.2576562437095642,
+            "gpuMs_p95": 0.25921874367141723
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.26335936857032777,
+            "gpuMs_p95": 0.26502082686309814
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.26374999356079104,
+            "gpuMs_p95": 0.2657057226797104
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.2577864520397186,
+            "gpuMs_p95": 0.2587421811830521
+          },
+          "source": {
+            "gpuMs_p50": 0.38604165724182127,
+            "gpuMs_p95": 0.3882916571868897
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "0ddade3f942b34beb0ad5206d9261082253b8ded8de55bf9623ae73465fb3b78",
+        "manymesh": "1e35e5d688cafb2fedbd1846e1dcf12862b88bfea4ebd055167ea5cdad077bd6",
+        "meshoptimizer": "25149343ce6ba5b72cb5b12b01076e094f5387d8f57fdced0b1e097e6eec1d9d"
+      }
+    },
+    {
+      "eye": [
+        1.7943978697562073,
+        -1.1833311328739584,
+        -1.7943978697562082
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 39.26096734696215,
+          "ssim": 0.9940928355913722,
+          "ldr_flip": 0.002904694527387619,
+          "silhouette_xor": 0.000453948974609375
+        },
+        "meshoptimizer": {
+          "psnr_db": 40.8085125934386,
+          "ssim": 0.9960615345326999,
+          "ldr_flip": 0.0025073280557990074,
+          "silhouette_xor": 0.00043487548828125
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.4384374892959595,
+            "gpuMs_p95": 0.4407499892395019
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.29437499281311036,
+            "gpuMs_p95": 0.29621093026828765
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.3031510342655182,
+            "gpuMs_p95": 0.3044036384016037
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.3030208259353638,
+            "gpuMs_p95": 0.3048645758903503
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.29437499281311036,
+            "gpuMs_p95": 0.29601040943984985
+          },
+          "source": {
+            "gpuMs_p50": 0.4390624892807007,
+            "gpuMs_p95": 0.4415520725532532
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "c83602b612ebf93baff64cee0e9ff2f75642b4339a202ea274b37be8e6b9aae8",
+        "manymesh": "da5c27edcaa3dd292fd007aeb928abdf1ca21fb0248853e05cb960f60c26f2cc",
+        "meshoptimizer": "ce182691a7a66d1202158574c50fb5191d86b764fd787f7b0aedcf8231542600"
+      }
+    },
+    {
+      "eye": [
+        2.8,
+        0.0,
+        0.0
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 47.85802876173986,
+          "ssim": 0.9983398526346745,
+          "ldr_flip": 0.0021090202499181032,
+          "silhouette_xor": 3.814697265625e-05
+        },
+        "meshoptimizer": {
+          "psnr_db": 41.22806727063846,
+          "ssim": 0.9976177990856961,
+          "ldr_flip": 0.0024366825819015503,
+          "silhouette_xor": 0.0001373291015625
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.3357812418022156,
+            "gpuMs_p95": 0.33789061675071713
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.24437499403381346,
+            "gpuMs_p95": 0.24572916066741943
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.2481510356082916,
+            "gpuMs_p95": 0.24994791056442262
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.24760416062164306,
+            "gpuMs_p95": 0.24870311892814637
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.24416666070556642,
+            "gpuMs_p95": 0.24551301483936308
+          },
+          "source": {
+            "gpuMs_p50": 0.3358072834682465,
+            "gpuMs_p95": 0.3370755126039505
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "86aed82c3d06569daea7dd03f8d9e0fbeebbfaf6cdbfe553506f5e2c80f004d7",
+        "manymesh": "81f234ddeedb8e4d9133f20e5d7cd6311c77dc07fee22aac3313afa4d5e67474",
+        "meshoptimizer": "ecc040593987a43eb8df3a78c8006d0bc748f1998630a476670c2d4b96c0dd4c"
+      }
+    },
+    {
+      "eye": [
+        1.9798989873223332,
+        0.0,
+        1.9798989873223332
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 36.009878188724656,
+          "ssim": 0.9822659664261661,
+          "ldr_flip": 0.006697911769151688,
+          "silhouette_xor": 0.000457763671875
+        },
+        "meshoptimizer": {
+          "psnr_db": 37.43525250486392,
+          "ssim": 0.9910603544818691,
+          "ldr_flip": 0.004700812045484781,
+          "silhouette_xor": 0.0005645751953125
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.45468748889923094,
+            "gpuMs_p95": 0.4569791555099487
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.31010415909576416,
+            "gpuMs_p95": 0.31134634656543736
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.31786457557296754,
+            "gpuMs_p95": 0.31994530468883514
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.31786457557296754,
+            "gpuMs_p95": 0.3194270755348206
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.3102083257598877,
+            "gpuMs_p95": 0.31197134655017855
+          },
+          "source": {
+            "gpuMs_p50": 0.4547656138973236,
+            "gpuMs_p95": 0.4565833221862793
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "71efb89deed5f14a9339ae55b0ea1f282f38c4895fec05921971b9509139d471",
+        "manymesh": "66ad20810fe82eb81dbb72168c211cacfb0b271aab4031bc55bce5f0f65f777d",
+        "meshoptimizer": "fefd6b7d50946f54f252f22431d8dac650271264346c72d3e45668017b03a292"
+      }
+    },
+    {
+      "eye": [
+        1.7145055188062944e-16,
+        0.0,
+        2.8
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 34.24056167465123,
+          "ssim": 0.9753059192955629,
+          "ldr_flip": 0.008049807511270046,
+          "silhouette_xor": 0.000827789306640625
+        },
+        "meshoptimizer": {
+          "psnr_db": 35.77616819146728,
+          "ssim": 0.9882338373435675,
+          "ldr_flip": 0.004644423257559538,
+          "silhouette_xor": 0.000904083251953125
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.4888020713996887,
+            "gpuMs_p95": 0.4914192588357925
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.32651040869522097,
+            "gpuMs_p95": 0.3279609294931412
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.3361979084587097,
+            "gpuMs_p95": 0.33733592926425937
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.3361458251266479,
+            "gpuMs_p95": 0.33723957509994507
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.3270833253479004,
+            "gpuMs_p95": 0.32828124198532105
+          },
+          "source": {
+            "gpuMs_p50": 0.48895832139587403,
+            "gpuMs_p95": 0.490549467190361
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "818fe1d930d97fc330f2a654269c4e25861562e235361b2d26e717b384b1d22a",
+        "manymesh": "216dba1328530c3fbd797652c6fa888b2ac10670e5e5f9b5e05d086d527abf5e",
+        "meshoptimizer": "405c592ab68c298870519946df1cffa27786e966e02635a2d5d5c8bcdb31f0c9"
+      }
+    },
+    {
+      "eye": [
+        -1.9798989873223327,
+        0.0,
+        1.9798989873223332
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 36.832150166057566,
+          "ssim": 0.9842625736597386,
+          "ldr_flip": 0.005616775248199701,
+          "silhouette_xor": 0.000438690185546875
+        },
+        "meshoptimizer": {
+          "psnr_db": 38.76040428192422,
+          "ssim": 0.9934520980967579,
+          "ldr_flip": 0.00332374288700521,
+          "silhouette_xor": 0.000484466552734375
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.45742186383247374,
+            "gpuMs_p95": 0.45894269712867736
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.31223957571029665,
+            "gpuMs_p95": 0.31358592984409334
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.31999999218749997,
+            "gpuMs_p95": 0.32159895048179626
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.3201822838497162,
+            "gpuMs_p95": 0.3254010337223053
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.31286457569503784,
+            "gpuMs_p95": 0.3141145756645203
+          },
+          "source": {
+            "gpuMs_p50": 0.456927072177887,
+            "gpuMs_p95": 0.4587786346326828
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "822be20537eb80c0a4ce6b093da3a87b04df28475de24aa0d161a1065d188052",
+        "manymesh": "01b3c6b6c3aec4e033cecf8184c4b643c3adad1546ee0583ef0bec9fb3a4cc4d",
+        "meshoptimizer": "48987d34bbde2b57b4a8313a583b9137963ae607be5aa695e0c8b21ee70a0c1a"
+      }
+    },
+    {
+      "eye": [
+        -2.8,
+        0.0,
+        3.429011037612589e-16
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 48.88743804028458,
+          "ssim": 0.99890431032502,
+          "ldr_flip": 0.0010531191946938634,
+          "silhouette_xor": 2.6702880859375e-05
+        },
+        "meshoptimizer": {
+          "psnr_db": 49.101772072054295,
+          "ssim": 0.9990344207395064,
+          "ldr_flip": 0.0008518260437995195,
+          "silhouette_xor": 6.103515625e-05
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.3338281168498993,
+            "gpuMs_p95": 0.3357135334705353
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.24406249404144287,
+            "gpuMs_p95": 0.24534113984355926
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.24872395226097105,
+            "gpuMs_p95": 0.25025259805698397
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.24854166059875488,
+            "gpuMs_p95": 0.2498359314004898
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.24380207738113402,
+            "gpuMs_p95": 0.24509634818286896
+          },
+          "source": {
+            "gpuMs_p50": 0.3335677001895905,
+            "gpuMs_p95": 0.3361900959589005
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "0ff5de6db4672e8db68a4a3d7dea4e6c6be80eb8c8a7e3ecd629c0326b7fc4e0",
+        "manymesh": "6ca997728c862cdf11a99ebebe57f52a75a2204f532acde8f6458b3ac0d0bd07",
+        "meshoptimizer": "a3251dec0e5585bc6d4405be5f502535964a059676bc8aca90f9a89bdf33185b"
+      }
+    },
+    {
+      "eye": [
+        -1.9798989873223334,
+        0.0,
+        -1.9798989873223327
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 39.863946896842684,
+          "ssim": 0.9906676149193503,
+          "ldr_flip": 0.003048861864954233,
+          "silhouette_xor": 0.000453948974609375
+        },
+        "meshoptimizer": {
+          "psnr_db": 40.451467964702815,
+          "ssim": 0.9944934884998266,
+          "ldr_flip": 0.00251336139626801,
+          "silhouette_xor": 0.000537872314453125
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.4287499895324707,
+            "gpuMs_p95": 0.43189582278900146
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.2877083263092041,
+            "gpuMs_p95": 0.2888020762825012
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.29729165940856933,
+            "gpuMs_p95": 0.2990312426994324
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.29729165940856933,
+            "gpuMs_p95": 0.29929947185955047
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.28828124296188357,
+            "gpuMs_p95": 0.2896119720960617
+          },
+          "source": {
+            "gpuMs_p50": 0.4287760311985016,
+            "gpuMs_p95": 0.43356248941497805
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "13ac3fb83c63fab980fa25097ec61439e16602bb931bfc88e0f576b8698bbc86",
+        "manymesh": "b85128ed54067251333ad13c963069f33b83dfe3f267c1e29c4997d10b3bea6d",
+        "meshoptimizer": "fdede0029721e236f15797df4bf311dcdc473190c6ea71594eb5f0df8e71272d"
+      }
+    },
+    {
+      "eye": [
+        -5.143516556418883e-16,
+        0.0,
+        -2.8
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 39.021902648218926,
+          "ssim": 0.9869635949661029,
+          "ldr_flip": 0.00344517407938838,
+          "silhouette_xor": 0.000759124755859375
+        },
+        "meshoptimizer": {
+          "psnr_db": 38.6057201044288,
+          "ssim": 0.9883378124552307,
+          "ldr_flip": 0.00353007554076612,
+          "silhouette_xor": 0.000843048095703125
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.4420051975421906,
+            "gpuMs_p95": 0.4446275933115006
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.29158853454780576,
+            "gpuMs_p95": 0.2932135345081329
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.2581770770301819,
+            "gpuMs_p95": 0.2595755144960404
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.2575781187114715,
+            "gpuMs_p95": 0.25912759784030914
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.2517187438545227,
+            "gpuMs_p95": 0.2530208271560669
+          },
+          "source": {
+            "gpuMs_p50": 0.3801041573867798,
+            "gpuMs_p95": 0.38293749065093996
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "0d73632ca086c21beee365ce738d80f8205fa8a69632485b119fe563f414e595",
+        "manymesh": "a1b5da487ebbce03cc526e70b84fa517fee03bca087834179dbb32829d5847a9",
+        "meshoptimizer": "ef87e6eaa69b666b70fedd69f90a6519dfccbb1f2b8d6ff0a0162de6677ede02"
+      }
+    },
+    {
+      "eye": [
+        1.9798989873223325,
+        0.0,
+        -1.9798989873223334
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 37.42244486027587,
+          "ssim": 0.9912708107321803,
+          "ldr_flip": 0.004346311092376709,
+          "silhouette_xor": 0.0005340576171875
+        },
+        "meshoptimizer": {
+          "psnr_db": 38.060115669922794,
+          "ssim": 0.9933031271450425,
+          "ldr_flip": 0.003818499855697155,
+          "silhouette_xor": 0.000598907470703125
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.42656248958587645,
+            "gpuMs_p95": 0.4289114478618622
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.2882031179637909,
+            "gpuMs_p95": 0.28976040959243776
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.2956510344486237,
+            "gpuMs_p95": 0.29686718025226594
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.29505207612991335,
+            "gpuMs_p95": 0.2967604094215393
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.28874999295043946,
+            "gpuMs_p95": 0.2901249929168701
+          },
+          "source": {
+            "gpuMs_p50": 0.4263281145915985,
+            "gpuMs_p95": 0.42903905202541354
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "47d6a506b55ab421aef069c843c2acd12bed7457898b11ade4ab9d6664d2e990",
+        "manymesh": "cba2c66123383b5fb653208fc5a756ebc552f61440c8c01bd2f2bfa4de67b5b1",
+        "meshoptimizer": "30c8c32a059d67e39eceb308c5605d98be63cf8396cdee727fc9a153a5859e76"
+      }
+    },
+    {
+      "eye": [
+        2.293625724009177,
+        1.6060140217829288,
+        0.0
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 47.46273703495394,
+          "ssim": 0.9984303127948578,
+          "ldr_flip": 0.0019154120236635208,
+          "silhouette_xor": 0.00014495849609375
+        },
+        "meshoptimizer": {
+          "psnr_db": 46.82710269167201,
+          "ssim": 0.9982825425055118,
+          "ldr_flip": 0.0020962234120815992,
+          "silhouette_xor": 0.000152587890625
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.23638020256233216,
+            "gpuMs_p95": 0.23815364001903533
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.17177082913970948,
+            "gpuMs_p95": 0.17275259994907377
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.17354166242980956,
+            "gpuMs_p95": 0.17494009989566803
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.17346353743171694,
+            "gpuMs_p95": 0.1746275999032974
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.17179687080574035,
+            "gpuMs_p95": 0.1729088499452591
+          },
+          "source": {
+            "gpuMs_p50": 0.2364583275604248,
+            "gpuMs_p95": 0.2382734316827774
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "fb9b806456f99a463e1601a75bec344d2c2322fa60433eb27bdd6a4dd3e37802",
+        "manymesh": "7abf6a0272c03ae0fcfc6cf900e80b853d688a36c0105647ae9fc1b0ce785e9a",
+        "meshoptimizer": "b223c4b46ce91a18e0ec703fb63c9a48b157853aff2ddd6a28681397b265ebca"
+      }
+    },
+    {
+      "eye": [
+        1.621838302950794,
+        1.6060140217829288,
+        1.621838302950794
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 37.45220977934207,
+          "ssim": 0.9859017119678186,
+          "ldr_flip": 0.005474957171827555,
+          "silhouette_xor": 0.0003509521484375
+        },
+        "meshoptimizer": {
+          "psnr_db": 37.453767395979355,
+          "ssim": 0.9943260887979622,
+          "ldr_flip": 0.004145341459661722,
+          "silhouette_xor": 0.000457763671875
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.49328123795700074,
+            "gpuMs_p95": 0.4955338420686722
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.31848957555770874,
+            "gpuMs_p95": 0.3204296796770096
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.3254166587219238,
+            "gpuMs_p95": 0.32702342951602936
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.3254166587219238,
+            "gpuMs_p95": 0.32717967951221466
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.31830728389549257,
+            "gpuMs_p95": 0.3197838463594437
+          },
+          "source": {
+            "gpuMs_p50": 0.49276040463638304,
+            "gpuMs_p95": 0.4946640504232407
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "26e40f7462f825f8e264a6747e98df91d0c6466caed43600ea25d52d0d1e5499",
+        "manymesh": "1f1a163e10d9f24cf86b11b9cc164290553a2c4e35c0664df45c59f8ac626bff",
+        "meshoptimizer": "3bac1fc050e2ebd64e1d5be5d7f93fc373963cf9c2d601c059b7f277bb51ec99"
+      }
+    },
+    {
+      "eye": [
+        1.4044407006749346e-16,
+        1.6060140217829288,
+        2.293625724009177
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 35.8795347299017,
+          "ssim": 0.9806111233897802,
+          "ldr_flip": 0.006738733500242233,
+          "silhouette_xor": 0.00052642822265625
+        },
+        "meshoptimizer": {
+          "psnr_db": 36.3662500094073,
+          "ssim": 0.991968671981975,
+          "ldr_flip": 0.004610820673406124,
+          "silhouette_xor": 0.00061798095703125
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.49322915462493894,
+            "gpuMs_p95": 0.4952447795757294
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.32859374197769164,
+            "gpuMs_p95": 0.3300442627756119
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.3364583251190186,
+            "gpuMs_p95": 0.3383906167385101
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.3363020751228333,
+            "gpuMs_p95": 0.33841926257114413
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.32921874196243284,
+            "gpuMs_p95": 0.3307291585922241
+          },
+          "source": {
+            "gpuMs_p50": 0.4925260296421051,
+            "gpuMs_p95": 0.49440363376293184
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "3137970612b577424345336659e805b149b224db83e2e1fc1c49ba78f8ccbbab",
+        "manymesh": "cf4a35ad147e2da4dcf8a5cf6a1415f0c9eadb1a0e0f7a636a55f5e29cac9335",
+        "meshoptimizer": "7bc812bd8b2882e56e320c722d2af30c664bc85cfca53ef3b4a639e4f3b5010b"
+      }
+    },
+    {
+      "eye": [
+        -1.6218383029507937,
+        1.6060140217829288,
+        1.621838302950794
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 37.49014072608555,
+          "ssim": 0.9857427101177975,
+          "ldr_flip": 0.005739082116633654,
+          "silhouette_xor": 0.0003662109375
+        },
+        "meshoptimizer": {
+          "psnr_db": 38.23177128801169,
+          "ssim": 0.9934777359085832,
+          "ldr_flip": 0.004173580557107925,
+          "silhouette_xor": 0.000431060791015625
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.47638019670295717,
+            "gpuMs_p95": 0.47790884249897003
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.31526040896987917,
+            "gpuMs_p95": 0.3172161380887985
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.3253645753898621,
+            "gpuMs_p95": 0.3275025961709976
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.32523436705970765,
+            "gpuMs_p95": 0.3317213460680008
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.31520832563781737,
+            "gpuMs_p95": 0.3172213464220047
+          },
+          "source": {
+            "gpuMs_p50": 0.4765104050331116,
+            "gpuMs_p95": 0.47871092581272123
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "ecf7f49d46df983d261c6e75bf3112acad26da436a2e9fee2a6dd6b3d4d37213",
+        "manymesh": "2926cf5e078d573df9ce1e58f3c26ecb5d7d7890f778c79ec23caa0e9d0e2e5b",
+        "meshoptimizer": "22c47771b80d35870af9f7a66a3d05eff9d65bdbdadd1f0a002279363ed7f5b5"
+      }
+    },
+    {
+      "eye": [
+        -2.293625724009177,
+        1.6060140217829288,
+        2.808881401349869e-16
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 49.39040826819174,
+          "ssim": 0.9984369987511806,
+          "ldr_flip": 0.0018378776730969548,
+          "silhouette_xor": 1.9073486328125e-05
+        },
+        "meshoptimizer": {
+          "psnr_db": 49.94821112930356,
+          "ssim": 0.9986733697797493,
+          "ldr_flip": 0.0017598416889086366,
+          "silhouette_xor": 1.9073486328125e-05
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.34674478320121765,
+            "gpuMs_p95": 0.3489270748146057
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.2533072854824066,
+            "gpuMs_p95": 0.2554973895956039
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.25705728539085393,
+            "gpuMs_p95": 0.258533847854805
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.2571614520549774,
+            "gpuMs_p95": 0.2591145770072937
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.2533593688144684,
+            "gpuMs_p95": 0.2547838479463577
+          },
+          "source": {
+            "gpuMs_p50": 0.3469531165294647,
+            "gpuMs_p95": 0.3488150956506729
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "3fd1291b93645ecbcb8df978dbbd8001aaf539a9dd7bd4b4f7e5329a03dec0f2",
+        "manymesh": "0dede91cd76d5c047ca98b23fde4309de54e7b46f8a4ed0e12e3434f38dd4755",
+        "meshoptimizer": "c21c681d087472d1974c906318dd6a3cc1c173d8a3c8ce467b5f2711d4cfd66e"
+      }
+    },
+    {
+      "eye": [
+        -1.6218383029507941,
+        1.6060140217829288,
+        -1.6218383029507937
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 36.13890750652936,
+          "ssim": 0.987344768884243,
+          "ldr_flip": 0.005918171722441912,
+          "silhouette_xor": 0.000453948974609375
+        },
+        "meshoptimizer": {
+          "psnr_db": 37.86321594068691,
+          "ssim": 0.9943754031954044,
+          "ldr_flip": 0.004404160194098949,
+          "silhouette_xor": 0.000423431396484375
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.2973958260726929,
+            "gpuMs_p95": 0.29998176350955963
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.15213541295242308,
+            "gpuMs_p95": 0.15310155876216888
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.1571093711643219,
+            "gpuMs_p95": 0.1581171836397171
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.15677082950592042,
+            "gpuMs_p95": 0.15790885031147003
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.15234374628067016,
+            "gpuMs_p95": 0.15363801708240507
+          },
+          "source": {
+            "gpuMs_p50": 0.22546874449539184,
+            "gpuMs_p95": 0.22665103613319396
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "582de19e8c9232d871297e0174c2998906d35a0c0aa33e1d440309a06b30d2a8",
+        "manymesh": "760744db76be38a354845b161469dde3ef573cce2e565620fb2bc882097695a7",
+        "meshoptimizer": "302865644b63ecd4d39e62b9f8f7bee106d79c96878c878f6115f24aba38f7f5"
+      }
+    },
+    {
+      "eye": [
+        -4.2133221020248036e-16,
+        1.6060140217829288,
+        -2.293625724009177
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 35.309592186015834,
+          "ssim": 0.9846470442471712,
+          "ldr_flip": 0.006586828269064426,
+          "silhouette_xor": 0.0005340576171875
+        },
+        "meshoptimizer": {
+          "psnr_db": 36.38988920497312,
+          "ssim": 0.9926088290830032,
+          "ldr_flip": 0.005174952559173107,
+          "silhouette_xor": 0.000640869140625
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.3058333258666992,
+            "gpuMs_p95": 0.3072317633325577
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.20325520337104797,
+            "gpuMs_p95": 0.20429166167907714
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.20794270325660708,
+            "gpuMs_p95": 0.20940364072093964
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.20747395326805113,
+            "gpuMs_p95": 0.20956249488372802
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.20372395335960386,
+            "gpuMs_p95": 0.2048359324991226
+          },
+          "source": {
+            "gpuMs_p50": 0.30544270087623593,
+            "gpuMs_p95": 0.30708332583618164
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "1805858fd1dbfbfea0eac184b4b0631f6e8dbc745d91c05d85de2314a7651e60",
+        "manymesh": "5834976069478e95abfd9dc31a05315aba43a1afac92dbb7a44e403328badbba",
+        "meshoptimizer": "3252d86f824292942d17925a3111db1695c37832a716a0df2135f2f7d9a9b4d2"
+      }
+    },
+    {
+      "eye": [
+        1.6218383029507935,
+        1.6060140217829288,
+        -1.6218383029507941
+      ],
+      "quality_vs_source": {
+        "manymesh": {
+          "psnr_db": 36.18877103390376,
+          "ssim": 0.9904165434712594,
+          "ldr_flip": 0.005788861773908138,
+          "silhouette_xor": 0.000431060791015625
+        },
+        "meshoptimizer": {
+          "psnr_db": 37.02987122898758,
+          "ssim": 0.9940453657649774,
+          "ldr_flip": 0.0048667932860553265,
+          "silhouette_xor": 0.0005340576171875
+        }
+      },
+      "sweeps": [
+        {
+          "source": {
+            "gpuMs_p50": 0.46369790534591676,
+            "gpuMs_p95": 0.4657734261285782
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.3033333259277344,
+            "gpuMs_p95": 0.3051536383832931
+          },
+          "meshoptimizer": {
+            "gpuMs_p50": 0.30963540910720827,
+            "gpuMs_p95": 0.3113020757331848
+          }
+        },
+        {
+          "meshoptimizer": {
+            "gpuMs_p50": 0.3100260340976715,
+            "gpuMs_p95": 0.31171874238967895
+          },
+          "manymesh": {
+            "gpuMs_p50": 0.30304686760139465,
+            "gpuMs_p95": 0.3044036384016037
+          },
+          "source": {
+            "gpuMs_p50": 0.4633593636875153,
+            "gpuMs_p95": 0.46636717611408235
+          }
+        }
+      ],
+      "image_sha256": {
+        "source": "b0e629c112fb4565840cb9bdee4f07d74c07b13ad74148cf42c92d451ed48f40",
+        "manymesh": "f7948b8ea76767c9a5ec81cbc87a7ea3b7f7f3db6e74b8a68ffa89b6250a3eac",
+        "meshoptimizer": "03a46bb16c0c908d9a467026a4a2d42699a6a8b0163a6c366c35df7004a524d3"
+      }
+    }
+  ],
+  "face_counts": {
+    "source": 10580,
+    "manymesh": 726,
+    "meshoptimizer": 1024
+  },
+  "normal_policy": "flat face normals on all arms",
+  "frames_per_timing_sweep": 64,
+  "source_sha256": "e99969d726d7aa8a3eee22fcd53b49c5c199c64ab03a249f37aac57ab5efb22f",
+  "manymesh_sha256": "1f5234a5ac9a1ca875a9425bffbfa4c2e3d5762adb698b40261fdd66d675057e",
+  "meshoptimizer_sha256": "4b50430087268810031377805e0ad1455017dbef3905d592a67ccac158c88e4d"
+}
