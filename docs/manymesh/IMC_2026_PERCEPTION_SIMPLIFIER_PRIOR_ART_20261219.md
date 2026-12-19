@@ -95,15 +95,35 @@ baseline and does not transfer as a ManyMesh quality result: it uses a contest
 specific six-view flat-normal/depth SSIM objective, one public proxy for the
 controlled toggle, and no shared legal cluster DAG.
 
-The source-level overlap audit remains incomplete. The indexed manuscript
-provides the algorithm and equations, but raw GitHub file contents for the
-readable implementation were not available through the current browser
-interface. The local source search found no persistent original-incidence
-normal accumulator in `CornerSimplifier`; existing `ShadingNormals` aggregates
-normals for shading compensation and is not the same geometry-search state.
-This distinction is sufficient to reject direct reuse as a new algorithm, but
-not to certify implementation equivalence or identify an unoccupied DAG
-extension. No candidate is opened by this follow-up.
+## Follow-up: complete manuscript review (2026-12-19)
+
+The indexed full manuscript was reviewed beyond its abstract and README. It
+confirms that the artifact's search is broader than the cluster-normal
+statistic: the described pipeline combines guarded QEM, projected-area normal
+distortion, original-incidence normal memory, renderer-ranked edge flips,
+fan deletion/retriangulation, coordinate fitting, multi-rotation checks, and
+fail-closed transaction replay. The normal memory is specified as an additive
+sum over original vertex-face incidences; it is merged on contraction and used
+to score surviving affected faces. The reported 16-rotation Bunny ablation is
+at one public proxy and a fixed 5,471-vertex target. These details strengthen
+the duplicate preflight for proposals that merely combine persistent source
+normal evidence with local renderer-guided topology or placement edits.
+
+This still does not establish a ManyMesh contribution or a general quality
+advantage. The challenge's six fixed views, flat-normal/depth SSIM, and strict
+source/runtime limits differ from ManyMesh's asset-held-out, material-aware
+rendering and shared legal cluster-DAG objective. The article itself describes
+its system as specialized to a fixed six-case evaluator. Its results therefore
+do not transfer as ManyMesh evidence.
+
+The implementation-source audit remains incomplete: the public source page
+could not be retrieved through the available browser interface. The manuscript
+is enough to reject the broad mechanism family as a new ManyMesh pitch, but not
+to certify code-level equivalence, reproduce the result, or identify an
+unoccupied DAG extension. No candidate is opened by this follow-up.
+
+Primary artifact: [full indexed manuscript](https://github.com/lequoctran181/IMC_Challenge_2026/blob/main/paper/manuscript.md)
+and [public repository](https://github.com/lequoctran181/IMC_Challenge_2026).
 
 The reported contest acceptance and score are repository-reported external
 evidence, not peer review or independent reproduction. The controlled result
