@@ -32,6 +32,12 @@ not mistaken for a property of the dataset.
 
 ## Use and limits
 
+**Confirmation status correction (2026-12-19):** the retained ranker-screen
+report contains per-asset scores for all eight nominal test assets. This is a
+valid record of that screen's test evaluation, but the split is no longer an
+unexposed confirmation cohort for later ManyMesh method development. See the
+[test-exposure audit](THINGI10K_TEST_EXPOSURE_AUDIT_20261219.md).
+
 The set is adequate for a laptop-scale pipeline and a strict train/validation/test split, but
 not for claiming broad generalization. It contains only 32 Thingiverse objects, lacks a
 category-balanced design, and is curated toward clean manifold inputs. It does not represent

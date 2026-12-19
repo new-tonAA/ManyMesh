@@ -1,0 +1,34 @@
+{
+  "audit_date": "2026-12-19",
+  "status": "all_pilot_test_assets_scored_in_prior_ranker_screen",
+  "split_manifest": {
+    "path": "out/thingi10k-metadata/selected-32.json",
+    "sha256": "d6cf088cdcfd1e7ad6f4aa75fa7759721a0d85adcb03bc5af6317f8a9ccbe6a9"
+  },
+  "prior_screen_report": {
+    "path": "out/thingi10k-metadata/model-screen/results.json",
+    "sha256": "afa2dd4ad54a7617e704ecc5aadc4cd1569bb7b6ce678702c06be13c12a19d4c",
+    "metric": "per-asset percent reduction in filtered tile MSE by rendering finer LOD in the top-budget tiles",
+    "ranker_selection_field": "selectionByValidation"
+  },
+  "asset_counts": {
+    "train": 16,
+    "validation": 8,
+    "test_in_manifest": 8,
+    "test_in_source_rows": 8,
+    "test_declared_in_report": 8,
+    "test_with_per_asset_scores": 8
+  },
+  "test_assets": [
+    "thing_11980_39636",
+    "thing_14726_48551",
+    "thing_18933_60861",
+    "thing_22834_69985",
+    "thing_24152_73152",
+    "thing_27118_80750",
+    "thing_676630_1087135",
+    "thing_76369_178192"
+  ],
+  "interpretation": "The 16/8/8 pilot split was used by the recorded ranker screen, which reports per-asset scores for all eight test assets and has a validation-based ranker-selection field. This documents that screen's reported test evaluation; it does not establish that the screen's result is biased. The test assets are no longer an unexposed confirmation cohort for subsequent ManyMesh method development and repeated comparisons. Recruit and freeze a new licensed asset cohort for future confirmation claims.",
+  "scope_limit": "This audit verifies the indexed pilot manifest and one retained raw score report. It cannot rule out additional unarchived use."
+}
