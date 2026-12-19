@@ -20,8 +20,11 @@
 
 #include <algorithm>
 #include <array>
+#include <cstring>
 #include <functional>
+#include <limits>
 #include <map>
+#include <queue>
 #include <unordered_map>
 #include <utility>
 #include <vector>
@@ -168,6 +171,84 @@ ClusterSet clusterizeSingle(Mesh const& mesh, ClusterizeOptions const& options,
             }
         }
         inputIndices = reorderedIndices.data();
+    } else if (options.buildMode == ClusterBuildMode::AffinityScan) {
+        // Region-grow by shared-edge affinity instead of by triangle risk. Smooth, long
+        // edges receive the highest priority, so a cluster boundary is less likely to pin
+        // a high-curvature transition. This only changes leaf order; the existing scan
+        // builder still enforces the vertex/triangle limits and all later topology gates.
+        size_t const triangleCount = mesh.indices.size() / 3;
+        std::vector<math::float3> normals(triangleCount);
+        for (size_t t = 0; t < triangleCount; ++t) {
+            uint32_t const a = mesh.indices[t * 3 + 0];
+            uint32_t const b = mesh.indices[t * 3 + 1];
+            uint32_t const c = mesh.indices[t * 3 + 2];
+            normals[t] = cross(mesh.positions[b] - mesh.positions[a],
+                    mesh.positions[c] - mesh.positions[a]);
+            float const n = length(normals[t]);
+            if (n > 1e-12f) {
+                normals[t] /= n;
+            }
+        }
+        using Edge = std::pair<uint32_t, uint32_t>;
+        std::map<Edge, std::vector<uint32_t>> edgeTriangles;
+        for (uint32_t t = 0; t < triangleCount; ++t) {
+            for (uint32_t e = 0; e < 3; ++e) {
+                uint32_t const a = mesh.indices[size_t(t) * 3 + e];
+                uint32_t const b = mesh.indices[size_t(t) * 3 + (e + 1) % 3];
+                edgeTriangles[{ std::min(a, b), std::max(a, b) }].push_back(t);
+            }
+        }
+        std::vector<std::vector<std::pair<float, uint32_t>>> neighbors(triangleCount);
+        std::vector<float> seedAffinity(triangleCount, 0.0f);
+        for (auto const& [edge, incident]: edgeTriangles) {
+            if (incident.size() != 2) {
+                continue;
+            }
+            uint32_t const a = incident[0];
+            uint32_t const b = incident[1];
+            float const cosine = std::clamp(dot(normals[a], normals[b]), -1.0f, 1.0f);
+            float const edgeLength = length(mesh.positions[edge.second] - mesh.positions[edge.first]);
+            float const affinity = 0.5f * (cosine + 1.0f) * edgeLength;
+            neighbors[a].push_back({ affinity, b });
+            neighbors[b].push_back({ affinity, a });
+            seedAffinity[a] += affinity;
+            seedAffinity[b] += affinity;
+        }
+        std::vector<uint8_t> visited(triangleCount, 0);
+        reorderedIndices.reserve(mesh.indices.size());
+        for (size_t visitedCount = 0; visitedCount < triangleCount;) {
+            uint32_t seed = UINT32_MAX;
+            for (uint32_t t = 0; t < triangleCount; ++t) {
+                if (!visited[t] && (seed == UINT32_MAX ||
+                        seedAffinity[t] > seedAffinity[seed])) {
+                    seed = t;
+                }
+            }
+            if (seed == UINT32_MAX) {
+                break;
+            }
+            std::priority_queue<std::pair<float, uint32_t>> pending;
+            pending.push({ std::numeric_limits<float>::max(), seed });
+            while (!pending.empty()) {
+                auto const [priority, t] = pending.top();
+                (void) priority;
+                pending.pop();
+                if (visited[t]) {
+                    continue;
+                }
+                visited[t] = 1;
+                ++visitedCount;
+                reorderedIndices.push_back(mesh.indices[size_t(t) * 3 + 0]);
+                reorderedIndices.push_back(mesh.indices[size_t(t) * 3 + 1]);
+                reorderedIndices.push_back(mesh.indices[size_t(t) * 3 + 2]);
+                for (auto const& [affinity, neighbor]: neighbors[t]) {
+                    if (!visited[neighbor]) {
+                        pending.push({ affinity, neighbor });
+                    }
+                }
+            }
+        }
+        inputIndices = reorderedIndices.data();
     }
 
     size_t meshletCount = 0;
@@ -176,7 +257,8 @@ ClusterSet clusterizeSingle(Mesh const& mesh, ClusterizeOptions const& options,
                 meshletTriangles.data(), inputIndices, mesh.indices.size(), vertexCount,
                 maxVertices, maxTriangles);
     } else if (options.buildMode == ClusterBuildMode::SpatialScan ||
-            options.buildMode == ClusterBuildMode::ContourScan) {
+            options.buildMode == ClusterBuildMode::ContourScan ||
+            options.buildMode == ClusterBuildMode::AffinityScan) {
         // Spatial sorting is paired with the scan builder intentionally. The scan builder
         // consumes triangle order directly, so this creates spatially coherent leaves instead
         // of merely perturbing the input to the greedy builder (which is often a no-op).
@@ -256,7 +338,31 @@ struct EdgeAttributeKeyHash {
 // component boundaries here. Material and submesh boundaries are boundaries even when the
 // importer shares vertices across them. Clustering each component independently keeps all
 // attribute boundaries on cluster borders, where the border lock protects them.
-std::vector<Chart> splitCharts(Mesh const& mesh) {
+uint32_t floatBits(float value) noexcept {
+    uint32_t bits = 0;
+    std::memcpy(&bits, &value, sizeof(bits));
+    return bits;
+}
+
+using ChartVertexKey = std::array<uint32_t, 5>;
+
+ChartVertexKey chartVertexKey(Mesh const& mesh, uint32_t vertex) noexcept {
+    math::float3 const position = mesh.positions[vertex];
+    ChartVertexKey key = {
+        floatBits(position.x == 0.0f ? 0.0f : position.x),
+        floatBits(position.y == 0.0f ? 0.0f : position.y),
+        floatBits(position.z == 0.0f ? 0.0f : position.z),
+        0,
+        0,
+    };
+    if (mesh.hasUVs() && vertex < mesh.uvs.size()) {
+        key[3] = floatBits(mesh.uvs[vertex].x == 0.0f ? 0.0f : mesh.uvs[vertex].x);
+        key[4] = floatBits(mesh.uvs[vertex].y == 0.0f ? 0.0f : mesh.uvs[vertex].y);
+    }
+    return key;
+}
+
+std::vector<Chart> splitCharts(Mesh const& mesh, bool mergeNormalSeams) {
     std::vector<Chart> charts;
     if (mesh.indices.empty()) {
         return charts;
@@ -291,14 +397,28 @@ std::vector<Chart> splitCharts(Mesh const& mesh) {
         return mesh.hasSubmeshIds() ? mesh.submeshIds[triangle] : 0u;
     };
 
+    std::map<ChartVertexKey, uint32_t> canonicalVertices;
+    std::vector<uint32_t> chartVertex(mesh.positions.size());
+    for (uint32_t vertex = 0; vertex < mesh.positions.size(); ++vertex) {
+        if (!mergeNormalSeams) {
+            chartVertex[vertex] = vertex;
+            continue;
+        }
+        ChartVertexKey const key = chartVertexKey(mesh, vertex);
+        auto const [it, inserted] = canonicalVertices.emplace(key, vertex);
+        chartVertex[vertex] = inserted ? vertex : it->second;
+    }
+
     std::unordered_map<EdgeAttributeKey, uint32_t, EdgeAttributeKeyHash> firstTriangle;
     firstTriangle.reserve(triangleCount * 3);
     for (size_t t = 0; t < triangleCount; ++t) {
         uint32_t const vertices[3] = {
             mesh.indices[t * 3 + 0], mesh.indices[t * 3 + 1], mesh.indices[t * 3 + 2] };
         for (int e = 0; e < 3; ++e) {
-            uint32_t const a = std::min(vertices[e], vertices[(e + 1) % 3]);
-            uint32_t const b = std::max(vertices[e], vertices[(e + 1) % 3]);
+            uint32_t const first = chartVertex[vertices[e]];
+            uint32_t const second = chartVertex[vertices[(e + 1) % 3]];
+            uint32_t const a = std::min(first, second);
+            uint32_t const b = std::max(first, second);
             EdgeAttributeKey const key = {
                 a, b, materialAt(t), submeshAt(t)
             };
@@ -345,7 +465,7 @@ ClusterSet clusterize(Mesh const& mesh, ClusterizeOptions const& options) {
         return clusterizeSingle(mesh, options);
     }
 
-    std::vector<Chart> const charts = splitCharts(mesh);
+    std::vector<Chart> const charts = splitCharts(mesh, options.mergeNormalSeams);
     if (charts.empty()) {
         return result;
     }

@@ -191,7 +191,7 @@ class Offscreen:
         self.output_view = self.output.create_view()
         self.output_msaa = device.create_texture(
             size=(width, height, 1), sample_count=4, format="rgba8unorm",
-            usage=color_usage)
+            usage=color_usage | getattr(self, "extra_msaa_usage", 0))
         self.output_msaa_view = self.output_msaa.create_view()
         self.low = device.create_texture(size=(width // 2, height // 2, 1), format="rgba8unorm",
                                          usage=color_usage | wgpu.TextureUsage.TEXTURE_BINDING)

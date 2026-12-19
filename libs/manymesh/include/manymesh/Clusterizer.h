@@ -37,6 +37,9 @@ enum class ClusterBuildMode : uint8_t {
     //! Traverse triangle adjacency while prioritizing edges likely to become silhouettes.
     //! This is research-only and uses a fixed view-sphere proxy.
     ContourScan,
+    //! Traverse triangle adjacency by maximum shared-edge affinity, preferring long smooth
+    //! edges so high-cost geometric boundaries stay inside a cluster. Research-only.
+    AffinityScan,
 };
 
 struct ClusterizeOptions {
@@ -52,6 +55,11 @@ struct ClusterizeOptions {
     //! clusters inside one chart makes those seams cluster borders, so the border lock below
     //! cannot collapse them and tear the surface. Meshes without attribute seams are one chart.
     bool splitCharts = true;
+
+    //! Research-only chart policy: join edge endpoints with identical position and UV values
+    //! even when imported vertex IDs carry different normals. Material and submesh boundaries
+    //! remain separate, and the simplifier still applies its normal gate. Disabled by default.
+    bool mergeNormalSeams = false;
 
     //! The upstream greedy builder remains the default. CacheScan is research-only.
     ClusterBuildMode buildMode = ClusterBuildMode::Greedy;

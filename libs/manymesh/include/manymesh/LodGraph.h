@@ -35,8 +35,9 @@ namespace manymesh {
  * One node of a hierarchical cluster DAG.
  *
  * Level 0 nodes are the original clusters. A node at level L+1 groups several level L nodes and
- * stores a mesh simplified from their union. `indices` always reference the original vertex
- * buffer, so a selection can mix levels freely without re-uploading vertices.
+ * stores a mesh simplified from their union. `indices` reference the graph's combined vertex
+ * buffer: the source vertices followed by `LodGraph::generatedVertices`. A selection can mix
+ * levels while sharing that buffer.
  */
 struct LodGraphNode {
     uint32_t level = 0;
@@ -59,6 +60,11 @@ struct LodGraphNode {
     AttributeStats attributes;
     bool simplified = false;
 
+    //! Research-only alternative-root group. Two roots with the same positive group share
+    //! descendants and are mutually exclusive in a legal cut. Zero means an ordinary root.
+    //! Not serialized; the production format and selector are unchanged by this field.
+    uint32_t alternativeGroup = 0;
+
     //! Triangle count of the original leaves under this node, used for culled accounting.
     uint64_t baseTriangles = 0;
 
@@ -70,10 +76,9 @@ struct LodGraph {
     std::vector<uint32_t> roots;
     std::vector<uint32_t> leaves;
 
-    //! Attribute vertices added by `SimplifyOptions::cornerSimplify`. Node indices at or above
-    //! the source vertex count reference this array, exactly as described in CornerSimplifier.h.
-    //! The builder globally deduplicates them, so a cut can mix levels and still share one
-    //! vertex buffer.
+    //! Generated vertices from `SimplifyOptions::cornerSimplify`, including moved QEM vertices
+    //! and attribute splits. Node indices at or above the source vertex count reference this
+    //! array. The builder globally deduplicates them, so a cut can mix levels and share one buffer.
     std::vector<GeneratedVertex> generatedVertices;
 
     //! Canonical position id for every vertex, including generated vertices. Vertices that
@@ -148,6 +153,47 @@ struct LodGroupingOptions {
     //! while preferring candidates with less boundary pressure. This is an offline research policy.
     bool boundaryPressureAware = false;
 
+    //! When true, grow groups by maximizing the length of shared boundary edges released per
+    //! newly touched tile. This is an offline research policy; it never changes topology rules.
+    bool boundaryLengthAware = false;
+
+    //! When true, grow contiguous groups by the smallest increase in their merged normal cone,
+    //! then by shared canonical edges. This is an offline hierarchy-construction policy.
+    bool normalConeAware = false;
+
+    //! When true, probe the frozen simplifier for each adjacent group candidate and prefer the
+    //! candidate with the lowest predicted parent error, then the smallest referenced vertex
+    //! set. This is an offline research policy; it is deliberately disabled by default because
+    //! probing every candidate increases hierarchy-build cost.
+    bool simplificationAware = false;
+
+    //! When true, add a source-domain parent for each material/submesh domain after the
+    //! ordinary hierarchy is built. This is an offline research construction; cross-domain
+    //! canonical vertices remain locked by the source-boundary gate.
+    bool materialDomainAware = false;
+
+    //! When true, add alternative source-domain roots that share their children with the
+    //! ordinary roots. Roots in one alternative group are mutually exclusive during selection.
+    //! This is an offline research construction and is ignored when materialDomainAware or
+    //! globalRoot is also enabled.
+    bool sharedParentAlternatives = false;
+
+    //! When true, simplify each source-domain parent with the free-placement corner simplifier
+    //! instead of the endpoint-collapse path. In-memory research option; default off.
+    bool freePlacementParent = false;
+
+    //! When true, rebuild one additional parent per spatial root from its complete source
+    //! triangles, locking canonical vertices shared with other roots. This is an offline
+    //! research construction and is disabled by default.
+    bool spatialSourceParent = false;
+
+    //! Optional ratio used by each multi-child group merge instead of `LodGraphOptions::ratio`.
+    //! Zero keeps the single aggressive merge. A value close to one turns that one merge into a
+    //! ladder of mild coarse levels, so a cut can spend a mid-range budget on legal group parents
+    //! instead of jumping between a very coarse group and fully expanded clusters. This is an
+    //! offline hierarchy-construction option; it does not relax any quality or topology gate.
+    float groupRatio = 0.0f;
+
     //! Tile edge length used by the projected footprint proxy.
     uint32_t tileSize = 16;
 
@@ -186,6 +232,35 @@ struct LodGraphOptions {
     //! rather than independently approximated by every cluster. The default remains false until
     //! a matched quality/cost study validates the representation.
     bool globalRoot = false;
+
+    //! When `globalRoot` is set, keep the attribute-aware corner simplifier instead of the
+    //! stripped-down plain QEM the original diagnostic used. The ordinary global LOD chain runs
+    //! this path, so it is the configuration that realizes the measured chain quality. This is a
+    //! research option; the explicit topology/boundary validation after simplification still
+    //! decides whether the parent is installed.
+    bool globalRootAttributeAware = false;
+
+    //! Optional ratio for the global root's target, independent of `ratio`. Zero uses `ratio`.
+    //! This lets a coarse whole-mesh parent be built at a budget the level ladder cannot reach.
+    float globalRootRatio = 0.0f;
+
+    //! Optional ladder of whole-mesh parent budgets. When non-empty, one attribute-aware global
+    //! simplification is built per ratio and chained coarse-over-fine as nested roots, so the
+    //! coarse and mid-range cuts can use globally simplified geometry instead of group merges.
+    //! Empty keeps the single-root behavior. Each rung must pass the same topology/boundary check.
+    std::vector<float> globalRootRatios;
+
+    //! Research-only global parent with explicit physical-boundary locks. This keeps the
+    //! source open boundary fixed through a whole-mesh simplification; it is disabled by
+    //! default and is not a serialized-format change.
+    bool boundaryLockedGlobalRoot = false;
+
+    //! Research-only hierarchy construction: rebuild each multi-child parent from the original
+    //! source triangles covered by its descendant leaves instead of simplifying the already
+    //! simplified child geometry. Existing boundary, topology, attribute, and locked-mask gates
+    //! remain authoritative; the default child-backed construction is unchanged.
+    bool sourceBackedParents = false;
+
 };
 
 /**

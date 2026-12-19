@@ -29,6 +29,7 @@
 #include <cstdio>
 #include <cstring>
 #include <iterator>
+#include <limits>
 #include <map>
 #include <set>
 #include <unordered_map>
@@ -1063,15 +1064,31 @@ void simplifyClusterInto(std::vector<uint32_t> const& source, Mesh const& mesh,
         localToGlobal.reserve(source.size());
     }
 
+    std::unordered_map<uint32_t, uint32_t> weldedRemap;
+    if (options.weldedMeshopt && options.vertexPositionIds != nullptr) {
+        weldedRemap.reserve(source.size());
+    }
     for (size_t i = 0; i < source.size(); ++i) {
         uint32_t const global = source[i];
-        int32_t& local = (*remap)[global];
-        if (local < 0) {
-            local = int32_t(localPositions.size());
-            localPositions.push_back(mesh.positions[global]);
-            localToGlobal.push_back(global);
+        if (options.weldedMeshopt && options.vertexPositionIds != nullptr &&
+                global < options.vertexPositionIds->size()) {
+            uint32_t const position = (*options.vertexPositionIds)[global];
+            auto const [it, inserted] = weldedRemap.emplace(position,
+                    uint32_t(localPositions.size()));
+            if (inserted) {
+                localPositions.push_back(mesh.positions[global]);
+                localToGlobal.push_back(global);
+            }
+            localIndices[i] = it->second;
+        } else {
+            int32_t& local = (*remap)[global];
+            if (local < 0) {
+                local = int32_t(localPositions.size());
+                localPositions.push_back(mesh.positions[global]);
+                localToGlobal.push_back(global);
+            }
+            localIndices[i] = uint32_t(local);
         }
-        localIndices[i] = uint32_t(local);
     }
 
     // meshopt interprets target_error relative to the extent of the buffer it is handed, which
@@ -1136,6 +1153,7 @@ void simplifyClusterInto(std::vector<uint32_t> const& source, Mesh const& mesh,
             LodLevel level;
             bool acceptable = false;
             uint32_t rejectMask = 0;
+            enum class Kind : uint8_t { Attribute, Corner, Meshopt } kind = Kind::Meshopt;
         };
         std::vector<Candidate> candidates;
 
@@ -1324,6 +1342,7 @@ void simplifyClusterInto(std::vector<uint32_t> const& source, Mesh const& mesh,
                         acceptable(candidate.level, mesh, options.seamCollapse,
                                 /*candidateTopologyWelded=*/false, nullptr,
                                 &candidate.rejectMask);
+                candidate.kind = Candidate::Kind::Attribute;
                 if (profile != nullptr) {
                     profile->attributeCandidates += 1;
                 }
@@ -1351,7 +1370,14 @@ void simplifyClusterInto(std::vector<uint32_t> const& source, Mesh const& mesh,
             cornerOptions.positionWeight = options.attributePositionWeight;
             cornerOptions.normalWeight = options.attributeNormalWeight;
             cornerOptions.uvWeight = options.attributeUvWeight;
+            cornerOptions.curvatureWeight = options.curvatureWeight;
+            cornerOptions.contourWeight = options.contourWeight;
+            cornerOptions.contourViewDirections = options.contourViewDirections;
+            cornerOptions.filterAwareWeight = options.filterAwareWeight;
+            cornerOptions.filterSigmaPixels = options.filterSigmaPixels;
+            cornerOptions.filterPixelScale = options.filterPixelScale;
             cornerOptions.splitDivergentUv = options.cornerSplitDivergentUv;
+            cornerOptions.boundaryBandWeight = options.boundaryBandWeight;
 
             std::vector<uint32_t> cornerIndices;
             std::vector<GeneratedVertex> generated;
@@ -1394,6 +1420,7 @@ void simplifyClusterInto(std::vector<uint32_t> const& source, Mesh const& mesh,
                     profile->weldedTopologySeconds += profileSeconds(weldedTopologyStart);
                 }
                 candidate.level.generatedVertices = std::move(generated);
+                candidate.kind = Candidate::Kind::Corner;
                 if (profile != nullptr) {
                     profile->candidateGateSeconds += profileSeconds(gateStart);
                     profile->cornerCandidates += 1;
@@ -1435,39 +1462,66 @@ void simplifyClusterInto(std::vector<uint32_t> const& source, Mesh const& mesh,
                                   acceptable(fallback.level, mesh, options.seamCollapse,
                                           /*candidateTopologyWelded=*/false, nullptr,
                                           &fallback.rejectMask);
+            fallback.kind = Candidate::Kind::Meshopt;
             if (profile != nullptr) {
                 profile->meshoptCandidates += 1;
             }
             candidates.push_back(std::move(fallback));
         }
 
-        auto attributeScore = [](LodLevel const& level) {
-            return level.attributes.maxNormalErrorRadians + level.attributes.maxUvError;
+        auto finiteRank = [](float value) {
+            return std::isfinite(value) ? value : std::numeric_limits<float>::max();
+        };
+        auto attributeScore = [&](LodLevel const& level) {
+            return finiteRank(level.attributes.maxNormalErrorRadians + level.attributes.maxUvError);
+        };
+        size_t const slack = std::max<size_t>(3, attemptTarget / 20);
+        auto faceBucket = [slack](size_t indexCount) { return indexCount / slack; };
+        auto preferredMeshopt = [&](Candidate const& candidate) {
+            size_t const indexCount = candidate.level.indices.size();
+            bool const withinBudget = indexCount <= attemptTarget ||
+                    indexCount - attemptTarget <= slack;
+            return options.preferMeshopt && candidate.acceptable &&
+                    candidate.kind == Candidate::Kind::Meshopt && withinBudget;
         };
         std::sort(candidates.begin(), candidates.end(),
                 [&](Candidate const& a, Candidate const& b) {
                     if (a.acceptable != b.acceptable) {
                         return a.acceptable;
                     }
-                    size_t const slack = std::max<size_t>(3, attemptTarget / 20);
-                    if (options.qualityFirst &&
-                            a.level.indices.size() <= b.level.indices.size() + slack &&
-                            b.level.indices.size() <= a.level.indices.size() + slack) {
-                        constexpr float ERROR_EPSILON = 1e-7f;
-                        if (a.level.worldError + ERROR_EPSILON < b.level.worldError) {
-                            return true;
+                    bool const aPreferredMeshopt = preferredMeshopt(a);
+                    bool const bPreferredMeshopt = preferredMeshopt(b);
+                    if (aPreferredMeshopt != bPreferredMeshopt) {
+                        return aPreferredMeshopt;
+                    }
+
+                    // A pairwise "within slack" comparison is not transitive, which violates
+                    // std::sort's strict-weak-ordering precondition. Use fixed, non-overlapping
+                    // face-count buckets instead; quality/attribute scores only break ties
+                    // inside a bucket.
+                    size_t const aBucket = faceBucket(a.level.indices.size());
+                    size_t const bBucket = faceBucket(b.level.indices.size());
+                    if (aBucket != bBucket) {
+                        return aBucket < bBucket;
+                    }
+
+                    if (options.qualityFirst) {
+                        float const aError = finiteRank(a.level.worldError);
+                        float const bError = finiteRank(b.level.worldError);
+                        if (aError != bError) {
+                            return aError < bError;
                         }
-                        if (b.level.worldError + ERROR_EPSILON < a.level.worldError) {
-                            return false;
-                        }
                     }
-                    if (a.level.indices.size() + slack < b.level.indices.size()) {
-                        return true;
+
+                    float const aAttributeScore = attributeScore(a.level);
+                    float const bAttributeScore = attributeScore(b.level);
+                    if (aAttributeScore != bAttributeScore) {
+                        return aAttributeScore < bAttributeScore;
                     }
-                    if (b.level.indices.size() + slack < a.level.indices.size()) {
-                        return false;
+                    if (a.level.indices.size() != b.level.indices.size()) {
+                        return a.level.indices.size() < b.level.indices.size();
                     }
-                    return attributeScore(a.level) < attributeScore(b.level);
+                    return uint8_t(a.kind) < uint8_t(b.kind);
                 });
 
         for (Candidate const& candidate: candidates) {
@@ -1598,7 +1652,15 @@ std::vector<LodLevel> simplifyChainByMaterial(Mesh const& mesh, SimplifyOptions 
             size_t const clamped = std::min(level, chain.size() - 1);
             LodLevel const& part = chain[clamped];
             size_t const triangleCount = part.triangleCount();
-            merged.indices.insert(merged.indices.end(), part.indices.begin(), part.indices.end());
+            uint32_t const generatedOffset = uint32_t(merged.generatedVertices.size());
+            for (uint32_t index: part.indices) {
+                if (index >= mesh.vertexCount()) {
+                    index += generatedOffset;
+                }
+                merged.indices.push_back(index);
+            }
+            merged.generatedVertices.insert(merged.generatedVertices.end(),
+                    part.generatedVertices.begin(), part.generatedVertices.end());
             for (size_t t = 0; t < triangleCount; ++t) {
                 merged.materialIds.push_back(part.materialId);
                 merged.submeshIds.push_back(part.submeshId);
@@ -1610,7 +1672,9 @@ std::vector<LodLevel> simplifyChainByMaterial(Mesh const& mesh, SimplifyOptions 
                 merged.simplified = false;
             }
         }
-        merged.topology = measureTopology(mesh, merged.indices);
+        Mesh extended = mesh;
+        appendGeneratedVertices(&extended, merged.generatedVertices);
+        merged.topology = measureTopology(extended, merged.indices);
     }
     return result;
 }

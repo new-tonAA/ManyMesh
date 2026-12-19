@@ -124,6 +124,11 @@ struct CornerSimplifyOptions {
     float normalWeight = 1.0f;
     float uvWeight = 1.0f;
 
+    //! Research-only ranking term that protects vertices on geometrically curved regions.
+    //! Curvature is measured from the variation of incident face normals. Zero preserves the
+    //! default scorer and all acceptance gates remain unchanged.
+    float curvatureWeight = 0.0f;
+
     //! Reject collapses whose interpolated corner attributes exceed the limits above. When
     //! adjacent triangles interpolate one source vertex to divergent UVs, the output keeps them
     //! in separate generated vertices instead of rejecting the collapse or averaging the charts.
@@ -134,6 +139,28 @@ struct CornerSimplifyOptions {
     //! source corner differently. Disable it for A/B measurements that intentionally average the
     //! charts; production output must leave it enabled.
     bool splitDivergentUv = true;
+
+    //! Research-only ranking term that prefers legal collapses farther from the unit's external
+    //! or locked boundary. It never changes topology, boundary, attribute, or geometry gates.
+    //! Zero preserves the default scorer.
+    float boundaryBandWeight = 0.0f;
+
+    //! Research-only view-sampled contour protection. Each direction is an object-space view
+    //! direction; vertices whose incident normals straddle that direction are treated as
+    //! contour-prone during collapse ranking. A null or empty list, or zero weight, preserves
+    //! the default view-independent simplifier and all acceptance gates remain authoritative.
+    float contourWeight = 0.0f;
+    std::vector<math::float3> const* contourViewDirections = nullptr;
+
+    //! Research-only filtered-silhouette ranking term. It scores collapse-induced edge motion
+    //! after a fixed Gaussian/box filter instead of only marking contour-prone vertices. Zero
+    //! preserves the default objective; all acceptance gates remain authoritative.
+    float filterAwareWeight = 0.0f;
+
+    //! Filter width and world-to-pixel mapping for the research term. The defaults are the
+    //! frozen development-settings: one-pixel sigma and eight pixels per normalized edge step.
+    float filterSigmaPixels = 1.0f;
+    float filterPixelScale = 8.0f;
 
     //! Optional stage timing sink. Null disables profiling.
     CornerSimplifyProfile* profile = nullptr;

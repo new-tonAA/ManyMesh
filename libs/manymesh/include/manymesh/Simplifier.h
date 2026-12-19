@@ -35,9 +35,9 @@ namespace manymesh {
 /**
  * One simplified version of a piece of geometry, together with the error it introduced.
  *
- * Indices always reference the *original* Mesh vertex buffer, whichever level they belong
- * to. Levels therefore share one vertex buffer and differ only in their index list, which
- * keeps the whole LOD chain cheap to hold in memory and trivial to compare.
+ * Indices normally reference the input Mesh vertex buffer. When corner simplification emits
+ * attribute-split or moved QEM vertices, indices at or above the input vertex count reference
+ * `generatedVertices`. Levels can therefore carry generated positions as well as index changes.
  */
 struct LodLevel {
     std::vector<uint32_t> indices;
@@ -164,14 +164,19 @@ struct SimplifyOptions {
 
     //! Track attributes per triangle corner and weld duplicated positions. This lets a UV/normal
     //! seam shrink as a whole (instead of being pinned by border locking) and may return generated
-    //! vertices in `LodLevel::generatedVertices`. The generated vertices only reuse existing
-    //! positions; see CornerSimplifier.h.
+    //! vertices in `LodLevel::generatedVertices`, including vertices at QEM-optimized positions;
+    //! see CornerSimplifier.h.
     bool cornerSimplify = false;
 
     //! Keep divergent per-chart UVs in separate generated vertices when a moved corner is shared
     //! by several triangles. Disabling this is only useful for measuring the old averaged-UV
     //! behavior; it can smear a texture across a chart seam.
     bool cornerSplitDivergentUv = true;
+
+    //! Research-only collapse-ranking term forwarded to the corner simplifier. Positive values
+    //! spend the collapse budget in the interior before the external/locked boundary band. Zero
+    //! preserves the default ranking and all acceptance gates remain unchanged.
+    float boundaryBandWeight = 0.0f;
 
     //! Maps every vertex id to the position id used by `lockedVertices`. Generated vertices share
     //! the position of an earlier vertex. nullptr means the identity mapping.
@@ -222,10 +227,40 @@ struct SimplifyOptions {
     float attributeNormalWeight = 1.0f;
     float attributeUvWeight = 1.0f;
 
-    //! Research-only candidate tie-break: among acceptable candidates within the normal triangle
-    //! slack, prefer the lowest measured geometric error before attribute error. The production
-    //! default remains triangle-first so hierarchy budgets stay stable.
+    //! Research-only geometric-curvature ranking term forwarded to the corner simplifier.
+    //! Positive values defer collapses incident to high normal variation. Zero preserves the
+    //! default simplifier and all topology/attribute gates remain authoritative.
+    float curvatureWeight = 0.0f;
+
+    //! Research-only view-sampled contour protection forwarded to the corner simplifier. The
+    //! directions are object-space view directions owned by the caller for the duration of the
+    //! simplification call. Null or empty preserves the default objective.
+    float contourWeight = 0.0f;
+    std::vector<math::float3> const* contourViewDirections = nullptr;
+
+    //! Research-only filtered-silhouette ranking term forwarded to the corner simplifier. It
+    //! reuses the same view-sphere directions as contourWeight but charges collapse motion by
+    //! its energy after a fixed reconstruction filter. Zero preserves the default objective.
+    float filterAwareWeight = 0.0f;
+    float filterSigmaPixels = 1.0f;
+    float filterPixelScale = 8.0f;
+
+    //! Research-only candidate tie-break: within a fixed face-count bucket, prefer the lowest
+    //! measured geometric error before attribute error. The production default remains
+    //! triangle-first so hierarchy budgets stay stable.
     bool qualityFirst = false;
+
+    //! Research-only candidate tie-break: prefer the meshoptimizer candidate when it is an
+    //! acceptable result within the same triangle slack. Attribute-aware candidates are still
+    //! evaluated and remain the fallback when meshoptimizer cannot satisfy the gates. The
+    //! default is false so existing hierarchy construction is unchanged.
+    bool preferMeshopt = false;
+
+    //! Research-only meshoptimizer candidate mode: deduplicate exact canonical positions before
+    //! running the position-only simplifier, then map the result back to representative chart
+    //! vertices. The normal/UV and boundary gates still decide whether this candidate is legal;
+    //! this is disabled by default because representative chart attributes may be insufficient.
+    bool weldedMeshopt = false;
 
     //! Cap the number of reference vertices used by the post-simplification attribute gate.
     //! 0 means "all of them"; large global chains should use a few thousand samples.

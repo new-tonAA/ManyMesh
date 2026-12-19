@@ -70,11 +70,19 @@ struct Options {
     float targetError = 1e-2f;
 
     uint32_t dagGroupSize = 8;
+    float groupRatio = 0.0f;
     bool tileAwareGrouping = false;
     bool qualityCostGrouping = false;
     bool triangleTileGrouping = false;
     bool boundaryAwareRetry = false;
     bool boundaryPressureGrouping = false;
+    bool boundaryLengthGrouping = false;
+    bool normalConeGrouping = false;
+    bool simplificationAwareGrouping = false;
+    bool materialDomainGrouping = false;
+    bool sharedParentAlternatives = false;
+    bool freePlacementParent = false;
+    bool spatialSourceParent = false;
     uint32_t groupingTileSize = 16;
     std::string dagDiagnostics;
     uint64_t dagDiagnosticWork = 0;
@@ -96,13 +104,27 @@ struct Options {
     bool cornerSeam = true;
     bool cornerSplitUv = true;
     bool qualityFirst = false;
+    bool preferMeshopt = false;
+    bool weldedMeshopt = false;
+    bool contourAware = false;
+    float filterAwareWeight = 0.0f;
+    float filterSigmaPixels = 1.0f;
+    float filterPixelScale = 8.0f;
+    float boundaryBandWeight = 0.0f;
+    float curvatureWeight = 0.0f;
     bool globalRoot = false;
+    bool globalRootAttributeAware = false;
+    float globalRootRatio = 0.0f;
+    std::vector<float> globalRootRatios;
+    bool boundaryLockedGlobalRoot = false;
+    bool sourceBackedParents = false;
     uint32_t streamingPageBytes = 64 * 1024;
 
     uint32_t clusterVertices = 128;
     uint32_t clusterTriangles = 128;
     float coneWeight = 0.0f;
     bool splitCharts = true;
+    bool mergeNormalSeams = false;
     ClusterBuildMode clusterBuildMode = ClusterBuildMode::Greedy;
     uint32_t groupSize = 1;
     int errorLevel = -1;
@@ -168,10 +190,15 @@ Options:
   --cluster-tris N     max triangles per cluster, <= 512 (default: 128)
   --cone-weight F      0 = size driven clusters, 1 = favour cone culling (default: 0)
   --split-charts 0|1   keep clusters inside connected attribute charts (default: 1)
-  --cluster-build greedy|scan|overdraw|spatial|contour
+  --merge-normal-seams 0|1
+                       research-only: merge same-position/same-UV normal seams while charting
+                       (default: 0; UV, material, and submesh boundaries remain locked)
+  --cluster-build greedy|scan|overdraw|spatial|contour|affinity
                        meshlet construction policy (default: greedy; others research only)
   --group-size N       clusters merged into one simplification unit (default: 1)
   --dag-group N        children merged into one DAG parent per level (default: 8)
+  --group-ratio F      ratio kept by each group merge; near 1 emits a coarse ladder
+                       of mild group parents instead of one aggressive merge (default: use --ratio)
   --tile-aware-grouping 0|1
                        arrange adjacent DAG groups by projected tile footprint (research only)
   --grouping-tile N    tile edge length for tile-aware grouping (default: 16)
@@ -185,6 +212,25 @@ Options:
   --boundary-pressure-grouping 0|1
                        grow groups by unlocking shared vertices and reducing boundary pressure
                        (research only)
+  --boundary-length-grouping 0|1
+                       grow groups by releasing shared boundary length per touched tile
+                       (research only)
+  --normal-cone-grouping 0|1
+                       grow groups by the smallest merged normal-cone increase (research only)
+  --simplification-aware-grouping 0|1
+                       probe the frozen simplifier while growing groups (research only)
+  --material-domain-grouping 0|1
+                       build one parent per material/submesh domain instead of local
+                       adjacent groups (research only)
+  --shared-parent-alternatives 0|1
+                       add mutually exclusive ordinary and source-domain roots that share
+                       children (research only; ignored with material-domain or global root)
+  --free-placement-parent 0|1
+                       simplify source-domain parents with free-placement QEM instead of
+                       endpoint collapses (research only; requires material-domain grouping)
+  --spatial-source-parent 0|1
+                       rebuild one parent per spatial root from complete source triangles
+                       with external canonical positions locked (research only)
   --dag-diagnostics P  write detailed build ledger and read-only regroup trials to JSON
   --dag-diagnostic-work N additional input-triangle budget (default: 0, ledger only)
   --tier maximum|balanced|aggressive
@@ -209,7 +255,36 @@ Options:
                        (default: 1; 0 averages them for A/B only)
   --quality-first 0|1  research-only: prefer lower measured geometric error among
                        acceptable candidates within the triangle slack (default: 0)
+  --prefer-meshopt 0|1 research-only: prefer an acceptable meshoptimizer candidate
+                       within the same triangle slack (default: 0)
+  --welded-meshopt 0|1 research-only: run meshoptimizer on canonical positions
+                       before chart-gate validation (default: 0)
+  --contour-aware 0|1  research-only: protect view-sampled contour-prone vertices (default: 0)
+  --filter-aware-weight F
+                       research-only: rank collapses by filtered silhouette displacement
+                       (default: 0; acceptance gates are unchanged)
+  --filter-sigma-px F  reconstruction-filter sigma for the research term (default: 1)
+  --filter-pixel-scale F
+                       pixels per normalized edge step for the research term (default: 8)
+  --boundary-band-weight F
+                       research-only: prefer legal collapses away from external/locked bands
+                       (default: 0; acceptance gates are unchanged)
+  --curvature-weight F
+                       research-only: defer collapses at high normal-variation vertices
+                       (default: 0; acceptance gates are unchanged)
   --global-root 0|1    research-only: add a global coarse parent over the cluster DAG (default: 0)
+  --global-root-attribute 0|1
+                       build the global parent with the attribute-aware corner simplifier,
+                       the same path the global LOD chain uses (default: 0)
+  --global-root-ratio F
+                       optional target ratio for the global parent, independent of --ratio
+  --global-root-ladder R1,R2,...
+                       build a ladder of whole-mesh parents at these ratios, chained
+                       coarse-over-fine (implies --global-root 1)
+  --boundary-locked-global-root 0|1
+                       research-only: add a global parent with explicit physical-boundary locks
+  --source-backed-parents 0|1
+                       research-only: rebuild each parent from its descendant source triangles
   --page-bytes N       streaming page size reported for lod_graph.mmb (default: 65536)
   --error-level K      pin every cluster to level K instead of selecting per view
                        (-1, the default, selects from the camera)
@@ -736,11 +811,13 @@ struct GeometryOutput {
     std::vector<uint32_t> indices;
     std::vector<uint32_t> materialIds;
     std::vector<uint32_t> submeshIds;
+    std::vector<GeneratedVertex> generatedVertices;
 };
 
 GeometryOutput outputFromLevel(LodLevel const& level) {
     GeometryOutput result;
     result.indices = level.indices;
+    result.generatedVertices = level.generatedVertices;
     size_t const triangles = result.indices.size() / 3;
     if (level.materialIds.size() == triangles) {
         result.materialIds = level.materialIds;
@@ -755,22 +832,46 @@ GeometryOutput outputFromLevel(LodLevel const& level) {
     return result;
 }
 
-void appendOutput(GeometryOutput* destination, GeometryOutput const& source) {
-    destination->indices.insert(destination->indices.end(), source.indices.begin(),
-            source.indices.end());
+void appendOutput(GeometryOutput* destination, GeometryOutput const& source,
+        size_t sourceVertexCount) {
+    uint32_t const generatedOffset = uint32_t(destination->generatedVertices.size());
+    destination->indices.reserve(destination->indices.size() + source.indices.size());
+    for (uint32_t index: source.indices) {
+        if (index >= sourceVertexCount) {
+            index += generatedOffset;
+        }
+        destination->indices.push_back(index);
+    }
     destination->materialIds.insert(destination->materialIds.end(), source.materialIds.begin(),
             source.materialIds.end());
     destination->submeshIds.insert(destination->submeshIds.end(), source.submeshIds.begin(),
             source.submeshIds.end());
+    destination->generatedVertices.insert(destination->generatedVertices.end(),
+            source.generatedVertices.begin(), source.generatedVertices.end());
 }
 
 void writeGeometry(Mesh const& mesh, GeometryOutput const& geometry, char const* path,
         Options const& options, std::vector<float> const* ambientOcclusion = nullptr,
         std::vector<math::float3> const* bentNormals = nullptr) {
+    Mesh extended;
+    Mesh const* source = &mesh;
+    if (!geometry.generatedVertices.empty()) {
+        extended = mesh;
+        appendGeneratedVertices(&extended, geometry.generatedVertices);
+        source = &extended;
+    }
+    if (geometry.indices.size() % 3 != 0 ||
+            std::any_of(geometry.indices.begin(), geometry.indices.end(), [&](uint32_t index) {
+                return index >= source->positions.size();
+            })) {
+        std::cerr << "Refusing to write '" << path
+                  << "': triangle index is outside the exported vertex buffer" << std::endl;
+        return;
+    }
     Mesh shaded;
-    Mesh const* output = &mesh;
+    Mesh const* output = source;
     if (options.shadeCreaseDegrees > 0.0f) {
-        shaded = mesh;
+        shaded = *source;
         ShadingNormalOptions shading;
         shading.creaseAngleDegrees = options.shadeCreaseDegrees;
         shading.strength = options.shadeStrength;
@@ -802,19 +903,21 @@ void dumpMesh(Mesh const& mesh, GeometryOutput const& geometry, Options const& o
 
 // Concatenates the given level of every cluster, clamped to the coarsest level each cluster
 // actually has. Used to dump a "whole mesh at level N" OBJ in per-cluster mode.
-GeometryOutput gatherLevel(std::vector<ClusterLods> const& lods, uint32_t level) {
+GeometryOutput gatherLevel(std::vector<ClusterLods> const& lods, uint32_t level,
+        size_t sourceVertexCount) {
     GeometryOutput result;
     for (ClusterLods const& clusterLods: lods) {
         if (clusterLods.levels.empty()) {
             continue;
         }
         uint32_t const clamped = std::min(level, uint32_t(clusterLods.levels.size() - 1));
-        appendOutput(&result, outputFromLevel(clusterLods.levels[clamped]));
+        appendOutput(&result, outputFromLevel(clusterLods.levels[clamped]), sourceVertexCount);
     }
     return result;
 }
 
-GeometryOutput gatherSelection(std::vector<ClusterLods> const& lods, Selection const& selection) {
+GeometryOutput gatherSelection(std::vector<ClusterLods> const& lods, Selection const& selection,
+        size_t sourceVertexCount) {
     GeometryOutput result;
     for (size_t c = 0; c < selection.levelPerCluster.size(); ++c) {
         // Clusters the frustum rejects keep their default level, which is full detail. Writing
@@ -828,7 +931,7 @@ GeometryOutput gatherSelection(std::vector<ClusterLods> const& lods, Selection c
         if (level >= lods[c].levels.size()) {
             continue;
         }
-        appendOutput(&result, outputFromLevel(lods[c].levels[level]));
+        appendOutput(&result, outputFromLevel(lods[c].levels[level]), sourceVertexCount);
     }
     return result;
 }
@@ -1178,11 +1281,36 @@ void writeDagJson(Mesh const& mesh, LodGraph const& graph, LodGraphSelection con
     file << "  \"levels\": " << graph.levelCount << ",\n";
     file << "  \"clustersPerNode\": " << options.dagGroupSize << ",\n";
     file << "  \"ratio\": " << options.ratio << ",\n";
+    file << "  \"groupRatio\": " << options.groupRatio << ",\n";
     file << "  \"attributeQem\": " << (options.attributeQem ? "true" : "false") << ",\n";
     file << "  \"cornerSeam\": " << (options.cornerSeam ? "true" : "false") << ",\n";
     file << "  \"cornerSplitUv\": " << (options.cornerSplitUv ? "true" : "false") << ",\n";
     file << "  \"qualityFirst\": " << (options.qualityFirst ? "true" : "false") << ",\n";
+    file << "  \"preferMeshopt\": " << (options.preferMeshopt ? "true" : "false") << ",\n";
+    file << "  \"weldedMeshopt\": " << (options.weldedMeshopt ? "true" : "false") << ",\n";
+    file << "  \"contourAware\": " << (options.contourAware ? "true" : "false") << ",\n";
+    file << "  \"filterAwareWeight\": " << options.filterAwareWeight << ",\n";
+    file << "  \"filterSigmaPixels\": " << options.filterSigmaPixels << ",\n";
+    file << "  \"filterPixelScale\": " << options.filterPixelScale << ",\n";
+    file << "  \"boundaryBandWeight\": " << options.boundaryBandWeight << ",\n";
+    file << "  \"curvatureWeight\": " << options.curvatureWeight << ",\n";
     file << "  \"globalRoot\": " << (options.globalRoot ? "true" : "false") << ",\n";
+    file << "  \"boundaryLockedGlobalRoot\": "
+         << (options.boundaryLockedGlobalRoot ? "true" : "false") << ",\n";
+    file << "  \"sourceBackedParents\": "
+         << (options.sourceBackedParents ? "true" : "false") << ",\n";
+    file << "  \"materialDomainGrouping\": "
+         << (options.materialDomainGrouping ? "true" : "false") << ",\n";
+    file << "  \"sharedParentAlternatives\": "
+         << (options.sharedParentAlternatives ? "true" : "false") << ",\n";
+    file << "  \"freePlacementParent\": "
+         << (options.freePlacementParent ? "true" : "false") << ",\n";
+    file << "  \"spatialSourceParent\": "
+         << (options.spatialSourceParent ? "true" : "false") << ",\n";
+    file << "  \"normalConeGrouping\": "
+         << (options.normalConeGrouping ? "true" : "false") << ",\n";
+    file << "  \"simplificationAwareGrouping\": "
+         << (options.simplificationAwareGrouping ? "true" : "false") << ",\n";
     file << "  \"tier\": \"" << jsonEscape(options.tierName) << "\",\n";
     file << "  \"targetRatio\": " << options.targetTriangleRatio << ",\n";
     file << "  \"selectedTriangles\": " << selection.selectedTriangles << ",\n";
@@ -1400,6 +1528,54 @@ float maxScreenError(LodGraphSelection const& selection) {
     return result;
 }
 
+using BoundaryPositionKey = std::array<uint32_t, 3>;
+using WeldedBoundaryEdge = std::pair<BoundaryPositionKey, BoundaryPositionKey>;
+
+BoundaryPositionKey boundaryPositionKey(math::float3 position) noexcept {
+    float const values[3] = {
+        position.x == 0.0f ? 0.0f : position.x,
+        position.y == 0.0f ? 0.0f : position.y,
+        position.z == 0.0f ? 0.0f : position.z,
+    };
+    BoundaryPositionKey key{};
+    std::memcpy(key.data(), values, sizeof(values));
+    return key;
+}
+
+std::set<WeldedBoundaryEdge> weldedBoundaryEdgeSet(Mesh const& mesh,
+        std::vector<uint32_t> const& indices) {
+    std::map<WeldedBoundaryEdge, uint32_t> use;
+    for (size_t i = 0; i + 2 < indices.size(); i += 3) {
+        uint32_t const vertices[3] = { indices[i], indices[i + 1], indices[i + 2] };
+        if (vertices[0] >= mesh.positions.size() || vertices[1] >= mesh.positions.size() ||
+                vertices[2] >= mesh.positions.size()) {
+            continue;
+        }
+        BoundaryPositionKey const positions[3] = {
+            boundaryPositionKey(mesh.positions[vertices[0]]),
+            boundaryPositionKey(mesh.positions[vertices[1]]),
+            boundaryPositionKey(mesh.positions[vertices[2]]),
+        };
+        for (int edge = 0; edge < 3; ++edge) {
+            BoundaryPositionKey const& a = positions[edge];
+            BoundaryPositionKey const& b = positions[(edge + 1) % 3];
+            if (a == b) {
+                continue;
+            }
+            WeldedBoundaryEdge const key = a < b ? WeldedBoundaryEdge{ a, b }
+                                                  : WeldedBoundaryEdge{ b, a };
+            use[key] += 1;
+        }
+    }
+    std::set<WeldedBoundaryEdge> result;
+    for (auto const& [edge, count]: use) {
+        if (count == 1) {
+            result.insert(edge);
+        }
+    }
+    return result;
+}
+
 void printDagStats(Mesh const& mesh, LodGraph const& graph, LodGraphSelection const& selection,
         ViewCamera const& camera, float requestedError) {
     printf("\n");
@@ -1447,6 +1623,12 @@ void printDagStats(Mesh const& mesh, LodGraph const& graph, LodGraphSelection co
             (unsigned long long) topology.duplicateTriangles,
             (unsigned long long) topology.degenerateTriangles,
             (unsigned long long) topology.flippedTriangles, topology.minTriangleQuality);
+    std::set<WeldedBoundaryEdge> const sourceBoundary = weldedBoundaryEdgeSet(mesh, mesh.indices);
+    std::set<WeldedBoundaryEdge> const selectedBoundary =
+            weldedBoundaryEdgeSet(mesh, selection.indices);
+    printf("  assembled welded boundary edge set: source %zu, selected %zu, exact %s\n",
+            sourceBoundary.size(), selectedBoundary.size(),
+            sourceBoundary == selectedBoundary ? "match" : "MISMATCH");
 
     if (topology.boundaryEdges > baseTopology.boundaryEdges ||
             topology.nonManifoldEdges > baseTopology.nonManifoldEdges) {
@@ -1609,6 +1791,23 @@ std::vector<ViewCamera> makeTileGroupingViews(ViewCamera const& camera) {
     return views;
 }
 
+// Deterministic view-sphere directions for the research-only contour objective. These are
+// object-space directions rather than camera labels, so the simplifier can use one frozen set
+// across all cluster and parent calls without a runtime view dependency.
+std::vector<math::float3> makeContourDirections() {
+    constexpr uint32_t count = 64;
+    constexpr float goldenAngle = 2.39996322972865332f;
+    std::vector<math::float3> directions;
+    directions.reserve(count);
+    for (uint32_t i = 0; i < count; ++i) {
+        float const y = 1.0f - 2.0f * (float(i) + 0.5f) / float(count);
+        float const radius = std::sqrt(std::max(0.0f, 1.0f - y * y));
+        float const phi = goldenAngle * float(i);
+        directions.push_back({ radius * std::cos(phi), y, radius * std::sin(phi) });
+    }
+    return directions;
+}
+
 //! Does the option named by this argument require a value?
 bool optionRequiresValue(char const* arg, utils::getopt::option const* table) {
     if (arg[0] != '-' || arg[1] == '\0') {
@@ -1672,6 +1871,7 @@ int handleArguments(int argc, char* argv[], Options* options) {
         { "cluster-tris", utils::getopt::required_argument, 0, 't' },
         { "cone-weight", utils::getopt::required_argument, 0, 'w' },
         { "split-charts", utils::getopt::required_argument, 0, 'c' },
+        { "merge-normal-seams", utils::getopt::required_argument, 0, 272 },
         { "cluster-build", utils::getopt::required_argument, 0, 262 },
         { "group-size", utils::getopt::required_argument, 0, 'g' },
         { "dag-group", utils::getopt::required_argument, 0, 'D' },
@@ -1681,6 +1881,13 @@ int handleArguments(int argc, char* argv[], Options* options) {
         { "triangle-tile-grouping", utils::getopt::required_argument, 0, 266 },
         { "boundary-aware-retry", utils::getopt::required_argument, 0, 264 },
         { "boundary-pressure-grouping", utils::getopt::required_argument, 0, 265 },
+        { "boundary-length-grouping", utils::getopt::required_argument, 0, 270 },
+        { "normal-cone-grouping", utils::getopt::required_argument, 0, 277 },
+        { "simplification-aware-grouping", utils::getopt::required_argument, 0, 279 },
+        { "material-domain-grouping", utils::getopt::required_argument, 0, 274 },
+        { "shared-parent-alternatives", utils::getopt::required_argument, 0, 286 },
+        { "free-placement-parent", utils::getopt::required_argument, 0, 287 },
+        { "spatial-source-parent", utils::getopt::required_argument, 0, 275 },
         { "dag-diagnostics", utils::getopt::required_argument, 0, 258 },
         { "dag-diagnostic-work", utils::getopt::required_argument, 0, 259 },
         { "tier", utils::getopt::required_argument, 0, 'T' },
@@ -1695,7 +1902,21 @@ int handleArguments(int argc, char* argv[], Options* options) {
         { "corner-seam", utils::getopt::required_argument, 0, 'C' },
         { "corner-split-uv", utils::getopt::required_argument, 0, 'X' },
         { "quality-first", utils::getopt::required_argument, 0, 268 },
+        { "prefer-meshopt", utils::getopt::required_argument, 0, 281 },
+        { "welded-meshopt", utils::getopt::required_argument, 0, 282 },
+        { "contour-aware", utils::getopt::required_argument, 0, 280 },
+        { "filter-aware-weight", utils::getopt::required_argument, 0, 283 },
+        { "filter-sigma-px", utils::getopt::required_argument, 0, 284 },
+        { "filter-pixel-scale", utils::getopt::required_argument, 0, 285 },
+        { "boundary-band-weight", utils::getopt::required_argument, 0, 271 },
+        { "curvature-weight", utils::getopt::required_argument, 0, 273 },
         { "global-root", utils::getopt::required_argument, 0, 269 },
+        { "global-root-attribute", utils::getopt::required_argument, 0, 289 },
+        { "global-root-ratio", utils::getopt::required_argument, 0, 290 },
+        { "global-root-ladder", utils::getopt::required_argument, 0, 291 },
+        { "boundary-locked-global-root", utils::getopt::required_argument, 0, 276 },
+        { "source-backed-parents", utils::getopt::required_argument, 0, 278 },
+        { "group-ratio", utils::getopt::required_argument, 0, 288 },
         { "page-bytes", utils::getopt::required_argument, 0, 'P' },
         { "error-level", utils::getopt::required_argument, 0, 'K' },
         { "lock-border", utils::getopt::required_argument, 0, 'b' },
@@ -1777,6 +1998,27 @@ int handleArguments(int argc, char* argv[], Options* options) {
             case 265:
                 options->boundaryPressureGrouping = atoi(arg) != 0;
                 break;
+            case 270:
+                options->boundaryLengthGrouping = atoi(arg) != 0;
+                break;
+            case 277:
+                options->normalConeGrouping = atoi(arg) != 0;
+                break;
+            case 279:
+                options->simplificationAwareGrouping = atoi(arg) != 0;
+                break;
+            case 274:
+                options->materialDomainGrouping = atoi(arg) != 0;
+                break;
+            case 286:
+                options->sharedParentAlternatives = atoi(arg) != 0;
+                break;
+            case 287:
+                options->freePlacementParent = atoi(arg) != 0;
+                break;
+            case 275:
+                options->spatialSourceParent = atoi(arg) != 0;
+                break;
             case 262:
                 if (strcmp(arg, "greedy") == 0) {
                     options->clusterBuildMode = ClusterBuildMode::Greedy;
@@ -1788,8 +2030,10 @@ int handleArguments(int argc, char* argv[], Options* options) {
                     options->clusterBuildMode = ClusterBuildMode::SpatialScan;
                 } else if (strcmp(arg, "contour") == 0) {
                     options->clusterBuildMode = ClusterBuildMode::ContourScan;
+                } else if (strcmp(arg, "affinity") == 0) {
+                    options->clusterBuildMode = ClusterBuildMode::AffinityScan;
                 } else {
-                    std::cerr << "--cluster-build expects 'greedy', 'scan', 'overdraw', 'spatial', or 'contour'"
+                    std::cerr << "--cluster-build expects 'greedy', 'scan', 'overdraw', 'spatial', 'contour', or 'affinity'"
                               << std::endl;
                     return -1;
                 }
@@ -1835,6 +2079,9 @@ int handleArguments(int argc, char* argv[], Options* options) {
                 break;
             case 'c':
                 options->splitCharts = atoi(arg) != 0;
+                break;
+            case 272:
+                options->mergeNormalSeams = atoi(arg) != 0;
                 break;
             case 'g':
                 options->groupSize = std::max(1u, uint32_t(atoi(arg)));
@@ -1908,8 +2155,62 @@ int handleArguments(int argc, char* argv[], Options* options) {
             case 268:
                 options->qualityFirst = atoi(arg) != 0;
                 break;
+            case 281:
+                options->preferMeshopt = atoi(arg) != 0;
+                break;
+            case 282:
+                options->weldedMeshopt = atoi(arg) != 0;
+                break;
+            case 280:
+                options->contourAware = atoi(arg) != 0;
+                break;
+            case 283:
+                options->filterAwareWeight = std::max(0.0f, float(atof(arg)));
+                break;
+            case 284:
+                options->filterSigmaPixels = std::max(0.01f, float(atof(arg)));
+                break;
+            case 285:
+                options->filterPixelScale = std::max(0.0f, float(atof(arg)));
+                break;
+            case 288:
+                options->groupRatio = std::clamp(float(atof(arg)), 0.0f, 1.0f);
+                break;
+            case 271:
+                options->boundaryBandWeight = std::max(0.0f, float(atof(arg)));
+                break;
+            case 273:
+                options->curvatureWeight = std::max(0.0f, float(atof(arg)));
+                break;
             case 269:
                 options->globalRoot = atoi(arg) != 0;
+                break;
+            case 289:
+                options->globalRootAttributeAware = atoi(arg) != 0;
+                break;
+            case 290:
+                options->globalRootRatio = std::clamp(float(atof(arg)), 0.0f, 1.0f);
+                break;
+            case 291: {
+                options->globalRoot = true;
+                options->globalRootRatios.clear();
+                char const* cursor = arg;
+                while (cursor != nullptr && *cursor != '\0') {
+                    char* end = nullptr;
+                    float const value = float(strtod(cursor, &end));
+                    options->globalRootRatios.push_back(std::clamp(value, 0.0f, 1.0f));
+                    if (end == cursor) {
+                        break;
+                    }
+                    cursor = (*end == ',') ? end + 1 : end;
+                }
+                break;
+            }
+            case 276:
+                options->boundaryLockedGlobalRoot = atoi(arg) != 0;
+                break;
+            case 278:
+                options->sourceBackedParents = atoi(arg) != 0;
                 break;
             case 'P':
                 options->streamingPageBytes = std::max(1u, uint32_t(atoi(arg)));
@@ -2106,6 +2407,21 @@ int main(int argc, char* argv[]) {
         simplifyOptions.cornerSimplify = options.cornerSeam;
         simplifyOptions.cornerSplitDivergentUv = options.cornerSplitUv;
         simplifyOptions.qualityFirst = options.qualityFirst;
+        simplifyOptions.preferMeshopt = options.preferMeshopt;
+        simplifyOptions.weldedMeshopt = options.weldedMeshopt;
+        simplifyOptions.boundaryBandWeight = options.boundaryBandWeight;
+        simplifyOptions.curvatureWeight = options.curvatureWeight;
+        simplifyOptions.filterAwareWeight = options.filterAwareWeight;
+        simplifyOptions.filterSigmaPixels = options.filterSigmaPixels;
+        simplifyOptions.filterPixelScale = options.filterPixelScale;
+        std::vector<math::float3> contourDirections;
+        if (options.contourAware || options.filterAwareWeight > 0.0f) {
+            contourDirections = makeContourDirections();
+            simplifyOptions.contourViewDirections = &contourDirections;
+            if (options.contourAware) {
+                simplifyOptions.contourWeight = 1.0f;
+            }
+        }
 
         std::vector<LodLevel> const levels = simplifyChain(mesh, simplifyOptions);
         printf("  simplified chain built (%.2fs)\n", elapsed());
@@ -2148,6 +2464,21 @@ int main(int argc, char* argv[]) {
         simplifyOptions.cornerSimplify = options.cornerSeam;
         simplifyOptions.cornerSplitDivergentUv = options.cornerSplitUv;
         simplifyOptions.qualityFirst = options.qualityFirst;
+        simplifyOptions.preferMeshopt = options.preferMeshopt;
+        simplifyOptions.weldedMeshopt = options.weldedMeshopt;
+        simplifyOptions.boundaryBandWeight = options.boundaryBandWeight;
+        simplifyOptions.curvatureWeight = options.curvatureWeight;
+        simplifyOptions.filterAwareWeight = options.filterAwareWeight;
+        simplifyOptions.filterSigmaPixels = options.filterSigmaPixels;
+        simplifyOptions.filterPixelScale = options.filterPixelScale;
+        std::vector<math::float3> contourDirections;
+        if (options.contourAware || options.filterAwareWeight > 0.0f) {
+            contourDirections = makeContourDirections();
+            simplifyOptions.contourViewDirections = &contourDirections;
+            if (options.contourAware) {
+                simplifyOptions.contourWeight = 1.0f;
+            }
+        }
 
         ViewCamera const camera = makeCamera(options, mesh);
         LodGraphOptions graphOptions;
@@ -2155,14 +2486,17 @@ int main(int argc, char* argv[]) {
         graphOptions.clusterize.maxTriangles = options.clusterTriangles;
         graphOptions.clusterize.coneWeight = options.coneWeight;
         graphOptions.clusterize.splitCharts = options.splitCharts;
+        graphOptions.clusterize.mergeNormalSeams = options.mergeNormalSeams;
         graphOptions.clusterize.buildMode = options.clusterBuildMode;
         graphOptions.clustersPerNode = options.dagGroupSize;
         graphOptions.levels = options.levels;
         graphOptions.ratio = options.ratio;
+        graphOptions.grouping.groupRatio = options.groupRatio;
         graphOptions.simplify = simplifyOptions;
         if (options.tileAwareGrouping || options.qualityCostGrouping ||
                 options.triangleTileGrouping ||
-                options.boundaryPressureGrouping) {
+                options.boundaryPressureGrouping || options.boundaryLengthGrouping ||
+                options.simplificationAwareGrouping) {
             graphOptions.grouping.tileAware = true;
             graphOptions.grouping.qualityCostAware = options.qualityCostGrouping;
             graphOptions.grouping.triangleTileAware = options.triangleTileGrouping;
@@ -2171,7 +2505,19 @@ int main(int argc, char* argv[]) {
         }
         graphOptions.grouping.boundaryAwareRetry = options.boundaryAwareRetry;
         graphOptions.grouping.boundaryPressureAware = options.boundaryPressureGrouping;
+        graphOptions.grouping.boundaryLengthAware = options.boundaryLengthGrouping;
+        graphOptions.grouping.normalConeAware = options.normalConeGrouping;
+        graphOptions.grouping.simplificationAware = options.simplificationAwareGrouping;
+        graphOptions.grouping.materialDomainAware = options.materialDomainGrouping;
+        graphOptions.grouping.sharedParentAlternatives = options.sharedParentAlternatives;
+        graphOptions.grouping.freePlacementParent = options.freePlacementParent;
+        graphOptions.grouping.spatialSourceParent = options.spatialSourceParent;
         graphOptions.globalRoot = options.globalRoot;
+        graphOptions.globalRootAttributeAware = options.globalRootAttributeAware;
+        graphOptions.globalRootRatio = options.globalRootRatio;
+        graphOptions.globalRootRatios = options.globalRootRatios;
+        graphOptions.boundaryLockedGlobalRoot = options.boundaryLockedGlobalRoot;
+        graphOptions.sourceBackedParents = options.sourceBackedParents;
         LodGraphDiagnostics diagnostics;
         if (!options.dagDiagnostics.empty()) graphOptions.diagnostics = &diagnostics;
         graphOptions.diagnosticTriangleBudget = options.dagDiagnosticWork;
@@ -2528,6 +2874,7 @@ int main(int argc, char* argv[]) {
     clusterizeOptions.maxTriangles = options.clusterTriangles;
     clusterizeOptions.coneWeight = options.coneWeight;
     clusterizeOptions.splitCharts = options.splitCharts;
+    clusterizeOptions.mergeNormalSeams = options.mergeNormalSeams;
     clusterizeOptions.buildMode = options.clusterBuildMode;
 
     ClusterSet clusters = clusterize(mesh, clusterizeOptions);
@@ -2558,6 +2905,21 @@ int main(int argc, char* argv[]) {
     simplifyOptions.attributeQem = options.attributeQem;
     simplifyOptions.cornerSplitDivergentUv = options.cornerSplitUv;
     simplifyOptions.qualityFirst = options.qualityFirst;
+    simplifyOptions.preferMeshopt = options.preferMeshopt;
+    simplifyOptions.weldedMeshopt = options.weldedMeshopt;
+    simplifyOptions.boundaryBandWeight = options.boundaryBandWeight;
+    simplifyOptions.curvatureWeight = options.curvatureWeight;
+    simplifyOptions.filterAwareWeight = options.filterAwareWeight;
+    simplifyOptions.filterSigmaPixels = options.filterSigmaPixels;
+    simplifyOptions.filterPixelScale = options.filterPixelScale;
+    std::vector<math::float3> contourDirections;
+    if (options.contourAware || options.filterAwareWeight > 0.0f) {
+        contourDirections = makeContourDirections();
+        simplifyOptions.contourViewDirections = &contourDirections;
+        if (options.contourAware) {
+            simplifyOptions.contourWeight = 1.0f;
+        }
+    }
 
     std::vector<ClusterLods> const lods = simplifyClusters(mesh, clusters, simplifyOptions);
     printf("  per-cluster LOD built (%.2fs)\n", elapsed());
@@ -2572,7 +2934,7 @@ int main(int argc, char* argv[]) {
 
     if (options.dumpObj) {
         for (uint32_t l = 0; l < options.levels; ++l) {
-            GeometryOutput const geometry = gatherLevel(lods, l);
+            GeometryOutput const geometry = gatherLevel(lods, l, mesh.vertexCount());
             if (geometry.indices.empty()) {
                 break;
             }
@@ -2590,7 +2952,7 @@ int main(int argc, char* argv[]) {
     printSelectionStats(selection, camera, options.thresholdPx);
 
     if (options.dumpObj) {
-        GeometryOutput const geometry = gatherSelection(lods, selection);
+        GeometryOutput const geometry = gatherSelection(lods, selection, mesh.vertexCount());
         std::vector<float> aoValues;
         std::vector<math::float3> bentValues;
         if (options.bakeAoSamples > 0) {
@@ -2617,7 +2979,7 @@ int main(int argc, char* argv[]) {
         printf("  wrote %s\n", selectedPath.c_str());
     }
 
-    GeometryOutput const detailGeometry = gatherSelection(lods, selection);
+    GeometryOutput const detailGeometry = gatherSelection(lods, selection, mesh.vertexCount());
     bakeDetailNormal(mesh, mesh, detailGeometry.indices, options);
     bakeDetailHeight(mesh, mesh, detailGeometry.indices, options);
 

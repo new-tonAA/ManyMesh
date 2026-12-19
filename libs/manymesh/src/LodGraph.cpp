@@ -24,6 +24,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstring>
+#include <functional>
 #include <iterator>
 #include <limits>
 #include <map>
@@ -98,6 +99,23 @@ std::set<BoundaryEdge> boundaryEdgeSet(std::vector<uint32_t> const& indices) {
 bool preservesBoundaryEdges(std::vector<uint32_t> const& source,
         std::vector<uint32_t> const& candidate) {
     return boundaryEdgeSet(source) == boundaryEdgeSet(candidate);
+}
+
+std::set<BoundaryEdge> canonicalBoundaryEdgeSet(std::vector<uint32_t> const& indices,
+        std::vector<uint32_t> const& positionIds) {
+    std::vector<uint32_t> canonical = indices;
+    for (uint32_t& vertex: canonical) {
+        if (vertex < positionIds.size()) {
+            vertex = positionIds[vertex];
+        }
+    }
+    return boundaryEdgeSet(canonical);
+}
+
+bool preservesCanonicalBoundaryEdges(std::vector<uint32_t> const& source,
+        std::vector<uint32_t> const& candidate, std::vector<uint32_t> const& positionIds) {
+    return canonicalBoundaryEdgeSet(source, positionIds) ==
+            canonicalBoundaryEdgeSet(candidate, positionIds);
 }
 
 int32_t quantizeGeneratedAttribute(float value) { return int32_t(std::lround(value * 65536.0f)); }
@@ -418,7 +436,8 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
         std::vector<uint32_t> const& current, uint32_t clustersPerNode, size_t vertexCount,
         std::vector<math::float3> const* positions,
         std::vector<uint32_t> const* positionIds, std::vector<int32_t>* lastOwner,
-        std::vector<uint32_t>* touchedOwners, LodGroupingOptions const& grouping) {
+        std::vector<uint32_t>* touchedOwners, LodGroupingOptions const& grouping,
+        Mesh const* qualityMesh, SimplifyOptions const* qualityOptions, float qualityRatio) {
     std::vector<std::vector<uint32_t>> groups;
     if (current.empty() || clustersPerNode <= 1) {
         for (uint32_t node: current) {
@@ -481,11 +500,16 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
     }();
     bool const useTileAwareGrouping = !projections.empty();
     bool const useQualityCostAwareGrouping = grouping.qualityCostAware && useTileAwareGrouping;
+    bool const useBoundaryLengthAwareGrouping = grouping.boundaryLengthAware && useTileAwareGrouping;
+    bool const useNormalConeAwareGrouping = grouping.normalConeAware;
     bool const useBoundaryPressureAwareGrouping = grouping.boundaryPressureAware;
-    bool const useGroupingGrowth = useTileAwareGrouping || useBoundaryPressureAwareGrouping;
+    bool const useSimplificationAwareGrouping = grouping.simplificationAware &&
+            qualityMesh != nullptr && qualityOptions != nullptr;
+    bool const useGroupingGrowth = useTileAwareGrouping || useBoundaryPressureAwareGrouping ||
+            useNormalConeAwareGrouping || useSimplificationAwareGrouping;
     std::vector<std::vector<uint32_t>> canonicalVertices;
     std::vector<uint32_t> canonicalUse;
-    if (useBoundaryPressureAwareGrouping) {
+    if (useBoundaryPressureAwareGrouping || useSimplificationAwareGrouping) {
         canonicalVertices.resize(count);
         canonicalUse.assign(vertexCount, 0);
         for (size_t c = 0; c < count; ++c) {
@@ -508,7 +532,8 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
         }
     }
     std::vector<std::vector<uint64_t>> edgeKeys;
-    if (useQualityCostAwareGrouping) {
+    if (useQualityCostAwareGrouping || useBoundaryLengthAwareGrouping ||
+            useNormalConeAwareGrouping) {
         edgeKeys.resize(count);
         for (size_t c = 0; c < count; ++c) {
             std::vector<uint64_t>& edges = edgeKeys[c];
@@ -539,6 +564,71 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
             edges.erase(std::unique(edges.begin(), edges.end()), edges.end());
         }
     }
+    struct SimplificationScore {
+        bool valid = false;
+        float error = std::numeric_limits<float>::infinity();
+        uint32_t uniqueVertices = std::numeric_limits<uint32_t>::max();
+    };
+    auto scoreSimplification = [&](std::vector<uint32_t> const& members) {
+        SimplificationScore score;
+        if (!useSimplificationAwareGrouping) {
+            return score;
+        }
+        std::vector<uint32_t> combined;
+        size_t indexCount = 0;
+        for (uint32_t member: members) {
+            indexCount += graph.nodes[member].indices.size();
+        }
+        if (indexCount < 6) {
+            return score;
+        }
+        combined.reserve(indexCount);
+        std::vector<uint32_t> memberUse(vertexCount, 0);
+        for (uint32_t member: members) {
+            std::vector<uint32_t> vertices = graph.nodes[member].indices;
+            std::sort(vertices.begin(), vertices.end());
+            vertices.erase(std::unique(vertices.begin(), vertices.end()), vertices.end());
+            for (uint32_t vertex: vertices) {
+                uint32_t const position = positionIds != nullptr && vertex < positionIds->size()
+                        ? (*positionIds)[vertex] : vertex;
+                if (position < memberUse.size()) {
+                    memberUse[position] += 1;
+                }
+            }
+            auto const& indices = graph.nodes[member].indices;
+            combined.insert(combined.end(), indices.begin(), indices.end());
+        }
+        std::vector<uint8_t> locked(qualityMesh->positions.size(), 0);
+        for (uint32_t member: members) {
+            for (uint32_t vertex: graph.nodes[member].indices) {
+                uint32_t const position = positionIds != nullptr && vertex < positionIds->size()
+                        ? (*positionIds)[vertex] : vertex;
+                if (position < canonicalUse.size() && position < memberUse.size() &&
+                        canonicalUse[position] > memberUse[position] && vertex < locked.size()) {
+                    locked[vertex] = 1;
+                }
+            }
+        }
+        SimplifyOptions local = *qualityOptions;
+        local.levels = 1;
+        local.lockedVertices = &locked;
+        local.vertexPositionIds = positionIds;
+        local.targetError = std::numeric_limits<float>::max();
+        size_t const target = std::max<size_t>(3,
+                (size_t(double(combined.size()) * double(qualityRatio)) / 3) * 3);
+        LodLevel simplified;
+        simplifyIndices(*qualityMesh, combined, target, local, &simplified, nullptr);
+        if (!simplified.simplified || simplified.indices.size() >= combined.size()) {
+            return score;
+        }
+        std::vector<uint32_t> unique = simplified.indices;
+        std::sort(unique.begin(), unique.end());
+        unique.erase(std::unique(unique.begin(), unique.end()), unique.end());
+        score.valid = true;
+        score.error = simplified.worldError;
+        score.uniqueVertices = uint32_t(unique.size());
+        return score;
+    };
     std::vector<uint8_t> assigned(count, 0);
     using Candidate = std::pair<float, uint32_t>;
     std::priority_queue<Candidate, std::vector<Candidate>, std::greater<Candidate>> candidates;
@@ -583,9 +673,27 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
             std::vector<uint32_t> tileCandidates;
             std::vector<uint8_t> queued(count, 0);
             std::vector<uint64_t> groupEdges;
-            if (useQualityCostAwareGrouping) {
+            if (useQualityCostAwareGrouping || useBoundaryLengthAwareGrouping ||
+                    useNormalConeAwareGrouping) {
                 groupEdges = edgeKeys[seed];
             }
+            auto coneEnvelope = [&graph](std::vector<uint32_t> const& group) {
+                if (group.empty()) {
+                    return 0.0f;
+                }
+                Cone merged = graph.nodes[group.front()].cone;
+                for (size_t i = 1; i < group.size(); ++i) {
+                    merged = mergeCones(merged, graph.nodes[group[i]].cone);
+                }
+                float envelope = 0.0f;
+                for (uint32_t member: group) {
+                    Cone const& cone = graph.nodes[member].cone;
+                    float const axisDot = std::clamp(dot(merged.axis, cone.axis), -1.0f, 1.0f);
+                    float const coneAngle = std::acos(std::clamp(cone.cutoff, -1.0f, 1.0f));
+                    envelope = std::max(envelope, std::acos(axisDot) + coneAngle);
+                }
+                return envelope;
+            };
             auto mergeEdges = [](std::vector<uint64_t> const& left,
                                       std::vector<uint64_t> const& right) {
                 std::vector<uint64_t> merged;
@@ -613,12 +721,18 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
                 uint64_t const baseCost = useTileAwareGrouping
                         ? tileCostForMembers(graph, members, projections, positions,
                                 grouping.triangleTileAware) : 0;
+                float const baseCone = useNormalConeAwareGrouping ? coneEnvelope(members) : 0.0f;
                 uint32_t best = UINT32_MAX;
                 uint64_t bestDelta = std::numeric_limits<uint64_t>::max();
                 uint64_t bestSharedEdges = 0;
+                double bestSharedLength = -1.0;
                 uint32_t bestUnlocked = 0;
                 uint32_t bestExternal = std::numeric_limits<uint32_t>::max();
                 float bestDistance = std::numeric_limits<float>::infinity();
+                float bestConeDelta = std::numeric_limits<float>::infinity();
+                bool bestSimplificationValid = false;
+                float bestSimplificationError = std::numeric_limits<float>::infinity();
+                uint32_t bestSimplificationVertices = std::numeric_limits<uint32_t>::max();
                 math::float3 const anchor = graph.nodes[members.back()].bounds.center;
                 for (uint32_t local: tileCandidates) {
                     if (assigned[local] != 0) {
@@ -630,7 +744,9 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
                             ? tileCostForMembers(graph, trial, projections, positions,
                                     grouping.triangleTileAware) - baseCost : 0;
                     uint64_t sharedEdges = 0;
-                    if (useQualityCostAwareGrouping) {
+                    double sharedLength = 0.0;
+                    if (useQualityCostAwareGrouping || useBoundaryLengthAwareGrouping ||
+                            useNormalConeAwareGrouping) {
                         std::vector<uint64_t> overlap;
                         std::vector<uint64_t> const& candidateEdges = edgeKeys[local];
                         overlap.reserve(std::min(groupEdges.size(), candidateEdges.size()));
@@ -638,7 +754,21 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
                                 candidateEdges.begin(), candidateEdges.end(),
                                 std::back_inserter(overlap));
                         sharedEdges = overlap.size();
+                        if (useBoundaryLengthAwareGrouping && positions != nullptr) {
+                            for (uint64_t edge: overlap) {
+                                uint32_t const a = uint32_t(edge >> 32u);
+                                uint32_t const b = uint32_t(edge & 0xffffffffu);
+                                if (a < positions->size() && b < positions->size()) {
+                                    sharedLength += length((*positions)[a] - (*positions)[b]);
+                                }
+                            }
+                        }
                     }
+                    float coneDelta = 0.0f;
+                    if (useNormalConeAwareGrouping) {
+                        coneDelta = std::max(0.0f, coneEnvelope(trial) - baseCone);
+                    }
+                    SimplificationScore const simplificationScore = scoreSimplification(trial);
                     math::float3 const offset = graph.nodes[current[local]].bounds.center - anchor;
                     float const distance = dot(offset, offset);
                     uint32_t unlocked = 0;
@@ -664,11 +794,39 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
                         }
                     }
                     bool better = false;
-                    if (useBoundaryPressureAwareGrouping) {
+                    if (useSimplificationAwareGrouping) {
+                        better = best == UINT32_MAX ||
+                                (simplificationScore.valid && !bestSimplificationValid) ||
+                                (simplificationScore.valid == bestSimplificationValid &&
+                                (simplificationScore.error < bestSimplificationError ||
+                                (simplificationScore.error == bestSimplificationError &&
+                                (simplificationScore.uniqueVertices < bestSimplificationVertices ||
+                                (simplificationScore.uniqueVertices == bestSimplificationVertices &&
+                                (delta < bestDelta || (delta == bestDelta &&
+                                (distance < bestDistance ||
+                                (distance == bestDistance && local < best)))))))));
+                    } else if (useNormalConeAwareGrouping) {
+                        better = best == UINT32_MAX || coneDelta < bestConeDelta ||
+                                (coneDelta == bestConeDelta && (sharedEdges > bestSharedEdges ||
+                                (sharedEdges == bestSharedEdges && (distance < bestDistance ||
+                                (distance == bestDistance && local < best)))));
+                    } else if (useBoundaryPressureAwareGrouping) {
                         better = best == UINT32_MAX || unlocked > bestUnlocked ||
                                 (unlocked == bestUnlocked && (external < bestExternal ||
                                 (external == bestExternal && (delta < bestDelta ||
                                 (delta == bestDelta && (distance < bestDistance ||
+                                (distance == bestDistance && local < best)))))));
+                    } else if (useBoundaryLengthAwareGrouping) {
+                        // Prefer candidates that release the most physical boundary per newly
+                        // touched tile. The comparison is ratio-based and deterministic; no
+                        // tuned scalar is introduced into the grouping decision.
+                        double const left = sharedLength * double(bestDelta + 1);
+                        double const right = bestSharedLength * double(delta + 1);
+                        better = best == UINT32_MAX || left > right ||
+                                (left == right && (sharedLength > bestSharedLength ||
+                                (sharedLength == bestSharedLength &&
+                                (delta < bestDelta || (delta == bestDelta &&
+                                (distance < bestDistance ||
                                 (distance == bestDistance && local < best)))))));
                     } else if (useQualityCostAwareGrouping) {
                         // Compare shared-edge release per newly touched tile exactly; no tuned
@@ -689,9 +847,14 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
                         best = local;
                         bestDelta = delta;
                         bestSharedEdges = sharedEdges;
+                        bestSharedLength = sharedLength;
                         bestUnlocked = unlocked;
                         bestExternal = external;
                         bestDistance = distance;
+                        bestConeDelta = coneDelta;
+                        bestSimplificationValid = simplificationScore.valid;
+                        bestSimplificationError = simplificationScore.error;
+                        bestSimplificationVertices = simplificationScore.uniqueVertices;
                     }
                 }
                 if (best == UINT32_MAX) {
@@ -701,7 +864,8 @@ std::vector<std::vector<uint32_t>> groupNodes(LodGraph const& graph,
                         tileCandidates.end());
                 assigned[best] = 1;
                 members.push_back(current[best]);
-                if (useQualityCostAwareGrouping) {
+                if (useQualityCostAwareGrouping || useBoundaryLengthAwareGrouping ||
+                        useNormalConeAwareGrouping) {
                     groupEdges = mergeEdges(groupEdges, edgeKeys[best]);
                 }
                 enqueueTileNeighbors(best);
@@ -943,10 +1107,41 @@ void collectCutAtError(LodGraph const& graph, NodeMetrics const& metrics, float 
     cut->triangles += node.triangleCount();
 }
 
+float cutWorstScreenError(NodeMetrics const& metrics, std::vector<uint32_t> const& nodes);
+
 CutAtError cutAtError(LodGraph const& graph, NodeMetrics const& metrics, float thresholdPx) {
     CutAtError cut;
+    std::unordered_map<uint32_t, std::vector<uint32_t>> alternatives;
     for (uint32_t root: graph.roots) {
-        collectCutAtError(graph, metrics, thresholdPx, root, &cut);
+        uint32_t const group = graph.nodes[root].alternativeGroup;
+        if (group == 0) {
+            collectCutAtError(graph, metrics, thresholdPx, root, &cut);
+            continue;
+        }
+        alternatives[group].push_back(root);
+    }
+    for (auto const& entry: alternatives) {
+        CutAtError best;
+        float bestWorst = std::numeric_limits<float>::max();
+        bool found = false;
+        for (uint32_t root: entry.second) {
+            CutAtError candidate;
+            collectCutAtError(graph, metrics, thresholdPx, root, &candidate);
+            float const worst = candidate.nodes.empty() ? 0.0f :
+                    cutWorstScreenError(metrics, candidate.nodes);
+            if (!found || worst < bestWorst - 1e-5f ||
+                    (worst <= bestWorst + 1e-5f && candidate.triangles < best.triangles)) {
+                best = std::move(candidate);
+                bestWorst = worst;
+                found = true;
+            }
+        }
+        if (!found) {
+            continue;
+        }
+        cut.nodes.insert(cut.nodes.end(), best.nodes.begin(), best.nodes.end());
+        cut.triangles += best.triangles;
+        cut.culledTriangles += best.culledTriangles;
     }
     return cut;
 }
@@ -1217,6 +1412,11 @@ LodGraph buildLodGraph(Mesh const& mesh, LodGraphOptions const& options,
     graph.levelCount = 1;
     graph.nodes.reserve(clusters.clusters.size() * 2);
     graph.leaves.reserve(clusters.clusters.size());
+    // Build-time provenance for the source-backed parent experiment. Each graph node keeps the
+    // ids of its descendant leaves; leaf source indices are copied only when a parent is built.
+    // This is intentionally local construction state and is never serialized.
+    std::vector<std::vector<uint32_t>> sourceLeafRegions;
+    sourceLeafRegions.reserve(clusters.clusters.size() * 2);
     for (Cluster const& cluster: clusters.clusters) {
         LodGraphNode node;
         node.level = 0;
@@ -1231,6 +1431,7 @@ LodGraph buildLodGraph(Mesh const& mesh, LodGraphOptions const& options,
         graph.baseTriangles += node.baseTriangles;
         graph.leaves.push_back(uint32_t(graph.nodes.size()));
         graph.nodes.push_back(std::move(node));
+        sourceLeafRegions.push_back({ uint32_t(graph.leaves.back()) });
     }
 
     // A vertex referenced by more than one leaf is a seam vertex. Per-cluster chains must not
@@ -1303,6 +1504,7 @@ LodGraph buildLodGraph(Mesh const& mesh, LodGraphOptions const& options,
             uint32_t const id = uint32_t(graph.nodes.size());
             graph.nodes[previous].parent = id;
             graph.nodes.push_back(std::move(node));
+            sourceLeafRegions.push_back(sourceLeafRegions[graph.leaves[c]]);
             previous = id;
             maxChainLevel = std::max(maxChainLevel, uint32_t(l));
         }
@@ -1345,7 +1547,8 @@ LodGraph buildLodGraph(Mesh const& mesh, LodGraphOptions const& options,
         std::vector<std::vector<uint32_t>> groups =
                 groupNodes(graph, current, std::max(2u, options.clustersPerNode), sourceVertexCount,
                         &graphMesh.positions, &graphPositionIds, &groupLastOwner,
-                        &groupTouchedOwners, options.grouping);
+                        &groupTouchedOwners, options.grouping, &graphMesh, &simplifyOptions,
+                        options.ratio);
         struct GroupBuildResult {
             bool candidate = false;
             bool promoted = false;
@@ -1383,15 +1586,36 @@ LodGraph buildLodGraph(Mesh const& mesh, LodGraphOptions const& options,
             groupLocked.clear();
             memberTouched.clear();
 
-            std::vector<uint32_t> combined;
+            // The ordinary path simplifies the already-built child geometry. The research
+            // source-backed path keeps the same target budget but reconstructs the input from
+            // the original triangles covered by the group's descendant leaves, preventing
+            // geometric error from accumulating level after level.
+            std::vector<uint32_t> currentCombined;
             size_t combinedSize = 0;
             for (uint32_t member: members) {
                 combinedSize += graph.nodes[member].indices.size();
             }
-            combined.reserve(combinedSize);
+            currentCombined.reserve(combinedSize);
             for (uint32_t member: members) {
                 auto const& indices = graph.nodes[member].indices;
-                combined.insert(combined.end(), indices.begin(), indices.end());
+                currentCombined.insert(currentCombined.end(), indices.begin(), indices.end());
+            }
+            std::vector<uint32_t> combined = currentCombined;
+            if (options.sourceBackedParents) {
+                size_t sourceSize = 0;
+                for (uint32_t member: members) {
+                    for (uint32_t leaf: sourceLeafRegions[member]) {
+                        sourceSize += graph.nodes[leaf].indices.size();
+                    }
+                }
+                combined.clear();
+                combined.reserve(sourceSize);
+                for (uint32_t member: members) {
+                    for (uint32_t leaf: sourceLeafRegions[member]) {
+                        auto const& indices = graph.nodes[leaf].indices;
+                        combined.insert(combined.end(), indices.begin(), indices.end());
+                    }
+                }
             }
 
             auto positionOf = [&graphPositionIds](uint32_t vertex) {
@@ -1399,7 +1623,15 @@ LodGraph buildLodGraph(Mesh const& mesh, LodGraphOptions const& options,
             };
             std::vector<uint32_t> memberVertices;
             for (uint32_t member: members) {
-                std::vector<uint32_t> vertices = graph.nodes[member].indices;
+                std::vector<uint32_t> vertices;
+                if (options.sourceBackedParents) {
+                    for (uint32_t leaf: sourceLeafRegions[member]) {
+                        auto const& leafIndices = graph.nodes[leaf].indices;
+                        vertices.insert(vertices.end(), leafIndices.begin(), leafIndices.end());
+                    }
+                } else {
+                    vertices = graph.nodes[member].indices;
+                }
                 std::sort(vertices.begin(), vertices.end());
                 vertices.erase(std::unique(vertices.begin(), vertices.end()), vertices.end());
                 for (uint32_t vertex: vertices) {
@@ -1440,8 +1672,13 @@ LodGraph buildLodGraph(Mesh const& mesh, LodGraphOptions const& options,
                 result.observation.inputTriangles = combined.size() / 3;
             }
 
+            // The group merge normally keeps `ratio` of the combined children in a single step.
+            // A caller may instead set a milder group step so the level loop emits a ladder of
+            // coarse parents; the quality gate and boundary locks below are unchanged.
+            double const groupStep = options.grouping.groupRatio > 0.0f
+                    ? double(options.grouping.groupRatio) : double(options.ratio);
             size_t const target = std::max<size_t>(3,
-                    (size_t(double(combined.size()) * double(options.ratio)) / 3) * 3);
+                    (size_t(double(currentCombined.size()) * groupStep) / 3) * 3);
             SimplifyOptions localOptions = simplifyOptions;
             localOptions.lockedVertices = &groupLockMask;
             localOptions.vertexPositionIds = &graphPositionIds;
@@ -1822,6 +2059,16 @@ LodGraph buildLodGraph(Mesh const& mesh, LodGraphOptions const& options,
             if (stats != nullptr) {
                 stats->groupSimplifyAccepted += 1;
             }
+            std::vector<uint32_t> sourceRegion;
+            if (options.sourceBackedParents) {
+                for (uint32_t member: members) {
+                    auto const& memberRegion = sourceLeafRegions[member];
+                    sourceRegion.insert(sourceRegion.end(), memberRegion.begin(), memberRegion.end());
+                }
+                std::sort(sourceRegion.begin(), sourceRegion.end());
+                sourceRegion.erase(std::unique(sourceRegion.begin(), sourceRegion.end()),
+                        sourceRegion.end());
+            }
             appendGeneratedVerticesToGraph(&graph, &graphMesh, result.generatedVertices,
                     levelVertexCount, &generatedLookup, &graphPositions, &graphPositionIds,
                     &result.parent.indices);
@@ -1830,6 +2077,11 @@ LodGraph buildLodGraph(Mesh const& mesh, LodGraphOptions const& options,
                 graph.nodes[member].parent = id;
             }
             graph.nodes.push_back(std::move(result.parent));
+            if (options.sourceBackedParents) {
+                sourceLeafRegions.push_back(std::move(sourceRegion));
+            } else {
+                sourceLeafRegions.emplace_back();
+            }
             next.push_back(id);
             createdParent = true;
         };
@@ -1863,26 +2115,411 @@ LodGraph buildLodGraph(Mesh const& mesh, LodGraphOptions const& options,
     }
 
     graph.roots = current.empty() ? graph.leaves : current;
+    if (options.grouping.spatialSourceParent && !graph.roots.empty()) {
+        // Rebuild one additional parent per spatial root from the complete source region below
+        // that root. The root's external canonical positions stay locked, so mixed root cuts
+        // remain crack-free while the simplifier can recover detail lost by earlier children.
+        std::vector<std::vector<uint32_t>> sourceRegions(graph.roots.size());
+        std::function<void(uint32_t, std::vector<uint32_t>*)> collectLeaves =
+                [&](uint32_t nodeId, std::vector<uint32_t>* indices) {
+                    LodGraphNode const& node = graph.nodes[nodeId];
+                    if (node.children.empty()) {
+                        indices->insert(indices->end(), node.indices.begin(), node.indices.end());
+                        return;
+                    }
+                    for (uint32_t child: node.children) {
+                        collectLeaves(child, indices);
+                    }
+                };
+        std::vector<std::vector<uint32_t>> regionPositions(graph.roots.size());
+        std::vector<uint32_t> rootPositionUse(sourceVertexCount, 0);
+        for (size_t region = 0; region < graph.roots.size(); ++region) {
+            collectLeaves(graph.roots[region], &sourceRegions[region]);
+            std::vector<uint32_t>& positions = regionPositions[region];
+            positions.reserve(sourceRegions[region].size());
+            for (uint32_t vertex: sourceRegions[region]) {
+                if (vertex < sourceVertexCount) {
+                    positions.push_back(graphPositionIds[vertex]);
+                }
+            }
+            std::sort(positions.begin(), positions.end());
+            positions.erase(std::unique(positions.begin(), positions.end()), positions.end());
+            for (uint32_t position: positions) {
+                if (position < rootPositionUse.size()) {
+                    rootPositionUse[position] += 1;
+                }
+            }
+        }
+        SimplifyOptions regionOptions = options.simplify;
+        regionOptions.levels = 1;
+        regionOptions.vertexPositionIds = &graphPositionIds;
+        regionOptions.seamCollapse = false;
+        regionOptions.cornerSimplify = false;
+        regionOptions.attributeQem = false;
+        regionOptions.qualityGate = false;
+        regionOptions.topologyOnlyGate = false;
+        regionOptions.targetError = std::numeric_limits<float>::max();
+        std::vector<uint32_t> regionRoots;
+        std::vector<uint32_t> retainedRoots;
+        std::vector<uint8_t> consumed(graph.roots.size(), 0);
+        for (size_t region = 0; region < graph.roots.size(); ++region) {
+            uint32_t const rootId = graph.roots[region];
+            LodGraphNode const& root = graph.nodes[rootId];
+            std::vector<uint8_t> locked(sourceVertexCount, 0);
+            for (uint32_t vertex: regionPositions[region]) {
+                if (vertex < locked.size() && rootPositionUse[vertex] > 1) {
+                    locked[vertex] = 1;
+                }
+            }
+            size_t const rootIndices = root.indices.size();
+            size_t const targetFaces = std::max<size_t>(1,
+                    size_t(double(rootIndices / 3) * double(options.ratio)));
+            size_t const targetIndices = std::min(sourceRegions[region].size(), targetFaces * 3);
+            if (sourceRegions[region].size() < 6 || targetIndices >= rootIndices) {
+                continue;
+            }
+            regionOptions.lockedVertices = &locked;
+            LodLevel level;
+            simplifyIndices(graphMesh, sourceRegions[region], targetIndices, regionOptions, &level,
+                    nullptr);
+            if (!level.simplified || level.indices.size() >= rootIndices) {
+                continue;
+            }
+            TopologyStats const sourceTopology =
+                    measureWeldedTopology(graphMesh, sourceRegions[region]);
+            TopologyStats const candidateTopology =
+                    measureWeldedTopology(graphMesh, level.indices);
+            bool const topologyOk = candidateTopology.duplicateTriangles == 0 &&
+                    candidateTopology.degenerateTriangles == 0 &&
+                    candidateTopology.flippedTriangles == 0 &&
+                    candidateTopology.nonManifoldEdges <= sourceTopology.nonManifoldEdges &&
+                    candidateTopology.boundaryEdges <= sourceTopology.boundaryEdges &&
+                    preservesCanonicalBoundaryEdges(sourceRegions[region], level.indices,
+                            graphPositionIds);
+            if (!topologyOk) {
+                continue;
+            }
+            appendGeneratedVerticesToGraph(&graph, &graphMesh, level.generatedVertices,
+                    sourceVertexCount, &generatedLookup, &graphPositions, &graphPositionIds,
+                    &level.indices);
+            LodGraphNode parent;
+            parent.level = graph.levelCount;
+            parent.children = { rootId };
+            parent.indices = std::move(level.indices);
+            parent.materialId = root.materialId;
+            parent.submeshId = root.submeshId;
+            parent.selfError = level.worldError;
+            parent.accumulatedError = level.worldError + root.accumulatedError;
+            parent.topology = candidateTopology;
+            parent.attributes = level.attributes;
+            parent.simplified = true;
+            parent.baseTriangles = root.baseTriangles;
+            parent.bounds = root.bounds;
+            parent.cone = root.cone;
+            uint32_t const parentId = uint32_t(graph.nodes.size());
+            graph.nodes[rootId].parent = parentId;
+            graph.nodes.push_back(std::move(parent));
+            regionRoots.push_back(parentId);
+            consumed[region] = 1;
+        }
+        for (size_t region = 0; region < graph.roots.size(); ++region) {
+            if (!consumed[region]) {
+                retainedRoots.push_back(graph.roots[region]);
+            }
+        }
+        if (!regionRoots.empty()) {
+            regionRoots.insert(regionRoots.end(), retainedRoots.begin(), retainedRoots.end());
+            graph.roots = std::move(regionRoots);
+            graph.levelCount += 1;
+        }
+    }
+    if (options.grouping.materialDomainAware && !graph.roots.empty()) {
+        // Build one source-domain parent per material/submesh. Unlike local cluster parents,
+        // these candidates are simplified from the complete source domain, so the geometry
+        // objective can use the same global meshopt path as the strong equal-face control.
+        std::map<std::pair<uint32_t, uint32_t>, std::vector<uint32_t>> domainIndices;
+        for (size_t triangle = 0; triangle < mesh.triangleCount(); ++triangle) {
+            uint32_t const material = mesh.hasMaterialIds() ? mesh.materialIds[triangle] : UINT32_MAX;
+            uint32_t const submesh = mesh.hasSubmeshIds() ? mesh.submeshIds[triangle] : UINT32_MAX;
+            std::vector<uint32_t>& indices = domainIndices[{ material, submesh }];
+            indices.insert(indices.end(), mesh.indices.begin() + triangle * 3,
+                    mesh.indices.begin() + triangle * 3 + 3);
+        }
+        SimplifyOptions domainOptions = options.simplify;
+        domainOptions.levels = 1;
+        domainOptions.lockedVertices = &sharedVertexMask;
+        domainOptions.vertexPositionIds = &graphPositionIds;
+        domainOptions.seamCollapse = false;
+        // Research-only image-aware source-domain parent: the clustered filter-aware ranking was
+        // a separate, closed configuration. Here the same objective is evaluated on the complete
+        // source domain instead of local cluster groups, so the parent can use global collapses
+        // while the post-hoc topology and boundary checks below remain authoritative.
+        bool const domainImageAware =
+                options.simplify.cornerSimplify && options.simplify.attributeQem &&
+                options.simplify.filterAwareWeight > 0.0f;
+        bool const domainFreePlacement = options.grouping.freePlacementParent &&
+                options.simplify.cornerSimplify && options.simplify.attributeQem;
+        domainOptions.cornerSimplify = domainImageAware || domainFreePlacement;
+        domainOptions.attributeQem = domainImageAware || domainFreePlacement;
+        domainOptions.qualityGate = false;
+        domainOptions.topologyOnlyGate = false;
+        domainOptions.targetError = std::numeric_limits<float>::max();
+        std::vector<uint32_t> domainRoots;
+        std::vector<uint32_t> retainedRoots;
+        std::vector<uint8_t> consumed(graph.roots.size(), 0);
+        for (auto const& domain: domainIndices) {
+            std::vector<uint32_t> children;
+            for (size_t i = 0; i < graph.roots.size(); ++i) {
+                LodGraphNode const& root = graph.nodes[graph.roots[i]];
+                if (root.materialId == domain.first.first && root.submeshId == domain.first.second) {
+                    children.push_back(graph.roots[i]);
+                }
+            }
+            if (children.empty() || domain.second.size() < 6) {
+                continue;
+            }
+            size_t const targetFaces = std::max<size_t>(1,
+                    size_t(double(domain.second.size() / 3) * double(options.ratio)));
+            size_t const targetIndices = std::min(domain.second.size(), targetFaces * 3);
+            LodLevel level;
+            simplifyIndices(graphMesh, domain.second, targetIndices, domainOptions, &level, nullptr);
+            if (!level.simplified || level.indices.size() >= domain.second.size()) {
+                continue;
+            }
+            TopologyStats const sourceWeldedTopology =
+                    measureWeldedTopology(graphMesh, domain.second);
+            TopologyStats const candidateWeldedTopology =
+                    measureWeldedTopology(graphMesh, level.indices);
+            bool const topologyOk = candidateWeldedTopology.duplicateTriangles == 0 &&
+                    candidateWeldedTopology.degenerateTriangles == 0 &&
+                    candidateWeldedTopology.flippedTriangles == 0 &&
+                    candidateWeldedTopology.nonManifoldEdges <= sourceWeldedTopology.nonManifoldEdges &&
+                    candidateWeldedTopology.boundaryEdges <= sourceWeldedTopology.boundaryEdges &&
+                    preservesCanonicalBoundaryEdges(domain.second, level.indices,
+                            graphPositionIds);
+            if (!topologyOk) {
+                continue;
+            }
+            appendGeneratedVerticesToGraph(&graph, &graphMesh, level.generatedVertices,
+                    sourceVertexCount, &generatedLookup, &graphPositions, &graphPositionIds,
+                    &level.indices);
+            LodGraphNode parent;
+            parent.level = graph.levelCount;
+            parent.children = children;
+            parent.indices = std::move(level.indices);
+            parent.materialId = domain.first.first;
+            parent.submeshId = domain.first.second;
+            parent.selfError = level.worldError;
+            parent.accumulatedError = level.worldError;
+            parent.topology = candidateWeldedTopology;
+            parent.attributes = level.attributes;
+            parent.simplified = true;
+            parent.baseTriangles = 0;
+            parent.bounds = graph.nodes[children.front()].bounds;
+            parent.cone = graph.nodes[children.front()].cone;
+            for (uint32_t child: children) {
+                LodGraphNode const& node = graph.nodes[child];
+                parent.baseTriangles += node.baseTriangles;
+                // This parent is simplified from the complete source domain, so its world error
+                // is already measured against the source. Adding child errors would double
+                // count them and make the source-domain parent lose to its own children.
+                parent.bounds = mergeSpheres(parent.bounds, node.bounds);
+                parent.cone = mergeCones(parent.cone, node.cone);
+            }
+            uint32_t const parentId = uint32_t(graph.nodes.size());
+            for (uint32_t child: children) {
+                graph.nodes[child].parent = parentId;
+            }
+            for (size_t i = 0; i < graph.roots.size(); ++i) {
+                if (std::find(children.begin(), children.end(), graph.roots[i]) != children.end()) {
+                    consumed[i] = 1;
+                }
+            }
+            graph.nodes.push_back(std::move(parent));
+            domainRoots.push_back(parentId);
+        }
+        for (size_t i = 0; i < graph.roots.size(); ++i) {
+            if (consumed[i] == 0) {
+                retainedRoots.push_back(graph.roots[i]);
+            }
+        }
+        if (!domainRoots.empty()) {
+            domainRoots.insert(domainRoots.end(), retainedRoots.begin(), retainedRoots.end());
+            graph.roots = std::move(domainRoots);
+            graph.levelCount += 1;
+        }
+    }
+    if (options.grouping.sharedParentAlternatives && !options.grouping.materialDomainAware &&
+            !options.globalRoot && !graph.roots.empty()) {
+        // Research-only many-parent construction. For each source domain, add two alternative
+        // roots over the same children: a virtual root that contains the ordinary leaves, and a
+        // source-domain parent simplified from the complete domain. The cut solver chooses one of
+        // them, so a view can keep the ordinary hierarchy or replace it wholesale without ever
+        // drawing both. Existing roots and their parent pointers are left untouched.
+        std::map<std::pair<uint32_t, uint32_t>, std::vector<uint32_t>> domainIndices;
+        for (size_t triangle = 0; triangle < mesh.triangleCount(); ++triangle) {
+            uint32_t const material = mesh.hasMaterialIds() ? mesh.materialIds[triangle] : UINT32_MAX;
+            uint32_t const submesh = mesh.hasSubmeshIds() ? mesh.submeshIds[triangle] : UINT32_MAX;
+            std::vector<uint32_t>& indices = domainIndices[{ material, submesh }];
+            indices.insert(indices.end(), mesh.indices.begin() + triangle * 3,
+                    mesh.indices.begin() + triangle * 3 + 3);
+        }
+        SimplifyOptions domainOptions = options.simplify;
+        domainOptions.levels = 1;
+        domainOptions.lockedVertices = &sharedVertexMask;
+        domainOptions.vertexPositionIds = &graphPositionIds;
+        domainOptions.seamCollapse = false;
+        domainOptions.cornerSimplify = false;
+        domainOptions.attributeQem = false;
+        domainOptions.qualityGate = false;
+        domainOptions.topologyOnlyGate = false;
+        domainOptions.targetError = std::numeric_limits<float>::max();
+        std::vector<uint32_t> alternativeRoots;
+        std::vector<uint8_t> consumed(graph.roots.size(), 0);
+        uint32_t group = 0;
+        for (auto const& domain: domainIndices) {
+            std::vector<uint32_t> children;
+            for (size_t i = 0; i < graph.roots.size(); ++i) {
+                LodGraphNode const& root = graph.nodes[graph.roots[i]];
+                if (root.materialId == domain.first.first && root.submeshId == domain.first.second) {
+                    children.push_back(graph.roots[i]);
+                }
+            }
+            if (children.empty() || domain.second.size() < 6) {
+                continue;
+            }
+            for (size_t i = 0; i < graph.roots.size(); ++i) {
+                if (std::find(children.begin(), children.end(), graph.roots[i]) != children.end()) {
+                    consumed[i] = 1;
+                }
+            }
+            uint32_t const groupId = ++group;
+            LodGraphNode ordinary;
+            ordinary.level = graph.levelCount;
+            ordinary.children = children;
+            ordinary.materialId = domain.first.first;
+            ordinary.submeshId = domain.first.second;
+            ordinary.alternativeGroup = groupId;
+            for (uint32_t child: children) {
+                std::function<void(uint32_t)> collect = [&](uint32_t id) {
+                    LodGraphNode const& node = graph.nodes[id];
+                    if (node.children.empty()) {
+                        ordinary.indices.insert(ordinary.indices.end(), node.indices.begin(),
+                                node.indices.end());
+                        return;
+                    }
+                    for (uint32_t grandchild: node.children) {
+                        collect(grandchild);
+                    }
+                };
+                collect(child);
+                LodGraphNode const& node = graph.nodes[child];
+                ordinary.baseTriangles += node.baseTriangles;
+                ordinary.accumulatedError = std::max(ordinary.accumulatedError,
+                        node.accumulatedError);
+                ordinary.bounds = ordinary.indices.empty() ? node.bounds :
+                        mergeSpheres(ordinary.bounds, node.bounds);
+                ordinary.cone = ordinary.indices.empty() ? node.cone :
+                        mergeCones(ordinary.cone, node.cone);
+            }
+
+            size_t const targetFaces = std::max<size_t>(1,
+                    size_t(double(domain.second.size() / 3) * double(options.ratio)));
+            size_t const targetIndices = std::min(domain.second.size(), targetFaces * 3);
+            LodLevel level;
+            simplifyIndices(graphMesh, domain.second, targetIndices, domainOptions, &level, nullptr);
+            if (!level.simplified || level.indices.size() >= domain.second.size()) {
+                continue;
+            }
+            TopologyStats const sourceWeldedTopology =
+                    measureWeldedTopology(graphMesh, domain.second);
+            TopologyStats const candidateWeldedTopology =
+                    measureWeldedTopology(graphMesh, level.indices);
+            bool const topologyOk = candidateWeldedTopology.duplicateTriangles == 0 &&
+                    candidateWeldedTopology.degenerateTriangles == 0 &&
+                    candidateWeldedTopology.flippedTriangles == 0 &&
+                    candidateWeldedTopology.nonManifoldEdges <= sourceWeldedTopology.nonManifoldEdges &&
+                    candidateWeldedTopology.boundaryEdges <= sourceWeldedTopology.boundaryEdges &&
+                    preservesCanonicalBoundaryEdges(domain.second, level.indices,
+                            graphPositionIds);
+            if (!topologyOk) {
+                continue;
+            }
+            appendGeneratedVerticesToGraph(&graph, &graphMesh, level.generatedVertices,
+                    sourceVertexCount, &generatedLookup, &graphPositions, &graphPositionIds,
+                    &level.indices);
+            LodGraphNode parent;
+            parent.level = graph.levelCount;
+            parent.children = children;
+            parent.indices = std::move(level.indices);
+            parent.materialId = domain.first.first;
+            parent.submeshId = domain.first.second;
+            parent.selfError = level.worldError;
+            parent.accumulatedError = level.worldError;
+            parent.topology = candidateWeldedTopology;
+            parent.attributes = level.attributes;
+            parent.simplified = true;
+            parent.alternativeGroup = groupId;
+            parent.baseTriangles = ordinary.baseTriangles;
+            parent.bounds = ordinary.bounds;
+            parent.cone = ordinary.cone;
+            // The parent comes from the complete source domain; its world error is already
+            // source-relative. Child errors must not be added or the alternative proxy
+            // systematically punishes the parent it is supposed to compare fairly.
+            uint32_t const ordinaryId = uint32_t(graph.nodes.size());
+            graph.nodes.push_back(std::move(ordinary));
+            uint32_t const parentId = uint32_t(graph.nodes.size());
+            graph.nodes.push_back(std::move(parent));
+            alternativeRoots.push_back(ordinaryId);
+            alternativeRoots.push_back(parentId);
+        }
+        if (!alternativeRoots.empty()) {
+            std::vector<uint32_t> newRoots;
+            for (size_t i = 0; i < consumed.size(); ++i) {
+                if (consumed[i] == 0) {
+                    newRoots.push_back(graph.roots[i]);
+                }
+            }
+            newRoots.insert(newRoots.end(), alternativeRoots.begin(), alternativeRoots.end());
+            graph.roots = std::move(newRoots);
+            graph.levelCount += 1;
+        }
+    }
     if (options.globalRoot && !graph.roots.empty()) {
         // The ordinary DAG simplifies each cluster independently, which leaves every internal
         // cluster boundary pinned. This research parent is built from the complete source mesh
         // instead: its shared boundary is created once by the global simplifier, so it can serve
         // as a crack-free coarse fallback without changing the existing cluster nodes.
+        //
+        // Only one whole-mesh parent is installed. A multi-rung ladder cannot be selected by the
+        // current screen-error cut: independent whole-mesh rungs do not order by face count, and
+        // the coarse rung would need to sit below the cluster root while carrying more triangles.
+        // `globalRootRatios` therefore installs its coarsest (smallest) rung only.
+        float effectiveRatio = options.globalRootRatio > 0.0f ? options.globalRootRatio
+                                                              : options.ratio;
+        if (!options.globalRootRatios.empty()) {
+            effectiveRatio = *std::min_element(options.globalRootRatios.begin(),
+                    options.globalRootRatios.end());
+            std::fprintf(stderr,
+                    "  globalRoot ladder unsupported: installing coarsest rung %.4f only\n",
+                    effectiveRatio);
+        }
         size_t const targetFaces = std::max<size_t>(1,
-                size_t(double(mesh.triangleCount()) * double(options.ratio)));
+                size_t(double(mesh.triangleCount()) * double(effectiveRatio)));
         size_t const targetIndices = std::min(mesh.indices.size(), targetFaces * 3);
         SimplifyOptions globalOptions = options.simplify;
         globalOptions.levels = 1;
         globalOptions.lockedVertices = nullptr;
         globalOptions.vertexPositionIds = nullptr;
         globalOptions.seamCollapse = false;
-        globalOptions.cornerSimplify = false;
-        globalOptions.attributeQem = false;
-        // Keep the global simplifier's ordinary geometric objective. The local cluster path's
-        // quality gate changes candidate ranking and can hide the best whole-mesh cut. Validate
-        // the resulting parent independently below; an invalid parent is simply not installed.
-        globalOptions.qualityGate = false;
-        globalOptions.topologyOnlyGate = false;
+        if (!options.globalRootAttributeAware) {
+            globalOptions.cornerSimplify = false;
+            globalOptions.attributeQem = false;
+        }
+        // The attribute-aware path additionally rejects a collapse that breaks topology; the
+        // topology-only gate does exactly that without imposing the geometric error cap.
+        globalOptions.qualityGate = options.globalRootAttributeAware;
+        globalOptions.topologyOnlyGate = options.globalRootAttributeAware;
         globalOptions.targetError = std::numeric_limits<float>::max();
         LodLevel globalLevel;
         simplifyIndices(mesh, mesh.indices, targetIndices, globalOptions, &globalLevel, nullptr);
@@ -1894,9 +2531,11 @@ LodGraph buildLodGraph(Mesh const& mesh, LodGraphOptions const& options,
                 globalLevel.topology.nonManifoldEdges <= sourceTopology.nonManifoldEdges &&
                 globalLevel.topology.boundaryEdges <= sourceTopology.boundaryEdges &&
                 globalLevel.topology.minTriangleQuality >=
-                        std::min(globalOptions.minTriangleQuality, sourceTopology.minTriangleQuality) &&
+                        std::min(globalOptions.minTriangleQuality,
+                                sourceTopology.minTriangleQuality) &&
                 preservesBoundaryEdges(mesh.indices, globalLevel.indices);
-        if (globalLevel.simplified && globalLevel.indices.size() < mesh.indices.size() && topologyOk) {
+        if (globalLevel.simplified && globalLevel.indices.size() < mesh.indices.size() &&
+                topologyOk) {
             LodGraphNode parent;
             parent.level = graph.levelCount;
             parent.children = graph.roots;
@@ -1905,6 +2544,98 @@ LodGraph buildLodGraph(Mesh const& mesh, LodGraphOptions const& options,
             parent.accumulatedError = globalLevel.worldError;
             parent.topology = measureTopology(mesh, parent.indices);
             parent.attributes = globalLevel.attributes;
+            parent.simplified = true;
+            parent.baseTriangles = graph.baseTriangles;
+            parent.bounds = graph.nodes[graph.roots.front()].bounds;
+            parent.cone = graph.nodes[graph.roots.front()].cone;
+            for (size_t i = 1; i < graph.roots.size(); ++i) {
+                parent.bounds = mergeSpheres(parent.bounds, graph.nodes[graph.roots[i]].bounds);
+                parent.cone = mergeCones(parent.cone, graph.nodes[graph.roots[i]].cone);
+            }
+            uint32_t const parentId = uint32_t(graph.nodes.size());
+            for (uint32_t child: graph.roots) {
+                graph.nodes[child].parent = parentId;
+            }
+            graph.nodes.push_back(std::move(parent));
+            graph.roots = { parentId };
+            graph.levelCount += 1;
+        } else {
+            std::fprintf(stderr,
+                    "  globalRoot not installed: simplified=%d faces=%zu/%zu duplicate=%llu "
+                    "degenerate=%llu flipped=%llu nonManifold=%llu/%llu boundary=%llu/%llu\n",
+                    globalLevel.simplified ? 1 : 0, globalLevel.indices.size() / 3,
+                    mesh.indices.size() / 3,
+                    (unsigned long long) globalLevel.topology.duplicateTriangles,
+                    (unsigned long long) globalLevel.topology.degenerateTriangles,
+                    (unsigned long long) globalLevel.topology.flippedTriangles,
+                    (unsigned long long) globalLevel.topology.nonManifoldEdges,
+                    (unsigned long long) sourceTopology.nonManifoldEdges,
+                    (unsigned long long) globalLevel.topology.boundaryEdges,
+                    (unsigned long long) sourceTopology.boundaryEdges);
+        }
+    }
+    if (options.boundaryLockedGlobalRoot && !options.globalRoot && !graph.roots.empty()) {
+        // A whole-mesh parent can remove the local cluster seams, but the old global-root
+        // diagnostic left the physical open boundary to the simplifier's raw LockBorder flag.
+        // Build an explicit canonical mask as well. This is intentionally a separate research
+        // control: it tests whether a legal global fallback can retain the quality headroom of
+        // pooled simplification without changing the ordinary DAG or public format.
+        std::map<BoundaryEdge, uint32_t> edgeUse;
+        for (size_t i = 0; i + 2 < mesh.indices.size(); i += 3) {
+            uint32_t const a[3] = { mesh.indices[i], mesh.indices[i + 1], mesh.indices[i + 2] };
+            for (int edge = 0; edge < 3; ++edge) {
+                uint32_t const u = a[edge];
+                uint32_t const v = a[(edge + 1) % 3];
+                ++edgeUse[{ std::min(u, v), std::max(u, v) }];
+            }
+        }
+        std::vector<uint8_t> boundaryMask(sourceVertexCount, 0);
+        for (auto const& [edge, count]: edgeUse) {
+            if (count != 1) {
+                continue;
+            }
+            boundaryMask[graphPositionIds[edge.first]] = 1;
+            boundaryMask[graphPositionIds[edge.second]] = 1;
+        }
+        // The mask is indexed by canonical position ids; mirror it to every chart copy so the
+        // simplifier and the post-candidate lock audit agree on an open seam.
+        for (uint32_t vertex = 0; vertex < sourceVertexCount; ++vertex) {
+            boundaryMask[vertex] = boundaryMask[graphPositionIds[vertex]];
+        }
+
+        size_t const targetFaces = std::max<size_t>(1,
+                size_t(double(mesh.triangleCount()) * double(options.ratio)));
+        size_t const targetIndices = std::min(mesh.indices.size(), targetFaces * 3);
+        SimplifyOptions boundaryOptions = options.simplify;
+        boundaryOptions.levels = 1;
+        boundaryOptions.lockBorder = true;
+        boundaryOptions.lockedVertices = &boundaryMask;
+        boundaryOptions.vertexPositionIds = &graphPositionIds;
+        boundaryOptions.seamCollapse = false;
+        boundaryOptions.cornerSimplify = false;
+        boundaryOptions.attributeQem = false;
+        boundaryOptions.qualityGate = true;
+        boundaryOptions.topologyOnlyGate = true;
+        boundaryOptions.targetError = std::numeric_limits<float>::max();
+        LodLevel boundaryLevel;
+        simplifyIndices(mesh, mesh.indices, targetIndices, boundaryOptions, &boundaryLevel, nullptr);
+        TopologyStats const sourceTopology = measureTopology(mesh, mesh.indices);
+        boundaryLevel.topology = measureTopology(mesh, boundaryLevel.indices);
+        bool const topologyOk = boundaryLevel.topology.duplicateTriangles == 0 &&
+                boundaryLevel.topology.degenerateTriangles == 0 &&
+                boundaryLevel.topology.flippedTriangles == 0 &&
+                boundaryLevel.topology.nonManifoldEdges <= sourceTopology.nonManifoldEdges &&
+                boundaryLevel.topology.boundaryEdges <= sourceTopology.boundaryEdges &&
+                preservesBoundaryEdges(mesh.indices, boundaryLevel.indices);
+        if (boundaryLevel.simplified && topologyOk) {
+            LodGraphNode parent;
+            parent.level = graph.levelCount;
+            parent.children = graph.roots;
+            parent.indices = std::move(boundaryLevel.indices);
+            parent.selfError = boundaryLevel.worldError;
+            parent.accumulatedError = boundaryLevel.worldError;
+            parent.topology = measureTopology(mesh, parent.indices);
+            parent.attributes = boundaryLevel.attributes;
             parent.simplified = true;
             parent.baseTriangles = graph.baseTriangles;
             parent.bounds = graph.nodes[graph.roots.front()].bounds;
@@ -2038,43 +2769,88 @@ LodGraphCut selectLodGraphCut(LodGraph const& graph, ViewCamera const& camera, f
 
 void selectLodGraphCut(LodGraph const& graph, ViewCamera const& camera, float thresholdPx,
         LodGraphCut& cut) {
-    cut.nodes.clear();
-    cut.screenErrorPerNode.clear();
-    cut.nodesPerLevel.resize(graph.levelCount);
-    std::fill(cut.nodesPerLevel.begin(), cut.nodesPerLevel.end(), 0);
-    cut.trianglesPerLevel.resize(graph.levelCount);
-    std::fill(cut.trianglesPerLevel.begin(), cut.trianglesPerLevel.end(), 0);
-    cut.baseTriangles = graph.baseTriangles;
-    cut.selectedTriangles = 0;
-    cut.culledTriangles = 0;
+    auto initCut = [&](LodGraphCut& target) {
+        target.nodes.clear();
+        target.screenErrorPerNode.clear();
+        target.nodesPerLevel.resize(graph.levelCount);
+        std::fill(target.nodesPerLevel.begin(), target.nodesPerLevel.end(), 0);
+        target.trianglesPerLevel.resize(graph.levelCount);
+        std::fill(target.trianglesPerLevel.begin(), target.trianglesPerLevel.end(), 0);
+        target.baseTriangles = graph.baseTriangles;
+        target.selectedTriangles = 0;
+        target.culledTriangles = 0;
+    };
+    initCut(cut);
 
     CameraBasis const basis = makeBasis(camera);
     ScreenErrorProjection const projection = makeScreenErrorProjection(camera);
-    auto visit = [&](auto&& self, uint32_t nodeId) -> void {
+    auto visit = [&](auto&& self, uint32_t nodeId, LodGraphCut& sink) -> void {
         if (nodeId >= graph.nodes.size()) {
             return;
         }
         LodGraphNode const& node = graph.nodes[nodeId];
         if (basis.valid && sphereOutsideFrustum(node.bounds, camera, basis)) {
-            cut.culledTriangles += node.baseTriangles;
+            sink.culledTriangles += node.baseTriangles;
             return;
         }
         float const screenError = basis.valid ? screenErrorForNode(node, projection) : 0.0f;
         if (!node.children.empty() && screenError > thresholdPx) {
             for (uint32_t child: node.children) {
-                self(self, child);
+                self(self, child, sink);
             }
             return;
         }
-        cut.nodes.push_back(nodeId);
-        cut.screenErrorPerNode.push_back(screenError);
+        sink.nodes.push_back(nodeId);
+        sink.screenErrorPerNode.push_back(screenError);
         uint64_t const triangles = node.triangleCount();
-        cut.nodesPerLevel[node.level] += 1;
-        cut.trianglesPerLevel[node.level] += triangles;
-        cut.selectedTriangles += triangles;
+        sink.nodesPerLevel[node.level] += 1;
+        sink.trianglesPerLevel[node.level] += triangles;
+        sink.selectedTriangles += triangles;
     };
+    auto appendCut = [&](LodGraphCut& target, LodGraphCut const& source) {
+        target.nodes.insert(target.nodes.end(), source.nodes.begin(), source.nodes.end());
+        target.screenErrorPerNode.insert(target.screenErrorPerNode.end(),
+                source.screenErrorPerNode.begin(), source.screenErrorPerNode.end());
+        target.selectedTriangles += source.selectedTriangles;
+        target.culledTriangles += source.culledTriangles;
+        for (size_t level = 0; level < target.nodesPerLevel.size(); ++level) {
+            target.nodesPerLevel[level] += source.nodesPerLevel[level];
+            target.trianglesPerLevel[level] += source.trianglesPerLevel[level];
+        }
+    };
+    std::unordered_map<uint32_t, std::vector<uint32_t>> alternatives;
     for (uint32_t root: graph.roots) {
-        visit(visit, root);
+        uint32_t const group = graph.nodes[root].alternativeGroup;
+        if (group == 0) {
+            visit(visit, root, cut);
+            continue;
+        }
+        alternatives[group].push_back(root);
+    }
+    for (auto const& entry: alternatives) {
+        LodGraphCut best;
+        initCut(best);
+        float bestWorst = std::numeric_limits<float>::max();
+        bool found = false;
+        for (uint32_t root: entry.second) {
+            LodGraphCut candidate;
+            initCut(candidate);
+            visit(visit, root, candidate);
+            float worst = 0.0f;
+            for (float error: candidate.screenErrorPerNode) {
+                worst = std::max(worst, error);
+            }
+            if (!found || worst < bestWorst - 1e-5f ||
+                    (worst <= bestWorst + 1e-5f &&
+                            candidate.selectedTriangles < best.selectedTriangles)) {
+                best = std::move(candidate);
+                bestWorst = worst;
+                found = true;
+            }
+        }
+        if (found) {
+            appendCut(cut, best);
+        }
     }
 }
 
@@ -2120,6 +2896,62 @@ LodGraphSelection selectLodGraphAtRatio(LodGraph const& graph, ViewCamera const&
     CutAtError cut = cutAtError(graph, metrics, high);
     refineCutWithinBudget(graph, metrics, budget,
             std::isfinite(maxThresholdPx) ? maxThresholdPx : 0.0f, &cut);
+    // An alternative root can make the root cut look cheap while its ordinary sibling forces the
+    // refinement above the budget. Repair such cuts by replacing each oversize ordinary subtree
+    // with its shared source-domain parent when that fits. This is an eligibility repair, not a
+    // quality-directed choice; it only runs after the cut is already over budget.
+    if (cut.triangles > budget) {
+        std::map<uint32_t, std::pair<uint32_t, uint32_t>> groups;
+        for (uint32_t root: graph.roots) {
+            uint32_t const group = graph.nodes[root].alternativeGroup;
+            if (group == 0) {
+                continue;
+            }
+            auto& roots = groups[group];
+            if (graph.nodes[root].simplified) {
+                roots.second = root;
+            } else {
+                roots.first = root;
+            }
+        }
+        for (auto const& entry: groups) {
+            uint32_t const ordinary = entry.second.first;
+            uint32_t const parent = entry.second.second;
+            if (ordinary == UINT32_MAX || parent == UINT32_MAX) {
+                continue;
+            }
+            std::vector<uint8_t> inSubtree(graph.nodes.size(), 0);
+            std::function<void(uint32_t)> markSubtree = [&](uint32_t nodeId) {
+                if (inSubtree[nodeId] != 0) {
+                    return;
+                }
+                inSubtree[nodeId] = 1;
+                for (uint32_t child: graph.nodes[nodeId].children) {
+                    markSubtree(child);
+                }
+            };
+            markSubtree(ordinary);
+            uint64_t groupTriangles = 0;
+            for (uint32_t nodeId: cut.nodes) {
+                if (inSubtree[nodeId] != 0) {
+                    groupTriangles += graph.nodes[nodeId].triangleCount();
+                }
+            }
+            uint64_t const parentTriangles = graph.nodes[parent].triangleCount();
+            if (groupTriangles <= parentTriangles) {
+                continue;
+            }
+            uint64_t const repaired = cut.triangles - groupTriangles + parentTriangles;
+            if (repaired > budget) {
+                continue;
+            }
+            cut.nodes.erase(std::remove_if(cut.nodes.begin(), cut.nodes.end(),
+                    [&](uint32_t nodeId) { return inSubtree[nodeId] != 0; }),
+                    cut.nodes.end());
+            cut.nodes.push_back(parent);
+            cut.triangles = repaired;
+        }
+    }
     return selectionFromCut(graph, metrics, cut);
 }
 

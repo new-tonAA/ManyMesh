@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#include "FilteredBoundaryError.h"
+
 #include <manymesh/CornerSimplifier.h>
 
 #include <algorithm>
@@ -351,6 +353,7 @@ struct WeldVertex {
     math::float3 position{};
     Quadric quadric;
     uint32_t version = 0;
+    uint32_t boundaryDistance = UINT32_MAX;
     bool border = false;
     bool locked = false;
     bool removed = false;
@@ -393,6 +396,8 @@ struct Unit {
     bool hasUVs = false;
     bool hasAO = false;
     bool hasNonManifold = false;
+    std::vector<float> curvature;
+    std::vector<float> contourImportance;
 
     explicit Unit(Mesh const& source)
             : mesh(source) {}
@@ -471,6 +476,9 @@ struct CollapseEvaluation {
     //! surface deviation, UV/normal loss and QEM cost that selects the placement, so the
     //! simplifier removes the least damaging edge first instead of the cheapest quadric first.
     float priority = 0.0f;
+    //! Normalized penalty for a collapse whose endpoints are near the external or locked
+    //! boundary. This is a ranking term only; all existing acceptance checks remain authoritative.
+    float boundaryPenalty = 0.0f;
     //! Worst normalized quality among the triangles this placement rewrites. Keeping it in the
     //! ranking prevents a surface-cheap collapse from leaving a near-sliver that the global
     //! topology gate has to reject later.
@@ -1144,6 +1152,10 @@ CollapseEvaluation evaluateCollapse(Unit const& unit, uint32_t remove, uint32_t 
     float const extent2 = std::max(dot(unit.extent, unit.extent), 1e-12f);
     float bestScore = std::numeric_limits<float>::max();
     auto evaluateAt = [&](math::float3 const& target, CollapseEvaluation* out) {
+        uint32_t const boundaryDistance = std::min(unit.vertices[remove].boundaryDistance,
+                unit.vertices[keep].boundaryDistance);
+        out->boundaryPenalty = boundaryDistance == UINT32_MAX
+                ? 0.0f : 1.0f / (1.0f + float(boundaryDistance));
         out->normalError = 0.0f;
         out->uvError = 0.0f;
         out->barycentricOutside = 0.0f;
@@ -1316,6 +1328,25 @@ CollapseEvaluation evaluateCollapse(Unit const& unit, uint32_t remove, uint32_t 
     // projection was available. The terms are dimensionless so a UV jump cannot hide behind a
     // marginally better surface estimate.
     CollapseEvaluation best;
+    auto filteredSilhouettePenalty = [&](CollapseEvaluation const& evaluation) {
+        if (options.filterAwareWeight <= 0.0f || unit.contourImportance.empty() ||
+                !(options.filterSigmaPixels > 0.0f) || !(edgeScale > 0.0f)) {
+            return 0.0f;
+        }
+        float const worldShift = std::max(
+                length(evaluation.targetPosition - unit.vertices[remove].position),
+                length(evaluation.targetPosition - unit.vertices[keep].position));
+        double const pixels = double(worldShift / edgeScale) * options.filterPixelScale;
+        details::FilteredBoundaryLoss const loss =
+                details::filteredBoundaryLoss(pixels, options.filterSigmaPixels);
+        if (!std::isfinite(loss.value)) {
+            return 0.0f;
+        }
+        float const importance = std::max(unit.contourImportance[remove],
+                unit.contourImportance[keep]);
+        return options.filterAwareWeight * importance *
+               float(loss.value / options.filterSigmaPixels);
+    };
     auto placementScore = [&](CollapseEvaluation const& evaluation) {
         float const surface = evaluation.surfaceError / edgeScale;
         float const uv = options.attributeGate && options.maxUvError > 0.0f
@@ -1327,6 +1358,11 @@ CollapseEvaluation evaluateCollapse(Unit const& unit, uint32_t remove, uint32_t 
         return surface + uv * 0.25f + normal * 0.1f +
                evaluation.barycentricOutside * 0.1f +
                (1.0f - evaluation.minQuality) * kTriangleQualityPriorityWeight +
+               options.curvatureWeight * std::max(unit.curvature[remove], unit.curvature[keep]) +
+               options.contourWeight * std::max(unit.contourImportance[remove],
+                       unit.contourImportance[keep]) +
+               filteredSilhouettePenalty(evaluation) +
+               options.boundaryBandWeight * evaluation.boundaryPenalty +
                evaluation.cost * 1e-6f;
     };
     for (size_t i = 0; i < targetCount; ++i) {
@@ -1631,6 +1667,86 @@ bool simplifyWithCornerAttributes(Mesh const& mesh, std::vector<uint32_t> const&
     }
     unit.extent = hi - lo;
 
+    // A dimensionless local curvature proxy: incident face-normal variation at each welded
+    // vertex. It is deliberately geometry-only and view-independent, so the experiment changes
+    // the collapse objective without adding a hidden camera or asset-specific signal.
+    unit.curvature.assign(unit.vertices.size(), 0.0f);
+    for (uint32_t vertex = 0; vertex < unit.vertices.size(); ++vertex) {
+        math::float3 normalSum{};
+        std::vector<math::float3> normals;
+        normals.reserve(unit.incident[vertex].size());
+        for (uint32_t triangleIndex: unit.incident[vertex]) {
+            Triangle const& triangle = unit.triangles[triangleIndex];
+            math::float3 const& p0 = unit.vertices[triangle.vertices[0]].position;
+            math::float3 const& p1 = unit.vertices[triangle.vertices[1]].position;
+            math::float3 const& p2 = unit.vertices[triangle.vertices[2]].position;
+            math::float3 n = cross(p1 - p0, p2 - p0);
+            float const nlen = length(n);
+            if (!(nlen > 1e-12f)) {
+                continue;
+            }
+            n /= nlen;
+            normals.push_back(n);
+            normalSum += n;
+        }
+        float const sumLength = length(normalSum);
+        if (normals.size() > 1 && sumLength > 1e-12f) {
+            normalSum /= sumLength;
+            float variation = 0.0f;
+            for (math::float3 const& n: normals) {
+                variation += 1.0f - std::clamp(dot(n, normalSum), -1.0f, 1.0f);
+            }
+            unit.curvature[vertex] = variation / float(normals.size());
+        }
+    }
+
+    // A view-sampled contour proxy: a vertex is contour-prone for a direction when its
+    // incident face normals contain both front- and back-facing sides. This is deliberately a
+    // soft ranking term, not a visibility or silhouette oracle; topology, boundary, geometry,
+    // and attribute gates remain authoritative. Keeping the proxy local to the welded unit also
+    // makes it safe for independently simplified clusters.
+    unit.contourImportance.assign(unit.vertices.size(), 0.0f);
+    bool const needsContourImportance = options.contourWeight != 0.0f ||
+            options.filterAwareWeight != 0.0f;
+    if (needsContourImportance && options.contourViewDirections != nullptr &&
+            !options.contourViewDirections->empty()) {
+        float const directionCount = float(options.contourViewDirections->size());
+        for (uint32_t vertex = 0; vertex < unit.vertices.size(); ++vertex) {
+            uint32_t contourViews = 0;
+            for (math::float3 direction: *options.contourViewDirections) {
+                float const directionLength = length(direction);
+                if (!(directionLength > 1e-6f)) {
+                    continue;
+                }
+                direction *= 1.0f / directionLength;
+                bool front = false;
+                bool back = false;
+                for (uint32_t triangleIndex: unit.incident[vertex]) {
+                    Triangle const& triangle = unit.triangles[triangleIndex];
+                    math::float3 const& p0 = unit.vertices[triangle.vertices[0]].position;
+                    math::float3 const& p1 = unit.vertices[triangle.vertices[1]].position;
+                    math::float3 const& p2 = unit.vertices[triangle.vertices[2]].position;
+                    math::float3 normal = cross(p1 - p0, p2 - p0);
+                    float const normalLength = length(normal);
+                    if (!(normalLength > 1e-12f)) {
+                        continue;
+                    }
+                    normal *= 1.0f / normalLength;
+                    float const facing = dot(normal, direction);
+                    front = front || facing > 0.05f;
+                    back = back || facing < -0.05f;
+                    if (front && back) {
+                        break;
+                    }
+                }
+                if (front && back) {
+                    contourViews += 1;
+                }
+            }
+            unit.contourImportance[vertex] = contourViews / directionCount;
+        }
+    }
+
     unit.edgeUse.reserve(unit.triangles.size() * 2);
     for (Triangle const& triangle: unit.triangles) {
         for (int e = 0; e < 3; ++e) {
@@ -1686,6 +1802,34 @@ bool simplifyWithCornerAttributes(Mesh const& mesh, std::vector<uint32_t> const&
                 uint32_t const b = triangle.vertices[(e + 1) % 3];
                 if (unit.vertices[a].locked && unit.vertices[b].locked) {
                     unit.lockedEdges.insert(edgeOf(a, b));
+                }
+            }
+        }
+    }
+
+    // Record a topological distance band from the unit's external or explicitly locked
+    // boundary. This is only used by the optional research ranking term below; it never turns a
+    // non-border vertex into a border vertex and therefore cannot relax the crack-free contract.
+    std::vector<uint32_t> boundaryQueue;
+    boundaryQueue.reserve(unit.vertices.size());
+    for (uint32_t vertex = 0; vertex < unit.vertices.size(); ++vertex) {
+        if (unit.vertices[vertex].border || unit.vertices[vertex].locked) {
+            unit.vertices[vertex].boundaryDistance = 0;
+            boundaryQueue.push_back(vertex);
+        }
+    }
+    for (size_t head = 0; head < boundaryQueue.size(); ++head) {
+        uint32_t const vertex = boundaryQueue[head];
+        uint32_t const nextDistance = unit.vertices[vertex].boundaryDistance + 1;
+        for (uint32_t triangleIndex: unit.incident[vertex]) {
+            Triangle const& triangle = unit.triangles[triangleIndex];
+            if (!triangle.alive) {
+                continue;
+            }
+            for (uint32_t neighbour: triangle.vertices) {
+                if (unit.vertices[neighbour].boundaryDistance > nextDistance) {
+                    unit.vertices[neighbour].boundaryDistance = nextDistance;
+                    boundaryQueue.push_back(neighbour);
                 }
             }
         }
@@ -1849,6 +1993,17 @@ bool simplifyWithCornerAttributes(Mesh const& mesh, std::vector<uint32_t> const&
             CollapseEvaluation const evaluation =
                     evaluateCollapse(unit, candidate.remove, candidate.keep, options);
             if (!evaluation.valid) {
+                continue;
+            }
+            // A neighboring collapse can rewrite a triangle in this edge's one-ring without
+            // changing either endpoint. The edge is pushed again with its new score, but the
+            // old queue entry remains live because endpoint versions alone cannot identify that
+            // change. Requeue a stale priority instead of applying it early: collapse scores can
+            // move in either direction after local geometry and corner attributes are rewritten.
+            if (candidate.error != evaluation.priority) {
+                Candidate refreshed = candidate;
+                refreshed.error = evaluation.priority;
+                queue.push(refreshed);
                 continue;
             }
             {
