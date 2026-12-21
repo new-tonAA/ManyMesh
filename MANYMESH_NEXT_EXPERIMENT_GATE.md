@@ -1,5 +1,12 @@
 # ManyMesh experiment gates
 
+**Static regularized exchange selection (2026-12-31).** The view-independent
+cost `D/Dmin + beta*(N/Nmin)` (beta 0-0.08) passes at best 3/5 budgets under
+continuous surface checks and at most 1/5 under sampled checks; 12,792 faces
+fails SSE/wins for every beta. Close this fixed-beta static form; no candidate
+cleared. See the
+[result](tools/mmtrain/ENDPOINT_STATIC_REGULARIZED_RESULT_20261231.md).
+
 **View-dependent exchange selection prior-art review (2026-12-31).** Source
 review confirms Hoppe 1997 (screen-space geometric error, frame-rate
 regulation) and Lindstrom-Turk 2000 (static greedy collapse with RMS luminance

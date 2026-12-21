@@ -1,5 +1,13 @@
 ﻿# ManyMesh Research Status
 
+**Static regularized exchange selection (2026-12-31).** Scanning the
+view-independent cost `D/Dmin + beta*(N/Nmin)` over beta 0-0.08 on the frozen
+exchange decomposition passes at best three of five budgets under continuous
+surface checks (beta 0.01-0.06: 15,252, 14,268, 11,316 faces) and at most one
+under the original sampled checks; the 12,792-face budget fails SSE/wins for
+every beta. Close this fixed-beta static form; no candidate cleared. See the
+[result](tools/mmtrain/ENDPOINT_STATIC_REGULARIZED_RESULT_20261231.md).
+
 **View-dependent exchange selection prior-art review (2026-12-31).** Source
 checks confirm Hoppe 1997 (screen-space geometric error, frame-rate
 regulation, progressive-mesh selective refinement) and Lindstrom-Turk 2000

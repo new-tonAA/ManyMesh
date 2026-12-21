@@ -1,4 +1,10 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-31 (latest). A fixed-beta static (view-independent) form of
+exchange selection passes at best 3/5 budgets under continuous surface checks
+and 1/5 under sampled checks, and the 12,792-face budget fails SSE/wins for all
+beta; this static form is closed and no candidate is cleared. See the
+[static regularized result](tools/mmtrain/ENDPOINT_STATIC_REGULARIZED_RESULT_20261231.md).
+
 Updated 2026-12-31 (latest). A source-level prior-art review confirms Hoppe
 1997 and Lindstrom-Turk 2000 cover view-dependent refinement and rendered-error
 simplification; only the exact-budget knapsack over commuting exchanges is
