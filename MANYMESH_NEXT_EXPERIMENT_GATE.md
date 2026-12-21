@@ -1,5 +1,14 @@
 # ManyMesh experiment gates
 
+**Exchange-knapsack candidate card (2026-12-22).** Records the mechanism,
+guarantees, prior-art boundary, baselines and falsification gate for the
+exchange-knapsack approach. The static ico12 + N(0.01) rule passes the original
+sampled-surface gate 5/5 on Monkey (continuous 3/5) and fails transfer on
+torus/rounded_cube; the candidate is not cleared. The original sampled-cloud
+tests remain binding per the surface protocol, with the continuous diagnostic
+a post-hoc caution. See the
+[card](tools/mmtrain/EXCHANGE_KNAPSACK_CANDIDATE_CARD_20261222.md).
+
 **Frozen static multi-view transfer probe (2026-12-22).** Applying the Monkey
 ico12 + N(0.01) static rule unchanged to torus and rounded_cube gives 21/40
 strict SSE wins, 18/40 at <=95% SSE and 0/40 all-check cells (distance 8,

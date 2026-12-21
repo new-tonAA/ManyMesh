@@ -1,4 +1,10 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). An exchange-knapsack candidate card records the
+mechanism, invariants, prior-art boundary, baselines and falsification gate;
+the static rule passes the original sampled gate 5/5 on Monkey but fails the
+continuous diagnostic (3/5) and transfer (0/40); not cleared. See the
+[candidate card](tools/mmtrain/EXCHANGE_KNAPSACK_CANDIDATE_CARD_20261222.md).
+
 Updated 2026-12-22 (later). The frozen static ico12 + N(0.01) rule fails to
 transfer to torus and rounded_cube (21/40 strict SSE cells, 0/40 all checks),
 so the Monkey 5/5 sampled-gate pass is fixture-specific and no candidate is

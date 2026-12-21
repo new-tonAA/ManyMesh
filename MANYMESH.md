@@ -1,5 +1,15 @@
 ﻿# ManyMesh Research Status
 
+**Exchange-knapsack candidate card (2026-12-22).** The strongest current
+mechanism (commuting-exchange decomposition + exact-savings knapsack) is
+recorded as a candidate card with state/operation, invariants, prior-art
+boundary (Hoppe 1997, Lindstrom-Turk 2000, Lambert 2018), baselines and a
+falsification gate. The static ico12 + N(0.01) rule passes the original frozen
+gate under the binding sampled surface tests on 5/5 Monkey budgets but not the
+post-hoc continuous diagnostic (3/5), and fails transfer (0/40 all-check cells
+on torus and rounded_cube); not cleared. See the
+[card](tools/mmtrain/EXCHANGE_KNAPSACK_CANDIDATE_CARD_20261222.md).
+
 **Frozen static multi-view rule on torus and rounded_cube (2026-12-22).** The
 static ico12 + N(0.01) rule applied unchanged to the five second-asset stages
 wins strict SSE in 21/40 cells, meets the 5% pooled-SSE margin in 18/40, and
