@@ -1,5 +1,15 @@
 # ManyMesh experiment gates
 
+**Geometry-regularized view-dependent selection (2026-12-31).** An exploratory
+normalized D/N penalty grid on Monkey reached 33/40 all-check cells at D=0.5,
+N=0.25 (continuous surface checks: distance 37, normal 35; SSE 39/40; mean SSE
+-44.9%), with 8/8 all-check views at three budgets. On torus and rounded_cube
+the fixed rule does not transfer: continuous checks fail in most stages even
+for geometry-only subsets, and rounded_cube 0-6 keeps only 5/8 SSE wins. Weights
+were selected after inspecting Monkey; this is development evidence only, not a
+pre-registered gate or candidate. See the
+[result](tools/mmtrain/ENDPOINT_REGULARIZED_SELECTION_RESULT_20261231.md).
+
 **View-dependent continuous-surface diagnostic (2026-12-30).** Deterministic
 continuous-triangle quadrature gives 12/40 distance passes and 6/40 normal
 passes (0/40 both) for the 2026-12-28 in-view selections against stock, versus

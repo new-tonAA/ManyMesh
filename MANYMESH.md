@@ -1,5 +1,16 @@
 ﻿# ManyMesh Research Status
 
+**Geometry-regularized view-dependent endpoint selection (2026-12-31).** An
+exploratory grid adding normalized D/N penalties to the in-view selection cost
+reached 33/40 cells passing all six image and continuous-surface checks on
+Monkey at D=0.5, N=0.25 (8/8 at 15,252, 14,268 and 12,792 faces; 7/8 at
+11,316; 2/8 at 9,348), with 39/40 strict SSE wins and mean SSE change -44.9%.
+The fixed weights do not transfer to torus and rounded_cube: there continuous
+surface checks fail in most stages even for geometry-only subsets, and the
+penalty can suppress image gains. The weights were chosen after inspecting
+Monkey; no candidate is cleared. See the
+[result](tools/mmtrain/ENDPOINT_REGULARIZED_SELECTION_RESULT_20261231.md).
+
 **Continuous-surface diagnostic of view-dependent selections (2026-12-30).**
 Under the deterministic continuous-triangle quadrature the 2026-12-28 in-view
 selected meshes beat same-face stock on surface distance in 12/40 cells and

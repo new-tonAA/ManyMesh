@@ -1,4 +1,10 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-31. An exploratory geometry-regularized in-view selection grid
+on Monkey reached 33/40 all-check cells (D=0.5, N=0.25) with mean SSE -44.9%,
+but the fixed normalized weights do not transfer to torus or rounded_cube and
+were chosen after inspecting Monkey. No candidate is cleared. See the
+[regularized selection result](tools/mmtrain/ENDPOINT_REGULARIZED_SELECTION_RESULT_20261231.md).
+
 Updated 2026-12-30. A continuous-triangle quadrature diagnostic confirms the
 surface regressions of the view-dependent selections in aggregate (12/40
 distance and 6/40 normal passes, both 0/40), so the constraint gap is not a
