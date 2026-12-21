@@ -1,4 +1,12 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22. Static multi-view selection (12 fixed icosahedral
+directions plus a small stage-relative normal penalty) passes the original
+sampled-surface endpoint gate on 5/5 Monkey budgets (-10.3% to -77.7% pooled
+SSE, 6-8 wins) but only 3/5 under the continuous-surface diagnostic; weights
+were inspected on the fixture and prior art is close. No candidate is cleared.
+See the
+[multi-view result](tools/mmtrain/ENDPOINT_STATIC_MULTIVIEW_SELECTION_RESULT_20261222.md).
+
 Updated 2026-12-31 (latest). A fixed-beta static (view-independent) form of
 exchange selection passes at best 3/5 budgets under continuous surface checks
 and 1/5 under sampled checks, and the 12,792-face budget fails SSE/wins for all

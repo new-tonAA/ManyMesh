@@ -1,5 +1,15 @@
 # ManyMesh experiment gates
 
+**Static multi-view endpoint selection (2026-12-22).** Scoring independent
+exchanges by rendered error averaged over 12 fixed icosahedral directions
+(non-scoring) plus a small stage-relative normal penalty gives 5/5 budgets
+passing the original sampled-surface gate on Monkey (-10.3% to -77.7% pooled
+SSE, 6-8 wins, exact faces) and 3/5 under the continuous-surface diagnostic
+(continuous normal fails narrowly at 15,252 and 9,348 faces). Weights were
+inspected on the fixture; prior art is close and no held-out or hardware
+evidence exists. No candidate is cleared. See the
+[result](tools/mmtrain/ENDPOINT_STATIC_MULTIVIEW_SELECTION_RESULT_20261222.md).
+
 **Static regularized exchange selection (2026-12-31).** The view-independent
 cost `D/Dmin + beta*(N/Nmin)` (beta 0-0.08) passes at best 3/5 budgets under
 continuous surface checks and at most 1/5 under sampled checks; 12,792 faces

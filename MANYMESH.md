@@ -1,5 +1,17 @@
 ﻿# ManyMesh Research Status
 
+**Static multi-view exact-budget selection (2026-12-22).** Scoring each
+independent exchange by rendered error averaged over 12 fixed icosahedral
+directions (disjoint from the eight scoring diagonals) plus a small
+stage-relative normal penalty (`N` 0.01 or `D+N` 0.02) passes the original
+frozen sampled-surface transfer gate on 5/5 budgets on Monkey (pooled oblique
+SSE -10.3% to -77.7%, 6-8 view wins, exact faces and boundary audit), but
+passes the stricter continuous-surface diagnostic on 3/5 (continuous normal
+fails narrowly at 15,252 and 9,348 faces). The weights were inspected on this
+fixture; fixed-view rendered scoring is close to Lindstrom-Turk; no held-out,
+hardware or novelty claim. See the
+[result](tools/mmtrain/ENDPOINT_STATIC_MULTIVIEW_SELECTION_RESULT_20261222.md).
+
 **Static regularized exchange selection (2026-12-31).** Scanning the
 view-independent cost `D/Dmin + beta*(N/Nmin)` over beta 0-0.08 on the frozen
 exchange decomposition passes at best three of five budgets under continuous
