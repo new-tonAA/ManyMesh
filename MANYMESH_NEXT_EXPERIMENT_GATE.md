@@ -1,5 +1,16 @@
 # ManyMesh experiment gates
 
+**View-dependent rendered-error LOD prior-art gate (2026-12-29).** View-dependent
+selective refinement (Hoppe 1997), image-driven simplification (Lindstrom and
+Turk 2000), rendering-error simplification metrics (Zhou et al. 2002) and
+direction-evaluable view-dependent patch metrics (Lambert et al. 2018) cover
+the components of the 2026-12-28 proxy. The provisional distinction is limited
+to exact-budget knapsack selection over an offline commuting-exchange
+decomposition. No view-dependent method claim is admissible without a distinct
+operation or guarantee, a bounded-cost evaluator that needs no scoring views,
+and a view-dependent progressive-mesh hardware baseline. See the
+[prior-art delta](docs/manymesh/VIEW_DEPENDENT_IMAGE_ERROR_LOD_PRIOR_ART_DELTA_20261229.md).
+
 **Endpoint view-dependent selection proxy (2026-12-28).** Computing exact
 per-operation additive SSE terms in each scoring view and solving the exact
 savings knapsack beat same-face stock in 40/40 (budget, view) cells on SSE,

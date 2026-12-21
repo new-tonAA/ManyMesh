@@ -1,5 +1,15 @@
 ﻿# ManyMesh Research Status
 
+**View-dependent rendered-error LOD prior-art update (2026-12-29).** A bounded
+check places the 2026-12-28 view-dependent proxy next to Hoppe's view-dependent
+progressive-mesh refinement (SIGGRAPH 1997), Lindstrom and Turk's image-driven
+simplification (2000), Zhou et al.'s rendering-error metrics (2002) and
+Lambert et al.'s direction-evaluable view-dependent patch metric (PACMCGIT
+2018). The only provisional distinction is the exact-budget knapsack over an
+offline commuting-exchange decomposition; source-level full-text review, a
+bounded-cost evaluator and hardware evidence remain required. No candidate is
+opened or cleared. See the [prior-art delta](docs/manymesh/VIEW_DEPENDENT_IMAGE_ERROR_LOD_PRIOR_ART_DELTA_20261229.md).
+
 **View-dependent exact-budget endpoint selection (2026-12-28).** An in-view
 oracle proxy on the frozen Monkey trace selects the exact-saving subset of each
 stage's independent exchanges using that view's own additive SSE terms. It beat

@@ -1,4 +1,11 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-29. A bounded prior-art check places the view-dependent
+endpoint selection proxy next to Hoppe 1997, Lindstrom and Turk 2000, Zhou et
+al. 2002 and Lambert et al. 2018; only the exact-budget knapsack over an
+offline commuting-exchange decomposition remains provisionally distinct, and no
+candidate is opened. See the
+[prior-art delta](docs/manymesh/VIEW_DEPENDENT_IMAGE_ERROR_LOD_PRIOR_ART_DELTA_20261229.md).
+
 Updated 2026-12-28. The view-dependent exact-budget endpoint selection proxy
 beat same-face stock in 40/40 (budget, view) cells on SSE, SSIM, FLIP and XOR
 at exact face counts, but sampled surface distance/normal checks passed in only
