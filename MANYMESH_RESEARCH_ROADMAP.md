@@ -1,4 +1,11 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-31 (latest). A stage-relative geometric penalty
+`lin/max|lin| + 5*(D/Dmin) + 0.5*(N/Nmin)` matches the Monkey regularization
+result (32/40 all-check cells, SSE 40/40, normal 40/40, distance 34/40, mean
+SSE -44.4%) but gives 0/40 all-check cells on torus and rounded_cube and can
+overwhelm small linear terms there. Exploratory only; no candidate cleared. See
+the [relative-penalty result](tools/mmtrain/ENDPOINT_RELATIVE_PENALTY_RESULT_20261231.md).
+
 Updated 2026-12-31 (later). A relative geometric-cost cap on
 `Dsum/Dmin + Nsum/Nmin` is feasible in 40/40 Monkey cells with 38-40/40 SSE
 wins but passes continuous distance in only 16-17/40; the individual D and N

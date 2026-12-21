@@ -1,5 +1,15 @@
 ﻿# ManyMesh Research Status
 
+**Relative-scaled geometric penalty for in-view selection (2026-12-31).** A
+stage-relative rule `lin/max|lin| + 5*(D/Dmin) + 0.5*(N/Nmin)` reproduces the
+Monkey regularization result without max-scale constants: 40/40 strict SSE
+wins (39/40 at <=95%), continuous normal 40/40, distance 34/40, all checks
+32/40 (8, 8, 7, 7, 2 by budget), mean SSE -44.4%. On torus and rounded_cube it
+gives 0/40 all checks (distance 6, normal 20) and at rounded_cube 0-6 the
+penalty overwhelms the linear terms (mean SSE +270.6%). Exploratory only; no
+candidate cleared. See the
+[result](tools/mmtrain/ENDPOINT_RELATIVE_PENALTY_RESULT_20261231.md).
+
 **Relative geometric-cost cap for in-view selection (2026-12-31).** A
 scale-free cap `G <= (1+eps) G_min` on `G = Dsum/Dmin + Nsum/Nmin` is feasible
 in 40/40 Monkey cells for eps 0.05-0.4 and keeps 38-40/40 strict SSE wins, but

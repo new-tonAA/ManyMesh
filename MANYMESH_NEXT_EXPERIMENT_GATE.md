@@ -1,5 +1,13 @@
 # ManyMesh experiment gates
 
+**Relative-scaled geometric penalty for endpoint selection (2026-12-31).**
+Stage-relative penalties `lin/max|lin| + 5*(D/Dmin) + 0.5*(N/Nmin)` give 32/40
+all-check cells on Monkey (SSE 40/40, normal 40/40, distance 34/40, mean SSE
+-44.4%), matching the max-normalized penalty in scale-free form. On torus and
+rounded_cube they give 0/40 all checks (distance 6/40, normal 20/40) and a
++270.6% SSE regression at rounded_cube 0-6. Exploratory; no candidate cleared.
+See the [result](tools/mmtrain/ENDPOINT_RELATIVE_PENALTY_RESULT_20261231.md).
+
 **Relative geometric-cost cap for endpoint selection (2026-12-31).** With
 `G = Dsum/Dmin + Nsum/Nmin` and exact `G_min` per stage, a cap
 `G <= (1+eps) G_min` is feasible in 40/40 Monkey cells for eps 0.05-0.4 with
