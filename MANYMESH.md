@@ -1,5 +1,17 @@
 ﻿# ManyMesh Research Status
 
+**Coarse-budget Monkey endpoint stages after pillow repair (2026-12-31).**
+Removing the reversed-orientation duplicate-face pillow in 43 of 132
+meshoptimizer snapshots makes the whole Monkey grid from 7,872 to 3,942 faces
+valid (132/132 audited, 131/131 consecutive transitions eligible). On six
+clean coarse stage pairs (7,240-4,332 fine faces, 48 cells) the in-view
+exact-budget selection still beats repaired same-face stock on strict SSE in
+41/48 cells (plain linear) and 37/48 (relative penalty), but mean SSE change
+is only -1.05% to -3.46% and -0.88% to -2.46% by stage and the <=95% SSE check
+passes 7/48 and 4/48 cells (all checks 19/48 and 20/48). The large headroom of
+the 50-100% grid does not carry into coarse LOD budgets. See the
+[result](tools/mmtrain/ENDPOINT_COARSE_STAGE_RESULT_20261231.md).
+
 **Lower-budget exchange-lattice probe (2026-12-31).** The commuting-exchange
 decomposition extends to 25% faces on torus and rounded_cube (17 valid
 snapshots each, 16/16 eligible transitions, max side 13/16) but on Monkey
@@ -8,6 +20,8 @@ stops at 7,362 faces (46.8% of source): meshoptimizer LockBorder snapshots at
 valid snapshots below has three non-disk patches. The in-view selection
 evidence therefore covers only the upper budget half on the primary fixture.
 See the [result](tools/mmtrain/ENDPOINT_LOWER_BUDGET_RESULT_20261231.md).
+This blocker was later found to be a removable two-face pillow; see the
+pillow-repair coarse-budget entry above.
 
 **Relative-scaled geometric penalty for in-view selection (2026-12-31).** A
 stage-relative rule `lin/max|lin| + 5*(D/Dmin) + 0.5*(N/Nmin)` reproduces the

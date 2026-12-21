@@ -1,4 +1,13 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-31 (latest). Pillow repair on 43/132 meshoptimizer snapshots
+opens a valid 7,872-3,942-face Monkey grid (132/132 audited, 131/131 eligible
+consecutive transitions). Six coarse stages (48 cells) still favour in-view
+selection on strict SSE (41/48 linear, 37/48 relative) but only by -1% to
+-3.5% mean per stage; the <=95% SSE check passes 7/48 and 4/48 cells. The
+large upper-half-grid headroom does not reach coarse LOD budgets. Exploratory
+only; no candidate cleared. See the
+[coarse-stage result](tools/mmtrain/ENDPOINT_COARSE_STAGE_RESULT_20261231.md).
+
 Updated 2026-12-31 (latest). A lower-budget probe shows the exchange
 decomposition extends to 25% faces on torus and rounded_cube but on Monkey
 stops at 7,362 faces because meshoptimizer LockBorder snapshots at

@@ -1,12 +1,23 @@
 # ManyMesh experiment gates
 
+**Coarse-budget Monkey endpoint stages (2026-12-31).** Pillow repair (dropping
+the two reversed-orientation duplicate faces present in 43/132 meshoptimizer
+snapshots) yields a valid 7,872-3,942-face Monkey grid (132/132 audited,
+131/131 consecutive transitions eligible). Six clean coarse stages (48 cells)
+still show strict SSE wins in 41/48 (linear) and 37/48 (relative penalty), but
+mean changes are only -1% to -3.5% per stage and the <=95% SSE check passes
+7/48 and 4/48 cells; all checks 19/48 and 20/48. The large upper-half-grid
+headroom does not transfer to coarse LOD budgets. Exploratory only. See the
+[result](tools/mmtrain/ENDPOINT_COARSE_STAGE_RESULT_20261231.md).
+
 **Lower-budget exchange-lattice feasibility (2026-12-31).** The exchange
 decomposition reaches 25% faces on torus and rounded_cube (17 valid snapshots,
 16/16 eligible transitions each) but on Monkey stops at 7,362 faces:
 snapshots at 7,332-5,952 faces contain duplicate faces (one valid snapshot at
 6,132 inside the band) and all bridges across have three non-disk patches. No
 image evaluation was run at these new levels; reaching coarse LOD budgets
-needs a different simplification path or exchange construction. See the
+needs a different simplification path or exchange construction. Superseded
+later this date by pillow repair (coarse-budget entry above). See the
 [result](tools/mmtrain/ENDPOINT_LOWER_BUDGET_RESULT_20261231.md).
 
 **Relative-scaled geometric penalty for endpoint selection (2026-12-31).**
