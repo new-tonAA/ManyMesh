@@ -1,5 +1,14 @@
 # ManyMesh experiment gates
 
+**Second-asset surface feasibility sampling (2026-12-22).** Random exact-savings
+subset sampling (250 per stage) gives joint continuous-surface feasibility of
+0/250 (torus 0-12), 1/250 (torus 12-16, rounded_cube 6-7), 10/250
+(rounded_cube 0-6) and 15/250 (rounded_cube 7-16); only rounded_cube 6-7 had a
+sampled feasible subset with image gain. The static rule's transfer failure is
+dominated by lattice surface feasibility relative to stock. No candidate
+cleared. See the
+[feasibility result](tools/mmtrain/ENDPOINT_SECOND_ASSET_FEASIBILITY_RESULT_20261222.md).
+
 **Exchange-knapsack candidate card (2026-12-22).** Records the mechanism,
 guarantees, prior-art boundary, baselines and falsification gate for the
 exchange-knapsack approach. The static ico12 + N(0.01) rule passes the original

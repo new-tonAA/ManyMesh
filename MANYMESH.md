@@ -1,5 +1,15 @@
 ﻿# ManyMesh Research Status
 
+**Second-asset surface feasibility sampling (2026-12-22).** Over 250 random
+exact-savings subsets per stage, joint continuous-surface feasibility against
+the stock snapshot is 0/250 on torus 0-12, 1/250 on torus 12-16 and
+rounded_cube 6-7, 10/250 on rounded_cube 0-6 and 15/250 on rounded_cube 7-16;
+only rounded_cube 6-7 had a sampled feasible subset with image gain (-11.7%
+SSE, 7/8 wins). The transfer failure is dominated by exchange-lattice surface
+feasibility relative to stock, not only selector quality. No candidate cleared.
+See the
+[feasibility result](tools/mmtrain/ENDPOINT_SECOND_ASSET_FEASIBILITY_RESULT_20261222.md).
+
 **Exchange-knapsack candidate card (2026-12-22).** The strongest current
 mechanism (commuting-exchange decomposition + exact-savings knapsack) is
 recorded as a candidate card with state/operation, invariants, prior-art

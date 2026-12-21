@@ -1,5 +1,12 @@
 # ManyMesh: SIGGRAPH Research Roadmap
-Updated 2026-12-22 (latest). An exchange-knapsack candidate card records the
+Updated 2026-12-22 (latest). Random subset feasibility sampling on the second
+assets gives joint continuous-surface feasibility of 0-15 of 250 per stage
+(0/250 on torus 0-12), showing that transfer failure is dominated by lattice
+surface feasibility relative to stock; only one sampled feasible subset
+improved image SSE. No candidate cleared. See the
+[feasibility result](tools/mmtrain/ENDPOINT_SECOND_ASSET_FEASIBILITY_RESULT_20261222.md)
+and the earlier [candidate card](tools/mmtrain/EXCHANGE_KNAPSACK_CANDIDATE_CARD_20261222.md)
+entry on exchange-knapsack.
 mechanism, invariants, prior-art boundary, baselines and falsification gate;
 the static rule passes the original sampled gate 5/5 on Monkey but fails the
 continuous diagnostic (3/5) and transfer (0/40); not cleared. See the
