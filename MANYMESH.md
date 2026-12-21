@@ -1,5 +1,15 @@
 ﻿# ManyMesh Research Status
 
+**Dense Fibonacci-direction transfer probe (2026-12-22).** Replacing 12
+icosahedral directions by 48 Fibonacci-sphere directions (excluding directions
+within 2 degrees of the scoring diagonals), same frozen normal penalty and
+Monkey-pattern stages, gives 64 eligible cells with 47 strict SSE wins, 44 at
+<=95% SSE, 48 distance, 40 normal and 14 all-check cells (vs 48/45/40/24/16);
+torus surface passes rise but torus 4-8 wins only 1/8 SSE views and
+rounded_cube 4-8 fails continuous distance. Transfer remains partial; no
+candidate cleared. See the
+[result](tools/mmtrain/ENDPOINT_STATIC_FIBONACCI_TRANSFER_RESULT_20261222.md).
+
 **Monkey-pattern stage transfer probe (2026-12-22).** On stage paths matched to
 the Monkey construction (grid indices 0-2-4-8-11-15), the frozen static ico12
 + N(0.01) rule gives 48/64 strict SSE wins, 45/64 at <=95% SSE and 16/64

@@ -1,4 +1,11 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). Denser 48-direction Fibonacci sampling raises
+surface-constraint passes on the second assets (distance 48 vs 40, normal 40 vs
+24) but leaves overall transfer partial (47/64 strict SSE, 14/64 all-check
+cells); the static exchange-knapsack candidate remains not cleared. See the
+[Fibonacci transfer result](tools/mmtrain/ENDPOINT_STATIC_FIBONACCI_TRANSFER_RESULT_20261222.md)
+and [pattern transfer result](tools/mmtrain/ENDPOINT_STATIC_MULTIVIEW_TRANSFER_PATTERN_RESULT_20261222.md).
+
 Updated 2026-12-22 (latest). With Monkey-pattern stage widths, the frozen
 static ico12 + N(0.01) rule gives 48/64 strict SSE wins, 45/64 at <=95% SSE
 and 16/64 all-check cells on torus and rounded_cube (two middle rounded_cube

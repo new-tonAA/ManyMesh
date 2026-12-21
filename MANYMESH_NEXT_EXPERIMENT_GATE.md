@@ -1,5 +1,14 @@
 # ManyMesh experiment gates
 
+**Dense Fibonacci-direction transfer probe (2026-12-22).** With 48
+Fibonacci-sphere directions (excluding within 2 degrees of scoring diagonals),
+frozen 0.01 normal penalty and Monkey-pattern stages, 64 eligible cells give
+47 strict SSE wins, 44 at <=95% SSE, 48 distance, 40 normal and 14 all-check
+cells; torus surface passes improve but image wins remain weak on torus 4-8
+(1/8) and rounded_cube 4-8 fails continuous distance. Transfer remains partial;
+no candidate cleared. See the
+[result](tools/mmtrain/ENDPOINT_STATIC_FIBONACCI_TRANSFER_RESULT_20261222.md).
+
 **Monkey-pattern stage transfer probe (2026-12-22).** With stage widths matched
 to the Monkey construction (indices 0-2-4-8-11-15), the frozen static ico12 +
 N(0.01) rule gives 48/64 strict SSE wins, 45/64 at <=95% SSE and 16/64
