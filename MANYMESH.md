@@ -1,5 +1,17 @@
 ﻿# ManyMesh Research Status
 
+**Endpoint exchange structure and in-view selection on two more assets
+(2026-12-30).** On torus (1,152 faces) and rounded_cube (1,200 faces), 17
+meshoptimizer snapshots per asset gave valid commuting-exchange decompositions
+on all five frozen stage pairs (zero reversed-winding reuse, every side <=128,
+all patch disks valid). In-view exact-budget knapsack selection beat the
+same-face meshopt snapshot on strict SSE in 39/40 cells (mean change -16.0% to
+-72.6% by stage), 37/40 at <=95% SSE, with SSIM/FLIP/XOR no worse in 38/36/38
+cells; sampled distance and normal checks passed in only 16 and 14 cells (all
+six checks 6/40). The structural decomposition and image signal are therefore
+not Monkey-specific; the constraint and deployment gaps remain. No candidate is
+cleared. See the [protocol and result](tools/mmtrain/ENDPOINT_SECOND_ASSET_RESULT_20261230.md).
+
 **Runtime shape of per-view stage selection (2026-12-29).** Per-view selection
 of one stage rasters the fine snapshot plus added patch faces (1.09–1.24× one
 fine snapshot) and a source reference (1×), 2.09–2.77× total at selection

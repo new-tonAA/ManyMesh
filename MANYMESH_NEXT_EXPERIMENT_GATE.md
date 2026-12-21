@@ -1,5 +1,15 @@
 # ManyMesh experiment gates
 
+**Endpoint second-asset probe (2026-12-30).** On torus and rounded_cube the
+17-snapshot grid gave valid commuting-exchange stage decompositions (five
+pairs; max side <=128; zero reversed reuse). In-view exact-budget selection won
+strict SSE in 39/40 cells (37/40 at <=95%), but sampled distance/normal passed
+in 16/14 cells and all six checks in 6/40. The decomposition and image signal
+are not Monkey-specific; constraint handling, deployable evaluation, prior-art
+review and held-out assets remain open. No candidate is cleared. See the
+[protocol](tools/mmtrain/ENDPOINT_SECOND_ASSET_PROTOCOL_20261230.md) and
+[result](tools/mmtrain/ENDPOINT_SECOND_ASSET_RESULT_20261230.md).
+
 **Endpoint runtime selection cost account (2026-12-29).** Per-view stage
 selection needs the fine snapshot plus added patch faces (1.09–1.24× a fine
 rasterization) and a source reference pass (1×), total 2.09–2.77× at selection

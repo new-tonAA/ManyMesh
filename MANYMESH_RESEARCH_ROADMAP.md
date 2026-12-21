@@ -1,4 +1,14 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-30. On two more repository assets (torus 1,152 faces,
+rounded_cube 1,200 faces), the 17-snapshot meshoptimizer grid produced valid
+commuting-exchange decompositions for all five frozen stage pairs and the
+in-view exact-budget selection won strict SSE in 39/40 cells (mean -16% to
+-73% per stage), but sampled surface checks still passed in only 16/14 cells
+and all six checks in 6/40. The decomposition and image signal generalize past
+Monkey; constraint handling, deployment, prior-art review and held-out assets
+remain open and no candidate is cleared. See the
+[second-asset result](tools/mmtrain/ENDPOINT_SECOND_ASSET_RESULT_20261230.md).
+
 Updated 2026-12-29. An exploratory grid of normalized linear N/D geometric
 penalties on in-view exact-budget selection kept 40/40 image-metric wins but
 passed all six per-cell checks in only 9-12 of 40 cells; that fixed linear
