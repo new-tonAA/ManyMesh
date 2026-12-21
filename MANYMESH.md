@@ -1,1354 +1,1675 @@
-# ManyMesh research status
-
-Updated 2026-12-14. **No SIGGRAPH-ready contribution is established.** The
-current cluster cuts lose to matched-face QEM and meshoptimizer controls, and
-no tested optimization has passed its strongest-baseline gate. The FSR1
-comparison that framed the last phase used a full-resolution reference. On the
-same cohort the upscaler's own MSE was 22 to 406 times the LOD residual. The
-standard per-asset ranking matched native sampling in five of 21 assets.
-
-**Moving-camera TAAU screen (2026-12-18):** a 48-sample Bronze path with
-matched 922-face cuts left ManyMesh 12.35 dB and 0.00353 LDR-FLIP behind
-meshoptimizer under native MSAA; under TAAU at 0.75 scale it remained 12.07 dB
-and 0.00388 LDR-FLIP behind. This one-asset screen does not pass the
-quality-constrained-cost gate. See the [screen and reproduction scripts]
-(tools/mmtrain/FILAMENT_TAAU_MOTION_SCREEN_20261218.md).
-
-## One active direction: quality-constrained cost-aware cuts
-
-This is a performance-first research line: the objective is to remove GPU,
-vertex, or transfer work while keeping the rendered result inside a declared
-quality floor. CUDA and a neural network are not prerequisites for this line;
-the current implementation is a renderer-independent selector over an existing
-meshoptimizer hierarchy. A phone measurement is still required before any
-mobile claim.
-
-The project has one remaining performance hypothesis, not two competing
-branches. Keep the official meshoptimizer v1.3 hierarchy and legal group
-boundaries fixed, then choose the runtime cut by measured marginal quality per
-cost. The controller must meet a held-out LDR-FLIP, silhouette, SSIM, and
-topology floor while reducing complete GPU time or vertex/triangle bandwidth
-against the unmodified v1.3 cut. CPU/software timing, equal static faces, and
-offline quota replays are development diagnostics only; they cannot pass the
-gate. A real hardware GPU is required for the performance claim, and a phone
-is required before making a mobile claim. If no cost reduction survives the
-floor on untouched assets, this candidate closes and the repository remains a
-benchmark/negative-result study.
-
-A research-only compact vertex-layout control halved the resident vertex bytes
-with 12-byte `u16` position plus octahedral-normal records, but it was 3.91%
-slower on the 22,500-instance armchair stress and neutral (-0.09%) on bronze.
-Its decoded image stayed close to float32, so the failure is decode cost rather
-than quantization quality; it is closed as a standalone performance method.
-See the [compact layout screen](tools/mmgeo/COMPACT_VERTEX_LAYOUT_SCREEN_20261205.md).
-
-An isolated sensitivity prepass now derives the source-retention rule instead
-of naming an asset after scoring. On a fixed 200-instance dense scene, the
-generated policy was 5.36% and 8.18% faster in two long repeats, with 0.0083 dB
-lower PSNR and +0.000050 FLIP. This passes the local development gate only;
-the pool is reused and complete selection/upload/frame cost plus independent
-asset confirmation remain open. See the [policy screen]
-(tools/mmgeo/SCALE_SENSITIVITY_MIX_POLICY_SCREEN_20261205.md) and the earlier
-[exploratory screen](tools/mmgeo/SCALE_SENSITIVITY_MIX_EXPLORATORY_SCREEN_20261205.md).
-
-The first transfer check on the independent `display-wall` scene did not pass.
-The default calibration rule was 5.74% faster in a short run but lost 0.070317
-dB PSNR and added 0.0003726 FLIP. A predeclared absolute FLIP floor of 0.000100
-recovered the image margins, yet its two long repeats measured -4.7552% and
--5.4837% GPU p50, so the 5% cost gate is inconclusive. This keeps the line in
-development: the next run must use a new licensed split and complete
-selection/upload/presentation accounting. See the [display-wall transfer
-screen](tools/mmgeo/SCALE_SENSITIVITY_DISPLAY_WALL_TRANSFER_20261205.md).
-
-The next controlled extension makes the sensitivity rule scale-aware instead
-of retaining an entire asset at source. With a frozen projected-area exponent
-of 2 and the same `0.000100` FLIP floor, display-wall improved to 7.41% and
-6.86% faster in two long repeats, with -0.010944 dB PSNR and +0.00006450 FLIP.
-The identical rule reduced to the failed default on layered-aisles (all caps
-were 0.48), where the quality floor failed. This is one positive development
-scene, not a generalization or SIGGRAPH pass. See the [area-policy screen]
-(tools/mmgeo/SCALE_SENSITIVITY_AREA_POLICY_SCREEN_20261205.md).
-
-The true cross-scene check is negative: a policy derived from mixed-scale and
-applied unchanged to display-wall was 6.30% faster in a short run but lost
-0.066155 dB PSNR and added 0.00035373 FLIP. The display-wall gain therefore
-requires scene-local calibration and is not held-out evidence.
-
-Forcing unseen assets to source restored the cross-scene image margin, but its
-two long timing repeats were -7.69% and -3.21%, so the safe fallback is not a
-cost pass. Allowing only the small unseen WaterBottle to coarse-render was just
--1.04% faster and added 0.00006192 FLIP; face count is not a reliable fallback.
-
-The geometry-only follow-up uses source/cluster2 triangle-area loss and a
-conservative calibration envelope, including for unseen assets. It transfers
-the image floor to both scenes, but not the cost floor: display-wall measured
--4.84%/-7.00% and layered-aisles +0.23%/-1.23% in long repeats. See the
-[geometry proxy screen](tools/mmgeo/GEOMETRY_PROXY_POLICY_SCREEN_20261205.md).
-
-Adding isolated source-versus-cluster2 GPU p50 as a safety feature did not fix
-scene cost: the display-wall short control was -6.91%, while layered-aisles
-long repeats were -3.42% and -4.46%. The image floor remained stable, so this
-closes isolated-asset cost as an adequate predictor of mixed-scene performance.
-
-A scene-level marginal screen then measured one-asset-at-a-time cluster2 cuts.
-Six of seven assets were slower; the only near-neutral asset was ToyCar. A
-Cesium exclusion control preserved quality but reached only -3.22%/-4.52% in
-two long repeats. The combined cut is non-additive because split draws must be
-amortized. See the [scene marginal cost screen]
-(tools/mmgeo/SCENE_MARGINAL_COST_SCREEN_20261205.md).
-
-The follow-up enumerated all 128 joint subsets rather than adding those
-marginals. A four-asset cut passed the image margins, but its two long Iris Xe
-repeats were only -1.49% and -6.18% GPU p50. The 5% gate therefore remains
-closed; the short -17.11% screen is not a performance claim. See the [joint
-frontier screen](tools/mmgeo/SCENE_JOINT_FRONTIER_SCREEN_20261205.md).
-
-The corrected fair-normal global-chain preflight is now closed as well. On the
-cabinet it reached only 13,566/15,668 faces and was 0.27% faster than the
-same-face meshoptimizer control in the offscreen GPU pass; on the armchair it
-was +0.0019 dB PSNR but slightly worse FLIP and only 0.53% faster; bronze had
-no legal simplified level. These are not complete-frame or held-out results,
-and none reaches the 5% cost gate. See the [fair-normal chain report]
-(tools/mmgeo/GLOBAL_CHAIN_FAIR_NORMAL_PREFLIGHT_20261205.md).
-
-A global-parent representation diagnostic was then validated independently:
-the parent reproduced the matched armchair cut but was rejected at the same
-50% target on bronze ray and Chinese cabinet because exact boundary/topology
-checks failed. Its 0.33% armchair GPU-p50 difference is not a cost win. See the
-[validated global-root screen](tools/mmgeo/GLOBAL_ROOT_VALIDATED_HARDWARE_SCREEN_20261205.md).
-
-A follow-up global-context DAG preflight applied whole-mesh context at every
-level instead of adding one global root. At the exact 1,337-face armchair
-budget it remained 6.3208 dB below meshoptimizer and 2.88% slower in the Iris
-Xe GPU pass; a topology-only diagnostic was still 6.1594 dB below and 2.81%
-slower. Both variants are closed, so this is not a second active branch. See
-the [global-context DAG receipt](tools/mmgeo/GLOBAL_CONTEXT_DAG_PREFLIGHT_20261205.md).
-
-A requested multi-level global-root fallback chain was also screened against
-the same armchair control. Only the first 1,337-triangle parent passed the
-existing topology/boundary gate; it was byte-identical to the validated
-single-parent cut, with identical PSNR/SSIM/FLIP/silhouette and +0.10% GPU p50.
-The chain is closed and is not a second active branch. See the [fallback-chain
-receipt](tools/mmgeo/GLOBAL_ROOT_CHAIN_PREFLIGHT_20261205.md).
-
-The chart-domain merge preflight then changed hierarchy geometry by joining
-same-material chart components within a world-space distance, with a bounded
-mutual-nearest control. At the frozen 1,337-face armchair cut, the best
-distance closure reached 35.8354 dB PSNR and 0.131589 ms GPU p50 versus the
-39.1457 dB / 0.125990 ms meshoptimizer control; the bounded pairing reached
-32.7622 dB / 0.129245 ms. A pure-QEM unsplit diagnostic reached 36.2710 dB /
-0.130182 ms. All three missed the quality floor and were slower, so chart-domain
-merging is closed and no prototype/API change remains. See the [chart-domain
-preflight](tools/mmgeo/CHART_DOMAIN_MERGE_PREFLIGHT_20261214.md).
-
-A follow-up combined the closed cross-chart construction with the
-`quality-first` simplifier ranking. It reached 37.5014 dB at the frozen
-1,337-face armchair cut, still 1.6444 dB below meshoptimizer, with higher FLIP
-and silhouette error and 4.53% slower GPU p50. The small +0.17 dB recovery
-over unsplit charts does not reopen either mechanism. See the [quality-first
-screen](tools/mmgeo/UNSPLIT_QUALITY_FIRST_ARMCHAIR_SCREEN_20261205.md).
-
-The chain CLI also had a concrete option-wiring bug: `--corner-seam` was not
-being copied into `SimplifyOptions::cornerSimplify` in chain mode, although the
-DAG path already did so. The fix is retained, but the corrected chain-plus-
-corner configuration is not a method: it gains 2.058 dB and 0.21% GPU p50 on
-the 1,471-face armchair cut, loses 2.079 dB and 0.53% GPU p50 on bronze at 922
-faces, and is mixed at the lower armchair budget. See the [wiring screen]
-(tools/mmgeo/GLOBAL_CHAIN_CORNER_FIX_SCREEN_20261205.md).
-
-The earlier FSR1 final-image fitting and differentiable fixed-topology/DAG
-experiments remain in this document as dated negative controls. They are not
-parallel active directions and are not a SIGGRAPH contribution claim.
-
-A new fixed-topology control starts from strong meshoptimizer cuts and fits only
-their vertex positions offline with the existing CPU projective-RGB optimizer.
-It improves same-face LDR-FLIP on the armchair at 699 and 937 faces, but the
-699-face result remains 2.344 dB below the unfit 937-face cut and is 12.3%
-worse in mean FLIP. The Iris Xe screen therefore shows no lower-face
-quality/cost Pareto win. This is a useful feasibility result, not a second
-branch or a SIGGRAPH claim; details and hashes are in the [hardware screen]
-(tools/mmtrain/FIXED_LOD_PROJECTIVE_FIT_HARDWARE_SCREEN_20261204.md).
-
-The first exported cut from the quality-floor selector was also checked on the
-same development armchair. Its original receipt used zero normals for the
-source/control and is therefore not a valid lit-image comparison; it is kept
-only as an audit trail. The proxy selector remains closed, and only a future
-selector backed by measured per-view quality and complete cost can reopen the
-line. See the [superseded selector hardware recheck]
-(tools/mmgeo/QUALITY_FLOOR_SELECTOR_HARDWARE_RECHECK_ARMCHAIR_20261204.md)
-and the corrected [normal-parity frontier preflight]
-(tools/mmgeo/NODE_QUALITY_FRONTIER_PREFLIGHT_20261204.md).
-
-The same proxy was then checked on `bronze_ray_statue`: its 882-face cut was
-only 1.55% faster than the 922-face meshoptimizer cut, while losing 25.08 dB
-PSNR and increasing FLIP by 20.1x. This closes the proxy across two development
-assets, not just armchair. See the [cross-asset recheck]
-(tools/mmgeo/QUALITY_FLOOR_SELECTOR_HARDWARE_RECHECK_CROSS_ASSET_20261204.md).
-
-The fixed-topology projective fitter was also screened on bronze ray. Its CPU
-proxy improved by +1.47/+1.65 dB, but the Iris Xe raster result regressed by
-0.40/1.39 dB and worsened FLIP at both 716- and 744-face cuts. This closes the
-current fitting configuration across three development assets; CPU proxy gains
-cannot substitute for hardware quality. See the [cross-asset fitting screen]
-(tools/mmtrain/FIXED_LOD_PROJECTIVE_FIT_CROSS_ASSET_HARDWARE_20261204.md).
-
-The next implementation uses a worst-view quality floor rather than one
-scalar threshold: a candidate cut is admitted only when every frozen
-calibration view remains within its LDR-FLIP, silhouette, SSIM, and topology
-margins. The selector contract and smoke test are documented in the
-[multi-view selector report](tools/mmgeo/MULTIVIEW_QUALITY_FLOOR_SELECTOR_20261204.md).
-This is an unvalidated mechanism until it has measured quality and complete
-hardware cost on untouched assets.
-
-The first complete per-node measurement plumbing now exists for the saved
-armchair DAG: all 159 node targets produced legal whole-asset cuts and were
-scored over three Iris Xe/D3D12 views. The stored 1,337-face cut remained far
-behind the normal-parity meshoptimizer control (32.82 versus 39.15 dB PSNR,
-+0.00523 mean FLIP, and +7.87% p50 GPU time). An older zero-normal receipt is
-not comparable and is excluded. This is a negative preflight for the
-existing ManyMesh hierarchy, not a test of the still-open official-hierarchy
-controller. See the [per-node frontier preflight]
-(tools/mmgeo/NODE_QUALITY_FRONTIER_PREFLIGHT_20261204.md).
-
-The pinned upstream ClusterLOD demo has now been instrumented in a research
-copy to export its groups, refinement links, clusters, and hierarchy nodes.
-Its native level-one cut was 2.995 dB below the normal-parity 1,337-face
-meshoptimizer control and 6.77% slower. This supplies the official-hierarchy
-input artifact, but not yet a quality-aware mixed-cut result. On this asset the
-exported graph is a whole-asset level chain, so it does not yet expose legal
-spatial mixed cuts; a spatially partitioned, crack-free hierarchy is a
-prerequisite. See the [official ClusterLOD preflight]
-(tools/mmgeo/OFFICIAL_CLUSTERLOD_LEVEL_PREFLIGHT_20261204.md).
-
-The first Iris Xe/D3D12 hardware quality-cost curve also closes the tested
-threshold/ratio implementation: at 2,756 faces it measured 0.0483 ms with
-32.25 dB PSNR for ManyMesh versus 0.0512 ms and 45.25 dB for same-face
-meshoptimizer. The small time difference fails the fixed quality floor by a
-large margin. The open question therefore requires a different selection
-mechanism, not another threshold or ratio sweep. See the
-[hardware quality-cost control](tools/mmgeo/HARDWARE_QUALITY_COST_CURVE_20261204.md).
-
-The three-view Iris Xe calibration confirms the same decision under a
-worst-view floor: the ratio cut averaged 31.3629 dB versus meshoptimizer's
-45.6920 dB at identical 2,756 faces, with effectively equal GPU p50. This is
-still one reused development asset and is not held-out evidence. See the
-[multi-view hardware calibration](tools/mmgeo/MULTIVIEW_HARDWARE_QUALITY_FLOOR_CALIBRATION_20261204.md).
-On a second CC-BY development asset, GlassBrokenWindow, a 487-face ManyMesh
-cut scored 38.8077 dB versus 41.2896 dB for same-face meshoptimizer and was
-2.15% slower after matched area-weighted normals. This cross-asset screen also
-fails the quality floor; it is not held-out confirmation. See the
-[cross-asset hardware screen](tools/mmgeo/MULTIVIEW_HARDWARE_CROSS_ASSET_20261204.md).
-The historical 491-face CPU exception was rechecked under the same hardware
-protocol and also lost by 2.71 dB mean PSNR, closing that narrow exception.
-An index-cache reorder of the stock 491-face meshoptimizer cut preserved every
-quality metric but was 0.73% slower in the longer Iris Xe screen, so this local
-performance control is also closed. See the [reorder screen](tools/mmgeo/INDEX_CACHE_REORDER_SCREEN_20261204.md).
-
-Static batching was then tested on the existing three mixed-scene layouts with
-the geometry and transforms held fixed. It reduced seven asset-group draws to
-one, but median Iris Xe/D3D12 GPU time increased 3.48% for the source arm and
-2.22% for the depth-2 cluster arm; paired PSNR/SSIM/FLIP stayed numerically
-unchanged. This closes draw-count-only batching as a method. See the
-[static batching screen](tools/mmtrain/STATIC_BATCHING_SCREEN_20261204.md).
-A second isolation screen split the same 1,337-face armchair geometry into 33
-draws versus one assembled draw; the repeated p50 difference was only 0.26%.
-This gives no evidence for a global-root draw-count win. See the
-[global-root proxy](tools/mmgeo/MULTIDRAW_GLOBAL_ROOT_PROXY_CHINESE_ARMCHAIR_20261204.md).
-
-The BC-18 global-locked construction was then measured under the same Iris
-Xe/D3D12 offscreen harness at 6,204 faces on `rock_09`. Repeated p50 GPU-pass
-time was 3.16% to 5.12% slower than the official cluster v1.3 cut, while mean
-PSNR was 0.1721 dB lower and mean SSIM was lower. Its small FLIP and silhouette
-improvements did not satisfy the all-metric quality floor, so this offline
-quality construction is closed as a performance candidate. The harness is not
-a complete-frame measurement. See the [BC-18 hardware screen](tools/mmgeo/BC18_GLOBAL_LOCKED_HARDWARE_SCREEN_20261204.md).
-
-A lossless MMB node-order screen also failed as a stable streaming method:
-level-major order reduced fetched bytes on some 4 KiB pages, but the median
-change was only -4.25% across 10 graphs and 0% at the default 64 KiB page size,
-with regressions on smaller graphs. The binary parser and page decoder accepted
-the reordered files, but no hardware network gain is claimed. See the [MMB
-page-locality screen](tools/mmgeo/MMB_PAGE_LOCALITY_SCREEN_20261204.md).
-
-The next cost proxy also failed to expose a free win: exact unique canonical
-vertex counts were added to triangle/binning work for legal accumulated-error
-cuts. On three reusable graphs, every threshold remained on the error/triangle/
-vertex frontier, so no stored cut was strictly dominated. This closes the
-same-tree vertex/binning proxy before hardware timing; it does not prove that
-the hierarchy is hardware-optimal. See the [vertex/binning frontier screen](tools/mmgeo/CUT_VERTEX_BIN_FRONTIER_20261204.md).
-
-BC-20 then tested the stronger boundary-locked global solver at lower face
-budgets. On `rock_09`, reducing 0.58% of faces lost 0.196 dB mean PSNR and
-was 2.78% slower; reducing 2.51% lost 0.375 dB and was 3.51% slower. The
-unrestricted whole-mesh meshoptimizer control retained the quality-cost trade,
-so this does not advance the locked ManyMesh construction. See the [BC-20 result](tools/mmtrain/BASE_CUT_BC20_RESULT_20261204.md).
-The same mechanism across the eight BC-16 development assets passed the full
-quality/cost gate on only 1/8 assets; the locked arm averaged −0.562 dB PSNR
-while reducing GPU-pass p50 by 4.86%. This closes the tested lower-budget
-boundary-locked mechanism as a stable candidate. See the [cross-asset BC-20 screen](tools/mmtrain/BASE_CUT_BC20_CROSS_ASSET_20261204.md).
-
-An exhaustive one-step local-parent screen on the saved Pirate and Monkey DAGs
-also found no escape: all 20 legal parent replacements missed the same-face
-meshoptimizer quality/cost floor (0/20 passed). This closes local coarsening of
-the existing hierarchy; it does not close a new hierarchy construction. See
-the [cross-asset parent-coarsening screen](tools/mmgeo/LEGAL_PARENT_COARSENING_CROSS_ASSET_20261204.md).
-
-The first new-asset screen extends the same protocol to the frozen PolyHaven
-`bronze_ray_statue` pool entry. After correcting normal parity, the 922-face
-ManyMesh cut was 1.66% slower in the offscreen p50 and lost 7.3305 dB mean
-PSNR and 0.001585 mean LDR-FLIP to meshoptimizer; the two legal 906-face parent
-alternatives also failed the declared gate. This is new-asset development
-evidence, not the final held-out confirmation study. See the
-[bronze-ray hardware screen](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_BRONZE_RAY_20261205.md).
-
-The same screen on a different PolyHaven furniture asset, `chinese_armchair`,
-also failed after the same normal-parity correction: at 1,337 matched faces,
-ManyMesh was 4.16% slower and lost 5.8709 dB mean PSNR and 0.004368 mean
-LDR-FLIP. None of its 22 legal local
-parents passed. This is still new-asset development evidence, but it makes a
-single-model explanation less plausible. See the
-[armchair hardware screen](tools/mmgeo/MULTIVIEW_HARDWARE_UNTOUCHED_CHINESE_ARMCHAIR_20261205.md).
-
-A preregistered multi-budget extension then tested coarser legal cuts on the
-same armchair DAG. Ratios 0.55, 0.60, and 0.65 all remained slower than the
-1,337-face meshoptimizer control; the best image trade (ratio 0.65) was still
-0.3982 dB lower in mean PSNR and 5.63% slower. This closes the tested uniform
-ratio extension rather than just the matched 0.55 cut. See the
-[multi-budget ratio report](tools/mmgeo/MULTIVIEW_HARDWARE_RATIO_EXTENSION_CHINESE_ARMCHAIR_20261204.md).
-
-An exhaustive single-node neighborhood around that armchair cut then forced
-all 150 DAG nodes one at a time and measured each resulting legal whole-scene
-cut. None met the quality floor; the fastest was still 2.49% slower than
-meshoptimizer and the best PSNR candidate was 1.58 dB behind. This closes
-local selection changes around the current hierarchy, without pretending that
-whole-scene losses are additive per node. See the
-[forced-node neighborhood report](tools/mmgeo/FORCED_NODE_NEIGHBORHOOD_CHINESE_ARMCHAIR_20261205.md).
-
-A genuinely different 64/64 cluster partition also failed on the armchair:
-at the same 1,337 faces it scored 32.40 dB mean PSNR and was 4.83% slower than
-meshoptimizer, 0.88 dB below the corrected default 128/128 cut. Cluster
-size alone is therefore closed as a rescue mechanism. See the
-[64/64 cluster control](tools/mmgeo/MULTIVIEW_HARDWARE_CLUSTER64_CHINESE_ARMCHAIR_20261205.md).
-
-The finite cluster-limit check is now complete. A 32/32 partition produced an
-exact 1,337-face cut but still scored 32.4005 dB and was 3.39% slower than
-meshoptimizer; a 256/256 partition selected 1,335 faces and therefore failed
-the matched-face eligibility check. Together with the default 128/128 and
-64/64 runs, this closes the tested cluster-size grid rather than merely one
-setting. See the [32/32 and 256/256 screen](tools/mmgeo/MULTIVIEW_HARDWARE_CLUSTER32_256_CHINESE_ARMCHAIR_20261205.md).
-
-The stock normal-cone clustering option was also screened at an exact 1,335
-faces with matched normals. It remained 5.8005 dB below meshoptimizer and was
-1.60% slower, so cone weighting is closed as a baseline rather than a method.
-See the [cone-weight control](tools/mmgeo/MULTIVIEW_HARDWARE_CONE_WEIGHT_CHINESE_ARMCHAIR_20261206.md).
-
-A frozen parent-grouping screen on the same armchair then tested
-`dag-group=2,4,8,16` with the 128/128 cluster limits unchanged. Every variant
-exported the same normalized 1,337-face geometry as the saved `dag-group=8`
-cut, so the static quality result is unchanged and the serialized MMB byte
-difference is not a GPU or mobile measurement. This closes grouping-only
-construction for the asset; see the [grouping screen](tools/mmgeo/DAG_GROUPING_ARMCHAIR_SCREEN_20261205.md).
-
-A contour-aware exact-budget selector was then screened on the same saved DAG.
-It improved the weak ManyMesh cut by about 5.22 dB PSNR and lowered FLIP, but
-still lost 0.6556 dB to meshoptimizer, worsened silhouette XOR by 0.000392,
-and was 5.30–6.88% slower in two offscreen GPU runs. Close this fixed
-grazing-normal proxy configuration; it is a signal for future construction
-work, not a passed method. See the [contour-aware screen](tools/mmgeo/CONTOUR_AWARE_DAG_ARMCHAIR_SCREEN_20261205.md).
-
-The follow-up exhaustive one-node neighborhood around that contour cut found
-150 legal forced outputs, but only 31 were exactly 1,337 faces and all 31 were
-the same normalized geometry. The remaining 119 were budget-ineligible; among
-the eligible rows, 0/31 passed the full quality floor and 0/31 passed the
-5%-lower GPU-cost gate. This closes local selector changes on the fixed DAG;
-the next candidate must rebuild hierarchy geometry or introduce a measured
-tile-aware cost model. See the [contour neighborhood screen](tools/mmgeo/CONTOUR_AWARE_NEIGHBORHOOD_ARMCHAIR_SCREEN_20261205.md).
-
-A bounded multi-node oracle then generated 64 distinct, exact-1,337-face
-composites from the same DAG. None passed the quality floor; the best PSNR was
-33.9426 dB versus meshoptimizer's 39.1457 dB, and the fastest candidate was
-1.55% slower. This closes finite single- and multi-node reallocation on the
-saved hierarchy. The next experiment must construct different hierarchy
-geometry or use a measured tile-aware construction objective. See the
-[multi-node composite screen](tools/mmgeo/MULTINODE_COMPOSITE_ARMCHAIR_SCREEN_20261206.md).
-
-A research-only tile-aware grouping policy then organized adjacent children by
-projected 16x16 tile footprint over three frozen views. It changed the graph
-and MMB hashes but produced the same canonical 1,337-face triangle set and
-identical image metrics as the baseline; its Iris Xe p50 was 3.58% slower than
-meshoptimizer. This closes grouping-only tile awareness. The next candidate
-must change parent geometry or cluster construction itself. See the [tile-aware
-grouping screen](tools/mmgeo/TILE_AWARE_GROUPING_ARMCHAIR_SCREEN_20261206.md).
-
-The first construction change after those controls allowed meshoptimizer's
-partition to cross UV/normal chart seams (`splitCharts=0`). On the same armchair
-it changed the graph from 150 nodes to 81, recovered 4.0525 dB mean PSNR over
-the weak ManyMesh cut, and reduced mean LDR-FLIP. It still lost 1.8184 dB to
-same-face meshoptimizer and was 4.19% slower on Iris Xe (0/1 quality-plus-cost
-passes). Close this configuration; it is evidence that hierarchy geometry
-matters, not a validated method. See the [unsplit-chart screen](tools/mmgeo/UNSPLIT_CHARTS_ARMCHAIR_SCREEN_20261206.md).
-
-A separate cache-scan construction then optimized the triangle order for the
-vertex cache and grouped consecutive triangles with `buildMeshletsScan`. It
-changed the graph again, but the 1,337-face cut lost 5.8751 dB mean PSNR to
-meshoptimizer and was 1.55% slower on Iris Xe (0/1 quality-plus-cost passes).
-Close scan construction and keep the greedy builder as the default. See the
-[cache-scan screen](tools/mmgeo/CACHE_SCAN_CLUSTER_ARMCHAIR_SCREEN_20261207.md).
-
-The frozen `splitCharts=0` construction was then transferred to untouched
-`bronze_ray_statue`. It lost 7.8963 dB mean PSNR to meshoptimizer and another
-0.5657 dB relative to that asset's default ManyMesh cut; its 0.28% p50 speed
-advantage was below the 5% gate. This closes chart crossing as a transferable
-method rather than a general performance contribution. See the [bronze-ray
-transfer screen](tools/mmgeo/UNSPLIT_CHARTS_BRONZE_RAY_TRANSFER_20261208.md).
-
-The frozen projected-tile parent grouping was also transferred to bronze ray.
-It changed the DAG but lost 7.6864 dB mean PSNR to meshoptimizer and was 1.92%
-slower on Iris Xe (0/1 quality-plus-cost passes). Close tile-aware grouping as
-a transferable method; projected tile unions alone are not a quality-preserving
-cost model. See the [tile-aware transfer screen](tools/mmgeo/TILE_AWARE_GROUPING_BRONZE_RAY_TRANSFER_20261208.md).
-
-An overdraw-aware triangle reorder was then tested before greedy meshlet
-construction on both assets. It produced byte-identical DAGs and selected PLYs
-to the already-closed unsplit-chart construction, so its quality/cost receipts
-were unchanged and both gates remained 0/1. Close it as a no-op; the research
-flag remains off by default. See the [overdraw screen](tools/mmgeo/OVERDRAW_CLUSTER_TRANSFER_SCREEN_20261209.md).
-
-A frozen multi-budget frontier now compares the default DAG against stock
-meshoptimizer at four actual face counts on both development assets. Across
-eight matched pairs, ManyMesh is 2.10--11.40 dB lower in mean PSNR; it is never
-5% faster, and it is slower in five of eight pairs. The closest point (the
-1,737-face armchair cut) is still 2.10 dB lower and 4.65% slower. This closes
-the current default construction as a performance-quality candidate rather
-than just a single-budget failure. See the [multi-budget hardware frontier](tools/mmgeo/MULTI_BUDGET_HARDWARE_FRONTIER_20261210.md)
-and its raw receipts.
-
-The scale check on a larger topology-clean `chinese_cabinet` confirms that the
-problem is not limited to the two smaller development assets. At four exact
-face matches (5,484--10,184 faces), ManyMesh was 18.34--22.74 dB below
-meshoptimizer and had 0.0467--0.0501 higher mean LDR-FLIP, while its offscreen
-Iris Xe GPU pass was 8.28--13.46% faster. The speed result is therefore not a
-quality-preserving win and does not pass the active floor. This closes the
-current construction's scale explanation; the next candidate must preserve
-quality while reducing complete cost. See the [Chinese cabinet frontier](tools/mmgeo/MULTI_BUDGET_HARDWARE_FRONTIER_CHINESE_CABINET_20261212.md).
-
-A fixed `attribute-qem=0` cabinet control did not produce an eligible matched
-budget: all requested 35--65% cuts collapsed to the same 10,276-face output,
-while the default 65% control has 10,184 faces. No quality or performance
-ranking is reported from this run. See the [budget screen](tools/mmgeo/ATTRIBUTE_QEM_OFF_CABINET_BUDGET_SCREEN_20261204.md).
-
-The existing cut-local compaction path was then measured as a zero-quality-loss
-performance baseline. At the 50% cuts it removes 53.0% of vertex slots on
-`bronze_ray_statue` and 49.5% on `chinese_armchair`, equivalent to 17,120 B and
-24,480 B at a representative 32-byte position/normal/UV stride. This reduces
-resident and transfer bytes only; the interleaved small-buffer Iris Xe probe
-found no stable upload or draw speedup. It is standard engineering rather than
-a SIGGRAPH contribution. See the
-[compaction screen](tools/mmgeo/CUT_LOCAL_VERTEX_COMPACTION_SCREEN_20261211.md).
-
-An offline MMB page audit checked whether that remap already implies a
-progressive-streaming win. At the default 64 KiB page size, selected node pages
-still cover 74,836 B of bronze's 74,836 B node payload and 130,480 B of the
-armchair's 130,480 B payload. The larger cabinet leaves a 4.6% optimistic
-whole-blob lower bound after metadata and sparse source positions, before
-generated-vertex and transport overhead. Smaller pages expose a locality trade,
-but this is not a network measurement or a format change. Keep compaction as a
-zero-quality-loss residency baseline and do not call it a streaming or mobile
-gain. See the [streaming audit](tools/mmgeo/STREAM_LOCAL_VERTEX_COMPACTION_AUDIT_20261214.md).
-
-A separate static-sidecar screen then serialized the already-selected cuts as
-complete sparse meshes. This removed 57.7% of bronze bytes, 62.4% of armchair
-bytes, and 71.8% of the larger cabinet bytes with identical selected geometry.
-That is an asset-load/residency option, not progressive streaming: it drops the
-hierarchy, has no phone or network timing, and Draco/meshopt remain the strong
-static compression baselines. The 20-bit Draco diagnostic decoded in 0.10--0.85
-ms p50 on the desktop CPU, not on a phone. It is engineering evidence, not a
-SIGGRAPH algorithm. See the [sidecar codec screen](tools/mmtrain/STATIC_SPARSE_SIDECAR_CODEC_SCREEN_20261214.md).
-
-A follow-up loopback trace compared the same selected MMB cut (metadata prefix
-plus selected 64 KiB pages) with one complete sidecar GET. The MMB path used
-3/3/11 requests for bronze/armchair/cabinet versus one each for the sidecar;
-sidecar p50 wall time was 69.39--91.11% lower and fetched bytes were 57.70--
-68.13% lower. This is a WSL localhost protocol trace only: it is not a phone,
-WAN, TLS, radio, power, or startup result, and it does not justify a format or
-SIGGRAPH claim. See the [local transfer trace](tools/mmtrain/STATIC_SIDECAR_LOCAL_TRANSFER_TRACE_20261214.md).
-
-The cabinet sidecar was then re-exported with an eight-float position/normal/UV
-schema and material/submesh records. Its 7,834 triangle positions match the
-old position-only sidecar at `1e-6`, while the schema-only payload is 307,932 B:
-60.24% below the full MMB, or 55.06% below the bytes fetched by its selected
-pages. A ten-repetition loopback trace measured 1 request and 5.65 ms p50 for
-the schema-only sidecar versus 11 requests and 52.45 ms for those MMB pages. This
-is still localhost asset-load evidence, not a phone/GPU result; see the
-[attribute-upgrade audit](tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md).
-The GPU attribute audit found that all 4,472 sidecar normal vectors are zero;
-the file is therefore not attribute-complete for a lit render. Its 44.13 dB
-CPU position-driven diagnostic is not a full-render quality result. On Iris
-Xe/D3D12 it scored only 14.58 dB / 0.848812 SSIM / 0.219688 FLIP at 0.1473 ms
-p50, while the same-face meshoptimizer control scored 48.41 dB / 0.995762 /
-0.001036 at 0.1647 ms. See the [corrected sidecar audit](tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md).
-As a bounded repair diagnostic, copying source normals for 4,444 exact-position
-matches and area-weighting the remaining 28 vertices raised the sidecar to
-28.47 dB / 0.952933 SSIM / 0.049605 FLIP at 0.1484 ms, still far below
-meshoptimizer and not equivalent to preserving per-corner attributes. This
-closes the quality-preserving sidecar path rather than turning it into a method.
-The CPU same-face meshoptimizer control scores 52.63 dB / 0.999145 SSIM /
-0.000514 FLIP, so the sidecar cut is 8.50 dB lower and 0.000908 worse in FLIP.
-This closes any quality-preserving GPU claim for the sidecar; its remaining
-value is only the measured asset-load byte/request reduction. Both this cut and
-the same-face meshoptimizer control preserve the source's 1,112 directed
-boundary edges and pass the topology audit.
-
-A separate cabinet diagnostic decoded a 20-bit Draco geometry payload and
-recomputed normals before the same Iris Xe/D3D12 harness. It reached 0.1354 ms
-p50, but only 27.22 dB / 0.936347 SSIM / 0.051278 LDR-FLIP, versus 48.41 dB /
-0.995762 / 0.001036 at 0.1651 ms for exact-face meshoptimizer. The 0.8396 ms
-CPU decode, missing source attributes, and GPU upload are outside that timer;
-this is a codec baseline, not a quality-preserving method or a phone result.
-See the [decoded Draco hardware screen](tools/mmtrain/GEOMETRY_CODEC_HARDWARE_QUALITY_CABINET_20261205.md).
-
-The larger cabinet follow-up confirms the boundary: compaction cut the
-10,184-face ManyMesh payload by 54.7% and improved the upload proxy by 21.63%,
-but changed draw p50 by only 0.31%; the same-face meshoptimizer control changed
-draw p50 by 0.55%. Both images were byte-identical. Keep this as a byte and
-residency baseline, not as a GPU-ms claim. See the [cabinet compaction
-screen](tools/mmgeo/CABINET_COMPACTION_HARDWARE_SCREEN_20261212.md).
-
-A genuinely different global simplification-chain control was then screened on
-the same cabinet. At six exact same-face points, the chain was 13.37--26.37 dB
-below meshoptimizer and 0.0496--0.0514 higher in mean LDR-FLIP, while only
-1.73--4.00% faster in the offscreen Iris Xe pass. Close this global-chain
-construction; the next candidate must change the simplification objective or
-representation, not only the hierarchy shape. See the [global-chain hardware
-screen](tools/mmgeo/GLOBAL_CHAIN_HARDWARE_SCREEN_CHINESE_CABINET_20261213.md).
-
-A distance sweep tested whether a far camera could turn the existing speed
-trade into a quality-floor win. At z=11.2, the 7,050-face ManyMesh cut reached
-0.00802 mean LDR-FLIP but was still 6.04% slower than same-face meshoptimizer,
-which reached 0.00125 FLIP; the 5,484-face pair was 7.96% slower. Close
-distance-only relaxation as a mechanism. See the [distance quality-floor
-screen](tools/mmgeo/DISTANCE_QUALITY_FLOOR_SCREEN_CHINESE_CABINET_20261213.md).
-
-A pre-registered `partition_size` sweep on the pinned ClusterLOD research copy
-then produced the first spatial-group graph. The only budget-eligible arm
-(`partition_size=8`, 1,335 faces) still lost 0.4998 dB mean PSNR and was 5.99%
-slower than same-face meshoptimizer. Its two coarse groups also share child
-groups, so the stock refinement links do not define a legal independent
-mixed-cut cover. Close partition-size-only construction; a surviving method
-must rebuild disjoint regions with locked interfaces. See the [partition
-screen](tools/mmgeo/CLUSTERLOD_PARTITION_SCREEN_20261214.md).
-
-A disjoint-parent research mode then removed the overlapping child links by
-keeping each parent region intact. The graph audit passed, but the first
-1,332-face mixed frontier contained a duplicate geometric face and 142 boundary
-edges; its hardware result was 16.73 dB below the exact-budget stock control.
-This closes naive disjoint grouping. A surviving hierarchy must make the
-simplifier boundary-compatible, not merely make the graph links disjoint. See
-the [disjoint-parent screen]
-(tools/mmgeo/CLUSTERLOD_DISJOINT_GROUP_SCREEN_20261214.md).
-An enumeration of 392 frontiers found 45 topology-valid choices; the native
-1,335-face choice and the two nearest stock-comparable alternatives all failed
-the quality/cost gate. The raw frontier receipt is included in that report.
-
-The follow-up boundary-compatible simplifier preserved every triangle touching
-an inter-region boundary and simplified only interior triangles. This removed
-the duplicate/non-manifold failure: 24 of 150 enumerated frontiers were
-topology-valid, including an exact 1,337-face frontier. It still lost 0.7695 dB
-mean PSNR, worsened mean LDR-FLIP by 0.000906 and silhouette XOR by 0.000392, and was
-8.11% slower than the matched stock control on Iris Xe/D3D12. Close this
-mechanism; boundary compatibility is now a verified topology constraint, not a
-quality/cost win. See the [boundary-preserve screen]
-(tools/mmgeo/CLUSTERLOD_BOUNDARY_PRESERVE_SCREEN_20261214.md).
-The frozen cross-asset check on `bronze_ray_statue` reproduced the disjoint
-graph but its exact 922-face frontier still had one non-manifold edge; no
-topology-valid frontier matched the stock budget. The ineligible diagnostic
-was 5.4777 dB below meshoptimizer and 4.85% slower, so this construction is
-closed as non-transferable rather than promoted from one armchair result.
-
-The full boundary-preserve level curve also found no hidden operating point:
-at near-matched levels it was 1.05--6.98% faster only after losing at least one
-image metric, while the one quality-improving level was 1.65% slower. This
-closes the whole tested level range, not just the 1,337-face point. See the
-[full-level curve](tools/mmgeo/CLUSTERLOD_BOUNDARY_FULL_CURVE_SCREEN_20261214.md).
-
-A lossless meshoptimizer vertex-fetch remap was then checked as a separate
-performance control. It removed 28.8% of an uncompact armchair PLY's bytes but
-changed Iris Xe p50 by +0.20% and +0.34% on stock and boundary arms; canonical
-meshoptimizer output on the cabinet was already compact and changed by +0.095%.
-Image metrics were identical. This is export hygiene, not a GPU or SIGGRAPH
-method. See the [vertex-fetch layout screen](tools/mmgeo/VERTEX_FETCH_LAYOUT_SCREEN_20261205.md).
-
-All 24 topology-valid mixed frontiers of the boundary-preserve research graph
-were then rendered against the 1,336-face stock control. Fifteen met the four
-quality floors, but none met the 5% cost margin; the fastest quality-floor row
-was still 0.84% slower. This closes mixed selection for that hierarchy, not
-just its native level. See the [mixed-frontier hardware screen](tools/mmgeo/CLUSTERLOD_MIXED_FRONTIER_HARDWARE_SCREEN_20261214.md).
-
-## Current verdict
-
-No SIGGRAPH-ready algorithm has been demonstrated. The strongest matched
-baseline remains the unmodified meshoptimizer v1.3 cut: the existing ManyMesh
-cuts lose quality on the Iris Xe multi-view checks, and the boundary-locked
-lower-budget construction passes the full gate on only 1 of 8 development
-assets. Compression, batching, cache reorder, fixed group-size scheduling, and
-the earlier neural/image-fit controls are reproducible baselines, not active
-branches.
-
-The cluster-affine quantized-sidecar screen now uses a little-endian bit-packed
-position stream. At 10/12/14 bits it reduces the complete attribute payload by
-22.85/21.55/20.24%, while the three-view Iris Xe calibration changes decoded
-draw p50 by only -1.47/-0.93/-0.72% relative to the exact selected cut. These
-are asset-load and draw-only diagnostics on one development asset, not a phone
-or complete-frame result; no formal image-quality tolerance was preregistered.
-The source-relative geometry remains behind same-face meshoptimizer, so this
-reopens only a representation baseline, not the paper method or a second
-branch. See the [quantized sidecar screen](tools/mmgeo/CLUSTER_QUANTIZED_SIDECAR_SCREEN_20261204.md).
-The follow-up on bronze ray and cabinet confirms that the byte gate is not
-universal: their fixed-metadata reductions are only 10.29--13.27% and
-14.74--17.56%, respectively, although their decoded three-view images remain
-close to their exact selected cuts. See the [cross-asset screen](tools/mmgeo/CLUSTER_QUANTIZED_SIDECAR_CROSS_ASSET_20261204.md).
-
-A same-line attribute-packed variant then quantized normals and UVs as well as
-positions. It reduced the complete selected-cut payload by 33.28--45.98% on
-all three development assets; the common 12-bit rows had mean LDR-FLIP of
-0.000143/0.001114/0.0000702 for bronze/armchair/cabinet. This is a stronger
-asset-load baseline, but Python decode took roughly 3--24 ms and the GPU
-receipt still draws expanded float32 PLYs. It does not establish a complete
-frame-time or phone win, change `.mmb`, or create a SIGGRAPH method. See the
-[attribute-packed screen](tools/mmgeo/CLUSTER_ATTRIBUTE_PACKED_SIDECAR_SCREEN_20261204.md).
-The cabinet quality rows are explicitly zero-normal geometry diagnostics; only
-bronze and armchair support lit-render quality evidence here.
-Against the existing geometry-only Draco receipts plus raw attribute bytes,
-the 12-bit sidecar is within 8.27% (bronze), 3.32% smaller (armchair), and
-3.74% larger (cabinet), but its Python decode is roughly 27--30x slower than
-the geometry-only decode. This is accounting, not a codec win, because Draco's
-attribute decode is still missing.
-
-That missing comparison is now implemented as a research-only attribute Draco
-baseline. On bronze and armchair, 12-bit Draco is 49.4% and 52.9% of the
-attribute-packed sidecar bytes, with 0.70/0.71 ms decode versus 3.11/4.61 ms
-for the Python sidecar. Its matched-cut hardware rows remain close in image
-quality, so the sidecar is closed as the compression-leading option. Cabinet
-is excluded from lit-quality scoring because its source normals are all zero.
-See the [attribute Draco baseline](tools/mmtrain/ATTRIBUTE_DRACO_BASELINE_20261204.md).
-
-A rate-adaptive follow-up keeps the same cut and byte budget but assigns
-8/10/11/12/14-bit precision per cluster using a fixed three-view projected
-error proxy. Against uniform 11-bit streams, the two development assets gained
-0.163/3.618 dB PSNR and lower FLIP at essentially identical bytes; the decoded
-draw remained within +0.32/+0.72% GPU p50 because both paths expand to float32.
-This is a useful rate--distortion preflight, not a GPU, phone, or SIGGRAPH
-result. A packed GPU/loader implementation and untouched assets are required
-before it can reopen the representation gate. See the [rate-adaptive sidecar
-screen](tools/mmgeo/RATE_ADAPTIVE_ATTRIBUTE_SIDECAR_SCREEN_20261205.md).
-
-The first packed GPU decode step now keeps position and normals in `u16`
-vertex attributes and reconstructs them in the vertex shader. It cuts vertex
-attribute bytes by 33.3% on the same two development cuts, with 68.24/72.10 dB
-PSNR against float32 and longer Iris Xe GPU p50 deltas of +1.55%/−0.37%.
-The 10,000-instance stress run changed GPU p50 by only +0.0087%/+0.0033%, so
-this remains a bandwidth signal with no complete-frame or phone claim. A
-production loader, cluster-local bounds, and untouched-asset gate are still
-required. A 640×640 long repeat also stayed within ±0.01%; the isolated
-short-run Bronze −9.9% value was not reproducible and is excluded. See the
-[packed vertex decode screen](tools/mmgeo/GPU_PACKED_VERTEX_DECODE_SCREEN_20261205.md).
-
-A frozen 2x2 follow-up combined that packed vertex path with a lossless
-`uint16` index path. On the fair selected meshes, the joint arm changed Iris Xe
-GPU p50 by **+0.60%** on armchair and **-1.37%** on bronze, while reducing both
-vertex and index payloads. It remains below the 5% gate and is closed as a
-desktop engineering interaction, not a second algorithmic branch or a public
-format proposal. See the [factor screen](tools/mmgeo/VERTEX_INDEX_FACTOR_GPU_SCREEN_20261205.md).
-
-The first genuinely new quality--cost construction after the hierarchy
-controls was also screened. `--quality-cost-grouping` grows a parent by the
-number of shared edges it releases per newly touched projected tile. It passed
-the build and topology checks but produced **0/2** quality-plus-cost gates:
-armchair was the same geometry as the earlier tile-aware grouping screen and
-bronze was **7.5164 dB** below meshoptimizer and **2.45%** slower. This closes
-the policy; do not tune its ratio or tile size. See the [quality-cost grouping
-screen](tools/mmgeo/QUALITY_COST_GROUPING_SCREEN_20261204.md).
-
-A narrower retry control then enumerated all three axis-contiguous cuts for a
-rejected parent, minimizing cross-half shared canonical vertices before
-triangle imbalance. It preserved the strict topology and boundary gates, but
-the frozen armchair and bronze cuts were exactly the existing **1,337-face /
-33-draw** and **922-face / 6-draw** outputs. This is a **0/2 no-op** and is
-closed; the research switch remains off by default for audit only. See the
-[boundary-aware retry screen](tools/mmgeo/BOUNDARY_AWARE_RETRY_SCREEN_20261204.md).
-
-The next boundary-pressure grouping changed the selected geometry on both
-assets by prioritizing canonical vertices unlocked inside a group. Armchair's
-metrics were identical but **0.08--0.48% slower** across two captures; bronze
-was only **2.57--3.23% faster**, but lost **0.698 dB** PSNR, worsened FLIP, and
-used 9 rather than 6 draws. It therefore passed
-**0/2** complete gates and is closed. See the
-[boundary-pressure screen](tools/mmgeo/BOUNDARY_PRESSURE_GROUPING_SCREEN_20261204.md).
-
-A triangle-footprint tile-cost construction then replaced node bounding spheres
-with conservative projected triangle bounds. Armchair was byte-identical to
-the baseline and **0.10% slower**. Bronze improved FLIP/SSIM slightly, but
-lost **0.073 dB** PSNR, was **2.37% slower**, and rose from 6 to 9 draws. This
-also passed **0/2** complete gates and is closed; the triangle projection is
-retained only as an auditable control. See the [triangle tile screen]
-(tools/mmgeo/TRIANGLE_TILE_GROUPING_SCREEN_20261204.md).
-
-The Android hardware preflight found no `adb`, SDK, NDK, emulator, or physical
-device path on this workstation. Mobile performance therefore remains **not
-measured**; no emulator or software-rendered timing is substituted. See the
-[Android preflight](tools/mmtrain/ANDROID_HARDWARE_PREFLIGHT_20261204.md).
-
-The quality harness now retains the offscreen `submitAndWaitMs` diagnostic
-instead of reporting only GPU timestamps. On the two development assets this
-made ManyMesh 6.19--7.15% faster than same-face meshoptimizer in command
-submission/readback, but it lost 5.38--6.55 dB PSNR and every image-quality
-floor. This is useful cost accounting, not complete-frame, phone, or SIGGRAPH
-evidence. See the [submit-and-wait screen]
-(tools/mmgeo/END_TO_END_SUBMIT_WAIT_SCREEN_20261204.md).
-
-The native Filament `mm_bench --headless` loop also runs in WSL and reports
-CPU/GPU frame medians. It currently uses Mesa llvmpipe: at 1,471 equal faces,
-ManyMesh was 3.65% slower in the software GPU median. This verifies frame
-timing plumbing only; Iris Xe and phone frame costs remain unverified. See the
-[native frame preflight]
-(tools/mmgeo/FILAMENT_HEADLESS_FRAME_PREFLIGHT_20261204.md).
-
-The only remaining experiment that can change this verdict is a genuinely new
-hierarchy/cost construction with frozen per-node, worst-view quality receipts
-on untouched assets, followed by a complete-cost comparison against
-meshoptimizer. The existing DAG/ratio, finite cluster-size grid, parent, and one-node
-neighborhood controls have now been screened and closed. If the new
-construction does not produce a repeatable Pareto improvement, the defensible
-SIGGRAPH output is the benchmark and negative-result analysis rather than a
-claimed new decoder.
-
-The preregistered `tier=maximum` construction control also failed: only 1/4
-matched armchair budgets met the image-quality floor, none met the 5% GPU-pass
-cost floor, and none passed both. The highest-budget quality pass was 6.39%
-slower than meshoptimizer. This closes tier-only selection; see the [hardware
-screen](tools/mmgeo/TIER_MAXIMUM_HARDWARE_SCREEN_20261204.md).
-
-## Verification boundary
-
-The Python selector tests, the Iris Xe/D3D12 hardware screens, and the
-prescribed native C++ test all run on this machine. The latest WSL receipt has
-**100/101** `test_manymesh` tests passing without a Range URL (one intentional
-skip), plus Vulkan
-`compute_test` 7/7 and OpenGL 6/7 (the Vulkan-only barrier test is skipped).
-An earlier loopback-fixture receipt covered the then-current 98-test suite.
-The compute runs use Mesa llvmpipe CPU software rendering,
-not hardware-GPU evidence. WSL requires the approved sandbox-external command
-path because the ordinary Codex Windows sandbox returns
-`Wsl/Service/E_ACCESSDENIED`; the D-drive VHDX remains 90.5 GB. Windows
-executables remain intentionally unrun under Smart App Control. See the
-[local verification receipt](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261205.md).
+﻿# ManyMesh Research Status
+
+**View-independent geometric selection on the endpoint trace (2026-12-26).**
+Five pre-registered source-geometry selectors (symmetric surface distance D,
+normal disagreement N, relative area change A, combined C, uniform U) were
+tested on the frozen six-stage Monkey exchange trace at all five budgets. No
+selector advances: D passes the frozen full gate at 1/5 budgets (9,348 faces,
+−12.8% pooled SSE, 6/8 strict wins, all surface checks clear); N, A, C and U
+pass 0/5. D improves pooled SSE on 4/5 budgets but misses the sampled
+distance or normal floors there. Per-operation rank correlation between
+geometry costs and the diagonal additive SSE term is weak (0.39 at the finest
+budget, ≤0.10 by 11,316 faces), and the archived XYZ view-fitted cost decays
+similarly; local per-exchange impact becomes context-dependent. Close this
+view-independent selection configuration; the representation and
+diagonal-view oracle remain development fixtures. See the [protocol and
+result](tools/mmtrain/ENDPOINT_GEOMETRIC_SELECTION_RESULT_20261226.md).
+
+**Independent endpoint exchanges (2026-12-21).** One direct independent
+stage needs a patch of at least 7,600 faces on Monkey. Six stages through
+stock snapshots give 1,908 strictly decreasing operations of at most
+123 faces and reach every even budget from 7,872 to 15,744. The index
+and dependency stream costs 104,622 bytes. XYZ selection passed zero of
+five transfer gates. Exact diagonal-view optima lower SSE by 31.48–91.50%
+against stock with access to those views. Four optimal witnesses regress
+on sampled geometry. See the [bounds, replays and limits](tools/mmtrain/ENDPOINT_REFINEMENT_RESULT_20261221.md).
+
+**Forest limit at matched faces (2026-12-21).** On the 417-node Monkey
+forest, keeping observable refinements reduced XY coverage width from
+78–80 to 2. Three-view shaded width was 23. At 7,872 faces an integer
+audit of 232 certificate leaves proved a minimum gray SSE of 1,635,861
+versus 369,888 for whole-mesh meshoptimizer v1.3 at identical faces
+and directed boundary. Every cut loses at least 6.4567 dB pooled PSNR
+for that fit objective. Close selector-only work on this configuration.
+Keeping the same three root quotas and rebuilding inside each root gave
+405,036 SSE, removing 97.22% of the gap. Even with all 71 selected region
+quotas and oriented boundaries fixed, stock replacement yielded 676,015
+SSE, removing 75.82% of the gap. This isolates a payload limitation.
+See the [proof, controls and limits](tools/mmtrain/REFINEMENT_SUPPORT_RESULT_20261221.md).
+
+**Auxiliary raster-circuit screen (2026-12-21):** replacing dense pixel
+scopes with local sample-coverage OR chains removed the explicit `K_36`, but
+minimum-degree elimination still reached width 31 and a 32 GiB table after
+1.18 s. Close this standard auxiliary-variable encoding under the frozen
+8 GiB gate; the result does not reopen CVR-DP/VFJCS/CCRFES or establish a
+method. See the [protocol, result, and receipt]
+(tools/mmtrain/AUXILIARY_RASTER_CIRCUIT_SCOPE_RESULT_20261221.md).
+
+**Cut-raster separator feasibility (2026-12-21):** the parent-child-only
+Monkey graph had width 1, but the frozen 48x48, four-sample opaque raster
+scopes raised heuristic induced width to 78–80. One 36-variable pixel scope
+induces a `K_36`, proving treewidth at least 35 for every elimination order;
+its optimistic binary table is 512 GiB. Close this exact separator
+representation before writing a solver. This is
+a structural screen only; it does not close other mechanisms or establish an
+algorithm result. See the [result and receipt]
+(tools/mmtrain/CUT_RASTER_SEPARATOR_SCOPE_RESULT_20261221.md).
+
+**Shared-ID private-reuse cache floor (2026-12-21):** after fixing the
+possible-prior set to union all other bundle traces, the lower bound passed
+55,440 exhaustive tiny prefix/completion checks but equaled the compulsory
+visible-index floor on all 1,536 real fit views. Its route-prefix values rose
+monotonically but never exceeded that floor; it adds no pruning. Close this
+bound configuration. The earlier v2 receipt is invalid due to an incorrect set
+subtraction; use the corrected [result and v3 receipt]
+(tools/mmtrain/RESET_BUNDLE_PRIVATE_REUSE_FLOOR_RESULT_20261223.md). The fixed
+partition route search remains closed; continue with a distinct algorithm
+mechanism. No SIGGRAPH candidate is cleared.
+
+**Shared-order deletion bound (2026-12-21):** the two-range LRU route bound
+passed 576 tiny deletion checks and 24 combined global-route checks. On the
+exact 9-bundle 73858 search it raised the compulsory-ID floor by only 1,766
+misses and did not prune any fit-legal route; the paired control stayed below
+its compulsory floor. On the 47-bundle 104559 cases the assignment-relaxed
+bounds reached 81.3% and 81.4% of the P incumbents, with no route search
+justified. Close this lower-bound configuration as a solver aid; it does not
+open an algorithm candidate or clear another fixed-partition scale search. See
+the [derivation and result](tools/mmtrain/RESET_BUNDLE_SHARED_ORDER_DELETION_BOUND_RESULT_20261221.md).
+
+Updated 2026-12-25. **No SIGGRAPH-ready method has been established, and no algorithm candidate is cleared for implementation.** The objective remains to reduce measured rendering cost while preserving a predeclared image-quality and topology floor. Current geometry methods have not shown a repeatable quality-and-cost improvement over strong matched baselines.
+
+**Exact LRU-state quotient audit (2026-12-21):** any two distinct full LRU
+recency states admit a future access suffix with different miss counts. A
+constructive proof passed 4,592,914 exhaustive unordered-pair checks for
+capacities 1–4. This closes generic exact compression of arbitrary LRU order;
+it does not test whether concrete reset-bundle terminal states can be merged.
+See the [proof and verifier](tools/mmtrain/LRU_STATE_DISTINGUISHABILITY_RESULT_20261221.md).
+
+**Reset-bundle equivalence audit (2026-12-21):** the exact K=128 audit found
+zero duplicate terminal cache states and zero interchangeable bundle pairs
+among 366 bundles from 14 variants. It requires identical full index traces,
+per-face fit/test visibility sequences, and directed transition signatures,
+so partial two-range boundary behavior is preserved. Close exact duplicate
+bundle merging under this rule on this cohort; an abstract or approximate
+quotient remains untested. See the
+[protocol and result](tools/mmtrain/RESET_BUNDLE_EXACT_EQUIVALENCE_RESULT_20261221.md).
+
+**Two-root forest lower bound (2026-12-25):** the metric-conditional forest
+passed 18,480 exhaustive tiny prefix/completion checks, but its raw term was
+below the existing compulsory visible-index floor on all 1,536 real fit views.
+It pruned zero of the ten exact legal 73858 routes and is closed as redundant
+on this cohort. See the
+[protocol and result](tools/mmtrain/RESET_BUNDLE_TWO_ROOT_FOREST_RESULT_20261225.md).
+
+**Dynamic topology prior-art follow-up (2026-12-25):** SIGGRAPH Asia 2026
+ToCo-Mesh propagates canonical-template split/merge edits across dynamic frames,
+so adaptive shared-topology refinement is established for temporal
+reconstruction. The work does not optimize a static authored asset's render-cost
+hierarchy or legal mixed cuts, and it opens no ManyMesh candidate. See the
+[full-text comparison](docs/manymesh/recent-mesh-rendering-prior-art-20261217.md#follow-up-canonical-splitmerge-for-temporally-coherent-meshes-2026-12-25).
+
+**Statistical geometry-prior follow-up (2026-12-25):** SIGGRAPH 2026
+Statistical Gradient Filtering uses a PCA shape/expression basis to regularize
+vertex updates under sparse observations. It adds no topology transition or
+legal-cut/render-cost solver; ManyMesh's earlier reduced-basis and response-basis
+screens already reject a basis-only successor. See the [prior-art comparison](MANYMESH_LEARNED_LOD_RESEARCH.md#late-2026-prior-art-correction-2026-12-17).
+
+**Exact reset-bundle prefix-cap pruning (2026-12-24):** the monotone two-range face-cap prune matched the independent nine-bundle exhaustive route counts and optimum. On both 47-bundle 104559 variants, a deterministic exact DFS hit five million generated prefixes without reaching a complete route. It therefore produced no scale-case score; close this plain prefix-pruning implementation, not the broader joint route problem. A successor needs a stronger exact lower bound or a solver state with a proved compression. See the [frozen protocol and result](tools/mmtrain/RESET_BUNDLE_PREFIX_CAP_PRUNE_RESULT_20261224.md).
+
+**Compulsory-miss bound follow-up (2026-12-24):** the safe sum of per-view distinct visible vertex IDs preserved both exact nine-bundle route optima but pruned zero prefixes. Both 47-bundle searches hit the five-million-prefix limit without scoring a complete route; the feasible incumbent remained P, with +16.92% exposed misses versus A and +0.36% versus Z. Close this lower bound and fixed-partition search path. A successor needs a stronger admissible transition-cost bound or a proved state compression, first validated against exact tiny instances. See the [protocol and result](tools/mmtrain/RESET_BUNDLE_COMPULSORY_MISS_BOUND_RESULT_20261224.md).
+
+**Two-range mandatory-core bound (2026-12-24):** an exhaustive tiny verifier passed 1,440 prefix/completion checks. On each 73858 nine-bundle P route, the complete-prefix lower bound is within 0.0172% / 0.00475% of P's exact fit misses. This is a promising safe bound, but its update cost and pruning on competing routes are unknown. Next implement a composable reset-bundle update, verify exact nine-bundle optimum parity, then reconsider the 47-bundle scale gate. No novelty or GPU claim. See the [derivation and strength result](tools/mmtrain/RESET_BUNDLE_MANDATORY_CORE_BOUND_RESULT_20261224.md).
+
+**Reset-bundle transition relaxation (2026-12-24):** its exhaustive toy verifier passed 29,376 per-view prefix/completion checks, and incremental evaluation matched the direct bound at every whole-bundle prefix on four P routes. The 47-bundle traversals took about 2.2 seconds each, around 17x faster than direct interval scanning. Two Python exact-search prototypes were manually stopped before reaching their first progress report; neither produced a result. Exact nine-bundle parity is still required before another 47-bundle search. No novelty or GPU claim. See the [transition result](tools/mmtrain/RESET_BUNDLE_TRANSITION_LOWER_BOUND_RESULT_20261224.md).
+
+**Exact-adjacency reset-bundle bound (2026-12-25):** using the known adjacent full-bundle transition instead of a minimum incoming arc passed 29,376 tiny completion checks and raised the 47-bundle P-prefix bound to 92.3–92.6% of P's exact score. It matched the exhaustive nine-bundle oracle optimum on both 73858 cases, but pruned zero of the ten fit-legal leaves. This remains a solver aid, not an algorithm contribution. See the [exact-adjacency result](tools/mmtrain/RESET_BUNDLE_EXACT_ARC_BOUND_RESULT_20261225.md).
+
+**Reset-bundle metric structure (2026-12-25):** raw arcs are not metric in general (K=2 counterexample: 6 > 1 + 4), but all four frozen 73858/104559 P transition matrices satisfy raw directed bundle and cold-source triangle inequalities, with at least 108 misses of worst-case slack. Thus these instances need no K*n repair; the universal repair is 1,152 misses on nine bundles, 94.27% / 96.89% of the 73858 P objectives. This instance property does not cover the two-range face-cap objective or establish a solver gain. See the [counterexample](tools/mmtrain/RESET_BUNDLE_ARC_NONMETRIC_RESULT_20261225.md) and [proof, scale check, and empirical metric receipt](tools/mmtrain/RESET_BUNDLE_SHIFTED_METRIC_RESULT_20261225.md).
+**Future-bundle fragment floor (2026-12-25):** a safe per-bundle `max(0, visibleDistinctVertices - 2K)` suffix floor passed 4,320 tiny checks and strengthened 500, but was zero on every real 73858/104559 P view and pruned zero exhaustive legal leaves. Close this bound configuration. See the [result](tools/mmtrain/RESET_BUNDLE_SUFFIX_FRAGMENT_FLOOR_RESULT_20261225.md).
+
+**Four-boundary reset-bundle floor (2026-12-21):** dropping the four largest
+possible partial-bundle costs yielded a safe aggregate suffix floor on
+1,887,840 exhaustive toy prefix/completion checks and the ten exact 73858
+fit-legal leaves. It strictly strengthened ten leaf-prefix checks, but exceeded
+the P incumbent at zero prefixes and pruned zero leaves. Close this bound
+configuration; do not promote it as a method. The 104559 floor arrays remain
+diagnostics, not combined route bounds. See the [protocol and result](tools/mmtrain/RESET_BUNDLE_FOUR_BOUNDARY_FLOOR_RESULT_20261221.md).
+
+**Two-path assignment bound (2026-12-21):** an assignment relaxation over
+complete active bundles, after minimizing over up to four partial boundaries,
+passed 1,887,840 tiny checks and all ten exact 73858 leaves. It strengthened
+50/100 leaf-prefix checks, but its root bound was only 33.0–33.4% of P and it
+pruned zero leaves. Close this solver-bound configuration; a further route
+bound needs a materially stronger state or guarantee. See the [result and protocol](tools/mmtrain/RESET_BUNDLE_TWO_PATH_ASSIGNMENT_RESULT_20261221.md).
+
+**Exact nine-bundle cache oracle (2026-12-22).** Held-Karp solved the
+whole-stream LRU-128 route exactly for both 73858 development variants, but
+the resulting orders violated P's per-view fit face cap and
+improved exact test two-range misses by only 0.95% aggregate versus P, while
+increasing submitted faces by 1.95%. Close this cache-only oracle; it does not
+solve the joint objective or establish an algorithm result. See the
+[protocol and result](tools/mmtrain/RESET_BUNDLE_HELD_KARP_ORACLE_RESULT_20261222.md)
+and [independently checked receipt](out/reset-bundle-held-karp-73858-20261222.json).
+The follow-up exactly enumerated the fit-legal routes: only 4/362,880 and
+6/362,880 survived the per-view P face cap. The constrained cache optimum
+was P for ManyMesh and only 7 full-stream misses better for control; exact
+test two-range misses improved 0.29% versus P and regressed 0.52% versus Z.
+Close this fixed-partition cache-only line. See the
+[constrained-oracle result](tools/mmtrain/RESET_BUNDLE_FACE_CAP_ORACLE_RESULT_20261222.md).
+The follow-up fit-only oracle directly optimized carried LRU-128 misses on
+the actual per-view two-range traces for every fit-cap-legal route. It selected
+4/6 legal routes, but exposed-direction misses improved only 0.289% over P and
+regressed 0.523% against Z at 0.727% more faces. Close this exact joint
+objective on the fixed partition; it has no GPU, confirmation, or novelty
+result. See the [protocol and verified result](tools/mmtrain/RESET_BUNDLE_TWO_RANGE_JOINT_ORACLE_RESULT_20261223.md).
+An exposed-direction oracle over all 10 fit-cap-legal routes found no hidden
+route with a 5% cache-miss win: the fit-selected routes already attain the
+per-variant exposed minima. This closes selector variants on this partition;
+it remains development-only evidence. See the
+[oracle audit](tools/mmtrain/RESET_BUNDLE_TWO_RANGE_EXPOSED_ORACLE_RESULT_20261223.md).
+
+**Fixed-order three-range LRU oracle (2026-12-23).** On the 73858 ManyMesh
+variant's 384 fit views, an exact per-view DP that could skip two invisible
+gaps reduced LRU-128 misses by 3.026% and submitted faces by 2.639% versus the
+same P order's two-range rule. Since this oracle sees each true fit mask, it
+upper-bounds any shared selector on these views; it misses the 5% gate. Close
+this fixed-order gap-set line. Peak state count was 443 and runtime was 326 s.
+This is modeled fit-only evidence, with no GPU, holdout, or novelty result. See
+the [result](tools/mmtrain/LRU_AWARE_MULTI_RANGE_SELECTION_RESULT_20261223.md)
+and [hypothesis](tools/mmtrain/LRU_AWARE_MULTI_RANGE_SELECTION_HYPOTHESIS_20261223.md).
+
+**FORCE hypergraph-order baseline (2026-12-22).** A paper-level FORCE port
+reduced holdout two-range submissions 5.42% against P, but increased
+carried LRU-128 misses 74.31%; it reduced submissions 4.73% against Z while
+increasing misses 75.44%. Direct visible-face filtering A also had fewer
+misses. This closes span-only FORCE under the frozen setup: view-hyperedge
+compactness does not preserve the cache order of the provoking stream. The
+result is a software screen, not a hardware speedup or novelty claim. See the
+[protocol and replay](tools/mmtrain/FORCE_FACE_ORDER_PROTOCOL_20261222.md) and
+[hash-bound receipt](out/force-face-order-20261222-v2.json).
+
+**Exact LRU reset-bundle factorization (2026-12-22).** Merging adjacent P
+packets until each bundle contains at least 128 distinct IDs yielded 9–47
+bundles per variant. Directed full-bundle transition costs plus direct
+boundary-fragment simulation exactly reconstructed carried LRU-128 misses on
+5,712 P fit/test masks and 2,688 randomized bundle routes. This is a compact
+exact score representation, not an optimizer or performance win. Cache-aware
+view-dependent ordering is close prior art; any solver must pass source review
+and the existing hardware gate. See the
+[derivation and replay](tools/mmtrain/CACHE_RESET_BUNDLE_RESULT_20261222.md).
+The first exact-cache shared-order screen then enumerated every rotation,
+prefix reversal, and suffix reversal of those bundles under P's per-view fit
+face cap. It accepted zero moves on all 14 variants and failed the held-out
+5% miss-reduction gate. This closes only that fixed neighborhood; see the
+[result](tools/mmtrain/RESET_BUNDLE_ORDER_SCREEN_RESULT_20261222.md).
+The follow-up derived an exact reset-prefix identity for each directed bundle
+transition and verified 11,796 transitions plus 448 arbitrary incoming cache
+states. Incoming LRU order matters: a set-intersection shortcut is false. The
+prefix contains most current bundle streams, so this is a mathematical
+representation result without a runtime win or route solver. See the
+[derivation and receipt](tools/mmtrain/RESET_BUNDLE_PREFIX_IDENTITY_RESULT_20261222.md).
+The two-range endpoint rule now also has an associative per-view block summary.
+It matched 51,408 exact endpoints and 5,000 random associativity checks. With
+nine routes, cached vectorized queries were 3.49x faster but preprocessing made
+the total 3.5% slower; the setup amortized after about ten routes. This is a
+CPU search primitive, not a route-quality or GPU result. See the
+[protocol and result](tools/mmtrain/TWO_RANGE_SUMMARY_MONOID_RESULT_20261222.md).
+An abstract reduction now shows that choosing a reset-bundle route with a
+tight LRU-128 miss threshold is NP-hard, and its coded stream has a
+topological completion to a closed connected combinatorial 2-manifold. Six
+named and 120 deterministic random completions, plus all 1,699 degree-bounded
+loopless four-vertex digraphs, are orientable 2-spheres. The max-degree-two
+face-incidence construction proves the general completion has genus zero, so
+Steinitz implies an intersection-free convex R3 realization. No coordinates
+or physical-camera visibility witness are constructed.
+This is no practical solver and does not reopen the closed local neighborhood.
+See the
+[route proof](tools/mmtrain/RESET_BUNDLE_HAMILTONIAN_REDUCTION_RESULT_20261220.md)
+and [manifold extension](tools/mmtrain/RESET_BUNDLE_MANIFOLD_REDUCTION_RESULT_20261221.md).
+The convex realization cannot supply the missing camera witness: all coded
+triangles are isolated in edge adjacency, whereas a generic convex single-view
+visible patch is edge-connected. Nonconvex realization remains unverified; see
+the [visibility limit](tools/mmtrain/RESET_BUNDLE_CONVEX_VISIBILITY_LIMIT_20261222.md).
+
+**Exact draw-aware packet frontier (2026-12-22).** An exact Pareto prefix DP
+completed for all fourteen existing parents, exposing 56,147 points that the
+integer-λ scalarization did not select. The exposed-test per-parent oracle is
+only 0.74% better on average, every route still uses two draws, and the
+test-selected points do not define a deployable selector. The protocol's
+fit-dominance pass condition was impossible for unsupported points; the result
+is diagnostic and clears no candidate. See the [result and validity audit](tools/mmtrain/PACKET_PARTITION_PARETO_FRONTIER_RESULT_20261222.md).
+The follow-up fit-only selector scored every retained point by exact submitted
+faces on 384 fit views. It chose an integer-λ-unsupported point for 13/14
+parents; exposed test replay improved 0.318% across seven paired assets, well
+below the 5% hardware trigger. This remains development evidence with no
+independent cohort or measured speedup; close this selector screen. See the
+[protocol and result](tools/mmtrain/PACKET_PARTITION_FIT_FACE_SELECTOR_RESULT_20261222.md).
+An exact carried LRU-128 replay then found 1.228% fewer test misses and 0.338%
+fewer submitted faces than the λ-supported fit selector, with all seven paired
+asset means improving. The 5% miss gate still fails, so no GPU run follows and
+this selector branch is closed. See the
+[LRU replay result](tools/mmtrain/PACKET_PARTITION_FIT_SELECTOR_LRU_REPLAY_RESULT_20261222.md).
+
+**Joint packet optimization (2026-12-20).** [Exact independent
+packet costs](tools/mmtrain/PACKET_RANK_RESULT_20261220.md) saved
+14.36% in a cold vertex model and 5.76% over optimal cuts with fixed
+indices. All fourteen optima fit within 77 records per packet.
+[Optimizing the two-range order](tools/mmtrain/PACKET_SPLICE_RESULT_20261220.md)
+saved 5.54% of measured Vulkan vertex invocations against full cache
+order but only 2.84% against direct cache culling and 0.74% against
+the earlier packet tour on the same cameras. Close the tested orders.
+The effect of accounting for the draw limit during partitioning remains
+open. No draw-time gain is established.
+
+**Two-range objective decomposition (2026-12-21).** For a fixed shared face
+order, exact submitted-face cost equals the total view-hyperedge cut area
+minus each view's largest internal invisible gap, plus the fixed view count.
+This identity matched the exact endpoints on 5,712 fit/test masks from the
+14 exposed variants. It exposes the terms a joint order solver must handle;
+it is not a new solver or GPU gain. See the
+[derivation and receipt](tools/mmtrain/PACKET_TWO_RANGE_CUT_IDENTITY_20261221.md).
+The post-hoc [P/Z attribution](tools/mmtrain/PACKET_SPLICE_CUT_DECOMPOSITION_RESULT_20261221.md)
+assigns the 6,655-face reduction over 336 test views to 9,309 fewer cut-area
+units, offset by 2,654 fewer gap-rebate units; cache misses remain separate.
+
+**Timed packet order (2026-12-20).** The [D3D12 replay](tools/mmtrain/PACKET_SPLICE_TIMING_RESULT_20261220.md)
+matched all 84 saved camera and parent images to full cache order.
+Z was 4.03% faster than direct cache culling on the measured passes,
+with a paired interval from 1.14% to 7.04% faster. The mean misses the
+5% timing gate. Z was 0.51% faster than the packet tour, with uncertainty
+including zero. Close the tested signed edits. General packet ordering
+and draw-aware partitioning remain open.
+
+**Active-packet price (2026-12-20).** The [exact scalarized frontier](tools/mmtrain/PACKET_DRAW_COST_RESULT_20261220.md)
+reduces mean packets from 217.5 at zero penalty to 108.4 at λ=1,
+while test submissions rise from 93.13% to 94.27%. Higher penalties
+show no consistent face-count gain. Close this scalarization. A useful
+objective must price the interaction between packet order, adjacent
+cache reuse and draw limits.
+
+**Exact packet relocation (2026-12-20).** A bounded whole-packet move
+search improved its fit objective by 0.20% in aggregate, then regressed
+two-range submitted faces on all fourteen exposed mesh variants. Test
+counts rose 5.66% against packet tour P and 6.51% against signed route
+Z. Close this neighborhood before hardware work. See the
+[protocol and result](tools/mmtrain/PACKET_RELOCATE_RESULT_20261220.md).
+
+**Cache-scored gap selection (2026-12-21).** An exact LRU substring
+formula and offline dominance sweep were used to choose the skipped gap
+per view on the fixed cache order. Across capacities 16–128, modeled
+misses improved by less than 0.009% on exposed test views, far below the
+5% hardware gate. Close the cold-cache gap rule before GPU testing. See
+the [derivation and result](tools/mmtrain/PACKET_CACHE_GAP_RESULT_20261221.md).
+
+**Carried-cache gap selection (2026-12-21).** Extending the exact scorer
+to carry LRU state across the two draw ranges gives only 0.00782% fewer
+modeled test misses than largest-gap selection at K=32 (paired 95% asset
+interval [−0.01477%, −0.00235%]); submitted faces rise 0.00472%. Capacities
+16, 64 and 128 show the same sub-0.009% scale. Close this selector before
+GPU work. Its state-transfer assumption is conditional and no hardware
+counter was triggered. See the [proof, exhaustive checks and receipt](tools/mmtrain/PACKET_WARM_CACHE_GAP_RESULT_20261221.md).
+
+**Per-view index floor (2026-12-21).** The current `N` stream's guarded
+two-range routes remain 32.05% above the per-view distinct-index floor in
+the LRU-128 model (paired 95% asset interval [28.78%, 35.16%]). This does
+not predict an attainable GPU gain, but shows that closing shared face-order
+optimization from the fixed-order gap result would be premature. Cache-order
+reordering is well-established prior art; no solver candidate is cleared.
+See the [bound and receipt](tools/mmtrain/PACKET_VIEW_CACHE_FLOOR_RESULT_20261221.md).
+
+**Per-view cache-order oracle (2026-12-21).** Applying vendored meshoptimizer
+0.18.1 separately to each required view reaches the unique-index floor in
+336/336 test views at LRU-128, reducing modeled misses by 32.05% versus the
+shared `N` two-range route (paired 95% interval [28.78%, 35.16%]). This needs
+separate per-view order data and is not a deployable shared-order result.
+Cache/view-dependent order is established prior art; the unresolved algorithm
+question is whether one shared order can retain a useful part of this gain.
+See the [oracle protocol and result](tools/mmtrain/PACKET_PER_VIEW_MESHOPT_ORACLE_RESULT_20261221.md).
+
+**Shared-order Borda control (2026-12-21).** A single shared permutation
+aggregated from 384 view-local cache orders per variant regressed modeled
+misses on all 14 variants: +145.7% at LRU-32, +113.5% at LRU-64, and +73.8%
+at LRU-128 (paired asset intervals all above zero). Submitted faces rose
+1.59%. Close this fixed equal-weight rank consensus; no GPU test was warranted.
+This does not close the shared-order research question. See the
+[frozen protocol and result](tools/mmtrain/PACKET_BORDA_SHARED_ORDER_RESULT_20261221.md).
+The subsequent [prior-art check](docs/manymesh/PACKET_VIEW_CACHE_ORDER_PRIOR_ART_DELTA_20261221.md)
+found that view/keyframe-clustered cache-efficient index-buffer banks are
+already established. Rank-weight, medoid and representative-view variants are
+not cleared as follow-ups; a successor needs a materially different solver or
+representation with a stated guarantee.
+Kerbl et al.'s 2018 batch-aware face order is another relevant comparison for
+any future cache-order claim; the current packet GPU screens did not run that
+published orderer. Details and source links are in the
+[prior-art delta](docs/manymesh/PACKET_VIEW_CACHE_ORDER_PRIOR_ART_DELTA_20261221.md).
+The frozen paper-level low-cost port has now been screened: it regressed
+LRU-128 misses by 8.59% versus meshoptimizer (paired 95% asset interval
++6.42% to +10.97%) and was not advanced to hardware. It is not an exact
+`gbatch.intel` reproduction. A browser check could read the public repository
+README but not its nested source tree; the README documents a Windows 10 /
+Visual Studio 2017 build, which cannot be run locally under machine policy.
+See the [dated result](tools/mmtrain/KERBL_PAPER_PORT_RESULT_20261221.md) and
+[source access audit](docs/manymesh/PACKET_VIEW_CACHE_ORDER_PRIOR_ART_DELTA_20261221.md).
+
+**Joint ordering and vertex reuse (2026-12-20).** A [stable ordering
+cut](tools/mmtrain/STABLE_CUT_RESULT_20261220.md) reduced Vulkan vertex
+invocations by 3.38% against full cache order and 0.48% against directly
+culling that order. Integer witnesses certify all fourteen optima for
+the fixed camera masks and LRU upper bound. They improve that objective
+by only 0.0602% over the cut. Close this configuration. The packet
+study above allows the camera sets to change with placement.
+
+**Two indexed draws (2026-12-20).** The [four-pole order](tools/mmtrain/TWO_RANGE_RESULT_20261220.md)
+saved 2.04% of submitted triangles against a fitted two-range control
+on 768 fresh directions. It took 20.69% more D3D12 pass time than
+full cache order on Iris Xe. Vulkan measured 70.22% more vertex
+invocations. A [conditional lower bound](tools/mmtrain/TWO_RANGE_CAPACITY_RESULT_20261220.md)
+rules out a 5% mean miss reduction by reassigning owners alone on
+this guarded order under cold FIFO-128 and LRU-128. Close these
+orders. The stable ordering test above follows up on vertex reuse.
+
+**Noncircular culling (2026-12-20).** Independent radial thresholds
+in 32 sectors per end certified 17.46% mean face savings after aligning
+the order with the poles. The incremental gain was 0.33% against strong
+controls. With free endpoints the new order submitted 1.13% more faces
+on 768 new views. At 880 auxiliary bytes [optimal run tables](tools/mmtrain/SECTOR_MERGE_RESULT_20261220.md)
+certified 14.51% versus 15.30% for the previous cap lookup. Close
+these configurations. No hardware draw was measured.
+
+**Continuous perspective culling (2026-12-20).** On the earlier 144
+directions, a single order per parent raised achieved face savings
+from 15.19% to 18.33% when exact endpoints are free. On 384 new
+directions the gain over stronger static controls was only 1.41%.
+For uniform directions, [nested caps](tools/mmtrain/NESTED_CAP_RESULT_20261220.md)
+certified 15.30% fewer faces. A numerical bound limits the benefit of
+arbitrary refinement to 4.69% over a similarly refined fixed pair on
+this cohort, or 4.74% allowing one certificate per row at each end.
+Both incremental gates fail. No GPU result follows.
+
+**One draw per camera (2026-12-20).** A subset dynamic program
+certified minimum submitted face counts on 14 meshes for twelve
+covering camera caps and their twelve centers. Cap savings were only
+6.87% versus full and 0.58% versus local search. On 144 new directions
+the center layout saved 13.75% with free endpoint lookup. The best
+cheap order per mesh saved 15.19%. A grouped bound permits at most
+29.10% savings on those directions. The [one-range screen](tools/mmtrain/ONE_RANGE_RESULT_20261220.md)
+fails its gates. No GPU or continuous raster result follows.
+
+**Hardware counts and exact flat sharing (2026-12-20).** Separate
+[Vulkan measurements](tools/mmtrain/PROVOKING_COUNTER_RESULT_20261220.md)
+showed 5.80% fewer typical vertex invocations but only 0.48% faster
+draws at 64 instances. Some duplicate counters varied. The nested
+stream was within six calls of the unique-index floor across 41,256
+faces under the one-call-per-index assumption. Allowing identical flat
+normals to share a record saved at most 0.76% over greedy on average.
+[Integer certificates](tools/mmtrain/FLAT_RECORD_BOUND_RESULT_20261220.md)
+close all fourteen inputs. Neither configuration passes its gate.
+
+**Provoking vertex reuse (2026-12-20).** One stream can minimize
+distinct indexed records at every nested batch. A separate construction
+minimizes expected references for all uniformly offset widths. At 32
+faces per aligned batch, the nested stream saved 21.34% of references
+over meshoptimizer v1.1. Two 64-instance Iris Xe runs saved only 0.07%
+and 0.24% of draw time, with both intervals spanning zero. All tested
+images were identical across methods. See the [proofs, tests and
+timings](tools/mmtrain/PROVOKING_BATCH_RESULT_20261220.md).
+
+**Bounded vertex removal (2026-12-20).** Exact surface preservation
+allows at most 0.193% average face reduction on seven eligible ManyMesh
+cuts. A continuous two-sided distance certificate with crease-aligned
+diagonals permits 2.58% mean reduction in one round. Iris Xe draw time
+fell only 0.32% with an interval spanning zero. On 97859 PSNR fell
+0.282 dB, beyond the 0.25 dB margin. Full triangulation search added
+little over endpoint fans. [Optimal packing](tools/mmtrain/STAR_PACKING_BOUND_20261220.md)
+could save at most 0.069 additional percentage points of ManyMesh faces.
+Close this configuration. See the
+[derivation](tools/mmtrain/STAR_DISTANCE_PROTOCOL_20261220.md) and
+[geometry and GPU results](tools/mmtrain/STAR_CHORD_RESULT_20261220.md).
+
+**Embedding repair and new hardware measurements (2026-12-20).**
+One round of face-disjoint flips recovered three comparisons. Greedy
+found the same repairs. At matched faces ManyMesh gained 0.854 dB mean
+PSNR but drew 2.43% slower against the repaired controls. None reached
+5% savings. Keep the [recapture](tools/mmtrain/EMBEDDED_FLIP_RESULT_20261220.md)
+separate from historical comparisons. [Exact pair separation](tools/mmtrain/PAIR_SEPARATION_20261220.md)
+raises 104559's motion bound by 16.24%. A [weighted implication graph](tools/mmtrain/PAIR_CHOICE_CLOSURE_20261220.md)
+matches enumeration for 1,002 conditional queries. These are feasibility
+checks. They do not provide a faster rendering method.
+
+**Displacement and embedding bounds (2026-12-19).** At a maximum motion
+of 0.001 source diagonal the frozen defect swaps cannot satisfy both
+the projected area margins and an intersection-free surface on any of
+three stress outputs. On 104559 and 84757 a crossing certificate requires
+changing at least four additional face rows each. On 32770 even an
+independent box relaxation fails. [Collinear motion](tools/mmtrain/PARALLEL_VERTEX_MOTION_20261219.md)
+halved the optimal radius for the local area subproblem on all three.
+The global obstruction remains. Two independent intersection checks
+agree. Under this stricter post-hoc gate three stock GPU pairs and one
+repaired pair survive. ManyMesh drew slower on all four. See the
+[proof, per-asset exclusions and replay](tools/mmtrain/SWAP_EMBEDDING_BOUND_20261219.md).
+
+**Shared-vertex repair checks (2026-12-19).** A parity equation per
+vertex reduces possible transition vectors to at most two to the power
+of the defect graph's cycle rank. Each survivor still needs a single-cycle
+check. This matched exhaustive enumeration on 19,872 abstract cases and
+three real meshes. All three failed the additional geometric test.
+See the [derivation and counterexample](tools/mmtrain/SHARED_VERTEX_PAIRING_20261219.md)
+and [isolated edge test](tools/mmtrain/SWAP_LINK_FACTORIZATION_20261219.md).
+
+**Separate repaired-control screen (2026-12-19).** Two previously excluded
+meshoptimizer controls qualified after fixed-position diagonal exchanges.
+ManyMesh gained 2.339 and 0.576 dB PSNR at equal faces on 97859 and 94990
+but drew 6.80% and 1.07% slower on Iris Xe. Keep the five stock pairs
+separate. The selected 84757 control failed two vertex links. See the
+[protocol, per-view data and locality test](tools/mmtrain/SOURCE_FLOOR_SWAP_CONTROL_20261219.md).
+
+**CWF repair bound (2026-12-19).** A closed surface preserving the original
+Euler characteristic at the target face count requires at least 7 triangles
+outside the 741525 export and 58 outside the 383021 export, with site IDs
+fixed. Deleting faces alone cannot qualify either output. The eligible 84736
+control gives a zero bound. No new CWF image pairs qualified. A separate
+vertex-link check retained all five prior source-floor image pairs. See the
+[proof, checks and failure records](tools/mmtrain/CWF_DEFICIT_FOLLOWUP_20261219.md).
+
+**Local WSL tests (2026-12-19):** `test_manymesh` ran 117 tests: 116 passed, the optional HTTP Range integration test was skipped because `MANYMESH_HTTP_RANGE_TEST_URL` was unset, and 0 failed. `compute_test --api=opengl` passed 6/7; its Vulkan-only compute-to-graphics barrier test was skipped. Explicit `compute_test --api=vulkan` passed 7/7 on Mesa llvmpipe (LLVM 21.1.8, Mesa 26.0.8-1ubuntu0.3). This verifies CPU/software-backend functionality only; llvmpipe is not Iris Xe hardware-GPU performance evidence. Reproduction commands are listed in `AGENTS.md` for ManyMesh and in [the local verification receipt](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261214.md) for both compute APIs.
+
+**Current-source geometry recheck (2026-12-19):** rebuilt candidates on 84736
+and 383021 matched the previously measured PLY hashes exactly. The WSL
+`test_manymesh` suite again passed 116/117 with the optional HTTP Range test
+skipped. This verifies source/output consistency for those two comparisons;
+their image captures were not rerun. See the [recheck receipt](tools/mmgeo/CURRENT_SOURCE_QUALITY_RECHECK_20261219.md).
+
+**Generated-vertex export correctness (2026-12-19):** repaired chain and
+cluster-level export so generated-vertex indices are retained and remapped.
+The 88566 integration output now passes the strict topology/boundary audit,
+but reached only 4,552 of the 5,344 source faces, not the frozen 2,672-face
+budget. At the realized count, exploratory matched-face rendering favored
+meshoptimizer on PSNR and FLIP and was 1.77% slower for ManyMesh; SSIM differed
+slightly in the other direction and silhouette XOR tied. It does not pass a
+quality-cost gate. See the [reproduction receipt](tools/mmgeo/GENERATED_VERTEX_EXPORT_FIX_20261219.md).
+
+**Three-way 1,024-face geometry and raster screen (2026-12-19):** on reused
+Thingi10K 84736, the current ManyMesh chain, CWF, and meshoptimizer were
+compared against the original 10,580-face source. ManyMesh led PSNR (+2.37 dB
+over meshoptimizer), LDR-FLIP, and silhouette XOR on three fixed 512-square
+4x-MSAA views; meshoptimizer led SSIM by 0.00161. Their measured offscreen GPU
+p50 differed by 0.53% (ManyMesh slower). Geometry-distance metrics were also
+close. This is a promising single-asset diagnostic, not a held-out or
+repeatable quality-cost win, and it does not establish a new algorithm. See
+the [full protocol and receipts](docs/manymesh/CWF_STRONG_BASELINE_PREFLIGHT_20261219.md).
+
+**24-view direction-sensitivity follow-up (2026-12-19):** the same 84736
+1,024-face pair was checked over a fixed orbit of 24 directions. ManyMesh
+retained higher PSNR (+2.88 dB), lower LDR-FLIP (-20.5%) and lower silhouette
+XOR (-50.9%); SSIM was effectively tied. The measured offscreen GPU pass was
+0.74% slower, and 22/24 views were slower. This remains one post-hoc
+development asset, not an independent confirmation or complete-frame cost
+win. The [runner and detailed receipt](tools/mmtrain/MMGEO_84736_ORBIT24_QUALITY_RESULT_20261219.md)
+preserve the exact comparison and limits.
+
+**Six-model matched-face screen (2026-12-19):** on six topology-eligible
+Thingi10K development assets, the current ManyMesh chain averaged -3.21 dB
+PSNR versus meshoptimizer at each asset's realized face count (paired
+asset-bootstrap 95% CI [-8.55, -0.02] dB); ManyMesh was higher on only 2/6
+assets. Its narrow Iris Xe draw pass was 2.53% faster on average, but the 95%
+interval crossed zero. SSIM, LDR-FLIP, and silhouette XOR were mixed. This
+rejects the tested chain setting as a general quality-cost advantage, not all
+future methods. Two more assets were excluded before image scoring for
+meshoptimizer topology failures. See the [protocol, per-view data, and limits](tools/mmtrain/THINGI10K_8_MODEL_MATCHED_BUDGET_RESULT_20261219.md).
+**97859 budget follow-up:** its 1,612-face pair was correctly matched, but
+represented only 5.33% retention. Ratio-only Linux rebuilds confirm that the
+requested 0.11182 ratio reproduces this output; nearby 9.94% and 10.98% outputs
+were ManyMesh-topology-valid, while exact-face meshoptimizer controls failed
+the strict topology gate and were not scored. This is a budget-response and
+control-eligibility diagnostic, not evidence for or against image quality at
+those retentions. See the [follow-up receipt](tools/mmtrain/THINGI10K_97859_RATIO_RESPONSE_DIAGNOSTIC_20261219.md).
+Its subsequent quality-path ablation found a source-derived minimum-quality
+setting that emits the nominal 3,384 faces and passes topology/boundary and
+the original final triangle-quality floor. The stock exact-face control is
+topologically ineligible, so image superiority remains unmeasured. This is a
+single-asset engineering diagnostic, not a new algorithm or reopened method.
+
+**Eight-asset source-quality-floor follow-up (2026-12-19):** the frozen source-
+derived setting restores the requested budget within one face on all eight
+development assets while passing audited topology, boundary and source minimum
+triangle-quality checks. Five controls are topology-eligible: ManyMesh wins
+PSNR on 2/5, with mean -0.270 dB (paired asset-bootstrap 95% CI [-1.036,
++0.533]); all image-metric intervals and the draw-time interval cross zero.
+Supported-environment replay reproduced all 240 scored image metrics within
+1e-10. Keep the setting as an engineering control; it does not establish a new
+method or stable quality/cost advantage. See the [full result and raw receipts](tools/mmtrain/SOURCE_QUALITY_FLOOR_COHORT_RESULT_20261219.md).
+Its matched-budget error attribution shows that a fixed 2-pixel source contour
+band explains 97.4% of excess SSE on 32770, 68.9% on 741525, but only 39.3%
+on 73858 (42.0% source interior, 18.8% farther background). The 1/2/4-pixel
+sensitivity and every asset remain in the receipt. This is spatial localization;
+it does not identify placement/connectivity causes or reopen a closed method.
+
+**Temporal LOD jitter novelty check (2026-12-19):** choosing between adjacent
+LODs stochastically and accumulating samples over frames is established
+stochastic LOD; Nanite's published SIGGRAPH course also describes TAA absorbing
+subpixel parent/child changes. Treat this as a possible evaluation baseline,
+not a new ManyMesh algorithm. The existing moving-camera TAAU screen tested
+fixed cuts and does not test stochastic selection. See the [source-level
+comparison](docs/manymesh/STOCHASTIC_TEMPORAL_LOD_PRIOR_ART_SCREEN_20261219.md).
+
+**Lower-face equal-quality screen (2026-12-19):** a 726-face ManyMesh cut used
+29.1% fewer faces than the 1,024-face meshoptimizer reference, but failed the
+PSNR, SSIM, and LDR-FLIP margins; silhouette XOR improved. Its Iris Xe draw
+pass was only 2.07% faster, below the frozen 5% practical threshold. The
+candidate passed topology/boundary checks. Close this ratio configuration;
+this one-asset result does not establish the general frontier or a new method.
+See the [protocol and rejection receipt](tools/mmtrain/MMGEO_84736_EQUAL_QUALITY_FACE_BUDGET_RESULT_20261219.md).
+
+**Validation-asset transfer screen (2026-12-19):** on Thingi10K 383021,
+24-view matched 1,516-face screening did not reproduce 84736's PSNR/silhouette
+lead. ManyMesh improved mean LDR-FLIP and SSIM, but lost 0.46 dB PSNR, tied
+silhouette XOR, and took 2.81% longer on Iris Xe/D3D12. This is one model, not
+asset-level evidence or a quality-cost win; the asset was selected after the
+84736 result and is only a post-hoc transfer probe. Two other validation
+candidates were excluded before scoring because the meshoptimizer controls
+failed strict topology eligibility or the ManyMesh face budget was infeasible.
+See the [transfer report and receipts](docs/manymesh/TRANSFER_SCREEN_383021_20261219.md).
+
+**Moving-camera TAAU screen (2026-12-18):** on the 1,844-face Bronze source
+and matched 922-face cuts, 48 camera-path samples found ManyMesh behind
+meshoptimizer under both native 4x MSAA and TAAU at 0.75 scale. ManyMesh TAAU
+scored 36.79 dB / 0.98813 SSIM / 0.00894 LDR-FLIP and CGVQM-5 96.12 against
+source TAAU; meshoptimizer scored 48.86 dB / 0.99366 / 0.00506 and CGVQM-5
+98.39. The single-path GPU timings are exploratory, and the CGVQM difference
+between ManyMesh operators is mixed and too small to establish a gain. This
+closes only this TAAU configuration; it is not mobile evidence or a new
+algorithm. See the [dated screen and limits](tools/mmtrain/FILAMENT_TAAU_MOTION_SCREEN_20261218.md).
+
+**Image-loss architecture prior-art check (2026-12-18):** full-text review confirms that differentiable rendered-image fitting for mesh decimation/LOD, image-guided topology edits, and differentiable split/merge mesh optimization are established. A new loss, neural module, or DAG wrapper alone is not a defensible novelty claim. ManyMesh's prior multi-cut fitting also failed its quality gates. No new algorithm or quality result was produced in this review; see the [full-text audit](docs/manymesh/cluster-dag-image-loss-prior-art-audit-20261215.md#follow-up-full-text-check-of-image-loss-simplification-architectures-2026-12-18).
+
+**Continuous-view silhouette-bound candidate closed at prior-art gate (2026-12-19):** exact viewcell validity regions already bound simplification error over continuous viewpoint regions and explicitly handle silhouettes at the face level; FastMesh also has view-conditioned silhouette-collapse tests and projected-area bounds. The proposed move from sampled contour weights to a continuous-view hard bound is therefore not a new mechanism. No prototype or quality test was run. A final-renderer error certificate composed across every legal mixed cluster-DAG cut remains a comparison question only; the bound-plus-DAG combination alone is not a novelty claim. See the [prior-art screen](docs/manymesh/VIEWCELL_SILHOUETTE_BOUND_NOVELTY_SCREEN_20261219.md).
+
+**MDD partition coordination checked against mixed-cut LOD (2026-12-19):** the full MDD paper coordinates local-minimum QEM collapses through overlapping two-ring domains, then merges patches into one simplified mesh; it does not encode independently selectable mixed-cut boundary transitions. HLOD ASAP already describes neighbor-indexed boundary progressive meshes for crack-free mixed-resolution cuts. “MDD inside the ManyMesh DAG” is therefore a combination of known mechanisms, not a new algorithm claim. No implementation or quality run was justified. Reopen only with a solver operation or guarantee beyond both representations; see the [mechanism-level comparison](tools/mmgeo/HLOD_ASAP_PRIOR_ART_DELTA_20261205.md#2026-12-19-mechanism-comparison-and-decision).
+
+**Mobile supersampling source audit (2026-12-19):** SIGGRAPH Asia 2025 Mob-SS already combines depth-classified edge handling, a brightness-conditioned directional LUT, and temporal history accumulation; SIGGRAPH 2024 Mob-FGSR reports Snapdragon 8 Gen 3 tests. Mob-SS's public Python/Torch script is CUDA-oriented and its repository is CC BY-NC 4.0, so it is not a drop-in Filament/Iris Xe baseline. A geometry-simplification operation beyond these reconstruction methods remains unidentified. No algorithm or quality result follows from this literature audit; see the [source-level prior-art update](docs/manymesh/recent-mesh-rendering-prior-art-20261217.md#follow-up-mobile-supersampling-is-an-established-baseline-2026-12-19).
+
+**Perception-aware simplification challenge preflight (2026-12-19):** two public Huawei IMC 2026 entries describe QEM systems with six-view normal/depth SSIM checks and topology/Hausdorff constraints. Their reported components also include silhouette/coverage reasoning, planar simplification, endpoint welding, segment-constrained QEM placement, and local refinement. These are engineering challenge entries, not peer-reviewed methods or evidence of held-out generalization. Do not claim the combination or a DAG wrapper alone as novel. The full reports and implementation code still need review; see the [scoped prior-art note](docs/manymesh/IMC_2026_PERCEPTION_SIMPLIFIER_PRIOR_ART_20261219.md).
+
+**IMC cluster-normal artifact manuscript audit (2026-12-19):** the complete indexed manuscript confirms that its described solver also includes renderer-ranked flips, fan deletion/retriangulation, coordinate fitting, and fail-closed replay around the additive original-incidence normal state. This closes broad proposals that merely combine persistent source-normal evidence with renderer-guided local topology edits. Its fixed six-view challenge objective does not transfer as ManyMesh quality evidence; implementation-source equivalence remains unaudited because the source page was unavailable. No new candidate or quality result was produced. See the [expanded prior-art note](docs/manymesh/IMC_2026_PERCEPTION_SIMPLIFIER_PRIOR_ART_20261219.md#follow-up-complete-manuscript-review-2026-12-19).
+
+**Camera-envelope triangle elimination prior-art check (2026-12-19):** ACSCull samples camera/pose tuples for a bounded gameplay envelope, removes triangles never visible in those samples, and exports ordinary glTF; its paper reports 27–55% triangle reduction on eight skinned-character bundles with finite held-out SSIM checks. This closes camera-sampled triangle deletion as a standalone ManyMesh novelty claim. It does not solve free-view cluster-DAG simplification or provide a continuous-camera certificate. No ManyMesh experiment or result follows. See the [source-level note](docs/manymesh/recent-mesh-rendering-prior-art-20261217.md#follow-up-acscull-and-camera-envelope-triangle-elimination-2026-12-19).
+
+**Topology-changing LOD prior-art check (2026-12-18):** genus-reducing simplification hierarchies and selective progressive-mesh refinement that allows genus/manifold changes are established. Topology surgery plus an image loss is not sufficient novelty. See the [full-text source audit](docs/manymesh/cluster-dag-image-loss-prior-art-audit-20261215.md#follow-up-topology-changing-lod-is-also-established-2026-12-18).
+
+**Patch exchange render check (2026-12-17)** — Replacing parts of a
+meshoptimizer cut with ManyMesh geometry at fixed total faces improved
+PSNR, SSIM and FLIP without worse silhouette XOR on 6/14 development
+assets. Mean PSNR rose 0.119 dB, falling to 0.010 dB without crowbar.
+One pixel accounted for 86% of crowbar's squared error reduction. At 512
+square the pool gained 0.053 dB and all paired intervals still crossed zero.
+See the [view split and measurements](tools/mmtrain/COMMON_PATCH_20261217.md#rendered-exchange-control).
+
+**Patch-exchange phase sensitivity (2026-12-17)** — Replaying frozen patch
+choices under four subpixel phases kept the average deltas small and uncertain:
+the asset-clustered 95% intervals all included zero for PSNR, SSIM, FLIP and
+silhouette XOR. Only 5–7 of 14 assets met all four metric directions at each
+phase, below the 10/14 gate. The control remains closed; see the [protocol and
+raw results](tools/mmtrain/PATCH_PHASE_SENSITIVITY_20261217.md).
+
+**Patch exchange feasibility (2026-12-17)** — At fixed total faces,
+matching the normalized coordinate arrays directly missed shared source
+positions. Matching before normalization recovered 989 potential replacement
+faces. ManyMesh reached 5% coverage on 4/14 assets and QEM reached it on
+3/14 using exact normalized coordinates. See the [screen and limits](tools/mmtrain/COMMON_PATCH_20261217.md).
+
+**Shading reuse (2026-12-17)** — Exact normal sharing across visible
+triangles in 2x2 blocks saved zero groups for ManyMesh. Equal brightness
+appeared to save 21.79%, but a constant ambient term alone explained
+21.40 percentage points. See the [work estimates and limits](tools/mmtrain/LOCAL_RANGE_FLOOR_20261217.md#shading-reuse).
+
+**Coverage mask control (2026-12-17)** — Across 14 development assets,
+reconstructing ManyMesh with four coverage bits improved average PSNR by
+0.227 dB over direct single-sample rendering at identical sample locations.
+LDR-FLIP worsened on 13 assets. The [CPU comparison](tools/mmtrain/LOCAL_RANGE_FLOOR_20261217.md#coverage-mask-control)
+closes this reconstruction rule.
+
+**Spatial reconstruction limit (2026-12-17)** — After box reduction from
+256 to 128 pixels, even reference-assisted reconstruction constrained to
+the four nearest input colors' channel ranges exceeded native meshoptimizer
+SSE on 5/14 ManyMesh assets. Direct 128-square software rasterization at
+four samples per pixel reproduced the same five failures. Three also failed
+with full geometry. At 16 samples per pixel, four ManyMesh failures remained.
+See the [bound and per-asset results](tools/mmtrain/LOCAL_RANGE_FLOOR_20261217.md).
+Requiring identical patches to produce identical outputs increased the
+four-sample failure count to 11/14 for a clamped 2x2 map. With one camera
+excluded at a time, both unrestricted exact lookup controls improved on
+bilinear yet missed native meshoptimizer SSE on all 14 ManyMesh cuts.
+See the [patch comparison](tools/mmtrain/LOCAL_RANGE_FLOOR_20261217.md#identical-input-patches).
+
+**Meshlet codec partition sensitivity (2026-12-17):** a 128-candidate
+triangle-order/cone-weight sweep on four reused CC0 assets selected a smaller
+position-and-topology payload than the stock meshoptimizer builder by 0.9–8.2%
+(3.3% mean), with unchanged oriented triangles. This is a partial payload
+model and per-asset best-of-search result, not a new method, full compression
+result, or runtime gain; the 128-candidate CPU search cost 117–135× the stock
+build-and-encode path. A deterministic one-triangle local transfer follow-up
+saved 0.48–1.12%, meeting the 1% threshold on 1/4 assets, and was slower than
+the 128-candidate screen on three assets. That heuristic is closed; neither
+screen defines a novel algorithm. A subsequent exact-rate agglomerative build
+increased the partial payload by 1.42% on average, improving only Corset, and
+ran 66–116× slower than stock construction; it is also closed. See the [full
+exploratory screen and
+limits](tools/mmgeo/MESHLET_CODEC_PARTITION_SCREEN_20261217.md).
+STRIDE/MeshPress's public repository also documents a joint-learned
+meshlet partitioner and partition portfolio in a GPU-decodable mesh codec;
+generic learned or encoder-in-the-loop partitioning is therefore closed as a
+novelty claim. The associated paper is marked under review, and its full text
+was not audited in this pass. See the [bounded prior-art delta](docs/manymesh/stride-meshpress-prior-art-delta-20261217.md).
+
+**Wild Mesh virtual-edge follow-up (2026-12-17):** from 12 license- and
+component-stratified Thingi10K meshes, only three community-port outputs both
+generated virtual edges and passed exact-face, topology, and source-boundary
+checks. On those three equal-face pairs, Wild Mesh had lower mean FLIP on two
+assets but breached all frozen regression margins on the third; its geometric
+mean Iris Xe/D3D12 offscreen GPU p50 was 0.63% slower than meshoptimizer. This
+does not advance a ManyMesh method or establish generalization. See the
+[protocol, raw receipts, and audit](tools/mmtrain/THINGI10K_VIRTUAL_EDGE_QUALITY_RESULT_20261217.md).
+
+**Residual-guided parent feasibility screen (2026-12-17):** source-leaf
+attribution completed on all 14 exposed Poly Haven development assets, with
+zero face-mapping failures. Only 4/14 met the predeclared concentration and
+connectivity gate (required 10/14), so do not advance this regrouping
+heuristic. This is a diagnostic, not a quality or novelty result. See the
+[dated receipt](tools/mmtrain/LEAF_RESIDUAL_PARENT_FEASIBILITY_20261217.md).
+
+**Multi-view AA-coupled batch screen (2026-12-17):** on 48 frozen Monkey
+edits and 16,076 legal vertex-disjoint triples, pairwise residual coupling did
+not change the best batch and tied exact greedy on image loss. Candidate render
+work was 2.96x faster, but this CPU-only timing excludes ranking and final
+validation, and the required ranking change did not occur. The screen is
+closed; its image signal was nearly all a tiny depth residual. See the
+[protocol and result](tools/mmtrain/VFJCS_MULTIVIEW_SHADED_BATCH_RESULT_20261217.md).
+
+**Coverage-state search is closed (2026-12-17):** a hard source-coverage
+constraint backed by reachable joint MSAA masks duplicates the repository's
+Discrete Visibility-State Search and Joint-Coverage State Search hypotheses;
+legal-cut propagation was already screened by CVR-DP, whose tile-coupling
+oracle enumerated the full tested cut set without reducing work. Do not reopen
+this as a coverage-certificate variant. See the [closed hypothesis and
+dependency records](tools/mmtrain/JOINT_COVERAGE_STATE_SEARCH_HYPOTHESIS_20261214.md).
+
+**Candidate premise correction (2026-12-16):** node-specific free vertex
+positions are already represented by `GeneratedVertex` and appended to the
+shared DAG vertex buffer. The proposed new-node-vertex operation is therefore
+not a new ManyMesh mechanism. Image-loss fitting over those positions remains
+an unproven experiment, not a novelty claim. See the [precheck and source
+evidence](tools/mmtrain/NODE_SPECIFIC_FREE_PLACEMENT_PRECHECK_20261216.md).
+
+**Local CPU verification (rechecked 2026-12-17):** WSL2
+`ManyMesh-Ubuntu-D` rebuilt the modified `CornerSimplifier.cpp` and
+`test_manymesh`; 116 tests passed, 1 optional HTTP-range test was skipped, and
+0 failed. `test_utils` passed 336/336. The `mmgeo` target also built. The full
+desktop debug build did not complete because the configured `/root/ManyMesh`
+path resolves to the Windows-mounted `/mnt/e/ManyMesh`, where linking stalled.
+The WSL VHDX currently occupies 84.3 GiB on D:, which reports 0 GiB free, so a
+second ext4 checkout or larger build is deferred until host space is available.
+These CPU tests do not verify image-quality gains, hardware rendering
+performance, or the SIGGRAPH method gate. See the [dated verification
+receipt](tools/mmtrain/STALE_QUEUE_PRIORITY_CORRECTION_20261217.md).
+
+The same desktop exposes Iris Xe D3D12 for graphics, but Filament's
+`compute_test` requires feature level 2; the driver exposes feature level 1, so
+all 7 compute tests were skipped. A fresh two-run IridescenceLamp screen on
+that GPU reproduced a quality/cost tradeoff: ManyMesh was +0.599 dB PSNR and
+-0.000174 FLIP versus equal-face meshoptimizer, but 10.2-13.0% slower. This is
+one reused asset, not a new method or a passing performance gate. See the
+[local hardware recheck](tools/mmtrain/LOCAL_IRIS_XE_IMAGE_COST_RECHECK_20261215.md).
+
+**Diffuse-texture D3D12 recheck (2026-12-17):** `mm_bench` still cannot import
+glTF/GLB, but a shared local WGPU path captured the full 1,844-face source and
+three exact 922-face arms on Iris Xe/D3D12. Against meshoptimizer, ManyMesh was
+-0.064 dB PSNR, -0.001885 SSIM, -0.000672 LDR-FLIP, and +0.001033 silhouette
+XOR; mean offscreen one-draw GPU time was 0.1241 ms vs 0.1228 ms. This one-asset,
+three-correlated-view diffuse-only diagnostic is mixed and is not evidence of a
+method gain, generalization, mobile performance, or a full-frame speedup. All
+meshes passed the original one-float32-ULP source-boundary contract. See the
+[dated result and reproduction artifacts](tools/mmtrain/POLYHAVEN_DIFFUSE_TEXTURE_D3D12_RECHECK_20261217.md)
+and the [original loader diagnosis](tools/mmtrain/POLYHAVEN_TEXTURE_PROBE_LOADER_BLOCKER_20261217.md).
+
+**Textured asset availability (2026-12-17):** the local Poly Haven cache has
+57 UV-mapped glTF assets but only two with cached base-color textures. A
+two-asset D3D12 follow-up is possible, but cannot serve as the required
+multi-asset confirmation. See the [cache audit](tools/mmtrain/POLYHAVEN_TEXTURED_ASSET_CACHE_AUDIT_20261217.md).
+
+**Fresh current-source quality recheck (2026-12-17):** the rebuilt `mmgeo`
+binary produced byte-identical 50% cuts to the previous run, and a fresh
+source-relative score plus independent verifier reproduced the same result:
+against meshoptimizer, current ManyMesh lost 7.020 dB PSNR on average and lost
+all four primary metrics on 14/14 exposed development assets. This confirms
+the prior negative result applies to the current workspace source; it does not
+validate a new method or held-out generalization. See the [build and quality
+receipt](tools/mmtrain/CURRENT_SOURCE_QUALITY_RECHECK_20261217.md). A post-hoc
+LPIPS supplement likewise found worse scores than meshoptimizer on 14/14 assets
+(asset-bootstrap 95% CI for ManyMesh minus meshoptimizer
+`[+0.00479, +0.01784]`); the QEM interval crossed zero. See the [protocol and
+result](tools/mmtrain/CURRENT_SOURCE_LPIPS_SUPPLEMENT_20261217_RESULT.md).
+
+The follow-up queue-correction build also audited the emitted graph structure:
+across 14 assets, 1,637 nodes, and 1,596 child references, no child was shared
+by multiple parents. These generated structures are forests, so they do not
+provide evidence for a multi-parent DAG contribution. See the [graph audit]
+(tools/mmtrain/STALE_QUEUE_PRIORITY_CORRECTION_20261217.md#hierarchy-structure-audit).
+
+**Collapse-queue priority correction (2026-12-17):** stale priorities were
+requeued after re-evaluation when neighboring triangle updates changed their
+scores. The correction changed all seven exact-face meshes in the eligible
+subset, but its paired 95% intervals crossed zero for PSNR, SSIM, FLIP, and
+silhouette XOR; the corrected cut also remained behind meshoptimizer on all
+reported primary image metrics. This is a queue correctness fix, not a quality
+win or novel method. See the [paired result and reproduction
+details](tools/mmtrain/STALE_QUEUE_PRIORITY_CORRECTION_20261217.md).
+
+**Existing meshoptimizer-preference control (2026-12-17):** enabling the
+already implemented `--prefer-meshopt 1` option preserved topology and source
+boundaries on all 14 development assets, but only 4/14 reached the frozen exact
+face budgets. Those four were worse than same-face meshoptimizer on PSNR, SSIM,
+silhouette XOR, and coverage MAE. The all-asset eligibility gate failed, so
+this option is closed without tuning; LDR-FLIP and GPU timing were not run.
+The raw receipt audit independently confirmed the 4/14 eligible set and metric
+means. See the [frozen protocol, result, and audit procedure](tools/mmtrain/PREFER_MESHOPT_MMGeo_SCREEN_20261217.md).
+
+**Recent mesh-method prior-art recheck (2026-12-17):** SIGGRAPH Asia 2026's
+ADELE combines adaptive Delaunay topology with differentiable mesh rendering;
+SIGGRAPH 2026's DJM guides coarse base meshes with displacement-Jacobian
+constraints. T2-Splat was already fully screened in the November prior-art
+audit; its public implementation and reported 236 FPS standard-OpenGL export
+on an M3 laptop sharpen the deployment comparison, but do not change the
+novelty decision. The earlier full-text audit also found that DiffSimp already
+propagates gradients through fixed-history QEM collapses to optimize the final
+simplified mesh, so this is not a new architecture either. Geometry-plus-image-
+recovery alone is occupied; no candidate is cleared. See the [bounded source
+recheck](docs/manymesh/recent-mesh-rendering-prior-art-20261217.md) and the
+[DiffSimp prior-art audit](docs/manymesh/siggraph-prior-art-screen-20261123.md#differentiable-simplification-and-deployed-mesh-objectives).
+The full-text recheck also covers GTR-Mesh's adaptive SDF-shell reconstruction
+and differentiable antialiased rasterizer; it narrows reconstruction-style
+image-supervised topology claims but does not directly target source-mesh LOD.
+
+**Error-region follow-up (2026-12-17):** on the same cached 14-asset renders,
+50.2% of ManyMesh's excess RGB squared error over meshoptimizer lies in pixels
+covered by both meshes, and 43.7% lies in source-covered pixels omitted by
+ManyMesh. The deficit therefore includes both within-silhouette appearance or
+geometry and missing source coverage; it is not explained by silhouette edges
+alone. PNG coverage and PSNR were checked against every original per-view
+receipt. This is a descriptive development-pool diagnostic, not a new method
+or held-out result. See the [regional attribution](tools/mmtrain/CURRENT_SOURCE_ERROR_REGION_ATTRIBUTION_20261217.md).
+
+**DAG interface error screen (2026-12-17):** on the corrected build's seven
+exact-face assets, source-only coverage was not reliably concentrated near
+visible internal cut interfaces: area-normalized enrichment averaged 1.54, but
+its asset-bootstrap 95% interval `[0.89, 2.31]` crossed 1. The two-pixel band
+covered 4.44% of image area and contained 3.35% of source-only RGB SSE. This
+does not justify a boundary-specific method. See the [protocol and raw
+receipt](tools/mmtrain/CURRENT_SOURCE_DAG_INTERFACE_ERROR_RESULT_20261217.md)
+and the earlier [binary-mismatch preflight](tools/mmtrain/CURRENT_SOURCE_BOUNDARY_INTERFACE_PREFLIGHT_20261217.md).
+
+**Source-only contour localization (2026-12-17):** within those seven cuts,
+99.56% of source-only RGB SSE was within two pixels of the filled source
+silhouette's outer contour (asset-bootstrap 95% interval `[99.15%, 99.90%]`);
+no omissions were deeper than four pixels from either outer or enclosed-hole
+contours. This localizes the missing-coverage component; it does not clear a
+silhouette algorithm. Existing contour-weighted simplification remains closed
+after losing its matched quality/cost gate. See the [attribution result](tools/mmtrain/CURRENT_SOURCE_ONLY_CONTOUR_ATTRIBUTION_20261217.md)
+and [contour control](tools/mmgeo/CONTOUR_AWARE_SIMPLIFICATION_SCREEN_20261205.md).
+The source-led novelty recheck records why image-driven collapse and exact
+silhouette correction are not new claims by themselves
+([prior-art decision](tools/mmtrain/SOURCE_ONLY_CONTOUR_NOVELTY_RECHECK_20261217.md)).
+
+**Shared-coverage geometry follow-up (2026-12-17):** across the same 14 assets,
+ManyMesh has higher depth RMSE and face-normal angular error than meshoptimizer
+on shared visible samples in 14/14 assets; depth RMSE is also higher than QEM
+in 13/14. The depth/normal measurements are from the flat-normal diagnostic,
+not Filament PBR, and do not alone explain the PSNR gap. See the [paired
+results and limits](tools/mmtrain/CURRENT_SOURCE_SHARED_COVERAGE_GEOMETRY_20261217.md).
+
+**Source-normal transfer counterfactual (2026-12-17):** keeping ManyMesh's
+geometry, depth and coverage fixed while substituting the source's visible
+face-normal shading at shared samples reduced mean per-asset SSE by 41.68%
+(95% asset interval [36.49%, 46.94%]); shared-coverage SSE fell 77.34%.
+PSNR/SSIM/FLIP improved on all 14 exposed assets. This is a non-deployable
+upper-bound oracle, not a method or performance result. A repository preflight
+found prior fixed-geometry source-area normal-moment transfer on three assets
+and exact-position source-normal copying in the sidecar audit; those controls
+were mixed/negative. Do not repeat transfer as a novelty candidate. The oracle
+still bounds the shading opportunity, while a next method must change the mesh
+search operation or representation and survive a mechanism-level prior-art
+gate. See the [protocol and raw data](tools/mmtrain/CURRENT_SOURCE_NORMAL_TRANSFER_COUNTERFACTUAL_20261217.md),
+the [older transfer result](tools/mmgeo/NORMAL_TRANSFER_ATTRIBUTION.md), and
+the [sidecar audit](tools/mmtrain/STATIC_SIDECAR_ATTRIBUTE_UPGRADE_20261214.md).
+
+**Oracle versus equal-face meshoptimizer (2026-12-17):** paired auditing shows
+the source-normal oracle is **-4.611 dB PSNR** (95% asset interval
+[-7.679, -2.253], wins 2/14), but **+0.005104 SSIM** (wins 8/14) and
+**-0.004254 LDR-FLIP** (wins 13/14). The reference, face counts, and 12 views
+per asset are hash-checked. Metrics disagree, and the oracle is not deployable;
+this is a diagnostic, not a normal-transfer win. Any future method needs a
+predeclared primary metric plus floors for the others. See the [paired audit
+and complete per-asset table](tools/mmtrain/CURRENT_SOURCE_ORACLE_VS_MESHOPTIMIZER_20261217.md).
+
+**Source-surface vertex-normal transfer (2026-12-17):** exact closest-triangle
+mapping and barycentric normal interpolation did not recover the oracle's
+benefit. Against native ManyMesh normals, FLIP improved on 7/14 assets, while
+PSNR fell 0.880 dB and SSIM fell 0.001267 on average; the predeclared gate
+failed. Applied equally to ManyMesh and meshoptimizer, the ManyMesh cut still
+lost 3.009 dB PSNR and 0.004712 SSIM, with no resolved FLIP win. Close this
+known baseline without tuning; it is not a new architecture. See the
+[protocol and full result](tools/mmtrain/SOURCE_SURFACE_NORMAL_TRANSFER_20261217_RESULT.md).
+
+**Group-profile follow-up (2026-12-17):** a corrected read of the 14-asset
+logs separates successful simplify calls from internal target-backoff attempts.
+Their associations with the meshoptimizer PSNR gap are mixed, and rejection
+counters are not causal evidence for any one gate. This post-hoc diagnostic
+does not clear a new method or justify relaxing topology, boundary, geometry,
+or lock constraints. See the
+[diagnostic and reproducible extraction](tools/mmtrain/CURRENT_SOURCE_GROUP_REJECTION_ASSOCIATION_20261217.md).
+
+**Resolution-sensitivity recheck (2026-12-17):** the 14-asset matched-face
+quality ordering remains unfavorable to ManyMesh at 256, 512, and 1024 square
+pixels. Against meshoptimizer, ManyMesh loses 6.823鈥?.191 dB PSNR on average;
+asset-bootstrap intervals exclude zero for all five metrics at all three
+scales, with 0/14 wins for each metric. The 256-pixel comparison exactly
+replayed the prior per-view report. This rules out the low resolution as the
+main explanation for the quality gap, but it is still a software-raster
+development check and not a new algorithm or GPU result. See the [resolution
+screen](tools/mmtrain/CURRENT_SOURCE_RESOLUTION_SENSITIVITY_20261217.md).
+
+**Silhouette-topology persistence screen (2026-12-17):** adding persistence
+descriptors for multi-view silhouette components to image-loss simplification
+does not currently define a new solver operation or guarantee. *Silhouette
+Mapping* already samples view space adaptively and handles silhouette topology
+changes; FastMesh already uses view-dependent silhouette preservation during
+simplification. This metric/constraint substitution is not cleared as a new
+algorithm. See the [prior-art screen](tools/mmtrain/SILHOUETTE_TOPOLOGY_PERSISTENCE_NOVELTY_SCREEN_20261217.md).
+
+**Image-loss plus cluster-DAG simplification prior-art check (2026-12-15):**
+the image objective, differentiable fixed-history simplification, topology
+updates, and legal cluster DAGs all have direct prior art. The searched sources
+did not settle whether a specific solver operation over locked-boundary legal
+cuts is new; that gap alone is not a novelty claim. No candidate is cleared.
+See the [source audit](docs/manymesh/cluster-dag-image-loss-prior-art-audit-20261215.md).
+The full text of the newly published Gaussian-splat HLoD paper was also
+checked: joint photometric hierarchy optimization and local screen-space
+traversal are now direct recent prior art. A mesh-specific contribution must
+therefore be a distinct topology mechanism or guarantee, not merely the same
+hierarchical training recipe over triangles.
+
+**Fresh candidate screen (2026-12-15):** mesh error diffusion already has a
+published application to vertex-subset selection for simplification. The
+broader idea of combining image-loss simplification with a super-resolution
+prior also overlaps appearance-driven mesh simplification and multi-view
+super-resolution texture optimization; simply changing the loss to an
+upscaled image is not a new architecture. Joint spatial-temporal mesh
+decimation also appears in a pending patent publication, so multi-frame loss
+alone does not establish novelty. No candidate passed this screen.
+See the [operation-level audit](tools/mmtrain/TOPOLOGY_OPERATION_PRIOR_ART_SCREEN_20261215.md#follow-up-error-diffusion-and-super-resolution-compensation-2026-12-15).
+
+The cluster-level mesh decoder plus neural geometry-image super-resolution is
+also not cleared as a new architecture. Gao et al.'s WACV 2026 method already
+uses optimal-transport geometry images, mipmapped LOD, and a one-pass CNN to
+reconstruct a triangle mesh. Its target is geometric reconstruction rather
+than rendered-view loss, but adding ManyMesh cuts or a new loss alone is not a
+solver distinction. See the [full-text recheck and limits](tools/mmtrain/CLUSTER_RESIDUAL_DECODER_PRIOR_ART_RECHECK_20261216.md).
+The narrower CPU-decoded per-cluster latent proposal also overlaps Neural
+Progressive Meshes (SIGGRAPH 2023), which already sends progressive per-face
+features to a client-side mesh decoder; ARMesh (NeurIPS 2025) further covers
+coarse-to-fine mesh generation. CPU decode is demonstrated in the former, but
+its reported 6.93 s for 400-to-25,600 faces does not establish low-resource
+latency. See the [decoder prior-art recheck](MANYMESH_LEARNED_LOD_RESEARCH.md#per-cluster-latent-decoder-prior-art-recheck-2026-12-19).
+
+A separate strong baseline for textured assets is Liu, Zhang, and Yuksel's
+2025 TOG method for simplifying textured meshes in the wild. It handles
+non-manifold/multi-component geometry as a simplicial 2-complex and transfers
+surface texture through collapse history, with a no-texture-bleeding guarantee.
+It does not optimize rendered-view image loss, so it does not resolve the
+algorithm question; a future PBR-quality comparison should include it where
+its input/output contract is applicable. A third-party TypeScript port surfaced
+in the search, but it is not an author reproduction. See the [paper](https://doi.org/10.1145/3763277)
+and [port status](https://github.com/illusioneering/textured-mesh-simplification).
+
+**Virtual-edge compatibility recheck (2026-12-17):** in the port's 14-asset
+screen, four inputs generated virtual edges and none passed the exact-face,
+topology, and source-boundary gates. The eight image-ranked outputs generated no
+virtual edges, so that ranking does not test the paper's defining multi-component
+operation. A separately frozen 12-asset Thingi10K follow-up could not start:
+Thingiverse returned HTTP 403 and the pinned Hugging Face mirror was unreachable
+from WSL. This is a network-blocked experiment, not a negative algorithm result.
+See the [compatibility audit](tools/mmtrain/WILD_MESH_BASELINE_RESULT_20261217.md#follow-up-implementation-conformance-audit)
+and [frozen follow-up protocol](tools/mmtrain/THINGI10K_VIRTUAL_EDGE_SCREEN_PROTOCOL_20261217.md).
+
+Paired residual bounds and certified upscaler edit evaluation are already
+closed in the [paired abstract-render screen](tools/mmtrain/PAIRED_ABSTRACT_RENDER_SIMPLIFICATION_HYPOTHESIS_20261214.md)
+and [activation-certified upscaler search](tools/mmtrain/ACTIVATION_CERTIFIED_UPSCALER_EDIT_SEARCH_HYPOTHESIS_20261214.md).
+The newly considered fixed-spatial-upscaler variant added no distinct solver
+operation, so it has been discarded rather than tracked as a separate
+candidate.
+
+Jointly partitioning continuous raster and ReLU upscaler events was closed as
+impractical in its direct form. A synthetic integral matched dense sampling to
+`7.5e-12`, but the first ReLU layer of the existing 20k-parameter Monkey CNN
+had 309,108 distinct threshold crossings on a proxy path between two views.
+That is not actual camera-path evidence, but it warns that exact event
+enumeration will be too dense without a new aggregation mechanism. See the
+[screen and stop decision](tools/mmtrain/JOINT_RASTER_ACTIVATION_EVENT_INTEGRATION_HYPOTHESIS_20261215.md).
+Factoring that event set into local CNN receptive fields was also screened: it
+reduced the sampled local first-layer event count to a mean of 67 per output,
+but only by applying ordinary convolution locality and ReLU line partitioning;
+it does not define a new mesh-search algorithm. See the
+[local factorization screen](tools/mmtrain/LOCAL_RECEPTIVE_FIELD_EVENT_FACTORIZATION_SCREEN_20261215.md).
+
+**Gate-witness hypergraph partitioning closed (2026-12-15):** the proposal
+duplicates the repository's earlier witness-directed repartition candidate;
+the hypergraph representation did not establish a new operation or guarantee.
+The current-source regroup screen had 0/3 qualifying assets. The synthetic
+four-child score probe is not mesh evidence. See the
+[closure record](tools/mmgeo/GATE_WITNESS_HYPERGRAPH_PARTITION_HYPOTHESIS_20261215.md)
+and the [original screen](tools/mmgeo/QUALITY_GATE_PARTITION_NOVELTY_SCREEN_20261117.md).
+
+**Current-source matched-face quality correction (2026-12-16):** all 14
+reused assets are now compared at each ManyMesh cut's realized face count;
+fresh preserve-border QEM and meshoptimizer `LockBorder` controls were built at
+those exact counts. Every pair passed face-count, topology, and source-boundary
+checks. Against meshoptimizer, current ManyMesh lost on all four primary image
+metrics: -7.020 dB PSNR (95% asset-bootstrap CI [-9.783, -4.935]), -0.01327
+SSIM, +0.005598 LDR-FLIP, and +0.001037 silhouette XOR; each interval excludes
+zero in the unfavorable direction, and current ManyMesh was better on 0/14
+assets for every metric. Against QEM, mean PSNR was -3.825 dB (CI [-5.356,
+-2.023]) and silhouette XOR was +0.000718 (CI [+0.000031, +0.001253]); SSIM
+and FLIP intervals cross zero. This is stronger negative development evidence,
+not a new method, held-out result, or hardware-performance measurement. See the
+[14-asset result and independent audit](tools/mmtrain/CURRENT_SOURCE_ACTUAL_FACE_QUALITY_SCREEN_20261216.md)
+and the earlier [coordinate-frame screen](tools/mmtrain/CURRENT_SOURCE_MMGeo_QUALITY_SCREEN_20261215.md).
+
+**Raster-separator DP is not advanced as a new algorithm (2026-12-15).** The
+idea of factoring exact rendered cut states across screen-space separators
+would need to beat the existing per-pixel cut DP and global render-signature
+quotient. The former already propagates per-pixel reachable states; the latter
+tested exact joint signatures and exceeded its state cap on a 55-node subtree.
+Using variable elimination/tree decomposition as the solver is a generic
+factorization and is not, by itself, a new graphics algorithm. Reopen only if a
+mesh-specific interface state and ordering rule provide a distinct exact
+operation and materially reduce state count on a real graph. No implementation
+or image experiment was run. See the [cut-DP results](tools/mmtrain/CUTWISE_VISIBILITY_REACHABILITY_DP_HYPOTHESIS_20261214.md)
+and [signature-quotient screen](tools/mmtrain/JOINT_VIEW_RENDER_SIGNATURE_QUOTIENT_SCREEN_20261214.md).
+
+**Generic graph-cut optimization of rendered mesh loss is closed (2026-12-15).**
+Even a one-pixel 2x-MSAA coverage example violates the binary submodularity
+condition required for the standard s-t-cut global optimum; manifold and
+connectivity constraints add further higher-order structure. Reopen only with
+a restricted image-loss surrogate whose submodularity is proven and whose
+mesh-quality/cost benefit is measured. See the [counterexample and decision]
+(tools/mmtrain/RENDER_LOSS_SUBMODULARITY_SCREEN_20261215.md).
+
+**Coincident-position normal merging failed its topology pre-screen
+(2026-12-15).** The angle-clustered candidate reached 6,207 referenced vertex
+records, but increased boundary edges from 298 to 1,184 and face components
+from 15 to 36 versus exact-position welding. It was excluded before rendering;
+there is no quality or timing result for it. See the [local hardware and
+topology recheck](tools/mmtrain/LOCAL_IRIS_XE_IMAGE_COST_RECHECK_20261215.md).
+
+## Open design question: what should the new algorithm change?
+
+**Image-Optimal Critical-Pair Completion (ICPC) closed at its synthetic
+mechanism gate (2026-12-15).** The octahedron and icosahedron screens found 48
+and 240 non-commuting ordered collapse pairs, respectively; every one changed
+the surviving vertex set, and none had a same-budget edge-flip join. Reintroducing
+and removing vertices to join these paths is the established vertex-teleport
+operation. No image-quality or performance result exists. Do not reopen ICPC
+under another name. See the [preflight result]
+(tools/mmtrain/ICPC_CRITICAL_PAIR_PREFLIGHT_20261215.md) and [hypothesis
+closure](tools/mmtrain/IMAGE_OPTIMAL_CRITICAL_PAIR_COMPLETION_HYPOTHESIS_20261215.md).
+
+**Image-optimal collapse placement with generic branch-and-bound was closed
+before implementation (2026-12-15).** Image-driven collapse scoring and
+continuous image-loss vertex optimization are established; the repository also
+already has constrained raster placement and a swept-support bound proposal.
+No placement-specific useful bound or quality-cost advantage was established.
+See the [preflight decision](tools/mmgeo/IMAGE_OPTIMAL_COLLAPSE_PLACEMENT_HYPOTHESIS_20261215.md).
+
+**Exact raster-event search along a collapse edge was also closed as a
+standalone novelty claim (2026-12-15).** Its three parts overlap with
+time-continuous triangle rasterization, one-dimensional collapse placement,
+and image-driven collapse selection. It could be a useful implementation
+technique, but no distinct solver guarantee for ManyMesh was identified. See
+the [prior-art screen](tools/mmgeo/RASTER_EVENT_COLLAPSE_PLACEMENT_SCREEN_20261215.md).
+
+**Two-dimensional raster-event vertex placement recheck (2026-12-19).** The
+2026-12-15 toy result was invalid: it transformed the fan boundary but not the
+moving vertex/reference. The corrected complete-strata solver covers 7,538
+open cells, 15,295 edges, and 7,724 vertices, with a computed `1.39e-11`
+lower/upper objective gap on that toy (conditional on the floating-point
+arrangement; not an interval-arithmetic proof). It beats an 81x81 grid's
+objective by 7.44%, but takes 20.3x as long. This is not a real-mesh quality
+or performance result and does not establish novelty; exact parameter-space rasterization and
+image-driven vertex fitting are close prior art. Keep this as an exploratory
+mechanism only. See the [corrected protocol and receipt](tools/mmgeo/TWO_DIMENSIONAL_RASTER_EVENT_PLACEMENT_SCREEN_20261215.md#follow-up-corrected-camera-transform-and-complete-strata-2026-12-19).
+
+**Visual-driven global mesh processing is also established prior art.** Chu et
+al. (ACM TOG 2019) score patches by rendered depth differences with and
+without each patch, remove visually redundant patches iteratively, and then
+use an ILP for manifold patch connections. This is targeted at redundant or
+intersecting man-made geometry, but rules out broad claims for image-scored
+patch deletion plus global connectivity optimization. See the [full-text
+prior-art update](docs/manymesh/cluster-dag-image-loss-prior-art-audit-20261215.md#follow-up-visual-driven-global-mesh-processing-2026-12-15).
+
+The missing contribution is a new mesh-search operation or guarantee that improves
+the image-quality / geometry-cost frontier on held-out assets. A new perceptual
+loss, another collapse ranker, differentiable fitting on a fixed collapse history,
+or moving the same optimizer into the cluster DAG is not enough. Those families
+overlap with published image-driven simplification, DiffSimp, learned mesh
+simplification, and the closed ManyMesh multi-cut, raster-factor, and topology-search
+experiments. Cross-asset MLP ranking also failed to transfer reliably in the
+existing held-out study ([results](MANYMESH_LEARNED_LOD_RESEARCH.md#10-causal-prediction-with-whole-asset-holdout)). A newly checked Tencent patent publication also describes topology-based regional importance, per-region mesh-reduction budgets, and visual-quality/performance acceptance thresholds. These cannot be presented as ManyMesh's new architecture; the exact solver-level distinction remains unresolved ([prior-art audit](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md#patent-family-check-topology-aware-regional-budget-allocation)).
+
+TopoRefine is another direct architecture prior: its public model jointly
+predicts local vertex counts and positions before rebuilding connectivity.
+Adding image loss to that learned topology-allocation architecture is not by
+itself a novelty claim. The paper does not target rendered-image quality or
+authored-mesh simplification, so the exact objective/task remains open, but no
+solver-level contribution has yet been established
+([prior-art analysis](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md#toporefine-design-implication)).
+The full-text check of SIGGRAPH 2024's Neural Geometry Fields for Meshes also
+closes the broad patch-field + coordinate-MLP + image-fitting architecture;
+the 2026 NGF follow-up further rules out skip-connected MLPs plus triangle
+quality regularizers as a fresh architecture pitch. Transferring the
+representation to cluster levels is insufficient by itself.
+No solver distinction or SIGGRAPH-ready candidate is established
+([audit](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md#full-text-check-neural-geometry-fields-already-fit-image-optimized-mesh-patches)).
+Rendered-image-guided adaptive remeshing is also established by Palfinger's
+per-iteration remeshing and DMesh's differentiable connectivity; 鈥渏ointly fit
+images while changing triangles鈥?is not a distinct method
+([audit](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md#full-text-follow-up-image-loss-driven-remeshing-is-established)).
+The explored cross-view optimal-transport variant is also closed for now:
+OT-based image matching, 2D mesh simplification, and source-to-output surface
+maps are each established, while no distinct joint solver operation was
+specified ([audit](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md#follow-up-rejection-cross-view-optimal-transport-fitting-is-not-yet-a-distinct-solver)).
+
+The unresolved research task is to identify and test a specific legal mesh
+operation or representation that lets exact rendered-image feedback find a
+better same-face mesh than QEM and meshoptimizer, without losing topology,
+material boundaries, or performance. The project will develop and screen that
+algorithmic distinction; it will not rely on the user to supply the design.
+**Preliminary node-fission screen (2026-12-17):** duplicating a shared DAG
+cluster into parent-context-specific copies is currently only selective DAG
+unfolding; no distinct legality rule, solver, or guarantee has been specified.
+Recent multiresolution work already relies on shared-child DAG cuts, while
+HLOD ASAP gives neighboring clusters separately progressive boundary portions.
+This idea is not cleared as a new architecture. Reopen it only with a precise
+fission rule that changes the legal search or proves a mesh-specific property,
+then test its quality/byte/runtime trade against the unfissioned DAG. See
+[multiresolution mesh rendering](https://www.cst.cam.ac.uk/~rkm38/pdfs/pettett2024_multiresolution_mesh_rendering.pdf)
+and [HLOD ASAP](https://doi.org/10.1111/cgf.70380).
+The proposed cross-LOD "image-error debt" state is also closed as a novelty
+candidate: it adds no legal edit, state update, search reduction, or guarantee
+beyond established hierarchy-aware image fitting and accumulated mesh error.
+See the [mechanism screen](docs/manymesh/cluster-dag-image-loss-prior-art-audit-20261215.md#follow-up-cross-lod-image-error-debt-proposal-2026-12-15).
+The view-sphere silhouette-event constraint is also not cleared: view-dependent
+silhouette/genus simplification and aspect-graph events are established, while
+the proposed persistence-filtered cluster-DAG combination has no new edit rule
+or guarantee yet ([source screen](docs/manymesh/cluster-dag-image-loss-prior-art-audit-20261215.md#follow-up-view-sphere-silhouette-event-constraints-2026-12-15)).
+The joint topology-edit / collision-safe image-loss candidate was closed before implementation. DMesh++ combines image-supervised topology changes with self-intersection-free mesh construction; ExMesh combines image losses with split/merge updates; Palfinger's 2022 inverse-rendering method remeshes during every optimization iteration; PaMO combines simplification with safe projection. The remaining fixed-budget/source-mesh or cluster-DAG distinction is not enough for a new-architecture claim ([prior-art decision](tools/mmtrain/RENDER_CONSTRAINED_SAFE_EDIT_HYPOTHESIS_20261215.md#prior-art-decision)). The counterfactual render-response edge network was also closed before implementation: Lindstrom鈥揟urk already use local image updates for collapse costs, and the repository has an exact depth-aware local evaluator with no demonstrated unmet scale gap for a learned surrogate ([CRREN decision](tools/mmtrain/COUNTERFACTUAL_RENDER_RESPONSE_EDGE_NETWORK_HYPOTHESIS_20261215.md#follow-up-prior-art-and-feasibility-decision)). No algorithm candidate is currently cleared; continue discovery for a distinct solver operation, representation, or guarantee.
+
+**Transient-Singularity Bridge Simplification closed (2026-12-15).** Its
+temporary non-manifold contractions followed by cutting singularities into
+manifold components are already present in topology-changing progressive-mesh
+work. Adding image-loss ranking does not distinguish the solver. No code or
+experiment was run. See the [prior-art decision](tools/mmtrain/TRANSIENT_SINGULARITY_BRIDGE_SIMPLIFICATION_HYPOTHESIS_20261215.md#prior-art-decision).
+
+**VDBE closed at prior-art screen (2026-12-15).** Its core operation, pairing an edge collapse and edge split to move fixed mesh capacity between regions under rendered-image guidance, is Lindstrom-Turk's 2000 "vertex teleport." Source witnesses and DAG legality do not currently establish a distinct solver. No implementation or experiment was run. [Closure and source audit](tools/mmtrain/VISIBILITY_DEFICIT_BUDGET_EXCHANGE_HYPOTHESIS_20261215.md#prior-art-decision-closed). Continue searching for a different solver operation or guarantee; do not reopen VDBE through terminology or constraint changes alone.
+
+**ICBEC was closed at the prior-art gate (2026-12-15).** Pairing image-guided
+split/collapse edits into a fixed-budget transaction does not provide a distinct
+solver primitive beyond known image-driven edge operations and image-supervised
+split/merge optimization. No experiment was run. The [closure record](tools/mmtrain/IMAGE_CONDITIONED_EDIT_CYCLE_HYPOTHESIS_20261215.md)
+archives the specific formulation; algorithm discovery remains open.
+
+**Continuation-dominance pruning screen closed as a novelty candidate
+(2026-12-15).** A Monkey subtree screen used each state's exact
+per-pixel squared-coverage response to every possible future OR mask to prune
+states safely. It reduced 19,765 exact root states to 36 and 520,828 candidate
+combinations to 140, while preserving all 560 at-most-face-budget silhouette
+frontier values. Against the production cut at the same or lower face cap, the
+best exact search state improved this restricted two-view binary-silhouette
+PSNR by only 0.0625 dB. The pruning rule is a domain-specific instance of
+established Bellman-compatible state/Pareto dominance, so it is retained as a
+research optimization, not advanced as a new architecture. It is not a
+meaningful perceptual win: one development asset, two orthographic views, no
+depth/shading/FLIP, and no equal-time baseline. The earlier real-graph
+CVR-DP image measurements are superseded because they used the wrong OBJ to
+MMB vertex ordering. See the [corrected experiment and prior-art boundary]
+(tools/mmtrain/CONTINUATION_DOMINANCE_CUT_DP_SCREEN_20261215.md).
+
+**Recent prior-art boundary:** SIGGRAPH 2026 ALPS already alternates
+image/generative-guided 2D mesh optimization with periodic QEM simplification.
+It is not 3D authored-asset cluster-DAG simplification, but the generic
+"image loss + optimize geometry + simplify to change topology" architecture is
+not new ([full-text audit](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md#siggraph-2026-full-text-follow-up-alps-and-periodic-image-guided-simplification)).
+
+**Medial-axis image-loss simplification was screened and not advanced
+(2026-12-15).** Existing work already removes medial parts, contracts medial
+edges with surface correspondence, preserves thin features, and bounds
+geometric reconstruction error. Ranking those edits by rendered loss is not a
+distinct solver mechanism. No experiment was run; discovery remains open. See
+the [prior-art and algorithm screen](tools/mmtrain/MEDIAL_AXIS_IMAGE_LOSS_NOVELTY_SCREEN_20261215.md).
+
+**Candidate-triangle global image selection was closed at the novelty gate
+(2026-12-15).** Differentiable Surface Triangulation already optimizes soft
+inclusion over candidate triangles with arbitrary differentiable objectives
+and 3D boundary-constrained patches; Neural Mesh Simplification predicts
+candidate output triangles; image-driven mesh optimization changes
+connectivity under rendered loss. Exact face count and ManyMesh DAG legality
+do not make their composition a new architecture. No implementation or image
+experiment was run. [Screen](tools/mmtrain/CANDIDATE_TRIANGLE_COMPLEX_IMAGE_SELECTION_SCREEN_20261215.md).
+
+**Legal-cut Shapley attribution is not advanced as an algorithm candidate
+(2026-12-15).** Averaging rendered marginal gains over legal refinement orders
+would add a cooperative-game attribution rule, but the repository already has
+both marginal-collapse-error scoring and cumulative exact rendered-delta
+selection. No new mesh state transition, representation, or guarantee was
+identified. Shapley values are a general contribution-allocation rule, and
+view-dependent LOD already ranks hierarchy nodes by their visual error; applying
+the attribution rule to those legal cuts is not itself a graphics solver
+contribution. Reopen only if it produces a distinct legal-cut search operation
+and beats those existing controls at equal evaluation cost. See
+[`prepare_collapse_priority.py`](tools/mmtrain/prepare_collapse_priority.py),
+the [cumulative-render result](tools/mmgeo/FRAGMENT_TRANSACTION_RESULTS.md#exact-face-meshoptimizer-head-to-head-2026-12-15),
+the [FastMesh view-dependent LOD method](https://www.ifi.uzh.ch/dam/jcr%3Affffffff-82b7-d340-ffff-ffffa65fb649/FastMeshIEEE.pdf),
+and [current experiment gates](MANYMESH_NEXT_EXPERIMENT_GATE.md).
+
+**AA-coupled collapse batches remain unproven (2026-12-15).** On a frozen
+Monkey frame, filtered pairwise loss terms did not change the best legal
+three-edit batch across 12,215 vertex-disjoint choices. This is a single-view
+coverage/depth proxy screen, not a hardware-AA or quality result. See the
+[screen and raw receipts](tools/mmtrain/VFJCS_AA_PAIRWISE_BATCH_SCREEN_20261215.md).
 
 ## What the evidence says
 
-- **Face allocation with fixed group interfaces:** on the eight BC-16
-  matches, replacing the legacy solver with v1.3 at fixed quotas changed
-  PSNR by −0.054 dB [−0.220, +0.051]. Pooling with the interfaces pinned
-  gained +1.109 dB. Replaying its quotas with independent solves retained
-  +1.043 dB [0.368, 1.868], and left only +0.066 dB [−0.014, +0.123] to
-  the global locked solve. The replay was +0.075 dB [−0.258, +0.452]
-  against official cluster LOD, with an unresolved FLIP difference. See the
-  [boundary controls](tools/mmtrain/BASE_CUT_BC18_RESULT_20261203.md) and
-  [quota replay](tools/mmtrain/BASE_CUT_BC19_RESULT_20261203.md).
-- **Vendored WASM vertex count:** the old JavaScript wrapper passed the
-  float count instead of the vertex count to WASM. The archived grouped
-  meshes and scores still reproduce from saved outputs and image bytes.
-  Keep results using that worker historical. See the
-  [wrapper audit and stock comparison](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md).
-- **Current clustered LOD control:** correcting the wrapper and matching
-  exact stock faces left eight topology-admitted models. Against the
-  unmodified meshoptimizer v1.3 demo, grouped minus stock was −0.914 dB
-  [−1.452, −0.360] on Iris Xe, with higher FLIP on all eight. Four stock
-  cuts failed the original topology contract. The grouped cut failed its
-  static quality gate. See the [per-model result](tools/mmtrain/BASE_CUT_BC16_RESULT_20261203.md).
-- **Group-size effect after correction:** grouping up to eight nodes
-  gained +1.632 dB [1.076, 2.114] over corrected per-node cuts at the
-  same face counts on 10 admitted models. FLIP declined. This confirms
-  the effect versus per-node simplification under the tested static
-  conditions. See the [corrected rerun](tools/mmtrain/BASE_CUT_BC17_RESULT_20261203.md).
-- **Simplification domain size:** on 12 reused models, groups of up to
-  eight nodes gained +1.903 dB [1.572, 2.258] and reduced LDR-FLIP under
-  the same total face budgets as per-node stock. The test recovered 58.7%
-  of the dB gap to whole-mesh stock, which still led by 1.341 dB. Larger
-  groups change the allowed LOD switches. See the
-  [group-size screen and audit](tools/mmtrain/BASE_CUT_BC15_RESULT_20261203.md).
-- **Render-scored seam selection:** at equal faces, selection added
-  +0.044 dB [+0.017, +0.080] over certified compact on 12 unused views
-  per model across 11 reused models. The FLIP interval crossed zero.
-  Global meshoptimizer led by 3.241 dB at the same total faces.
-  The selector missed the quality gate. See the
-  [held-out view result and audit](tools/mmtrain/BASE_CUT_BC14_RESULT_20261203.md).
-- **Source occlusion at the same seam count:** the visibility-aware arm
-  increased unoccluded contour length by 37.6% across 40 changed pairs.
-  On 11 matched models its PSNR difference versus facing-only was
-  −0.003 dB [−0.035, +0.032], with the FLIP interval crossing zero.
-  Only two models met the frozen coverage threshold. See the
-  [visibility result and audits](tools/mmtrain/BASE_CUT_BC13_RESULT_20261203.md).
-- **Certified shorter seams:** 11 models passed all output quotas and
-  topology checks, removing 180 seam edges from the greedy compact cut.
-  The paired difference on Iris Xe was −0.039 dB PSNR [−0.303, +0.164]
-  with the FLIP interval crossing zero. One locally feasible model failed
-  independent patch composition. See the
-  [certified seam result and audit](tools/mmtrain/BASE_CUT_BC12_RESULT_20261203.md).
-- **Locked seam placement:** moving balanced patch boundaries before stock
-  simplification improved mean PSNR by 0.244 dB [0.039, 0.494] and reduced
-  LDR-FLIP with angular weighting versus the original partition. Against
-  compact repartitioning the gain was 0.047 dB [−0.021, 0.160], with the
-  FLIP interval crossing zero. All 12 reused assets matched every quota.
-  Two exact balanced cut probes found shorter feasible interfaces, with
-  no new image results for those cuts. See the
-  [repartitioning result and audit](tools/mmtrain/BASE_CUT_BC11_RESULT_20261203.md).
-- **Collapse ranking at protected vertices:** on 12 matched development
-  models, subtracting previously accumulated neighbor-patch error changed
-  PSNR by −0.014 dB [−0.035, +0.004]. Ranking by marginal quadric error
-  changed PSNR by +0.110 dB [−0.084, +0.262] and lowered LDR-FLIP by
-  0.0000236 versus endpoint QEM. Both miss the frozen quality gate.
-  Separate patch solves produced different triangles on the Ottoman probe.
-  See the [result and independent audit](tools/mmtrain/BASE_CUT_BC10_RESULT_20261203.md).
-- **Pair-local face allocation:** on all 12 BC-8 development models, at
-  matched total faces, reallocating faces with locked seams added 0.124 dB
-  PSNR [0.015, 0.241] with no clear LDR-FLIP gain. With synchronized
-  seams it added 0.073 dB [−0.029, 0.198]. Both missed the quality gate.
-  Union and compatible stock led the best split by 0.339 and 3.300 dB.
-  See the [result and independent audit](tools/mmtrain/BASE_CUT_BC9_RESULT_20261203.md).
-- **Synchronized seam collapses at exact quotas:** all 12 admitted
-  development models matched the face budgets and passed fixed-block
-  topology checks. At 640×360 with 4× MSAA on Iris Xe, the paired result
-  against locked endpoint QEM was −0.149 dB PSNR [−0.483, +0.162] and
-  +0.000020 LDR-FLIP [−0.000018, +0.000069]. Union and compatible stock
-  both scored better. Close this bounded seam prepass.
-  See the [result and raw-frame audit](tools/mmtrain/BASE_CUT_BC8_RESULT_20261203.md).
-- **Patch compatibility at exact quotas:** the strict BC-6 contract
-  admitted no stock meshoptimizer models, although all 683 node quotas
-  matched. A separate edge and vertex-link compatibility check admitted
-  12/16 on the unchanged inputs. On that subset, stock minus endpoint QEM
-  was +0.336 dB PSNR [−0.034, +0.821] with worse LDR-FLIP. Global stock
-  still leads by 3.244 dB at the same total faces. See the
-  [strict gate](tools/mmtrain/BASE_CUT_BC6_RESULT_20261203.md) and
-  [compatibility result](tools/mmtrain/BASE_CUT_BC7_RESULT_20261203.md).
-- **Actual hierarchy schedule on Iris Xe:** staged QEM gained 0.543 dB
-  on Iceplant and lost 0.562 dB on Ottoman versus direct QEM at matched
-  final node quotas. Both trail stock meshoptimizer at the same overall
-  face count. Iceplant has one shared native fallback node. Ottoman matched
-  every stage and six actual merges. See the
-  [BC-5 result](tools/mmtrain/BASE_CUT_BC5_RESULT_20261203.md).
-- **Quadric restart on Iris Xe:** a single restart from the halfway mesh
-  changed mean PSNR by +0.109 dB [-0.014, +0.261] across the 16 BC-3 models. The
-  interval meets the frozen small-effect rule. Both branches met all 683
-  final node quotas and the retained arm reproduced the BC-3 OBJ bytes.
-  Two complete Linux DAG builds passed the source lineage preflight for
-  the next test of actual intermediate cluster constraints.
-  See the [BC-4 result](tools/mmtrain/BASE_CUT_BC4_RESULT_20261202.md)
-  and [lineage receipt](tools/mmtrain/LINUX_DAG_LINEAGE_PREFLIGHT_20261202.md).
-- **Endpoint restriction on Iris Xe:** keeping every output vertex at a source
-  position cost quota QEM 0.853 dB PSNR [0.615, 1.100] on all 16 admitted
-  models. Every node quota and seam check passed. Endpoint QEM still led
-  ManyMesh by 4.636 dB [3.801, 5.540], while trailing meshoptimizer by
-  3.226 dB [2.302, 4.167]. See the
-  [BC-3 result and audit](tools/mmtrain/BASE_CUT_BC3_RESULT_20261202.md).
-- **Node quotas on Iris Xe:** on 16 of the same 21 development models,
-  exact per-node quotas cost seam-locked QEM 0.983 dB PSNR [0.549, 1.425].
-  The quota-matched QEM output still led ManyMesh by 5.489 dB [4.557, 6.547].
-  Two assets lacked unique source ownership evidence and three quota solves
-  stalled above target. A post-hoc geometry check found source-vertex
-  reuse of 94.74% for ManyMesh and 58.46% for the quota-matched QEM, motivating
-  a placement control on the same node quotas.
-  See the [BC-2 result and receipts](tools/mmtrain/BASE_CUT_BC2_RESULT_20261202.md).
-- **Base cut attribution on Iris Xe:** fixing the archived cluster seams in
-  the same global QEM solver cost 1.539 dB PSNR [1.261, 1.849] at equal faces.
-  This is an intermediate penalty under the frozen BC-1 gate. The locked
-  solver still improved PSNR by 6.159 dB [5.113, 7.228] and reduced LDR-FLIP
-  on all 21 reused models relative to the ManyMesh cut. The next control
-  needs the original per-node source ownership and face quotas. See the
-  [BC-1 result and receipts](tools/mmtrain/BASE_CUT_BC1_RESULT_20261202.md).
-- **Static geometry quality:** the frozen 21-model Poly Haven screen used full
-  source references, exact 50% face retention, 24 view-distance pairs per
-  model, and native/4x-MSAA rendering. ManyMesh trails both QEM and
-  meshoptimizer on PSNR, SSIM, LDR-FLIP, and the reported geometry diagnostics.
-  The post-hoc LPIPS supplement has the same direction. This is a reused
-  development cohort, not confirmation data. See the [protocol and results](tools/mmtrain/POLYHAVEN_QUALITY_SCREEN_20261124.md),
-  [LPIPS supplement](tools/mmtrain/POLYHAVEN_LPIPS_SUPPLEMENT_RESULTS_20261125.md),
-  and [multiplicity audit](tools/mmtrain/POLYHAVEN_MULTIPLICITY_AUDIT_20261125.md).
-- **Antialiasing and moving cuts:** the frozen Filament screen covers eight
-  repository assets, 32 frames per asset, and native/TAA/4x-MSAA references.
-  TAA improves PSNR/SSIM over native but worsens LDR-FLIP. Across all frames,
-  4x MSAA exceeds TAA by 1.019 dB PSNR and improves FLIP by 0.000997, while
-  SSIM is 0.000527 lower. Near cut changes, only four assets contribute and the
-  MSAA PSNR interval includes zero. This used Vulkan llvmpipe CPU software,
-  reused development fixtures, and no equal-time measurement. See the
-  [protocol](tools/mmtrain/FILAMENT_MULTI_ASSET_AA_SCREEN_PROTOCOL_20261127.md),
-  [per-model report](tools/mmtrain/FILAMENT_MULTI_ASSET_AA_SCREEN_20261127.md),
-  [static receipt](tools/mmtrain/FILAMENT_MULTI_ASSET_AA_SCREEN_20261127.json),
-  [lossless-video validation](tools/mmtrain/FILAMENT_MULTI_ASSET_AA_VIDEO_VALIDATION_20261127.json),
-  and [CGVQM-5 receipt](tools/mmtrain/FILAMENT_MULTI_ASSET_AA_CGVQM_20261127.json).
-- **Geometry versus image reconstruction at equal GPU time:** the earlier
-  post-hoc 720p Iris Xe/D3D12 analysis found a 6/7-view edge-cluster2+4x-MSAA
-  signal within 5% GPU pass time, but its capture wrapper and renderer-ready
-  source PLYs are missing. A new frozen local capture used nine topology-screened
-  assets across three scenes and nine views. Cluster2+4x-MSAA ran at a median
-  0.2485x the full-source 4x-MSAA GPU time, leaving zero source-AA/upscaler
-  pairs in the frozen 5% time tolerance time band. A separately frozen whole-instance mix
-  screen then found seven matched views for the 10% target, with five passing
-  all image-metric margins in two layouts. Only two views matched full-source
-  4x MSAA; both passed PSNR/SSIM non-regression limits but missed the frozen
-  FLIP-improvement threshold. Seven views were too fast for equal-time quality
-  decisions. All five primary-screen passes were against native or
-  half-resolution cubic. A post-hoc check of the same capture found no
-  equal-time pairs against QEM or meshoptimizer: the mix took median 2.75x and
-  2.72x their GPU-pass time, respectively. Equal-time quality is unavailable,
-  so the 10% mix is closed for this setup. The 20% variant matched one layout
-  only, and 30% had no matches. These are reused assets, flat-grayscale,
-  offscreen Iris Xe GPU-pass results, not a method win or mobile evidence. See
-  the [instance-mix result](tools/mmtrain/EQUAL_GPU_TIME_INSTANCE_MIX_VS_AA_RESULT_20261128.md),
-  [frozen mix protocol](tools/mmtrain/EQUAL_GPU_TIME_INSTANCE_MIX_VS_AA_PROSPECTIVE_20261128.md),
-  [cluster2 result](tools/mmtrain/EQUAL_GPU_TIME_CLUSTER2_VS_AA_RESULT_20261128.md),
-  [reconstruction preflight](tools/mmtrain/EQUAL_GPU_BUDGET_GEOMETRY_VS_AA_RECONSTRUCTION_PREFLIGHT_20261128.md),
-  [replay audit](tools/mmtrain/EQUAL_GPU_BUDGET_GEOMETRY_VS_AA_REPLAY_PREFLIGHT_20261128.md),
-  [original post-hoc report](tools/mmtrain/EQUAL_GPU_BUDGET_GEOMETRY_VS_AA_20261127.md), and
-  [per-pair result](tools/mmtrain/EQUAL_GPU_BUDGET_GEOMETRY_VS_AA_20261127_RESULT.json).
-- **Silhouette attribution:** across the 21-model development cohort, the
-  median native contour XOR covers 0.171% of pixels; its group-mean share of
-  squared grayscale error is 31.0%, falling to 16.3% with 4x MSAA. This is a
-  geometric diagnostic, not a perceptual metric or evidence that silhouette
-  optimization will beat the controls. See the [analysis](tools/mmtrain/POLYHAVEN_SILHOUETTE_ATTRIBUTION_20261125.md)
-  and [reference audit](tools/mmtrain/MONKEY_SOURCE_REFERENCE_DIAGNOSTIC_20261125.md).
-- **Silhouette attribution after FSR1:** a hash-verified, post-hoc reanalysis of
-  the same 21-model Iris Xe cohort found only 0.66% of ManyMesh's FSR1 squared
-  linear-luminance error inside binary contour XOR (95% source-group interval
-  0.33%–1.18%); QEM and meshoptimizer were similar at 0.57% and 0.56%. The
-  thresholded XOR area increased under FSR1 while its error share fell. This
-  contradicts contour dominance for this operator/setup and does not establish
-  perceptual harmlessness or an optimization gain. See the [protocol and result](tools/mmtrain/FILAMENT_FSR1_SILHOUETTE_ATTRIBUTION_IRIS_XE_RESULT_20261129.md)
-  and [per-view receipt](tools/mmtrain/filament_fsr1_silhouette_attribution_iris_xe_20261129.json).
-- **Where FSR1 error remains:** a four-region follow-up found 99.34% of
-  ManyMesh's FSR1 linear-luminance error on pixels classified as foreground in
-  both source and candidate (95% source-group interval 98.81%–99.66%); shared
-  background contributed 0.005%. This rules against a background halo as the
-  main explanation, but does not distinguish depth/position from normal/shading
-  error. See the [protocol and result](tools/mmtrain/FILAMENT_FSR1_ERROR_REGION_ATTRIBUTION_IRIS_XE_RESULT_20261129.md)
-  and [per-view receipt](tools/mmtrain/filament_fsr1_error_region_attribution_iris_xe_20261129.json).
-- **Depth versus shading-normal cause inside shared foreground:** a hash-verified
-  diagnostic paired the same 21-model Iris Xe color residuals with same-camera
-  buffers encoding radial view depth and the octahedral shading normal. Under
-  full-resolution 4x MSAA the squared linear-luminance residual tracked
-  shading-normal error far more than depth error: ManyMesh rho 0.725 versus 0.234
-  (95% source-group intervals [0.669, 0.759] and [0.200, 0.273]); QEM and
-  meshoptimizer showed the same ordering, and it held in 21 of 21 assets for all
-  three geometries. Under half-resolution 4x MSAA plus FSR1 both correlations
-  collapsed to near zero or slightly negative (ManyMesh depth -0.104, normal
-  -0.081 with an interval spanning zero) while absolute depth and normal errors
-  grew, so per-pixel geometry error weakly predicts final image error after the
-  operator. This is descriptive correlation on a reused cohort with an unlit
-  diagnostic buffer, not causal attribution, a quality metric, or a method. The
-  constant-0.5 calibration gate was re-derived and passed. See the
-  [protocol and result](tools/mmtrain/FILAMENT_FSR1_GEOMETRY_BUFFER_ATTRIBUTION_IRIS_XE_RESULT_20261129.md),
-  [per-view receipt](tools/mmtrain/filament_fsr1_geometry_buffer_attribution_iris_xe_20261129.json),
-  and [calibration record](tools/mmtrain/filament_fsr1_geometry_buffer_calibration_20261129.json).
-- **The FSR1 comparison metric measures the upscaler, not the LOD:** a frozen
-  exact decomposition on the same 21-model cohort separated the operator floor
-  (`FSR1(full detail)` against the full-resolution reference) from the
-  LOD-induced term (`candidate` against `FSR1(full detail)`). The floor is 22x to
-  406x the LOD term (median 113x; 21 of 21 assets above 10x).
-  Against an operator-consistent reference the operator keeps
-  68%-91% of the native cross-method magnitude, keeps the native sign in 19-21 of
-  21 asset-level pair checks, and reproduces the full 3-way order in 18 of 21
-  assets, where the standard metric matches that order in only 5 of 21. The
-  previously reported +3.989 dB interaction correlates 0.9999 with the negation
-  of the native delta, so it is not an operator benefit; the operator removes the
-  penalty by removing sensitivity. The apparent LOD term is also anti-aligned
-  with the floor, so ~50% of views score a 50%-face mesh above the full-detail
-  source itself. This closes the reading that the operator destroys LOD signal,
-  and it means the closed FSR-aware optimizers were descending an objective whose
-  LOD component is small and negatively signed. It does not establish a method,
-  and it does not rescue any closed configuration. See the
-  [protocol](tools/mmtrain/OPERATOR_FLOOR_DECOMPOSITION_PROTOCOL_20261201.md),
-  [result](tools/mmtrain/OPERATOR_FLOOR_DECOMPOSITION_RESULT_20261201.md), and
-  [per-view receipt](tools/mmtrain/operator_floor_decomposition_20261201.json).
-- **Contour-priority QEM:** a frozen 18-model validation at exact per-asset
-  face budgets passed all topology and boundary checks, but failed its primary
-  LDR-FLIP gate. Mean contour-minus-QEM FLIP was +0.00002790 (95% source-family
-  interval [-0.00000915, +0.00007072]); PSNR rose +0.079 dB but its interval
-  crossed zero. Close this `lambda=1` configuration. The 18 assets were already
-  used in the earlier baseline study, so this is development validation, not
-  independent confirmation; it also used a CPU flat-shaded proxy without
-  hardware MSAA or meshoptimizer. See the [result](tools/mmtrain/CONTOUR_PRIORITY_QEM_POLYHAVEN_18_VALIDATION_RESULT_20261128.md),
-  [frozen protocol](tools/mmtrain/CONTOUR_PRIORITY_QEM_POLYHAVEN_18_VALIDATION_PROTOCOL_20261128.md),
-  and [machine-readable receipt](tools/mmtrain/contour_priority_qem_polyhaven_18_validation_RESULT_20261128.json).
-- **Xe-LP GPU-pass cost predictor:** a hash-checked, 72-observation D3D12
-  screen-cell feature screen on three reused layouts failed its predeclared
-  gate. Adding 16-pixel projected triangle-AABB cell fan-out did not change
-  held-out H4-style relative MAE (17.65%); its fitted coefficient was zero.
-  The simpler draw-plus-triangle model was lower at 16.40%. Cell fan-out was
-  nearly collinear with triangle count in this cohort, so close this feature on
-  this dataset. This is not a physical tile-counter, mobile, full-frame, or
-  generalization result. See the [protocol and result](tools/mmtrain/XELP_TILE_COST_MODEL_PREFLIGHT_20261128.md),
-  [scoring script](tools/mmtrain/analyze_xelp_tile_cost_model.py), and ignored
-  local [raw receipt](out/xelp-tile-cost-model-20261128/result.json).
+| Finding | Scope and limit |
+|---|---|
+| **The quality gap spans frequency bands** | On the reused 14-asset flat-normal screen, exact residual decomposition found ManyMesh above meshoptimizer in low-frequency (+6.245), high-frequency (+20.658), and cross-term (+7.638) core MSE at equal faces; paired 95% asset-bootstrap intervals excluded zero for all three. A fresh rerender reproduced all 672 PNG hashes and the complete quality report byte for byte. This is exposed development data and does not identify a new algorithm. Frequency weighting alone is not supported as the fix. [Frequency analysis](tools/mmtrain/POLYHAVEN_14_FREQUENCY_CROSS_TERM_20261215.md) and [render replay audit](tools/mmtrain/POLYHAVEN_14_RENDER_REPLAY_AUDIT_20261215.md) |
+| **閳?.97 dB vs. QEM; 閳?.15 dB vs. meshoptimizer** | Frozen 50% cuts on 14 Poly Haven assets, exact face counts, full-source reference. All-metric margins passed on 1/14 assets vs. QEM and 0/14 vs. meshoptimizer. LDR-FLIP and post-hoc LPIPS also favor meshoptimizer. Software-raster quality screen; no hardware cost. [Protocol and results](tools/mmtrain/POLYHAVEN_14_ASSET_QUALITY_PRESCREEN_20261213_PROTOCOL.md) 璺?[FLIP](tools/mmtrain/POLYHAVEN_14_ASSET_QUALITY_PRESCREEN_20261213_FLIP_RESULT.md) 璺?[LPIPS](tools/mmtrain/POLYHAVEN_14_LPIPS_SUPPLEMENT_20261213_RESULT.md) |
+| **Same-face quality can pass while rendering is slower** | On three development assets, one ManyMesh cut passed the four image margins against meshoptimizer under its emitted normals and gained +0.232 dB mean PSNR. It was 12.9% and 14.0% slower in two Iris Xe/D3D12 repeats; an alternate normal policy failed the quality margin. [Result](tools/mmtrain/SAME_LOADER_MMGEO_MESHOPT_SCREEN_RESULT_20261214.md) |
+| **Source-residual exchange is dominated by meshoptimizer** | On the same three calibration views, the 5,290-face exchange improved its ManyMesh cut by +0.097 dB PSNR but trailed same-face meshoptimizer by 21.386 dB; SSIM, gray FLIP and silhouette XOR also favored meshoptimizer. The 7,934-face meshoptimizer control failed strict topology eligibility and was excluded. This closes the tested exchange configuration, not the broader search for a new method. [Protocol, checks and result](tools/mmtrain/NODE_EXCHANGE.md#matched-face-meshoptimizer-diagnostic-2026-12-13) |
+| **Cutwise minimax fitting did not improve the image-quality frontier** | On one reused Thingi10K asset, the max-relative-cut objective lowered its training surrogate from 1.0 to 0.784, but its worst held-out LDR-FLIP was 0.008170 versus 0.007970 for the paired equal-mean fit; it also lost to fitted meshoptimizer/QEM controls at all three face budgets. The topology, boundary, displacement and orientation guards passed. This closes the tested objective on this asset; no GPU frame time or asset transfer was measured. [Protocol and paired result](tools/mmtrain/CUTWISE_MINIMAX_FIT_RESULT_20261213.md) |
+| **Initial cut gradients agree weakly and are not pairwise opposed** | On 16 training views of Thingi10K 84736, pairwise cosine similarity across three cuts was 0.100閳?.392. The summed-gradient norm was 25% of the sum of norms, with 6.5閳?8.6% of shared vertices showing opposed per-vertex components. PCGrad-style projection would not act on these positive global dot products at initialization. This is one initial point, not an explanation of the failed fit. [Gradient diagnostic](tools/mmtrain/MULTICUT_GRADIENT_CONFLICT_RESULT.md) |
+| **Conflict-driven vertex copying failed its image-quality gate** | On one reused development asset, the frozen 16-copy fit slightly improved FLIP over the shared fit on all three cuts, but fitted meshoptimizer/QEM controls won PSNR, SSIM, and FLIP at every matched face count. The candidate is closed; it did not rewrite a shared DAG or establish novelty. [Protocol and result](tools/mmtrain/CUT_CONFLICT_DAG_COPY_FIT_RESULT_20261214.md) 路 [Gradient pre-screen](tools/mmtrain/GRADIENT_CONFLICT_PARTITION_PRESCREEN_20261214.md) |
+| **Equal cut-gradient fitting failed** | Recomputed against mean fits using the same seam-pair locks, unit-normalizing each cut's gradient improved held-out FLIP at 1/3 budgets for both independent and joint pairing. Both variants trailed meshoptimizer/QEM on PSNR and FLIP at all budgets. [Result](tools/mmtrain/EQUAL_CUT_GRADIENT_RESULT.md) |
+| **PCGrad did not resolve the shared-fit regressions** | Across the eight-step mean fit, only two of twelve cut-pair comparisons had negative global gradient cosine. PCGrad improved held-out FLIP over same-lock mean fitting at only 1/6 budget/layout cells. [Result](tools/mmtrain/PCGRAD_MULTICUT_RESULT.md) |
+| **Upscaling has not repaired the tested cuts** | The frozen 0.75-scale FSR1/SGSR1 settings failed image margins on Bronze. On 720p Monkey, FSR1 worsened all four image metrics and was 6.0% slower than native meshoptimizer at the same face count. These results cover only the tested settings and hardware. [Common-color recheck](tools/mmtrain/UPSCALE_COMMON_COLOR_RECHECK_20261213.md) |
+| **A narrow exact-image performance signal exists** | With 576 repeated instances, preloaded directional visibility lists saved 10.0閳?8.1% wall time on one fixed camera path and matched all 64 captured frames exactly. A +15鎺?orientation transfer failed the two-asset gate. This is a limited desktop result with substantial prior art, not a general LOD method. [Protocol and results](tools/mmgeo/TEXTURED_SAMPLE_CULL_20261212.md#pixel-lookup-repeated-use-confirmation-2026-12-13) 璺?[Rotated-view screen](tools/mmgeo/TEXTURED_SAMPLE_CULL_20261212.md#rotated-view-transfer-screen-15-degrees-2026-12-13) |
+| **Cumulative image scoring beats Corner inside a restricted pool, but costs more** | In a 24-edit continuation, all six Monkey and Pirate fixed-view outputs reached identical 48-face reductions; filtered coverage/depth SSE fell to 0.000535脳 and 0.183脳 the Corner-order means, respectively. Cumulative search took 2.22脳 and 3.24脳 longer. Torus produced no equal-budget pair. Each camera was optimized separately; this is neither full-color perceptual quality nor multi-view/held-out evidence, and image-driven simplification is established prior art. At the same face counts, meshoptimizer beat cumulative scoring on all 12 eligible views, so this restricted-pool gain is not evidence of a new method. [Scope, commands, baseline comparison, hashes, and raw outputs](tools/mmgeo/FRAGMENT_TRANSACTION_RESULTS.md#exact-face-meshoptimizer-head-to-head-2026-12-15) |
+| **CPU functionality is verified; hardware/mobile gates are not** | The current WSL ManyMesh suite reports 116 passed, 1 optional HTTP test skipped, and 0 failed of 117. On 2026-12-15, `compute_test` passed 6 OpenGL tests with its Vulkan-only barrier test skipped, and all 7 Vulkan tests passed; both used llvmpipe software rendering. These results do not establish an image-quality win or hardware/mobile performance. [Build and test receipt](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261214.md) |
 
-## Tested method routes
+**STMW texture-transfer quality-only check (2026-12-15):** the pinned
+third-party port's 940-face Bronze output can be raster-scored despite its
+source-boundary mismatch, but it is far outside the meshoptimizer image
+quality on the three frozen views: -8.820 dB mean PSNR and 6.75x mean LDR-FLIP.
+It remains excluded from the legal cluster-DAG comparison; this is not a
+finding about the authors' method or evidence for a new algorithm. [Details and
+raw receipt](tools/mmgeo/STMW_TEXTURED_QUALITY_ONLY_ADDENDUM_20261215.md).
 
-### FSR-conditioned geometry ranking: interaction reproduced, optimizer gate closed
+## How quality and cost are measured
 
-On the reused 21-model cohort, moving exact-face ManyMesh/QEM/meshoptimizer
-renders from full-resolution 4x MSAA to half-resolution 4x MSAA plus Filament
-FSR1 EASU+RCAS changed the relative ranking. At 640x360, ManyMesh's PSNR
-interaction was +4.014 dB against QEM and +6.868 dB against meshoptimizer
-(95% source-group intervals exclude zero); its FSR PSNR was near-tied with
-both controls and LDR-FLIP was lower, while SSIM and silhouette results were
-mixed. **The operator-floor decomposition now shows this interaction is the
-negation of the native ranking, not an operator benefit:** the FSR cross-method
-delta is 65-131x smaller than the native delta, and at least 97.9% of the
-standard MSE is the upscaler's own error (median 99.99%). Read the interaction
-below as "the operator removed the native penalty", not as "FSR favours
-ManyMesh". This motivated a distinct FSR-aware hierarchy optimization. Its
-initial
-CPU-gradient probe failed. A later midpoint-secant study reported passing
-derivative gates, but a serialized-geometry audit found 45 of 384 signed
-perturbations below the required normal-ratio floor; those derivative gates no
-longer certify geometry-qualified samples. The one-step optimizer then stopped before
-held-out scoring because two exact-face controls had no legal
-training-loss-decreasing step in its frozen four-scale search. A geometry-only
-step-boundary follow-up found safe scales at which the 5,290-face meshoptimizer
-control and 7,934-face QEM control also descend, but the 2,286-face
-meshoptimizer control still regressed at all three tested scales. The comparison
-therefore remains stopped before held-out scoring. This training-only result is
-from the same now-ineligible direction receipt and is retained as an exploratory
-trace only; it is not valid comparative evidence. The captures used Vulkan
-llvmpipe software rendering and measured image quality only. They establish no
-GPU timing, mobile performance, equal-frame-time, or held-out generalization.
-See the [feasible-step diagnostic](tools/mmtrain/FILAMENT_FSR1_FEASIBLE_STEP_DIAGNOSTIC_20261128_RESULT.md)
-and its [frozen protocol](tools/mmtrain/FILAMENT_FSR1_FEASIBLE_STEP_DIAGNOSTIC_20261128_PROTOCOL.md).
-See the [serialized-geometry correction](tools/mmtrain/FSR1_SERIALIZED_GEOMETRY_AUDIT_20261128_RESULT.md).
-The replacement equal-budget random-direction screen passed its six-arm
-training-loss gate using 16 serialized-valid direction pairs per arm and one
-shared MMLG direction. On four held-out views of the same asset, the 5,290- and
-7,934-face comparisons improved against their exact-face controls, but the
-2,286-face cut regressed by 0.002571 SSIM and missed the all-budget gate. Close
-this direct-search configuration; this is one reused asset rendered by
-Vulkan llvmpipe, not generalization or hardware/mobile evidence. See the
-[frozen protocol](tools/mmtrain/FILAMENT_FSR1_RANDOM_FEASIBLE_SEARCH_20261128_PROTOCOL_V3.md),
-[held-out continuation](tools/mmtrain/FILAMENT_FSR1_RANDOM_FEASIBLE_SEARCH_20261128_HELDOUT_CONTINUATION_PROTOCOL.md),
-and [result](tools/mmtrain/FILAMENT_FSR1_RANDOM_FEASIBLE_SEARCH_20261128_RESULT.md).
-A training-only reanalysis found seven of 32 shared candidates descend on all
-three cuts; the frozen choice was already the minimax candidate. This does not
-change the held-out failure. See the [diagnostic](tools/mmtrain/FILAMENT_FSR1_SHARED_DIRECTION_FEASIBILITY_20261128_RESULT.md).
-DiffSimp (arXiv:2611.31018v1) already establishes differentiable simplification
-and deployed-mesh image optimization; any claim must isolate the extra value of
-ManyMesh's shared DAG and locked boundaries. See the updated
-[prior-art screen](docs/manymesh/siggraph-prior-art-screen-20261123.md).
-See the [640x360 result and limits](tools/mmtrain/FILAMENT_FSR1_GEOMETRY_RANKING_640X360_RESULT_20261128.md),
-[source-recorded 640x360 replay](tools/mmtrain/FILAMENT_FSR1_GEOMETRY_RANKING_640X360_REPLAY_20261128.md),
-[frozen follow-up protocol](tools/mmtrain/FILAMENT_FSR1_GEOMETRY_RANKING_640X360_FOLLOWUP_PROTOCOL_20261128.md),
-and [320x180 preflight result](tools/mmtrain/FILAMENT_FSR1_GEOMETRY_RANKING_PREFLIGHT_RESULT_20261128.md).
-The local build/test outcome is in the
-[latest workstation verification](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261129.md).
+For static rendered images, report LDR-FLIP with PSNR and SSIM; include silhouette/coverage error and sampled surface/normal deviation for geometry. LPIPS is a supplementary learned image metric, not a replacement for the others. For moving cameras, measure temporal stability and report per-frame or video metrics alongside aggregate values. No single metric is a universal pass threshold: every experiment must freeze its margins and references before scoring.
 
-The preregistered 640x360 operator-interaction screen has now also been
-replicated on the local Iris Xe through OpenGL/D3D12, using the same 21 reused
-models, source references, and view schedule. Its PSNR interaction was +3.989
-dB against QEM and +6.849 dB against meshoptimizer, with both 95% source-group
-intervals above zero. Under FSR, PSNR remained near-tied; FLIP favored ManyMesh,
-SSIM was lower, and silhouette XOR was mixed. This is desktop image-quality
-evidence only; it does not show that an optimizer can exploit the interaction.
-The operator-floor decomposition later showed that interaction is the negation
-of the native delta, not an operator advantage: 97.9%-99.99% of the standard
-post-FSR MSE is the upscaler's own error, and the native cross-method gap is
-retained at 68%-91% only against an operator-consistent reference. So the
-reversal is real but carries no usable geometry signal under this metric.
-See the [frozen protocol](tools/mmtrain/FILAMENT_FSR1_IRIS_XE_REPLICATION_PROTOCOL_20261129.md),
-[result](tools/mmtrain/FILAMENT_FSR1_IRIS_XE_REPLICATION_RESULT_20261129.md),
-[score receipt](tools/mmtrain/filament_fsr1_iris_xe_20261129.json), and
-[independent PSNR/hash audit](tools/mmtrain/filament_fsr1_iris_xe_20261129_AUDIT.json).
+Compare quality first at matched face count, then compare complete GPU frame time at matched quality. Include CPU selection/preparation, upload, memory, and asset bytes when they are part of the method. Report per-asset results and uncertainty across assets, not across correlated frames alone. The current project gate requires a repeatable cost reduction and no violations of the declared image, topology, or boundary constraints.
 
-The current-workspace Debug renderer also screened one smaller cluster
-partition on Monkey at an exact 7,872-face budget. Across eight fixed views,
-64/64 clusters lost 0.0731 dB mean PSNR and worsened mean LDR-FLIP by 0.0001126
-against the default 128/128 partition. Close this cluster-size-only setting;
-this single reused asset does not test or reject a different FSR-aware
-construction objective. Vulkan selected llvmpipe CPU software rendering. See
-the [frozen protocol](tools/mmtrain/FILAMENT_FSR1_CLUSTER_PARTITION_SCREEN_20261129_PROTOCOL.md),
-[result](tools/mmtrain/FILAMENT_FSR1_CLUSTER_PARTITION_SCREEN_20261129_RESULT.md),
-[capture manifest](tools/mmtrain/filament_fsr1_cluster_partition_screen_capture_20261129.json),
-and [per-view score receipt](tools/mmtrain/filament_fsr1_cluster_partition_screen_20261129.json).
+## Current status
 
-A separate frozen upper-bound screen selected among equal-face legal DAG swaps
-using their actual FSR1 outputs on four reused assets and 32 views. The
-per-view oracle improved PSNR over the geometry-ranked choice by only +0.00304
-dB on average (four-asset bootstrap 95% CI [+0.00062, +0.00613]), far below
-the preregistered +0.25 dB margin. FLIP improved by 0.00001431, but the
-practical PSNR gate failed; close this local-swap-ranking configuration. It is
-not a deployable method, strong-baseline comparison, or independent result.
-Candidate construction took about 31 minutes and CPU-software image capture
-11 minutes. See the [frozen protocol](tools/mmtrain/FILAMENT_FSR1_DAG_SWAP_ORACLE_PROTOCOL_20261129.md)
-and [result with per-asset metrics](tools/mmtrain/FILAMENT_FSR1_DAG_SWAP_ORACLE_RESULT_20261129.md).
+| Works | Does not work | Not measured |
+|---|---|---|
+| The CPU test suite passes as recorded above. The fixed-path visibility-list result is reproducible on its tested desktop setup. | No geometry or hierarchy candidate has passed both the image-quality and complete-cost gates against the strongest matched baselines. The tested upscalers did not rescue the tested geometry cuts. | Physical-phone performance and power, held-out confirmation of a new method, broad camera-path transfer, user preference, and a direct ManyMesh comparison against [Neural Image Space Tessellation (NIST)](https://arxiv.org/abs/2602.23754). NIST is an existing silhouette-refinement baseline; its paper reports 7.68 ms at 1080p on RTX 5090, while an authentic local comparison is currently unavailable because the checked public materials do not include code or weights. See the [reproducibility screen](tools/mmtrain/NIST_BASELINE_REPRODUCIBILITY_SCREEN_20261215.md). |
 
-The CPU transcription of Filament's mobile EASU+RCAS forward operator passed
-its 12-view primal replay (mean RMSE 0.002195, mean correlation 0.995009).
-However, a 32-direction screen chaining its image gradient with actual
-renderer input finite differences failed: rho 0.059, bootstrap lower bound
--0.356, and sign agreement 46.9%. No geometry optimizer was scored. The screen
-used Vulkan llvmpipe and 8-bit standalone input captures; see the
-[protocol](tools/mmtrain/FILAMENT_FSR1_MOBILE_CPU_FORWARD_PREFLIGHT_20261128_PROTOCOL.md),
-[forward result](tools/mmtrain/FILAMENT_FSR1_MOBILE_CPU_FORWARD_POSTPROCESSED_20261128.md),
-[derivative report](tools/mmtrain/FILAMENT_FSR1_GEOMETRY_DIRECTION_GRADIENT_20261128.md),
-and [score receipt](tools/mmtrain/filament_fsr1_geometry_direction_gradient_20261128_v2_corrected.json).
+**Joint geometry--upscaler allocation was screened and closed (2026-12-14).**
+The proposed residual-ownership graph would jointly assign image error to legal
+mesh refinements or upscaler work, but *Automatic Mesh and Shader Level of
+Detail* (TVCG 2023) already jointly allocates mesh and shader detail, while
+neural prefiltering across LODs and geometry-guided super-resolution are also
+published. The proposed graph adds generic factor/resource allocation, not a
+distinct solver operation. No experiment was run. See the [closure record](tools/mmtrain/GEOMETRY_RECONSTRUCTION_EXCHANGE_HYPOTHESIS_20261214.md).
 
-A post-hoc midpoint-gradient diagnostic on those same 32 directions raised
-Spearman rho to 0.738 and sign agreement to 65.6%. A fresh preregistered
-32-direction confirmation passed (rho 0.788, bootstrap lower bound 0.548, sign
-agreement 78.1%); all 1,536 captured images and camera poses passed the hash
-audit. This validates only directional derivative prediction on one
-software-rendered asset. No geometry was optimized and no image-quality gain
-was measured. See the [exploratory report](tools/mmtrain/FILAMENT_FSR1_SECANT_ADJOINT_DIAGNOSTIC_20261128.md),
-[confirmation result](tools/mmtrain/FILAMENT_FSR1_SECANT_ADJOINT_CONFIRMATION_20261128_RESULT.md),
-and [machine-readable audit](tools/mmtrain/filament_fsr1_secant_adjoint_confirmation_20261128_IMAGES.json).
+**Residual attribution (2026-12-14):** on the one `chinese_screen_panels`
+408-face cell, matching ManyMesh's face allocation across four connected
+components did not reproduce its image quality with meshoptimizer; the control
+was strictly topology/boundary eligible but failed the PSNR margin on all three
+views and silhouette margin on two. SSIM and gray LDR-FLIP also failed, but are
+provisional because this run emitted a NumPy/SciPy compatibility warning. This
+closes component-budget-only attribution for that cell. It is not a new
+algorithm or generalization result. See the
+[protocol and result](tools/mmgeo/PANEL_COMPONENT_BUDGET_ATTRIBUTION_RESULT_20261214.md).
 
-The estimator also passed on a legal 5,290-face MMLG cut with all 1,109
-inter-cluster boundary vertices fixed: rho 0.995, bootstrap lower bound 0.975,
-and 32/32 signs. The independent audit verified 1,572 images and camera
-manifests plus all 64 perturbed OBJ files, including exact boundary positions
-and face indices. This still validates only directional derivatives; no DAG
-positions were optimized. See the
-[DAG-cut protocol](tools/mmtrain/FILAMENT_FSR1_DAG_INTERIOR_ADJOINT_PROTOCOL_20261128.md),
-[result](tools/mmtrain/FILAMENT_FSR1_DAG_INTERIOR_ADJOINT_20261128_RESULT.md),
-and [audit](tools/mmtrain/filament_fsr1_dag_interior_adjoint_20261128_IMAGES.json).
+**Fixed-chain transfer diagnostic (2026-12-14): stopped before image scoring.**
+On the five Smithsonian assets, only 1/5 chain/control sets passed strict
+topology and exact-face eligibility at the frozen 40閳?0% retention band. This is
+a topology/budget exclusion; PSNR, SSIM, LDR-FLIP, silhouette error, and GPU time
+were not measured. See the
+[result](tools/mmgeo/SMITHSONIAN_FIXED_CHAIN_TRANSFER_RESULT_20261214.md).
 
-The original midpoint-estimator transfer screen on reused `crystalline_iceplant`
-data reported rho 0.805, bootstrap lower bound 0.517, and 31/32 sign agreement.
-A later audit found that its signed OBJ variants dropped the base mesh's
-per-face normals, UVs, and material reference, so those original statistics are
-invalid for the actual base rendering input. A corrected five-arm gate has
-since passed four arms and failed the Poly Haven QEM control, stopping before
-optimizer updates. See the
-[result](tools/mmtrain/FILAMENT_FSR1_CROSS_ASSET_ADJOINT_20261128_RESULT.md),
-[corrected gate](tools/mmtrain/FILAMENT_FSR1_ATTRIBUTE_PRESERVING_DIRECTION_GATE_RESULT_20261129.md),
-[protocol](tools/mmtrain/FILAMENT_FSR1_CROSS_ASSET_ADJOINT_20261128_PROTOCOL.md),
-the [attribute audit](tools/mmtrain/FILAMENT_FSR1_OBJ_ATTRIBUTE_PRESERVATION_AUDIT_20261128.md),
-and [receipt](tools/mmtrain/filament_fsr1_cross_asset_adjoint_20261128.json).
+The former 30-model Poly Haven confirmation pool has been exposed by prior scoring and is not untouched test data. Five newly preflighted Smithsonian meshes remain unscored development candidates, not a confirmation set. See the [asset-source audit](tools/mmgeo/SMITHSONIAN_CC0_ASSET_SOURCE_AUDIT_20261213.md) and [pool-exposure audit](tools/mmtrain/POLYHAVEN_CONFIRMATION_POOL_EXPOSURE_AUDIT_20261213.md).
 
-The five-arm geometry preflight passed after reserializing the original OBJ
-attributes and recomputing per-face normals. Fresh source/base FSR1 parity then
-passed for all five arms. The corrected 32-direction derivative gate passed
-four arms, but failed the Poly Haven QEM control (rho 0.295, bootstrap lower
-bound -0.109, sign agreement 50%). The frozen all-arm rule therefore stops
-before constructing an optimizer update. This is not an image-quality result;
-no candidate PSNR, SSIM, FLIP, silhouette, or held-out scores were measured.
-See the [corrected gate result](tools/mmtrain/FILAMENT_FSR1_ATTRIBUTE_PRESERVING_DIRECTION_GATE_RESULT_20261129.md),
-[protocol](tools/mmtrain/FILAMENT_FSR1_ATTRIBUTE_PRESERVING_DIRECTION_GATE_PROTOCOL_20261129.md),
-[independent audit](tools/mmtrain/filament_fsr1_attribute_preserving_direction_gate_AUDIT_20261129.json),
-[fresh base parity](tools/mmtrain/filament_fsr1_attribute_preserving_base_capture_20261129.json),
-and [geometry receipt](tools/mmtrain/filament_fsr1_attribute_preserving_preflight_20261128_V2.json).
-The earlier optimizer training table remains historical; its Poly Haven losses
-used the attribute-dropping writer and are invalid for geometry conclusions.
+## Next gate
 
-A frozen sub-LSB dither diagnostic on the failed Poly Haven QEM arm is complete.
-Across 32 directions and training views 0-7, mean dithered gradients raised
-Spearman rho only from 0.295 to 0.341; the direction-bootstrap 95% lower bound
-was -0.032, sign agreement stayed at 50%, and the paired rho-difference lower
-bound was -0.054. The eight-gradient cost ratio was 6.58x and passed its cost
-limit, but all fidelity and improvement conditions failed. Close this dither
-configuration; do not proceed to an optimizer update or quality scoring. This
-is derivative-only CPU evidence on one reused asset, not a geometry-quality
-result. See the [frozen protocol](tools/mmtrain/FILAMENT_FSR1_QEM_DITHERED_GRADIENT_DIAGNOSTIC_20261129_PROTOCOL.md),
-[result](tools/mmtrain/FILAMENT_FSR1_QEM_DITHERED_GRADIENT_DIAGNOSTIC_20261129_RESULT.md),
-[machine receipt](tools/mmtrain/filament_fsr1_qem_dithered_gradient_diagnostic_20261129.json),
-and [independent audit](tools/mmtrain/filament_fsr1_qem_dithered_gradient_diagnostic_AUDIT_20261129.json).
+The shared-tangent version of
+[Global-Compensation Image Collapse](tools/mmtrain/GLOBAL_COMPENSATION_IMAGE_COLLAPSE_HYPOTHESIS_20261214.md)
+is closed at its synthetic CPU mechanism gate: it tied direct image-delta
+ranking against a candidate-specific linearized oracle on four legal edges.
+The two-edge microcase ranked worse. This does not resolve image-loss
+simplification generally, but no algorithm candidate is currently cleared for
+implementation. See the [probe and decision](tools/mmtrain/GCIC_SHARED_TANGENT_PROBE_20261214.md).
 
-A frozen three-cut secant-optimizer screen then reported passing directional
-gates on the 2,286-, 5,290-, and 7,934-face DAG cuts, each exact-face control,
-and the pooled DAG score. A later serialized-geometry audit found 45 of the
-384 signed probes below the required face-normal floor; treat those gates as
-exploratory, not geometry-qualified. The optimizer also stopped before held-
-out scoring because the 2,286-face meshoptimizer control had no
-training-loss decrease at its legal steps, and the 5,290-face control violated
-the normal-ratio floor at all four steps. The shared DAG found a legal 1/4
-training step, but the pre-registered rule therefore stopped before held-out
-quality scoring. An independent structural audit confirmed unchanged face
-lists/boundaries and exactly fixed union-locked positions. This is an
-incomplete comparative result and no quality win. A follow-up expanded the
-geometry-only line search to each arm's maximum normal-safe scalar, then tested
-that scalar and its half and quarter on the same eight training views. Shared
-MMLG and two controls reduced training loss, but the 2,286-face meshoptimizer
-control did not. This separate diagnostic still does not authorize held-out
-scoring. See the [diagnostic result](tools/mmtrain/FILAMENT_FSR1_FEASIBLE_STEP_DIAGNOSTIC_20261128_RESULT.md),
-[frozen protocol](tools/mmtrain/FILAMENT_FSR1_FEASIBLE_STEP_DIAGNOSTIC_20261128_PROTOCOL.md),
-and raw local receipt under `out/fsr1-feasible-step-diagnostic-20261128/`.
-See the
-[protocol](tools/mmtrain/FILAMENT_FSR1_MULTICUT_SECANT_OPTIMIZER_20261128_PROTOCOL.md),
-[result](tools/mmtrain/FILAMENT_FSR1_MULTICUT_SECANT_OPTIMIZER_20261128_RESULT.md),
-[derivative receipt](tools/mmtrain/filament_fsr1_multicut_secant_optimizer_20261128_DERIVATIVES.json),
-and [candidate audit](tools/mmtrain/filament_fsr1_multicut_secant_optimizer_20261128_CANDIDATE_AUDIT_FINAL.json).
+The follow-up exact-visible-support screen found no vertex-disjoint triple
+whose three edits changed a common sample in the frozen Monkey/frame-0 pool;
+the prior six candidates overlapped only in conservative bounding boxes. This
+closes that local higher-order VFJCS mechanism, with third-order loss and
+ranking effects unmeasured because no triple qualified. See the
+[protocol](tools/mmtrain/VFJCS_EXACT_OVERLAP_SCREEN_PROTOCOL_20261214.md) and
+[result](tools/mmtrain/VFJCS_EXACT_OVERLAP_SCREEN_RESULT_20261214.md).
 
-The CPU and local Iris Xe experiments have tested fixed-topology image fitting,
-cluster-boundary fitting, silhouette weighting, learned residual decoders,
-budgeted refinement, and temporal-AA controls. Their detailed protocols,
-negative outcomes, and remaining questions are indexed in the
-[experiment gate](MANYMESH_NEXT_EXPERIMENT_GATE.md) and
-[dated history](MANYMESH_HISTORY.md). These failures close their tested
-configurations; they do not establish that every constrained hierarchy
-objective is impossible. The 30-model confirmation pool remains unscored
-because no current candidate clears a development gate. A contiguous
-region-blocked camera split with a 15-degree guard band is now frozen, but it
-does not enable scoring by itself. See the [camera manifest](tools/mmtrain/POLYHAVEN_REGION_BLOCKED_VIEWS_20261128.md)
-and [reserved-pool protocol](tools/mmtrain/POLYHAVEN_CONFIRMATION_PROTOCOL_20261125.md).
+The proposed cut-adjoint collapse forest was withdrawn before implementation:
+it composes DiffSimp's fixed-history simplification gradients with the
+repository's already-tested shared multi-cut fitting and boundary-constrained
+DAG work. That combination does not provide a distinct solver operation, and
+the fitted variants have not beaten matched controls. No algorithm candidate
+is currently cleared. The repository-wide
+[prior-art recheck](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md)
+and [cut-coupled solver audit](tools/mmtrain/CUT_COUPLED_RESPONSE_BASIS_OPTIMIZER_HYPOTHESIS_20261214.md)
+record the overlap.
 
-The shader-matched differentiable path passed its primal and 32-direction
-gradient development gates. The follow-up shared-DAG screen then passed 144
-raw CPU-to-Iris-Xe image-parity pairs, but failed held-out image quality at
-every tested face budget against equally fitted controls: −2.13 to −5.31 dB
-pooled sRGB PSNR, lower SSIM, and worse FLIP. All geometry constraints passed;
-the quality gate did not. Close this single-asset fitting configuration and
-do not send it to the confirmation pool. This is not evidence that all
-hierarchy-aware objectives fail. See the [DAG screen report](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_DAG_20261127.md),
-[per-view result](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_DAG_RESULT_20261127.json),
-[gradient report](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_GRADIENT_20261127.md),
-and [earlier renderer diagnostics](tools/mmtrain/CPU_MSAA_SURROGATE_FIDELITY_20261127.md).
+**Learned image-delta ranking is not a new candidate.** The recently suggested
+network that predicts image-quality changes for mesh edits overlaps the
+repository's existing LOD-swap predictor, which trains an MLP from geometry,
+visibility, and measured image-utility features. Published GNN-guided QEM
+already predicts edge importance for collapses, while Neural Mesh
+Simplification predicts simplified topology. Replacing the candidate type or
+the training metric does not establish a new architecture. The proposal is
+closed pending a different solver mechanism or guarantee; see the existing
+[predictor design](tools/mmtrain/README.md#predicting-stable-swaps),
+[GNN-QEM prior-art audit](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md),
+and [Neural Mesh Simplification](https://openaccess.thecvf.com/content/CVPR2022/papers/Potamias_Neural_Mesh_Simplification_CVPR_2022_paper.pdf).
 
-A pre-registered follow-up fit the same shared DAG and exact-face controls at
-640×640 with the source-matched MSAA target to diagnose the earlier 96×96
-training scale. Parity and geometry constraints passed, but all three DAG
-budgets again lost to equally fitted controls: −6.60, −5.04, and −1.70 dB PSNR;
-LDR-FLIP worsened at every budget. Close this full-resolution configuration.
-This does not establish a general failure of image-driven mesh fitting. See
-the [report](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_DAG_FULLRES_20261127.md),
-[frozen protocol](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_DAG_FULLRES_PROTOCOL_20261127.md),
-and [per-view result](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_DAG_FULLRES_RESULT_20261127.json).
+**Normal-policy robustness is an evaluation requirement, not a new algorithm.**
+The local study shows that normal generation can change matched-face rankings,
+but appearance-driven simplification already jointly optimizes mesh shape and
+shading models, including normal mapping and BRDF representations. Averaging or
+taking the worst loss across normal policies would only change the objective;
+no distinct solver or quality gain has been demonstrated. Any future method
+must fix the normal operator before scoring and report sensitivity separately.
+See the [normal-policy evidence](tools/mmgeo/NORMAL_POLICY_SENSITIVITY_20261209.md)
+and [Appearance-Driven Simplification](https://research.nvidia.com/labs/rtr/publication/hasselgren2021diffmodeling/).
 
-A separate upper-bound diagnostic gave each cut its own fitted positions to
-test whether cross-level sharing caused the gap. It improved raw DAG PSNR by
-0.44–2.12 dB, but still lost to same-face fitted controls by 1.76–7.00 dB and
-worsened FLIP at all budgets. Shared MMLG vertex positions diverged by up to
-0.00622, so the result is not a consistent DAG. Close this fit family on the
-tested geometry. See the [report](tools/mmtrain/CPU_MSAA_SURROGATE_DAG_INDEPENDENT_CUT_20261127.md),
-[protocol](tools/mmtrain/CPU_MSAA_SURROGATE_DAG_INDEPENDENT_CUT_PROTOCOL_20261127.md),
-and [per-view result](tools/mmtrain/CPU_MSAA_SURROGATE_DAG_INDEPENDENT_CUT_RESULT_20261127.json).
+**REES closed before implementation.** Its strict state-equivalence rule either
+reduces to generic memoization of non-conflicting collapse orders, already
+covered by parallel progressive-mesh construction, or becomes unsound if it
+merges states based only on the current image. No new solver operation or
+scalable guarantee was established. The full-text review of SIGGRAPH 2026's
+global discrete quad-dominant reduction confirms that global edge selection
+alone is not a new contribution. See the [closure audit](tools/mmtrain/RASTER_EQUIVALENCE_CUT_DIAGRAM_HYPOTHESIS_20261214.md). The only
+proposed [Cut-Coupled Raster-Factor Edit Solver](tools/mmtrain/CUT_COUPLED_RASTER_FACTOR_EDIT_SOLVER_HYPOTHESIS_20261214.md)
+is closed as a duplicate extension of [VFJCS](tools/mmtrain/VISIBILITY_FACTORIZED_JOINT_COLLAPSE_HYPOTHESIS_20261214.md):
+both globally solve exact raster factors over legal topology-edit choices, and
+the real-mesh VFJCS screen found no tested higher-order signal. The patch
+library and added DAG constraints do not justify reopening the same mechanism.
+No factorizer prototype or quality experiment is active; continue source-led
+discovery outside this closed line.
 
-The follow-up fixed-topology optimizer pilot accepted eight constrained updates
-and reduced D3D12 training-view MSE by 15.1%, but mean held-out MSE regressed by
-0.531%; one held-out view regressed by 6.188%. It failed the frozen gate and
-does not advance. This is one meshoptimizer control, one reused asset, a flat
-grayscale shader, and two correlated held-out views—not a ManyMesh hierarchy
-or full-color perceptual result. See the
-[protocol and per-view report](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_OPTIMIZER_20261127.md),
-[score receipt](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_OPTIMIZER_SCORE_20261127.json),
-and [D3D12 measurements](tools/mmtrain/CPU_MSAA_SURROGATE_SHADER_MATCHED_OPTIMIZER_D3D12_20261127.json).
+**Conditional Topology-Gain Simplification (CTGS) closed before implementation.**
+Its proposed Jacobian-projected split score is a standard hierarchical-basis
+enrichment rule applied to image fitting; adaptive mesh split/merge under
+rendered losses is also established. It is not a new architecture and has no
+quality result. See the [closure and prior-art audit](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md#follow-up-closure-conditional-topology-gain-split-ranking-2026-12-14).
+G-buffer-guided real-time super-resolution is established as well, so merely
+feeding normals/depth/BRDF to a small reconstruction network is not a method
+claim. No algorithm candidate is currently cleared; continue source-led
+discovery rather than implementing CTGS.
 
-The previously unexecuted filtered-boundary dynamic prototype now runs in WSL
-on four procedural strips. Cumulative spectral residual scoring lowered
-synthetic filtered SSE by 7.74% versus cumulative displacement scoring and
-6.86% versus a local-only spectral score, but its CPU update p95 was 24.74 ms.
-This does not use real mesh topology, strong simplification controls, or a
-production renderer, so it is only a bookkeeping/feasibility signal. See the
-[diagnostic and limits](tools/mmgeo/FILTERED_BOUNDARY_DYNAMIC_DIAGNOSTIC_20261129.md)
-and [raw receipt](tools/mmgeo/filtered_boundary_dynamic_diagnostic_20261129.json).
+The follow-up projected-anisotropic-QEM idea is also closed: screen-space
+quadrics, anisotropic edge alignment, and camera-dependent mesh sizing already
+exist. A multi-view sum of projected metrics needs a distinct solver property
+before it can reopen as an algorithm. See the [prior-art comparison](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md#follow-up-rejection-projected-anisotropic-qem-is-not-a-new-direction).
 
-A frozen one-asset follow-up captured 21,314 initially legal Corner collapses
-on the reused `crystalline_iceplant` mesh. All 16 sampled candidates passed
-face-count, topology, and boundary checks, but the proxy-fidelity gate did not
-pass: two of three views had zero silhouette-error variation, while the third
-showed only three unique error values. The spectral proxy and ordinary
-Corner-priority choice both matched the zero-SSE sampled oracle. This does not
-establish useful general-mesh ranking or a quality gain. See the [protocol](tools/mmgeo/FILTERED_BOUNDARY_REAL_CANDIDATE_SCREEN_PROTOCOL_20261129.md),
-[result](tools/mmgeo/FILTERED_BOUNDARY_REAL_CANDIDATE_SCREEN_RESULT_20261129.md),
-and [raw per-candidate metrics](out/filtered-boundary-real-pool-preflight-20261129/analysis.json).
+The [Temporal-Adjoint Mesh Editing hypothesis](tools/mmtrain/TEMPORAL_ADJOINT_MESH_EDITING_HYPOTHESIS_20261214.md)
+is closed as an algorithm claim: image-driven simplification already updates
+local affected regions, while temporal filtering, temporal mesh LOD, and
+incremental image-tile rerendering are established separately. Propagating local
+dirty regions through TAA is not a sufficiently distinct mechanism on current
+evidence. CVR-DP and TRCS are also closed by their dated oracle and tail-pressure
+screens. No candidate is cleared for implementation. The [continuous-view raster-event hypothesis](tools/mmtrain/CONTINUOUS_VIEW_EVENT_RASTER_SIMPLIFICATION_HYPOTHESIS_20261214.md)
+is now closed as a standalone novelty candidate: Popescu et al. (IEEE VR 2025)
+already maintain per-pixel coverage/visibility intervals from edge-crossing
+events along continuous camera paths. The yaw/MSAA union sweep is a narrow
+specialization, not a new architecture. The one-triangle CPU probe reached
+50,272 events at 64x64. The full-source Monkey
+screen's first event counts were invalid because the orbit framing, screen
+center, and projected face-orientation equation were inconsistent. The
+corrected 48x48 schedule has 1,536,096 all-edge roots and 80,398
+contour-conditioned events; 32 sampled intervals passed direct coverage checks.
+A separate 16x16 icosphere representation probe merged 58,704 triangle
+intervals into 840 per-sample unions and passed 128 random-angle coverage
+checks. On Monkey, a vectorized event sweep compressed 171,796 finite edge
+roots to 674 sample intervals in 1.20 s and passed 128 random-angle checks.
+The naive per-triangle builder took 25.5 s; event enumeration alone took
+0.095 s. This is a faster way to build the compact state, not an end-to-end
+efficiency win. No collapse solver or quality result exists. Do not treat this
+as an implementation candidate. See
+the [mesh scaling screen](tools/mmtrain/CONTINUOUS_VIEW_EVENT_MESH_SCALING_SCREEN_20261214.md).
 
-An additional pre-frozen geometry-only contour-impact sample was selected
-from the same 21,314-candidate pool to address the previous sample's lack of
-silhouette variation. Fourteen of 16 candidates passed topology/boundary
-checks, but the exact filtered silhouette SSE remained constant in two of
-three views; the third had only three unique values. The proxy and ordinary
-Corner priority both reached zero sampled SSE, so the per-view ranking gate
-failed. Close this proxy configuration on this mesh and view set; no full-image
-quality or simplification benefit was demonstrated. See the [frozen protocol](tools/mmgeo/FILTERED_BOUNDARY_CONTOUR_IMPACT_SCREEN_PROTOCOL_20261129.md),
-[result](tools/mmgeo/FILTERED_BOUNDARY_CONTOUR_IMPACT_SCREEN_RESULT_20261129.md),
-and local raw receipts under `out/filtered-boundary-real-pool-preflight-20261129/`.
+**Paired Abstract-Render Simplification (PARS) is closed as the current
+candidate.** Its one-triangle paired coverage probe numerically agrees with a
+dense sweep, but it does not implement a relational abstraction or certify a
+mesh edit. Popescu et al. (IEEE VR 2025) already compute per-pixel coverage and
+depth-visibility intervals along continuous camera translation, so the event
+state exercised by the probe is not a new architecture. A separate paired
+source/candidate bound remains unverified prior art and unimplemented here; it
+is not a novelty claim. See the [probe decision](tools/mmtrain/PAIRED_ABSTRACT_RENDER_COVERAGE_SCREEN_20261214.md)
+and [hypothesis record](tools/mmtrain/PAIRED_ABSTRACT_RENDER_SIMPLIFICATION_HYPOTHESIS_20261214.md).
 
-A frozen transfer screen then applied the same geometry-only contour-impact
-sampler to 18 pinned CC0 development models. All 18 retained at least 12/16
-topology-eligible collapses. Only four models had two or more informative
-views (10 of 54 views total); on those 10 views the 16-frequency proxy exactly
-matched the sampled silhouette-error oracle (rho 1.0, regret 0%). The overall
-gate failed because it required at least 12 informative models. This is not a
-full-image quality result and shows the current sampler lacks broad useful
-signal. Close this proxy/sampler configuration; do not score the confirmation
-pool or generate further sampler variants on these 18 models. See the
-[protocol](tools/mmgeo/FILTERED_BOUNDARY_TRANSFER_SCREEN_PROTOCOL_20261129.md),
-[result](tools/mmgeo/FILTERED_BOUNDARY_TRANSFER_SCREEN_RESULT_20261129.md),
-and local [preflight](out/filtered-boundary-transfer-20261129/preflight.json)
-and [score receipt](out/filtered-boundary-transfer-20261129/transfer_result.json).
-The compact receipts omit explicit Python version fields; those versions were
-verified after scoring in the [execution amendment](tools/mmgeo/FILTERED_BOUNDARY_TRANSFER_SCREEN_EXECUTION_AMENDMENT_20261129.md).
+**A generic LOD-history correspondence architecture is also preempted.** Wang
+et al. (SIGGRAPH 2026) map surface points across different LoD topologies using
+consistent UV parameterizations and use that mapping for temporal ReSTIR reuse.
+Hoppe's Progressive Meshes already record edge-collapse ancestry, map fine
+vertices to coarse ancestors, and use the correspondence to build geomorphs.
+Therefore, deriving a history map from collapse records is not a new solver
+operation. These sources do not settle whether a new projection-stability
+constraint inside image-loss simplification can help; that specific method
+remains unformulated and untested. See the [TAME prior-art addendum](tools/mmtrain/TEMPORAL_ADJOINT_MESH_EDITING_HYPOTHESIS_20261214.md).
 
-A frozen final-AA comparison replaced one Shapes group-2 parent with an
-already-audited same-child group-8 alternative, preserving the 40,550-face
-budget and cut boundary. Against the original 73,728-face source reference,
-the two variants produced byte-identical FSR1 EASU+RCAS images at all eight
-views; all paired PSNR, SSIM, LDR-FLIP, and silhouette-XOR deltas were zero.
-The +0.25 dB / 6-of-8-view gate failed. Full-resolution 4x-MSAA images matched
-in seven of eight views, with a -0.001008 dB difference in the remaining view.
-This closes this parent pair only; it is one reused asset rendered by Vulkan
-llvmpipe software and supplies no hardware, mobile, or generalization evidence.
-See the [frozen protocol](tools/mmgeo/FSR1_SHARED_PARENT_ALTERNATIVE_SCREEN_PROTOCOL_20261129.md)
-and [result](tools/mmgeo/FSR1_SHARED_PARENT_ALTERNATIVE_SCREEN_RESULT_20261129.md),
-including its [execution provenance amendment](tools/mmgeo/FSR1_SHARED_PARENT_ALTERNATIVE_SCREEN_EXECUTION_AMENDMENT_20261129.md).
+**Correction.** Initial node exchange, single-edge, reduction and six-light captures mixed MMLG and union vertex IDs and are invalid. Corrected reduction runs fail the cross-cut quality gate. Corrected source-residual exchange has a small calibration gain but is dominated by meshoptimizer at 5,290 faces, so this configuration is closed. See the [exchange report](tools/mmtrain/NODE_EXCHANGE.md#matched-face-meshoptimizer-diagnostic-2026-12-13) and [reduction report](tools/mmtrain/NODE_REDUCTION.md#corrected-id-mapping-rerun). These results do not open a method line or support a novelty claim.
 
-The four-asset FSR1 single-swap oracle found only +0.003041 dB mean PSNR over
-the geometry-ranked choice, far below its +0.25 dB practical gate. A frozen
-joint-swap follow-up then used an image-reference oracle over 16 legal
-composites per view, with up to two DAG splits and merges. It added only
-0.003066 dB over the single-swap oracle (95% asset-bootstrap interval
-[-0.002763, +0.011443] dB); the union oracle added +0.004551 dB. Close both
-sampled candidate families. These are unattainable upper bounds, not a selector
-or novelty claim. See the [joint-swap protocol](tools/mmtrain/FILAMENT_FSR1_DAG_COMPOSITE_ORACLE_PROTOCOL_20261129.md),
-[result](tools/mmtrain/FILAMENT_FSR1_DAG_COMPOSITE_ORACLE_RESULT_20261129.md),
-and [independent audit](tools/mmtrain/filament_fsr1_dag_composite_oracle_AUDIT_20261129.json).
+**Previously screened method lines remain closed.** The proposed **Shared-DAG Image Adjoint Fitting
+(SDIAF)** is closed: its shared-position multi-cut fit and boundary-locked
+DAG-interior adjoint pieces already exist in prior ManyMesh experiments, and
+the fit lost to its strongest eligible controls. **DAG Rate-Distortion Edit
+Search** is also closed because image-driven collapse scoring, incremental
+local image updates, triangle-budget simplification, and legal cluster cuts are
+established mechanisms. **Certified Metric-Budget Simplification** is closed
+before implementation: scalar/vector error accumulation is established prior
+art, while requiring every intermediate mesh to pass the final-image floor is
+more restrictive than directly checking the delivered endpoint and can reject
+edit sequences whose image changes later cancel. No screened algorithm has
+passed the novelty screen; no implementation or novelty claim is authorized.
+The proposed [Visibility-Transported DAG Fitting](tools/mmtrain/VISIBILITY_TRANSPORTED_DAG_FIT_HYPOTHESIS_20261213.md)
+was closed before implementation: its residual transport reduces to standard
+image-driven least-squares fitting, and shared-cut variables duplicate the
+already-tested multi-cut fit. It does not open a method line or support a
+novelty claim. The follow-up C3TO response-hypergraph proposal is also not
+cleared: Progressive Meshes and Batched Multi-Triangulation already cover
+shared refinement records, DAG cuts, dependencies, and cut updates; image-driven
+mesh optimization covers rendered-loss connectivity edits. C3TO's incidence
+hypergraph and exact replay remain bookkeeping/evaluation choices rather than a
+new solver. The boundary-and-fit co-design variant likewise recombines existing
+methods. Keep all of these closed unless a distinct solver mechanism is found; see the
+[C3TO prior-art follow-up](tools/mmtrain/CUT_COUPLED_RESPONSE_BASIS_OPTIMIZER_HYPOTHESIS_20261214.md).
+See the [closed metric-budget hypothesis](tools/mmtrain/CERTIFIED_METRIC_BUDGET_SIMPLIFICATION_HYPOTHESIS_20261213.md),
+[closed DAG edit-search hypothesis](tools/mmtrain/DAG_RATE_DISTORTION_EDIT_SEARCH_HYPOTHESIS_20261213.md),
+the [closed SDIAF hypothesis](tools/mmtrain/SHARED_DAG_IMAGE_ADJOINT_HYPOTHESIS_20261214.md),
+and the [superseded C3TO record](tools/mmtrain/CUT_COUPLED_RESPONSE_BASIS_OPTIMIZER_HYPOTHESIS_20261214.md).
 
-The CPU full-RGB image-fit route has also been audited against stronger
-same-face QEM and meshoptimizer fits on its two reused Khronos assets. The
-QEM-only results were mixed across assets, and the QEM-initialized fit lost to
-the meshoptimizer-initialized fit on the shoe by 5.421 dB PSNR. Close these
-tested fit configurations; the reserved confirmation pool remains unscored.
-See the [four-arm result](tools/mmtrain/PROJECTIVE_RGB_QEM_INITIALIZED_FIT_DEV_20261127.md).
+**Prior-art recheck (2026-12-14): no algorithm candidate reopened.** Full-text
+inspection of DiffSimp confirms fixed-collapse-history differentiation through
+parallel QEM and upstream optimization of the final simplified mesh. Appendix
+D.2 also integrates DiffSimp into ExMesh's photometric split/merge reconstruction:
+on 15 DTU scans at a 1,000-vertex budget, it reports lower Chamfer on 15/15 and
+higher training-view PSNR on 14/15 versus simplified controls. This is not
+authored-asset cluster-DAG LOD, but it preempts the broad "combine differentiable
+simplification with image-driven topology updates" architecture. DiffSimp does
+not describe a shared cluster DAG or worst-legal-cut constraint
+generation, but those omissions alone do not establish novelty. Quick-VDR
+(2005) already uses shared-boundary constraints and cluster dependencies to
+simplify boundaries while retaining crack-free legal cuts. The Nanite SIGGRAPH
+2021 course also documents grouping clusters to unlock shared-edge collapse.
+The HLOD-ASAP (2026) publisher abstract further describes internal progressive
+meshes plus neighbor-indexed progressive boundary meshes for consistent
+mixed-resolution cuts; its full construction details were not independently
+reviewed in this pass. Thus legal DAG cuts and crack-free boundary handling do
+not establish novelty for image-loss fitting. The
+remaining C3TO delta閳ユ攣ctive worst-cut selection plus shared edits閳ユ敃till reduces
+to standard constraint generation combined with established image-driven
+editing and legal-cut structures. Keep the method gate closed until a new
+solver mechanism or guarantee survives full-text and citation review. See
+[DiffSimp](https://arxiv.org/abs/2611.31018),
+[Quick-VDR](https://techreports.cs.unc.edu/papers/04-011.pdf),
+[Nanite course](https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf),
+[HLOD-ASAP](https://doi.org/10.1111/cgf.70380), and the
+[detailed C3TO screen](tools/mmtrain/CUT_COUPLED_RESPONSE_BASIS_OPTIMIZER_HYPOTHESIS_20261214.md).
 
-## Local verification
+**Render-Witness Constraint Generation was rejected as a duplicate (2026-12-15).**
+The proposed loop of rendering a candidate, turning its failing pixels into
+constraints, and resolving the mesh is standard constraint generation applied
+to image-driven simplification. Its active worst-cut variant is already the
+closed C3TO formulation; carrying source triangle / barycentric witnesses
+through topology edits is already the closed SWET formulation. Keeping those
+witnesses or using exact rerenders does not add a distinct solver operation or
+guarantee. No code or quality experiment was run. Do not reopen this proposal
+under a new name; discovery of a new mesh-specific operation or theorem is
+still required.
 
-On this laptop, the current D-drive WSL2 command run passed **100/101**
-`test_manymesh` tests without a Range URL; the optional transport case is
-intentionally skipped. An earlier local-fixture receipt passed 98/98 for the
-then-current 98-test suite. The fixture result is transport/cache verification only, not a network
-performance or mobile result.
-Earlier runs passed `test_utils` 336/336, Vulkan `compute_test` 7/7, and
-OpenGL `compute_test` 6/7 (the Vulkan-only graphics interop case skipped).
-Both compute runs used CPU llvmpipe, so they are not hardware GPU evidence.
-The full desktop Debug build completed at parallelism 2. The Iris Xe OpenGL
-route still skips all seven compute tests because it exposes only Filament
-feature level 1. Hardware GPU compute and mobile performance are unverified.
-Native Windows launch of unsigned tests remains blocked by Smart App Control.
-See the [latest CPU suite record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261205.md),
-[previous loopback record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261203.md),
-[compute record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261126.md),
-and [desktop build record](tools/mmtrain/LOCAL_WORKSTATION_VERIFICATION_20261129.md).
+**Sparse image-residual witnesses do not open a new solver line (2026-12-15).**
+The proposed per-edit pixel support, signed image delta, and cumulative residual
+are already explicit in `tools/mmgeo/simplify_with_fragment_cache.py`: it queries
+the affected raster fragments, scores edits against the accumulated residual,
+commits the chosen edit, and verifies the final raster against a full rerender.
+The residual-witness idea therefore changes terminology around the existing
+exact local evaluator; it supplies no new mesh state, legal edit, selection rule,
+or guarantee. Do not implement it as a new architecture. Any successor must
+identify a different mesh operation or representation and beat this exact local
+image-loss baseline at matched face count and total offline cost.
 
-## Next evidence gate
+**Post-simplification image fitting is also established.** Full-text inspection
+of Lindstrom and Turk's 2000 *Image-Driven Mesh Optimization* confirms that it
+improves an already simplified mesh against rendered source views using edge
+swaps, vertex teleports, and local vertex-position optimization. The vertex
+count stays fixed, and the report does not study locked cluster-DAG cuts, but
+鈥渟implify, then optimize geometry/connectivity with image loss鈥?is not a new
+architecture. See the [primary technical report](https://repository.gatech.edu/bitstreams/86062420-b350-49d7-b2b1-1d56c387e2bc/download)
+and the [prior-art comparison](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md).
 
-Do not change the public renderer API or `.mmb` format for a research candidate
-until it beats matched-face QEM and meshoptimizer under PSNR, SSIM, and
-LDR-FLIP, while passing topology and boundary checks. Any surviving method
-must then be frozen and tested on independently licensed, category-balanced
-assets, with views held together by asset and uncertainty resampled by asset
-or source family. A mobile or cost claim also needs measured equal-complete-
-frame-time baselines on real graphics hardware. Metric-only gains do not
-establish user preference.
+**Discrete-policy follow-up (2026-12-14): generic learned collapse selection also
+does not open a method line.** Neural Mesh Simplification, GNN-guided QEM, and a
+2026 reinforcement-learning topology-optimization paper cover learned point,
+edge, or topology-edit selection. Their exact overlap with image-loss legal-cut
+optimization is unverified, so this is not a claim that the full ManyMesh task
+is solved; it rejects only the generic policy/Gumbel/RL architecture. The
+[prior-art recheck](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md#follow-up-screen-stochastic-policies-for-discrete-collapse-choices)
+records scope and sources.
 
-## Research index
+**Generative topology sequence architectures (2026-12-17):** MeshOctave learns
+parallel split-and-rewire mesh transitions with discrete diffusion; Kiln uses
+spatially anchored mesh latents and asynchronous flow for local topology
+refinement; MeshPad models triangle addition/deletion sequences. These are
+generation/editing systems rather than source-preserving rendered-image LOD,
+but a new ManyMesh pitch cannot claim novelty for learned topology-operation
+sequences or split/rewire diffusion alone. The generic image-reward policy
+remains closed; no distinct source-mesh solver operation or guarantee has been
+identified. See the [updated prior-art screen](tools/mmtrain/LEARNED_SEQUENTIAL_MESH_EDIT_PRIOR_ART_SCREEN_20261215.md#recent-generative-topology-update-2026-12-17).
 
-[SIGGRAPH 2027 direction](SIGGRAPH_2027_DIRECTION.md) ·
-[experiment gate](MANYMESH_NEXT_EXPERIMENT_GATE.md) ·
-[research roadmap](MANYMESH_RESEARCH_ROADMAP.md) ·
-[prior-art screen](docs/manymesh/siggraph-prior-art-screen-20261123.md) ·
-[learned-LOD notes](MANYMESH_LEARNED_LOD_RESEARCH.md) ·
-[Filament documentation](filament/README.md)
+**Global topology-path search is not a novelty claim either.** Yi et al. (ACM
+TOG 2018) optimize edge split/collapse paths with differential evolution to
+minimize final Hausdorff error. Their Delaunay task differs from ManyMesh's
+rendered image loss and shared cluster DAG, but changing the path objective or
+adding DAG legality alone does not establish a new architecture. No image-loss
+cluster-DAG candidate has cleared both prior-art and measured quality-cost
+gates. See the [full-text comparison](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md#full-text-check-global-optimization-of-topology-operation-paths-2026-12-14).
+
+**CSSS closed before implementation (2026-12-14).** The proposed
+[Certified Screen-Space Search](tools/mmtrain/CERTIFIED_SCREEN_SPACE_SEARCH_HYPOTHESIS_20261214.md)
+would branch over legal collapse histories and prune with an immutable-pixel
+loss bound. This overlaps existing ManyMesh partial-loss candidate pruning,
+affected-face support bounds, and exact local redraw; generic branch-and-bound
+is not a novelty distinction, while the whole-object bound was too loose. Do not
+implement or claim CSSS. The earlier
+[upscaler-reachability proposal](tools/mmtrain/UPSCALE_REACHABILITY_GEOMETRY_BUDGET_HYPOTHESIS_20261214.md)
+is also closed. A 2026 prior-art recheck finds image-loss fitting, differentiable
+mesh simplification, and topology-adaptive reconstruction already represented
+by Hasselgren et al., Neural Mesh Simplification, DMesh/DMesh++, ExMesh, ADELE,
+DiffSimp, GNN-guided QEM, learned localized refinement, Neural Progressive
+Meshes, and Weier et al.'s neural appearance prefiltering across geometry LODs.
+Lindstrom--Turk already ranks edge collapses by rendered image error.
+Their authored-mesh cluster-DAG constraints are not all the same, but adding
+those constraints or changing the representation is not itself an algorithmic
+delta. See the
+[detailed source screen](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md).
+Generic continuous-view certification is also prior art: Eisemann and Decoret
+derive exact view-cell error bounds that cover silhouettes and textures. A
+remaining exact post-AA metric bound must also distinguish itself from
+Appearance-Preserving Simplification's display-resolution color/normal-map
+deviation bounds, and demonstrate a useful edit-search operation and measured
+cost advantage; no such candidate is established. See the
+[additional screen](tools/mmtrain/TOPOLOGY_OPERATION_PRIOR_ART_SCREEN_20261215.md#follow-up-continuous-view-image-error-certificates-2026-12-15).
+The full SIGGRAPH 2026 DJM paper also already couples QEM collapse to tracked
+bijective input/base mappings, displacement-Jacobian distortion guards, and
+progressive constraint relaxation for a base-mesh-plus-residual representation.
+That representation alone is not a new ManyMesh architecture; DJM's results are
+geometric fidelity/compression results, not image-quality or mobile frame-time
+evidence. See the [full-text comparison](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md#full-text-baseline-update-djm-displacement-jacobian-simplification-2026-12-14).
+The full HLoD (2026) method also jointly trains a parent-child Gaussian
+hierarchy with stochastic hierarchy-depth traversal under photometric loss;
+therefore, jointly supervising hierarchy levels or putting local screen-space
+LOD traversal inside the image-loss loop is not a sufficient novelty claim.
+Its representation is Gaussian splats, not authored triangle meshes, so a
+mesh-specific solver or guarantee would still require separate evidence. See
+the [full-text HLoD review](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md#full-text-hlod-method-check-2026-12-14).
+The conformal view-risk LOD wrapper is also closed as a candidate: QuantileGS
+and conformal calibration for multi-view reconstruction already cover the
+underlying error-bound mechanism; the max-over-cuts score is not a new solver.
+The exact projected-support invalidation queue is also closed at the current
+gate: the fixed-pool replay matched the cheaper topology-only stale queue while
+dirtying roughly one-quarter to one-third of candidates per event. See the
+[selectivity and replay evidence](tools/mmgeo/SIGGRAPH_2027_LITERATURE_DELTA_20261115.md#full-pool-support-selectivity-preflight-2026-11-15).
+The small CPU MLP collapse ranker also failed its available view-direction
+holdout: its asset-held-out shortlist gain returned to parity with the raster
+baseline, which already saturated at higher sample count. CUDA or a larger
+network alone would not change that algorithmic result; see the
+[hybrid experiment](tools/mmgeo/HYBRID_LEARNED_PATH_LOSS_20261119.md).
+**Modern textured-mesh control added to the comparison queue (2026-12-14).**
+Liu, Zhang, and Yuksel's 2025 TOG method handles non-manifold, multi-component
+textured meshes with virtual edges, a revised quadric accumulation rule, and
+successive texture-transfer maps. It reports geometric/texture Chamfer gains
+over QEM controls, but not ManyMesh's rendered-image metrics or matched GPU
+frame time. Include it where the asset contract applies; its robustness
+pipeline is a control, not a new ManyMesh algorithm. See the
+[full-text review](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md#full-text-baseline-update-textured-meshes-in-the-wild-2026-12-14).
+
+**No implementation candidate has cleared the method gate.** The
+[Reachable Appearance-Envelope Search](tools/mmtrain/REACHABLE_APPEARANCE_ENVELOPE_SEARCH_HYPOTHESIS_20261214.md)
+was closed before implementation: convexifying possible foreground/background
+sample colors makes its silhouette lower bound zero. The last candidate under
+triage, [Cutwise Visibility-Reachability DP](tools/mmtrain/CUTWISE_VISIBILITY_REACHABILITY_DP_HYPOTHESIS_20261214.md),
+is now closed.
+Its synthetic proof and a real Monkey MMLG subtree check match exhaustive
+enumeration, including exact budgets, boundaries, and admissible loss bounds.
+The real subtree has only 73 cuts. A new exhaustive tile-coupling diagnostic
+raises the bound at a 75% face budget from 28.6% to 100% with 16x16 pixel tiles,
+but it uses the full cut oracle and shows no search-time gain. This is bound
+diagnostic evidence, not an image-quality improvement, scalable algorithm, or
+novelty result. See the [real-graph receipt](tools/mmtrain/CUTWISE_VISIBILITY_DP_REAL_GRAPH_SCREEN_20261214.md)
+and [tile-coupling screen](tools/mmtrain/CUTWISE_TILE_COUPLING_ORACLE_SCREEN_20261214.md).
+The earlier
+[generic collapse-state successor](tools/mmtrain/DISCRETE_VISIBILITY_STATE_SEARCH_HYPOTHESIS_20261214.md)
+was superseded because it lacked a compositional way to compute descendant
+states. CVR-DP is closed: larger tiles tighten this small-case oracle bound, but
+the formulation has no measured search advantage or defensible algorithmic
+distinction. The broader goal continues.
+The tempting MSAA-survival-weighted image loss is also not a new direction:
+Hasselgren et al. already optimize prefiltered low-sample appearance with
+MSAA-assisted silhouette gradients. See the
+[full-text prior-art recheck](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md#candidate-decision-allocate-geometry-only-to-error-that-survives-msaa).
+
+The [Tile-Reference-Constrained Simplification hypothesis](tools/mmtrain/TILE_REFERENCE_CONSTRAINED_SIMPLIFICATION_HYPOTHESIS_20261214.md)
+is closed in its current form: its proposed solver reduced to a known image-loss
+simplifier with a changed cost term. A predeclared follow-up of p99 tile load
+showed a >=5% reduction on only 7/14 assets at 16 px and 3/14 at 32 px, below
+the 10/14 gate; maximum tile occupancy also failed. The receipt is in the
+[tile-tail result](tools/mmgeo/PROJECTED_TILE_TAIL_PRESSURE_PRESCREEN_RESULT_20261214.md).
+**AA-Persistent Contour Witness Simplification is closed before implementation.**
+Its stability-certificate proposal composes established persistence-based
+function simplification with rendered-image persistence losses and image-driven
+edge collapse; the synthetic Betti diagnostic is not a mesh-quality result.
+No distinct solver primitive or SIGGRAPH novelty delta was established. See the
+[closure record and toy diagnostic](tools/mmtrain/AA_PERSISTENT_CONTOUR_WITNESS_HYPOTHESIS_20261214.md).
+
+**Source-Witnessed Edit Transport (SWET) is also closed at the novelty gate.**
+Lindstrom--Turk already price edge collapses with rendered multi-view image
+differences, while Cohen et al.'s successive mappings and later progressive
+correspondence updates already carry source-to-simplified surface mappings
+through topology changes; Cohen et al. also locally recompute affected edge
+costs after each collapse. Their combination covers SWET's proposed dataflow,
+leaving no new solver primitive or guarantee. No implementation or quality
+test was run. See the [full-text prior-art decision](tools/mmtrain/SOURCE_WITNESSED_EDIT_TRANSPORT_HYPOTHESIS_20261214.md).
+
+**VFJCS closed at its first real-mesh gate (2026-12-14).** In a frozen Monkey
+frame, all six topology-compatible triples screened by common projected support
+bounds had third-order image interaction at floating-point zero; joint loss
+matched the sum of single-edit losses to reported precision. The screen is
+narrow (one 64x64 orthographic frame, coverage and depth only), so this does not
+rule out every possible case, but it gives no basis for implementing an exact
+higher-order solver. Reopen only with a real-mesh counterexample that changes a
+matched-budget legal batch. See the [result](tools/mmtrain/VFJCS_THIRD_ORDER_REAL_MESH_SCREEN_20261214.md),
+[reproduction script](tools/mmtrain/probe_vfjcs_third_order.py), and [closed
+hypothesis](tools/mmtrain/VISIBILITY_FACTORIZED_JOINT_COLLAPSE_HYPOTHESIS_20261214.md).
+
+The exploratory [Topology-Derivative Collapse Search](tools/mmtrain/TOPOLOGY_DERIVATIVE_COLLAPSE_SEARCH_HYPOTHESIS_20261214.md)
+was closed before implementation: in the opaque coverage case its finite-patch
+integral reduces to established image-difference collapse scoring; accounting
+for occlusion requires the repository's existing exact depth-aware local
+rerender. It did not establish a distinct solver mechanism or expected gain.
+
+The separate **cutwise minimax objective** was then tested as a one-asset
+development screen and closed: it improved normalized training MSE but failed
+the paired held-out worst-cut FLIP gate and remained behind fitted meshoptimizer
+and QEM. Minimax optimization is established generally, and this result does
+not establish a novel architecture. See the [paired result](tools/mmtrain/CUTWISE_MINIMAX_FIT_RESULT_20261213.md).
+
+The [coverage signature proposal](tools/mmtrain/TEMPORAL_COVERAGE_SIGNATURE_SIMPLIFICATION_HYPOTHESIS_20261214.md)
+is closed as an architecture claim. Its squared signature loss reduces to
+independent silhouette comparisons. A separate [CPU history experiment](tools/mmtrain/coverage_history_screen.md)
+found that optimizing selection for worst temporal blend weights changed
+the winning meshes at 0/3 budgets on Thingi10K 84736. This measures sampled
+silhouettes at static views. Temporal vertex fitting remains untested.
+Epic TSR documentation also describes temporal per-pixel thin-geometry
+coverage history and geometry-flicker stabilization. Using such history as
+another collapse-score input would not itself supply a new solver; TSR's
+internal state is not exposed to ManyMesh. See the [bounded follow-up screen](tools/mmtrain/TEMPORAL_COVERAGE_SIGNATURE_SIMPLIFICATION_HYPOTHESIS_20261214.md#follow-up-screen-temporal-upscaler-coverage-state-2026-12-14).
+
+**Joint-view render-signature quotient DP failed its first scale screen
+(2026-12-14).** On a 55-node Monkey MMLG subtree with 63.3 million legal cuts,
+the exact two-view 16x16 coverage-signature prototype exceeded its one-million
+state cap after 41.7 seconds. It did not finish or produce an optimum. This
+closes the current full-signature state representation as a scalable candidate;
+it is not an image-quality, GPU-cost, or novelty result. See the
+[screen receipt](tools/mmtrain/JOINT_VIEW_RENDER_SIGNATURE_QUOTIENT_SCREEN_20261214.md)
+and [probe](tools/mmtrain/probe_joint_render_signature_cut_quotient.py).
+
+[Joint cluster pairing](tools/mmtrain/cluster_pair_capacity.md) freed 6% more
+vertices than independent pairing on three development cuts of Thingi10K
+84736. It improved FLIP over independent pairing at only one budget and
+lost to fitted external controls at all three. This closes the count objective.
+At matched pair counts, [gradient-based selection](tools/mmtrain/cluster_pair_gradient_result.md)
+also failed. Accounting for neighboring vertex motion beat both internal
+FLIP controls at 0/3 budgets and trailed all external fitted controls.
+The [DAG transfer audit](tools/mmtrain/CLUSTER_PAIR_TRANSFER_AUDIT.md)
+found zero common node pairs between the 5290- and 7934-face plans. The
+per-cut fit results therefore do not represent one shared node-pair edit.
+
+Mobile testing remains deferred until a desktop method passes. A normal ARM64 Android phone with a real GPU and USB debugging is sufficient for the first device study. Emulator and software-renderer timings do not count.
+
+## Research links
+
+- [README](README.md) 璺?[娑擃厽鏋冪粻鈧禒濯?README.zh-CN.md) 璺?[dated experiment history](MANYMESH_HISTORY.md) 璺?[research roadmap](MANYMESH_RESEARCH_ROADMAP.md)
+- [Prior-art screen](docs/manymesh/siggraph-prior-art-screen-20261123.md) 璺?[benchmark-paper skeleton](docs/manymesh/benchmark-paper-skeleton-20261208.md)
+- [Cost-aware image-loss simplification prior-art delta](docs/manymesh/cost-aware-image-simplification-prior-art-20261214.md): generic image-quality versus frame-time optimization is established; adding a measured cost term does not open a new algorithm line.
+- [Codec-co-optimized image simplification screen](tools/mmtrain/CODEC_COOPTIMIZED_IMAGE_SIMPLIFICATION_SCREEN_20261214.md): perceptual rate-distortion, rendered-loss simplification, and meshlet coding are established separately; their direct combination does not yet define a new solver.
+- **Projected-Jacobian image fitting is not cleared as a new algorithm.** FastMesh already uses projected screen area for view-dependent simplification; image-driven collapse scoring and differentiable rendered-appearance fitting are established. Composing source-to-base Jacobians with camera projection is not enough without a distinct solver operation or guarantee. See the [screen and reopen gate](docs/manymesh/differentiable-mesh-prior-art-recheck-20261214.md#screen-space-jacobian-proposal-not-cleared-2026-12-14).
+- [Filament documentation](filament/README.md)
+
+
+**24-collapse image-loss follow-up (2026-12-15): negative against meshoptimizer.** At the same
+near-source face counts and six fixed views, the cumulative image-score policy lost to the pinned
+meshoptimizer simplifier on all 12 eligible Monkey/Pirate comparisons (filtered coverage/depth SSE;
+geometry-only proxy). Mean errors were 9.36e-6 vs 0 for Monkey and 0.08339 vs 0.000296 for Pirate.
+This closes the restricted-pool signal as evidence for a new method; the run does not evaluate deep
+simplification, color/perceptual quality, held-out views, or runtime parity. Details:
+[per-frame comparison](out/image-loss-depth-24/meshopt-head-to-head.json) and
+[protocol and interpretation](tools/mmgeo/FRAGMENT_TRANSACTION_RESULTS.md).
