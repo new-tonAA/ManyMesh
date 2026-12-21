@@ -1,5 +1,15 @@
 # ManyMesh experiment gates
 
+**Relative geometric-cost cap for endpoint selection (2026-12-31).** With
+`G = Dsum/Dmin + Nsum/Nmin` and exact `G_min` per stage, a cap
+`G <= (1+eps) G_min` is feasible in 40/40 Monkey cells for eps 0.05-0.4 with
+38-40/40 strict SSE wins, but passes continuous normal 39-40/40 and continuous
+distance only 16-17/40. `G_min` is 2.39-2.86, so individual D and N minima are
+not jointly attainable. On torus and rounded_cube the minimum-D subset passes
+continuous distance in 2/5 and normal in 2/5 stages (both only on rounded_cube
+7-16). Exploratory only; no candidate cleared. See the
+[result](tools/mmtrain/ENDPOINT_RELATIVE_CAP_RESULT_20261231.md).
+
 **Geometry-regularized view-dependent selection (2026-12-31).** An exploratory
 normalized D/N penalty grid on Monkey reached 33/40 all-check cells at D=0.5,
 N=0.25 (continuous surface checks: distance 37, normal 35; SSE 39/40; mean SSE

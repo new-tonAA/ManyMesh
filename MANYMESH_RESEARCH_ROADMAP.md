@@ -1,4 +1,12 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-31 (later). A relative geometric-cost cap on
+`Dsum/Dmin + Nsum/Nmin` is feasible in 40/40 Monkey cells with 38-40/40 SSE
+wins but passes continuous distance in only 16-17/40; the individual D and N
+minima are not jointly attainable, and on two small assets the minimum-D
+subset meets stock continuous checks on only one of five stages. Exploratory
+only; no candidate cleared. See the
+[relative-cap result](tools/mmtrain/ENDPOINT_RELATIVE_CAP_RESULT_20261231.md).
+
 Updated 2026-12-31. An exploratory geometry-regularized in-view selection grid
 on Monkey reached 33/40 all-check cells (D=0.5, N=0.25) with mean SSE -44.9%,
 but the fixed normalized weights do not transfer to torus or rounded_cube and

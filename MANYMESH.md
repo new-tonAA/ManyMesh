@@ -1,5 +1,15 @@
 ﻿# ManyMesh Research Status
 
+**Relative geometric-cost cap for in-view selection (2026-12-31).** A
+scale-free cap `G <= (1+eps) G_min` on `G = Dsum/Dmin + Nsum/Nmin` is feasible
+in 40/40 Monkey cells for eps 0.05-0.4 and keeps 38-40/40 strict SSE wins, but
+continuous normal passes 39-40/40 while continuous distance passes only
+16-17/40 (all checks 16/40). The individual D and N minima are not jointly
+attainable (`G_min` 2.39-2.86). On the two small assets the minimum-D subset
+passes continuous distance in only 2/5 stages and normal in 2/5 (both on
+rounded_cube 7-16 only), a lattice-feasibility limit relative to stock. See the
+[result](tools/mmtrain/ENDPOINT_RELATIVE_CAP_RESULT_20261231.md).
+
 **Geometry-regularized view-dependent endpoint selection (2026-12-31).** An
 exploratory grid adding normalized D/N penalties to the in-view selection cost
 reached 33/40 cells passing all six image and continuous-surface checks on
