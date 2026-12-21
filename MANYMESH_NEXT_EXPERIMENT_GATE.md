@@ -1,5 +1,13 @@
 # ManyMesh experiment gates
 
+**Constrained view-dependent endpoint selection (2026-12-29).** An exploratory
+grid over normalized N/D linear penalties (lambda 0.02-0.2) kept 40/40 image
+wins but passed sampled distance/normal checks in only 15-24 cells and all six
+checks in 9-12 of 40 (D at 9,348 faces: 8/8). Close this fixed linear-penalty
+form; the constrained subset-selection problem remains open only for a
+different mechanism. No candidate is cleared. See the
+[result](tools/mmtrain/ENDPOINT_CONSTRAINED_SELECTION_RESULT_20261229.md).
+
 **View-dependent rendered-error LOD prior-art gate (2026-12-29).** View-dependent
 selective refinement (Hoppe 1997), image-driven simplification (Lindstrom and
 Turk 2000), rendering-error simplification metrics (Zhou et al. 2002) and

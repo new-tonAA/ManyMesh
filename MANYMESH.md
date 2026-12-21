@@ -1,5 +1,15 @@
 ﻿# ManyMesh Research Status
 
+**Constrained view-dependent endpoint selection (2026-12-29).** An exploratory
+eight-configuration grid added a normalized linear geometric penalty (N or D,
+lambda 0.02-0.2) to the in-view selection cost. All 40 (budget, view) cells
+retained strict SSE, SSIM, FLIP and XOR wins, but sampled distance and normal
+checks passed in only 15-24 cells and all six checks in 9-12 of 40; only
+penalty D at 9,348 faces passed all eight views. Close this fixed linear
+penalty form; explicit inequality budgets or a nonlinear surface term would be
+a different mechanism. No candidate is opened. See the
+[result](tools/mmtrain/ENDPOINT_CONSTRAINED_SELECTION_RESULT_20261229.md).
+
 **View-dependent rendered-error LOD prior-art update (2026-12-29).** A bounded
 check places the 2026-12-28 view-dependent proxy next to Hoppe's view-dependent
 progressive-mesh refinement (SIGGRAPH 1997), Lindstrom and Turk's image-driven
