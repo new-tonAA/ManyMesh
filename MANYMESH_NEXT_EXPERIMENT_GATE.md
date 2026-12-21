@@ -1,5 +1,15 @@
 # ManyMesh experiment gates
 
+**View-dependent exchange selection prior-art review (2026-12-31).** Source
+review confirms Hoppe 1997 (screen-space geometric error, frame-rate
+regulation) and Lindstrom-Turk 2000 (static greedy collapse with RMS luminance
+over 20 fixed views); Lambert et al. 2018 remains access-blocked. Only the
+exact-budget knapsack over a commuting exchange decomposition is provisionally
+distinct; the coarse-stage probe limits the practical gain to the 50-100% face
+regime. No method claim is admissible without a bounded-cost hardware
+evaluator, a view-dependent progressive-mesh baseline and held-out assets. See
+the [review](docs/manymesh/VIEW_DEPENDENT_EXCHANGE_SELECTION_PRIOR_ART_REVIEW_20261231.md).
+
 **Coarse-budget Monkey endpoint stages (2026-12-31).** Pillow repair (dropping
 the two reversed-orientation duplicate faces present in 43/132 meshoptimizer
 snapshots) yields a valid 7,872-3,942-face Monkey grid (132/132 audited,

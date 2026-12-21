@@ -1,5 +1,15 @@
 ﻿# ManyMesh Research Status
 
+**View-dependent exchange selection prior-art review (2026-12-31).** Source
+checks confirm Hoppe 1997 (screen-space geometric error, frame-rate
+regulation, progressive-mesh selective refinement) and Lindstrom-Turk 2000
+(static greedy edge-collapse sequence with RMS rendered-luminance cost over 20
+fixed views); Lambert et al. 2018 source access remained blocked. Only the
+exact-budget knapsack over a commuting exchange decomposition remains
+provisionally distinct, and the large gain is confined to the 50-100% face
+regime. No candidate is opened or cleared. See the
+[review](docs/manymesh/VIEW_DEPENDENT_EXCHANGE_SELECTION_PRIOR_ART_REVIEW_20261231.md).
+
 **Coarse-budget Monkey endpoint stages after pillow repair (2026-12-31).**
 Removing the reversed-orientation duplicate-face pillow in 43 of 132
 meshoptimizer snapshots makes the whole Monkey grid from 7,872 to 3,942 faces

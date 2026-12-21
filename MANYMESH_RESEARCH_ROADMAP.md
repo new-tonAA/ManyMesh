@@ -1,4 +1,11 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-31 (latest). A source-level prior-art review confirms Hoppe
+1997 and Lindstrom-Turk 2000 cover view-dependent refinement and rendered-error
+simplification; only the exact-budget knapsack over commuting exchanges is
+provisionally distinct, and its large gain is confined to the 50-100% face
+regime. No candidate is opened or cleared. See the
+[prior-art review](docs/manymesh/VIEW_DEPENDENT_EXCHANGE_SELECTION_PRIOR_ART_REVIEW_20261231.md).
+
 Updated 2026-12-31 (latest). Pillow repair on 43/132 meshoptimizer snapshots
 opens a valid 7,872-3,942-face Monkey grid (132/132 audited, 131/131 eligible
 consecutive transitions). Six coarse stages (48 cells) still favour in-view
