@@ -103,6 +103,32 @@ scoring views, and its own sampled distance or normal metric regresses at
 several budgets (normal .989557 versus .990042 at 9,348; distance .011591 and
 .011574 versus .011561 and .011571 at 14,268 and 12,792).
 
+## Post-hoc directional reliability ceiling (not pre-registered)
+
+`audit_endpoint_view_transfer_ceiling.py` recomputed the eight diagonal-view
+per-operation additive SSE terms from the same frozen trace and measured how
+well one direction sample predicts another. Within each task group, pairwise
+Spearman correlation among the eight individual views has median 0.047–0.080
+(min −0.212 to −0.131, max 0.316–0.516). A single view against the summed
+remaining seven has median 0.123–0.210. Splitting the eight directions into two
+disjoint sums gives median rank correlations:
+
+| Faces | 4 vs 4 | 3 vs 5 | 2 vs 6 | 1 vs 7 |
+|---:|---:|---:|---:|---:|
+| 15,252 | 0.377 | 0.373 | 0.357 | 0.210 |
+| 14,268 | 0.266 | 0.246 | 0.228 | 0.123 |
+| 12,792 | 0.203 | 0.199 | 0.181 | 0.124 |
+| 11,316 | 0.207 | 0.208 | 0.183 | 0.129 |
+| 9,348 | 0.234 | 0.226 | 0.188 | 0.144 |
+
+Thus even an ideal image-based per-operation score evaluated on an independent
+direction sample of the same size transfers to the other half at only about
+0.20–0.38 rank correlation. This is a descriptive ceiling for additive
+per-operation selectors whose view sample is disjoint from the scoring views;
+it carries no decision threshold. Receipt:
+`out/endpoint-view-transfer-ceiling-20261226.json` (create-only, 8.72 s, peak
+Python working set 250,478,592 bytes).
+
 ## Scope, limits and reproduction
 
 One exposed repository Monkey fixture, one packed trace, the frozen 48×48

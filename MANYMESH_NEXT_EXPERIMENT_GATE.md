@@ -8,10 +8,13 @@ surface distance, passes the full frozen gate at only 1/5 budgets (9,348 faces,
 and uniform pass 0/5. D improves pooled SSE at 4/5 budgets but regresses
 sampled distance or normal agreement there. Diagnostic per-operation Spearman
 correlation with the diagonal additive SSE term falls from 0.39 to 0.06 across
-budgets. Close view-independent geometric selection on this trace; a successor
-needs a contextual pose-aware or statistical estimate of per-exchange rendered
-error. See the [protocol](tools/mmtrain/ENDPOINT_GEOMETRIC_SELECTION_PROTOCOL_20261226.md)
-and [result](tools/mmtrain/ENDPOINT_GEOMETRIC_SELECTION_RESULT_20261226.md).
+budgets. A post-hoc split-half audit shows that even two disjoint 4-view halves
+of the scoring directions rank operations at only median Spearman 0.20–0.38.
+Close view-independent geometric selection on this trace; a successor needs a
+contextual pose-aware or statistical estimate of per-exchange rendered error.
+See the [protocol](tools/mmtrain/ENDPOINT_GEOMETRIC_SELECTION_PROTOCOL_20261226.md),
+[result](tools/mmtrain/ENDPOINT_GEOMETRIC_SELECTION_RESULT_20261226.md), and
+[reliability audit](tools/mmtrain/audit_endpoint_view_transfer_ceiling.py).
 
 **Endpoint exchange gate (2026-12-21).** The six-stage Monkey stream
 reaches all 3,937 parity-compatible face counts. Close XYZ additive

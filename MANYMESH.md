@@ -10,9 +10,12 @@ pass 0/5. D improves pooled SSE on 4/5 budgets but misses the sampled
 distance or normal floors there. Per-operation rank correlation between
 geometry costs and the diagonal additive SSE term is weak (0.39 at the finest
 budget, ≤0.10 by 11,316 faces), and the archived XYZ view-fitted cost decays
-similarly; local per-exchange impact becomes context-dependent. Close this
-view-independent selection configuration; the representation and
-diagonal-view oracle remain development fixtures. See the [protocol and
+similarly; local per-exchange impact becomes context-dependent. A post-hoc
+split-half audit finds that two disjoint 4-view halves of the scoring
+directions rank operations at only median Spearman 0.20–0.38, so independent
+directional scoring transfers weakly. Close this view-independent selection
+configuration; the representation and diagonal-view oracle remain development
+fixtures. See the [protocol and
 result](tools/mmtrain/ENDPOINT_GEOMETRIC_SELECTION_RESULT_20261226.md).
 
 **Independent endpoint exchanges (2026-12-21).** One direct independent
