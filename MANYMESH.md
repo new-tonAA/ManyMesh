@@ -1,5 +1,14 @@
 ﻿# ManyMesh Research Status
 
+**Lower-budget exchange-lattice probe (2026-12-31).** The commuting-exchange
+decomposition extends to 25% faces on torus and rounded_cube (17 valid
+snapshots each, 16/16 eligible transitions, max side 13/16) but on Monkey
+stops at 7,362 faces (46.8% of source): meshoptimizer LockBorder snapshots at
+7,332-5,952 faces fail the audit with duplicate faces and every bridge to
+valid snapshots below has three non-disk patches. The in-view selection
+evidence therefore covers only the upper budget half on the primary fixture.
+See the [result](tools/mmtrain/ENDPOINT_LOWER_BUDGET_RESULT_20261231.md).
+
 **Relative-scaled geometric penalty for in-view selection (2026-12-31).** A
 stage-relative rule `lin/max|lin| + 5*(D/Dmin) + 0.5*(N/Nmin)` reproduces the
 Monkey regularization result without max-scale constants: 40/40 strict SSE

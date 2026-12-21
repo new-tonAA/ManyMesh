@@ -1,4 +1,12 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-31 (latest). A lower-budget probe shows the exchange
+decomposition extends to 25% faces on torus and rounded_cube but on Monkey
+stops at 7,362 faces because meshoptimizer LockBorder snapshots at
+7,332-5,952 faces contain duplicate faces and bridges have non-disk patches.
+In-view selection evidence covers only the upper budget half on the primary
+fixture. No candidate is cleared. See the
+[lower-budget result](tools/mmtrain/ENDPOINT_LOWER_BUDGET_RESULT_20261231.md).
+
 Updated 2026-12-31 (latest). A stage-relative geometric penalty
 `lin/max|lin| + 5*(D/Dmin) + 0.5*(N/Nmin)` matches the Monkey regularization
 result (32/40 all-check cells, SSE 40/40, normal 40/40, distance 34/40, mean

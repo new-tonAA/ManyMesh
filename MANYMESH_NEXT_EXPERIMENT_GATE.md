@@ -1,5 +1,14 @@
 # ManyMesh experiment gates
 
+**Lower-budget exchange-lattice feasibility (2026-12-31).** The exchange
+decomposition reaches 25% faces on torus and rounded_cube (17 valid snapshots,
+16/16 eligible transitions each) but on Monkey stops at 7,362 faces:
+snapshots at 7,332-5,952 faces contain duplicate faces (one valid snapshot at
+6,132 inside the band) and all bridges across have three non-disk patches. No
+image evaluation was run at these new levels; reaching coarse LOD budgets
+needs a different simplification path or exchange construction. See the
+[result](tools/mmtrain/ENDPOINT_LOWER_BUDGET_RESULT_20261231.md).
+
 **Relative-scaled geometric penalty for endpoint selection (2026-12-31).**
 Stage-relative penalties `lin/max|lin| + 5*(D/Dmin) + 0.5*(N/Nmin)` give 32/40
 all-check cells on Monkey (SSE 40/40, normal 40/40, distance 34/40, mean SSE
