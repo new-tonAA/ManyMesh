@@ -1,5 +1,8 @@
 # ManyMesh: SIGGRAPH Research Roadmap
-Updated 2026-12-30. On two more repository assets (torus 1,152 faces,
+Updated 2026-12-30. A continuous-triangle quadrature diagnostic confirms the
+surface regressions of the view-dependent selections in aggregate (12/40
+distance and 6/40 normal passes, both 0/40), so the constraint gap is not a
+sampling artifact. On two more repository assets (torus 1,152 faces,
 rounded_cube 1,200 faces), the 17-snapshot meshoptimizer grid produced valid
 commuting-exchange decompositions for all five frozen stage pairs and the
 in-view exact-budget selection won strict SSE in 39/40 cells (mean -16% to

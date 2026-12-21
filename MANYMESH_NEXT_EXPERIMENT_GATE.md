@@ -1,5 +1,13 @@
 # ManyMesh experiment gates
 
+**View-dependent continuous-surface diagnostic (2026-12-30).** Deterministic
+continuous-triangle quadrature gives 12/40 distance passes and 6/40 normal
+passes (0/40 both) for the 2026-12-28 in-view selections against stock, versus
+17/40 and 21/40 sampled; signs disagree in roughly half the cells. The surface
+regressions are real in aggregate, so a constrained selection mechanism is
+still required. Post-hoc diagnostic only. See the
+[result](tools/mmtrain/ENDPOINT_VIEW_DEPENDENT_SURFACE_20261230.md).
+
 **Endpoint second-asset probe (2026-12-30).** On torus and rounded_cube the
 17-snapshot grid gave valid commuting-exchange stage decompositions (five
 pairs; max side <=128; zero reversed reuse). In-view exact-budget selection won

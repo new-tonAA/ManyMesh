@@ -1,5 +1,13 @@
 ﻿# ManyMesh Research Status
 
+**Continuous-surface diagnostic of view-dependent selections (2026-12-30).**
+Under the deterministic continuous-triangle quadrature the 2026-12-28 in-view
+selected meshes beat same-face stock on surface distance in 12/40 cells and
+normal agreement in 6/40 (both 0/40), versus 17/40 and 21/40 under sampled
+statistics; sampled/continuous sign agreement is roughly half the cells. The
+surface regressions are not just sampling noise; constraint-preserving
+selection remains required. See the [diagnostic](tools/mmtrain/ENDPOINT_VIEW_DEPENDENT_SURFACE_20261230.md).
+
 **Endpoint exchange structure and in-view selection on two more assets
 (2026-12-30).** On torus (1,152 faces) and rounded_cube (1,200 faces), 17
 meshoptimizer snapshots per asset gave valid commuting-exchange decompositions
