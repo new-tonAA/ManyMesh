@@ -1,4 +1,12 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-28. The view-dependent exact-budget endpoint selection proxy
+beat same-face stock in 40/40 (budget, view) cells on SSE, SSIM, FLIP and XOR
+at exact face counts, but sampled surface distance/normal checks passed in only
+17/40 and 21/40 cells and per-operation terms were unstable under 1–5° view
+rotation. It is an oracle proxy and an open lead, not a method; a deployable
+evaluator, constraint handling and prior-art review remain required. See the
+[result](tools/mmtrain/ENDPOINT_VIEW_DEPENDENT_SELECTION_RESULT_20261228.md).
+
 Updated 2026-12-27. The seam-lock structural audit verified the exact node
 Euler identity and `F >= B - 2` on all 417 Monkey nodes (minimum slack 26) and
 measured a 45.28% locked-vertex fraction on the frozen 79-node 7,872-face cut.

@@ -1,5 +1,19 @@
 # ManyMesh experiment gates
 
+**Endpoint view-dependent selection proxy (2026-12-28).** Computing exact
+per-operation additive SSE terms in each scoring view and solving the exact
+savings knapsack beat same-face stock in 40/40 (budget, view) cells on SSE,
+SSIM, FLIP and XOR; all meshes were exact-face and boundary-eligible. Sampled
+surface distance/normal checks passed in only 17/40 and 21/40 cells (all checks
+9/40). Per-operation terms changed substantially under 1–5° direction rotation
+(Spearman 0.19–0.87, up to +143.5% SSE regression), so coarse direction tables
+are closed as a deployment path. This is an oracle proxy, not a deployable
+method; the next gate requires bounded-cost per-view evaluation that does not
+use scoring views, constraint-preserving selection, and source-level prior-art
+review against view-dependent refinement and image-driven simplification. See
+the [protocol](tools/mmtrain/ENDPOINT_VIEW_DEPENDENT_SELECTION_PROTOCOL_20261228.md)
+and [result](tools/mmtrain/ENDPOINT_VIEW_DEPENDENT_SELECTION_RESULT_20261228.md).
+
 **Seam-lock structure preflight (2026-12-27).** The exact node identity
 `F = 2I + 2V_b - B - 2 chi` and the inequality `F >= B - 2` (minimum slack 26)
 were verified on all 417 Monkey hierarchy nodes, so stored face counts are not

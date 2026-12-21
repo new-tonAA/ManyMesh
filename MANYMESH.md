@@ -1,5 +1,19 @@
 ﻿# ManyMesh Research Status
 
+**View-dependent exact-budget endpoint selection (2026-12-28).** An in-view
+oracle proxy on the frozen Monkey trace selects the exact-saving subset of each
+stage's independent exchanges using that view's own additive SSE terms. It beat
+the same-face stock snapshot on SSE in 40/40 (budget, view) cells (mean
+−38.7% to −99.5% by budget; all ≤95% of stock) and on SSIM, FLIP and XOR in
+40/40, with all 40 meshes exact-face and boundary-eligible. Sampled mean surface
+distance was no worse in 17/40 cells and normal agreement in 21/40 (all checks
+9/40). Per-operation terms are unstable under 1–5° view rotation (Spearman
+0.19–0.87; one 1°-rotated selection regressed +137.7%), so a coarse direction
+table is not a safe deployment path. This is a strong image-quality lead for a
+runtime view-dependent selector with an explicit deployment gap (per-view
+evaluation cost, surface-constraint handling, prior-art review), not a method.
+See the [protocol and result](tools/mmtrain/ENDPOINT_VIEW_DEPENDENT_SELECTION_RESULT_20261228.md).
+
 **Seam-lock structure audit (2026-12-27).** The exact general Euler identity
 `F = 2I + 2V_b - B - 2 chi` held on all 417 Monkey hierarchy nodes, and
 `F >= B - 2` held with minimum slack 26, so no stored node sits at the
