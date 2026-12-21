@@ -1,5 +1,25 @@
 ﻿# ManyMesh Research Status
 
+**Seam-lock structure audit (2026-12-27).** The exact general Euler identity
+`F = 2I + 2V_b - B - 2 chi` held on all 417 Monkey hierarchy nodes, and
+`F >= B - 2` held with minimum slack 26, so no stored node sits at the
+face-boundary floor. The frozen 79-node 7,872-face cut has 1,740 internal seam
+edges and 1,821 locked vertices, 45.28% of its 4,022 vertices (the 124-leaf
+partition has 2,253 seam edges and 28.71%). The balanced-region scale model
+`L ~ c sqrt(k/F)` predicts 0.478 against the measured 0.453. This is a
+structural measurement and derivation, not a method or quality result; it
+quantifies how much of a locked-boundary mixed cut is frozen by construction.
+See the [protocol and result](tools/mmtrain/SEAM_LOCK_ISOPERIMETRY_RESULT_20261227.md).
+
+**Certified Hausdorff simplification prior-art update (2026-12-27).** SIGGRAPH
+2026 TOG work already provides exact GPU Hausdorff verification and
+Hausdorff-bounded QEM simplification (PQ-Free HD, Hu and Chen, DOI
+10.1145/3811324; certified GPU Hausdorff distance, Fan et al., Article 47).
+The Alfrink/Roßmann clustered simplification with quantifiable error is
+confirmed in ACM TOPC 13(3-4), DOI 10.1145/3821431; its full text remains
+unfetched (HTTP 403). Any future error-bound or guarantee claim must clear
+these baselines. See the [prior-art delta](docs/manymesh/CERTIFIED_HAUSDORFF_SIMPLIFICATION_PRIOR_ART_DELTA_20261227.md).
+
 **View-independent geometric selection on the endpoint trace (2026-12-26).**
 Five pre-registered source-geometry selectors (symmetric surface distance D,
 normal disagreement N, relative area change A, combined C, uniform U) were

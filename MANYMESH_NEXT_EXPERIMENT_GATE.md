@@ -1,5 +1,26 @@
 # ManyMesh experiment gates
 
+**Seam-lock structure preflight (2026-12-27).** The exact node identity
+`F = 2I + 2V_b - B - 2 chi` and the inequality `F >= B - 2` (minimum slack 26)
+were verified on all 417 Monkey hierarchy nodes, so stored face counts are not
+set by the face-boundary floor. The frozen 79-node 7,872-face cut has 1,740
+internal seam edges, 1,668 shared-edge vertices, 1,821 locked vertices and a
+45.28% lock fraction (124 leaves: 2,253 seams, 28.71%). This is a structural
+derivation and audit on one instance, not a method candidate or a quality
+result; any construction that reduces the locked fraction at fixed faces still
+needs its own pre-registered quality and cost gate. See the
+[protocol](tools/mmtrain/SEAM_LOCK_ISOPERIMETRY_PROTOCOL_20261227.md) and
+[result](tools/mmtrain/SEAM_LOCK_ISOPERIMETRY_RESULT_20261227.md).
+
+**Certified Hausdorff simplification prior-art gate (2026-12-27).** SIGGRAPH
+2026 TOG papers already cover exact GPU Hausdorff distance and
+Hausdorff-bounded QEM simplification (PQ-Free HD, DOI 10.1145/3811324;
+certified GPU Hausdorff distance, TOG 45(4) Article 47). The Alfrink/Roßmann
+clustered QEM error paper is confirmed in ACM TOPC 13(3-4), DOI 10.1145/3821431,
+with full text still unfetched. No error-bound or certified-guarantee claim is
+open without a distinct operation; these works are baselines. See the
+[prior-art delta](docs/manymesh/CERTIFIED_HAUSDORFF_SIMPLIFICATION_PRIOR_ART_DELTA_20261227.md).
+
 **Endpoint geometric selection gate (2026-12-26).** Five pre-registered
 view-independent selectors on the five frozen budgets of the Monkey endpoint
 trace were scored against the same-face stock snapshots. The best, symmetric

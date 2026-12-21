@@ -1,4 +1,14 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-27. The seam-lock structural audit verified the exact node
+Euler identity and `F >= B - 2` on all 417 Monkey nodes (minimum slack 26) and
+measured a 45.28% locked-vertex fraction on the frozen 79-node 7,872-face cut.
+A bounded literature check found SIGGRAPH 2026 certified-Hausdorff and
+Hausdorff-bounded simplification (PQ-Free HD, DOI 10.1145/3811324; TOG 45(4)
+Article 47) and confirmed Alfrink/Roßmann in ACM TOPC 13(3-4). Neither opens a
+candidate; the goal remains unmet. See the
+[seam-lock result](tools/mmtrain/SEAM_LOCK_ISOPERIMETRY_RESULT_20261227.md) and
+[prior-art delta](docs/manymesh/CERTIFIED_HAUSDORFF_SIMPLIFICATION_PRIOR_ART_DELTA_20261227.md).
+
 Updated 2026-12-26. The pre-registered view-independent geometric selection
 screen on the frozen Monkey endpoint trace closed: distance D passed the full
 gate at 1/5 budgets, N/A/C/U at 0/5. Pooled SSE vs stock improved on 4/5
