@@ -1,4 +1,10 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (later). The frozen static ico12 + N(0.01) rule fails to
+transfer to torus and rounded_cube (21/40 strict SSE cells, 0/40 all checks),
+so the Monkey 5/5 sampled-gate pass is fixture-specific and no candidate is
+cleared. See the
+[transfer result](tools/mmtrain/ENDPOINT_STATIC_MULTIVIEW_TRANSFER_RESULT_20261222.md).
+
 Updated 2026-12-22. Static multi-view selection (12 fixed icosahedral
 directions plus a small stage-relative normal penalty) passes the original
 sampled-surface endpoint gate on 5/5 Monkey budgets (-10.3% to -77.7% pooled

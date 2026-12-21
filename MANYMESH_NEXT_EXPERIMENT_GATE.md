@@ -1,5 +1,12 @@
 # ManyMesh experiment gates
 
+**Frozen static multi-view transfer probe (2026-12-22).** Applying the Monkey
+ico12 + N(0.01) static rule unchanged to torus and rounded_cube gives 21/40
+strict SSE wins, 18/40 at <=95% SSE and 0/40 all-check cells (distance 8,
+normal 16). The Monkey 5/5 sampled-gate pass is fixture-specific; no general
+claim follows without a transferable selector. See the
+[transfer result](tools/mmtrain/ENDPOINT_STATIC_MULTIVIEW_TRANSFER_RESULT_20261222.md).
+
 **Static multi-view endpoint selection (2026-12-22).** Scoring independent
 exchanges by rendered error averaged over 12 fixed icosahedral directions
 (non-scoring) plus a small stage-relative normal penalty gives 5/5 budgets

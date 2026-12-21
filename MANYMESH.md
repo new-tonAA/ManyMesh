@@ -1,5 +1,14 @@
 ﻿# ManyMesh Research Status
 
+**Frozen static multi-view rule on torus and rounded_cube (2026-12-22).** The
+static ico12 + N(0.01) rule applied unchanged to the five second-asset stages
+wins strict SSE in 21/40 cells, meets the 5% pooled-SSE margin in 18/40, and
+passes all six per-cell checks in 0/40 (distance 8/40, normal 16/40); torus
+0-12 loses on all eight views. The Monkey 5/5 sampled-gate pass is
+fixture-specific; the static exchange selector has no demonstrated
+generalization. See the
+[transfer result](tools/mmtrain/ENDPOINT_STATIC_MULTIVIEW_TRANSFER_RESULT_20261222.md).
+
 **Static multi-view exact-budget selection (2026-12-22).** Scoring each
 independent exchange by rendered error averaged over 12 fixed icosahedral
 directions (disjoint from the eight scoring diagonals) plus a small
