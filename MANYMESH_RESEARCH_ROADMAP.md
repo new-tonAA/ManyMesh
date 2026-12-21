@@ -3,8 +3,11 @@ Updated 2026-12-29. An exploratory grid of normalized linear N/D geometric
 penalties on in-view exact-budget selection kept 40/40 image-metric wins but
 passed all six per-cell checks in only 9-12 of 40 cells; that fixed linear
 penalty form is closed. The view-dependent lead still lacks a constraint
-mechanism, a bounded-cost evaluator and a defensible novelty boundary. See the
-[constrained selection result](tools/mmtrain/ENDPOINT_CONSTRAINED_SELECTION_RESULT_20261229.md).
+mechanism, a bounded-cost evaluator and a defensible novelty boundary. A CPU
+cost account shows per-view stage selection needs 2.09–2.77× one fine snapshot
+rasterization at selection resolution. See the
+[constrained selection result](tools/mmtrain/ENDPOINT_CONSTRAINED_SELECTION_RESULT_20261229.md)
+and [runtime cost account](tools/mmtrain/ENDPOINT_RUNTIME_SELECTION_COST_20261229.md).
 
 Updated 2026-12-29. A bounded prior-art check places the view-dependent
 endpoint selection proxy next to Hoppe 1997, Lindstrom and Turk 2000, Zhou et

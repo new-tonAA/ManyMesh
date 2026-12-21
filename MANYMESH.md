@@ -1,5 +1,13 @@
 ﻿# ManyMesh Research Status
 
+**Runtime shape of per-view stage selection (2026-12-29).** Per-view selection
+of one stage rasters the fine snapshot plus added patch faces (1.09–1.24× one
+fine snapshot) and a source reference (1×), 2.09–2.77× total at selection
+resolution; knapsack costs 0.002–0.003 s in Python. Selections reproduce the
+2026-12-28 choices exactly. This removes a per-operation rendering objection
+but supplies no GPU timing or implementation. See the
+[cost account](tools/mmtrain/ENDPOINT_RUNTIME_SELECTION_COST_20261229.md).
+
 **Constrained view-dependent endpoint selection (2026-12-29).** An exploratory
 eight-configuration grid added a normalized linear geometric penalty (N or D,
 lambda 0.02-0.2) to the in-view selection cost. All 40 (budget, view) cells

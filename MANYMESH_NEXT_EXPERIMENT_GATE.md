@@ -1,5 +1,13 @@
 # ManyMesh experiment gates
 
+**Endpoint runtime selection cost account (2026-12-29).** Per-view stage
+selection needs the fine snapshot plus added patch faces (1.09–1.24× a fine
+rasterization) and a source reference pass (1×), total 2.09–2.77× at selection
+resolution, plus a 0.002–0.003 s Python knapsack; it reproduces the archived
+selections exactly. This is a CPU account, not GPU timing or a deployment; the
+source-resolution reference requirement for error weighting is recorded as an
+open cost. See the [cost account](tools/mmtrain/ENDPOINT_RUNTIME_SELECTION_COST_20261229.md).
+
 **Constrained view-dependent endpoint selection (2026-12-29).** An exploratory
 grid over normalized N/D linear penalties (lambda 0.02-0.2) kept 40/40 image
 wins but passed sampled distance/normal checks in only 15-24 cells and all six
