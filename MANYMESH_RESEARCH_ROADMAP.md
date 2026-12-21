@@ -1,4 +1,12 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). With Monkey-pattern stage widths, the frozen
+static ico12 + N(0.01) rule gives 48/64 strict SSE wins, 45/64 at <=95% SSE
+and 16/64 all-check cells on torus and rounded_cube (two middle rounded_cube
+stages 7/8 each; two stages exchange-ineligible). Transfer is partial at best
+and no candidate is cleared. See the
+[pattern transfer result](tools/mmtrain/ENDPOINT_STATIC_MULTIVIEW_TRANSFER_PATTERN_RESULT_20261222.md)
+and [feasibility sampling](tools/mmtrain/ENDPOINT_SECOND_ASSET_FEASIBILITY_RESULT_20261222.md).
+
 Updated 2026-12-22 (latest). Random subset feasibility sampling on the second
 assets gives joint continuous-surface feasibility of 0-15 of 250 per stage
 (0/250 on torus 0-12), showing that transfer failure is dominated by lattice

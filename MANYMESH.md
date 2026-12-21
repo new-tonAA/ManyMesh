@@ -1,5 +1,14 @@
 ﻿# ManyMesh Research Status
 
+**Monkey-pattern stage transfer probe (2026-12-22).** On stage paths matched to
+the Monkey construction (grid indices 0-2-4-8-11-15), the frozen static ico12
++ N(0.01) rule gives 48/64 strict SSE wins, 45/64 at <=95% SSE and 16/64
+all-check cells across torus and rounded_cube (rounded_cube 4-8 and 8-11 pass
+7/8 all-check views each; torus stages and rounded_cube 0-2 pass 0-2/8;
+rounded_cube 2-4 and 11-15 are exchange-ineligible). Transfer is partial on two
+middle stages and absent overall; no candidate is cleared. See the
+[result](tools/mmtrain/ENDPOINT_STATIC_MULTIVIEW_TRANSFER_PATTERN_RESULT_20261222.md).
+
 **Second-asset surface feasibility sampling (2026-12-22).** Over 250 random
 exact-savings subsets per stage, joint continuous-surface feasibility against
 the stock snapshot is 0/250 on torus 0-12, 1/250 on torus 12-16 and
