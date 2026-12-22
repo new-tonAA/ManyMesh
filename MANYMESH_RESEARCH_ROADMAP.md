@@ -1,4 +1,10 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). Iterative direction reweighting of the static
+selector on three welded assets reduces view wins (88 -> 71/70 of 120) and gate
+passes (3/6 -> 2/2, 1/2); the isotropic mean plus N(0.01) remains better. No
+candidate cleared. See the
+[reweighting result](tools/mmtrain/ENDPOINT_WELDED_VIEW_BALANCE_RESULT_20261222.md).
+
 Updated 2026-12-22 (latest). Switching welded-asset eligibility to the
 endpoint protocol's sector-normalized rim equality rescues 10 of 80 stage
 slots; rescoring the 9 rescued-stage assets raises the 19-asset cohort to 74

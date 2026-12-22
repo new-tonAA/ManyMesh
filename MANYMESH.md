@@ -1,5 +1,12 @@
 ﻿# ManyMesh Research Status
 
+**Direction reweighting scan on welded assets (2026-12-22).** Iteratively
+upweighting poorly performing icosahedral directions in the static selector
+reduces scoring-view wins from 88 to 71/70 of 120 and gate passes from 3/6
+(sampled/continuous) to 2/2 and 1/2 on croissant, sweet_potato and crowbar_01
+(15 budgets). The isotropic mean plus N(0.01) remains the better rule. See the
+[result](tools/mmtrain/ENDPOINT_WELDED_VIEW_BALANCE_RESULT_20261222.md).
+
 **Sector-normalized exchange eligibility on welded cohort (2026-12-22).**
 Classifying 80 stage slots of 16 welded assets gives 51 clean, 10 valid only
 under the endpoint protocol's sector-normalized rim equality (rescued), 15

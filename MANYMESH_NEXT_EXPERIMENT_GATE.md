@@ -1,5 +1,12 @@
 # ManyMesh experiment gates
 
+**Direction reweighting scan (2026-12-22).** On croissant, sweet_potato and
+crowbar_01 (15 budgets) min-max-style reweighting of the 12 selection
+directions reduces strict view wins (88 -> 71/70 of 120) and budget-gate passes
+(3/6 -> 2/2, 1/2); the isotropic mean rule remains better. Candidate not
+cleared. See the
+[result](tools/mmtrain/ENDPOINT_WELDED_VIEW_BALANCE_RESULT_20261222.md).
+
 **Sector-normalized exchange eligibility update (2026-12-22).** Using the
 Monkey protocol's sector-normalized rim equality instead of the strict disk
 test rescues 10 of 80 stage slots across 16 welded assets; with 9 rescued
