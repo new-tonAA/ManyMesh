@@ -1,5 +1,15 @@
 ﻿# ManyMesh Research Status
 
+**Source-only span selection on three welded assets (2026-12-22).** Over
+all span-2/4 bracket configs on croissant, sweet_potato and crowbar_01 (15
+target levels each), oracle sampled-gate ceilings are 6, 2 and 3 targets
+(11/45); the source-only rule "minimum continuous distance to source" picks
+5, 2 and 2 of those (9/11 of oracle; span-2-only 8/11), with other source-only
+criteria no better. Passing targets are sparse and depend on stock-relative
+rendered outcomes, so no source-only ladder reaches four of five budgets. No
+candidate cleared. See the
+[result](tools/mmtrain/ENDPOINT_BRACKET_FEATURES_RESULT_20261222.md).
+
 **Oracle stage/bracket ceiling scan on croissant (2026-12-22).** Across all
 28 exchange-eligible snapshot pairs of span 2 or 4 grid steps on croissant
 (17-level grid), the frozen selector passes the sampled budget gate at 6

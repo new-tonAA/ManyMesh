@@ -1,4 +1,12 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). Across span-2/4 bracket configs on croissant,
+sweet_potato and crowbar_01, oracle sampled-gate ceilings are 6, 2 and 3 of 15
+targets; a source-only minimum-continuous-distance span rule recovers 5, 2 and
+2 (9/11 of oracle), other source-only criteria are no better, and no
+source-only five-budget ladder reaches 4/5 because passing targets are sparse
+and stock-relative. No candidate cleared. See the
+[features result](tools/mmtrain/ENDPOINT_BRACKET_FEATURES_RESULT_20261222.md).
+
 Updated 2026-12-22 (latest). On croissant all 28 span-2/4 snapshot pairs of
 the 17-level grid are exchange-eligible; the frozen selector passes the
 sampled budget gate at 6 distinct targets (continuous 14/28) versus 1/5 on the

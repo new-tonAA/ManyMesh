@@ -1,5 +1,13 @@
 # ManyMesh experiment gates
 
+**Source-only span selection on three welded assets (2026-12-22).** Oracle
+sampled-gate ceilings across span-2/4 configs are 6/15, 2/15 and 3/15 targets;
+minimum-continuous-distance span selection recovers 5/6, 2/2 and 2/3 (9/11
+total), slightly above span-2-only (8/11), but passing targets are sparse and
+depend on stock-relative image outcomes, so no source-only ladder reaches
+4/5 budgets. Candidate not cleared. See the
+[result](tools/mmtrain/ENDPOINT_BRACKET_FEATURES_RESULT_20261222.md).
+
 **Oracle stage/bracket ceiling on croissant (2026-12-22).** All 28 span-2/4
 snapshot pairs (17-level grid) are exchange-eligible; the frozen selector
 passes sampled-gate at 6 distinct targets and continuous-gate in 14/28 configs,
