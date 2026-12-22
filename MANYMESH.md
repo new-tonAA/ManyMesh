@@ -1,5 +1,15 @@
 ﻿# ManyMesh Research Status
 
+**Larger welded organic assets under protocol gate (2026-12-22).**
+yellow_onion (5,444 faces) has 2/5 eligible stages that fail (pooled SSE
++42.0%/+15.0%, sampled surface checks fail); long_life_food (4,712) has zero
+eligible stages (snapshots 10-16 fail audit after pillow repair; remaining
+stages sector-fail or exceed the 128 bound). With sector eligibility the
+21-asset welded cohort reaches 76/95 eligible budgets, 608 cells, 368 strict
+SSE wins (61%), and 8 sampled / 17 continuous / 6 both gate passes (max 2 per
+asset; none reach 4/5). Candidate not cleared. See the
+[result](tools/mmtrain/ENDPOINT_WELDED_LARGER_ORGANIC_RESULT_20261222.md).
+
 **Direction reweighting scan on welded assets (2026-12-22).** Iteratively
 upweighting poorly performing icosahedral directions in the static selector
 reduces scoring-view wins from 88 to 71/70 of 120 and gate passes from 3/6

@@ -1,4 +1,11 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). Two larger closed welded organic assets add no
+transfer: yellow_onion has 2 eligible stages that fail and long_life_food has
+zero eligible stages (invalid snapshots, sector failures). The 21-asset welded
+cohort stands at 76 eligible budgets with 8 sampled / 17 continuous / 6 both
+gate passes; no asset reaches 4/5. No candidate cleared. See the
+[larger-organic result](tools/mmtrain/ENDPOINT_WELDED_LARGER_ORGANIC_RESULT_20261222.md).
+
 Updated 2026-12-22 (latest). Iterative direction reweighting of the static
 selector on three welded assets reduces view wins (88 -> 71/70 of 120) and gate
 passes (3/6 -> 2/2, 1/2); the isotropic mean plus N(0.01) remains better. No

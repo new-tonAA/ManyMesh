@@ -1,5 +1,12 @@
 # ManyMesh experiment gates
 
+**Larger welded organic assets (2026-12-22).** yellow_onion adds 2 eligible
+budgets both failing; long_life_food has zero eligible stages (invalid
+snapshots and sector failures). Updated 21-asset welded cohort: 76/95 eligible
+budgets, 608 cells, 368 strict SSE wins, 8 sampled / 17 continuous / 6 both
+gate passes, no asset reaches 4/5. Candidate not cleared. See the
+[result](tools/mmtrain/ENDPOINT_WELDED_LARGER_ORGANIC_RESULT_20261222.md).
+
 **Direction reweighting scan (2026-12-22).** On croissant, sweet_potato and
 crowbar_01 (15 budgets) min-max-style reweighting of the 12 selection
 directions reduces strict view wins (88 -> 71/70 of 120) and budget-gate passes
