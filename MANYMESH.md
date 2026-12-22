@@ -1,5 +1,14 @@
 ﻿# ManyMesh Research Status
 
+**Expanded welded PolyHaven cohort under split-metric gate (2026-12-22).**
+Nineteen welded CC0 assets (65 of 95 stage slots exchange-eligible; 520 view
+cells) under the frozen static selector: 317 strict SSE wins (61%), but the
+protocol budget gate passes 6/65 budgets sampled, 15/65 continuous and 5/65
+both; no asset reaches 4/5 (max 1). Thirty stage slots are exchange-ineligible
+(peaks >128 or non-disk patches), chinese_armchair has none, and one stage has
+zero stock SSE at 48x48. The candidate remains not cleared. See the
+[result](tools/mmtrain/ENDPOINT_WELDED_COHORT_PROTOCOL_RESULT_20261222.md).
+
 **Exchange-knapsack line synthesis (2026-12-22).** A consolidated report
 covers the snapshot ladder, pillow repair, forced exchange decomposition,
 knapsack selectors (in-view linear, static ico12+N, relative penalties),

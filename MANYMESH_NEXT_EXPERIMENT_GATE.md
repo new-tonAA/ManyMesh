@@ -1,5 +1,13 @@
 # ManyMesh experiment gates
 
+**Expanded welded-cohort protocol gate (2026-12-22).** Across 19 welded
+PolyHaven assets, only 65/95 stage slots are exchange-eligible; 520 view cells
+give 317 strict SSE wins but only 6/65 budget passes under the binding sampled
+surface statistic, 15/65 continuous and 5/65 both; no asset reaches 4/5.
+Exchange eligibility (peaks >128, non-disk patches) and surface checks are the
+main limits. Candidate not cleared. See the
+[result](tools/mmtrain/ENDPOINT_WELDED_COHORT_PROTOCOL_RESULT_20261222.md).
+
 **Exchange-knapsack synthesis and proposed gate (2026-12-22).** Consolidated
 mechanism, multi-asset evidence (Monkey static 5/5 sampled; Lucy top stages
 7/8 and 6/8 views under both surface definitions; torus/rounded_cube partial;

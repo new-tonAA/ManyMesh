@@ -1,4 +1,12 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). An expanded 19-asset welded PolyHaven protocol
+screen has only 65/95 exchange-eligible stage slots and passes 6/65 sampled,
+15/65 continuous and 5/65 both budget gates (max 1 per asset); image wins are
+frequent (317/520 cells) but exchange eligibility and surface checks block the
+transfer gate. No candidate cleared. See the
+[cohort result](tools/mmtrain/ENDPOINT_WELDED_COHORT_PROTOCOL_RESULT_20261222.md)
+and [synthesis](tools/mmtrain/ENDPOINT_EXCHANGE_SYNTHESIS_20261222.md).
+
 Updated 2026-12-22 (latest). An exchange-knapsack synthesis consolidates the
 mechanism, six-asset evidence, feasibility and bracket-width limits, prior-art
 boundary, runtime account and a proposed pre-registered next gate on three
