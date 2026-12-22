@@ -1,5 +1,14 @@
 # ManyMesh experiment gates
 
+**Exchange-knapsack synthesis and proposed gate (2026-12-22).** Consolidated
+mechanism, multi-asset evidence (Monkey static 5/5 sampled; Lucy top stages
+7/8 and 6/8 views under both surface definitions; torus/rounded_cube partial;
+welded PolyHaven 2/15 sampled budget gate; feasibility and bracket-width
+limits), prior-art boundary, runtime account and a proposed pre-registered
+gate on three independently licensed assets with frozen selector and declared
+binding surface statistic. Candidate not cleared. See the
+[synthesis](tools/mmtrain/ENDPOINT_EXCHANGE_SYNTHESIS_20261222.md).
+
 **Bracketing half-width scan on torus (2026-12-22).** Across five targets and
 Delta in {18, 36, 72} (14 valid configurations), only target 828 with Delta 72
 passes the budget gate under both sampled and continuous surface definitions

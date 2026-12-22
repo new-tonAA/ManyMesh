@@ -1,4 +1,10 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). An exchange-knapsack synthesis consolidates the
+mechanism, six-asset evidence, feasibility and bracket-width limits, prior-art
+boundary, runtime account and a proposed pre-registered next gate on three
+independently licensed assets; the candidate remains not cleared. See the
+[synthesis](tools/mmtrain/ENDPOINT_EXCHANGE_SYNTHESIS_20261222.md).
+
 Updated 2026-12-22 (latest). A bracketing half-width scan on torus (5 targets
 x Delta 18/36/72, 14 valid configurations) passes both surface gates only at
 target 828 with Delta 72 (pooled SSE -35.3%, 8/8 wins); Delta 18 always fails.

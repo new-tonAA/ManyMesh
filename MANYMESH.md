@@ -1,5 +1,15 @@
 ﻿# ManyMesh Research Status
 
+**Exchange-knapsack line synthesis (2026-12-22).** A consolidated report
+covers the snapshot ladder, pillow repair, forced exchange decomposition,
+knapsack selectors (in-view linear, static ico12+N, relative penalties),
+results across Monkey, torus, rounded_cube, Lucy, three welded PolyHaven
+assets and ceramic_vase_01, feasibility sampling, bracket-width scan, runtime
+account, prior-art boundary and a proposed pre-registered next gate (three
+independently licensed assets, five budgets, frozen selector, binding sampled
+surface statistic). No candidate is cleared. See the
+[synthesis](tools/mmtrain/ENDPOINT_EXCHANGE_SYNTHESIS_20261222.md).
+
 **Bracketing half-width scan on torus (2026-12-22).** Scanning five targets
 (1,116-828 faces) x Delta in {18, 36, 72} gives 14 valid configurations of the
 frozen static selector; only target 828 with Delta 72 (fine 900 -> coarse 756,
