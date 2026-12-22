@@ -1,4 +1,12 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). On three position-welded PolyHaven assets the
+frozen static rule gives 86/120 strict SSE wins and 14/120 all-check cells
+(croissant 2-4 and sweet_potato 4-8: 5/8 all-check views each); ceramic_vase_01
+has no eligible exchange stage. Transfer remains partial and asset/stage
+dependent; no candidate cleared. See the
+[welded-asset result](tools/mmtrain/ENDPOINT_WELDED_POLYHAVEN_RESULT_20261222.md)
+and [Lucy result](tools/mmtrain/ENDPOINT_LUCY_RESULT_20261222.md).
+
 Updated 2026-12-22 (latest). The frozen static ico12 + N(0.01) rule transfers
 partially to the independent Stanford Lucy model: 7/8 and 6/8 all-check views
 at the two highest-budget stages (31,358 and 29,270 faces, 8/8 and 7/8 strict

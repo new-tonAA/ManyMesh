@@ -1,5 +1,12 @@
 # ManyMesh experiment gates
 
+**Welded PolyHaven asset probe (2026-12-22).** On croissant, sweet_potato and
+carved_wooden_elephant (position-welded), the frozen static rule gives 86/120
+strict SSE wins, 72/120 at <=95% SSE and 14/120 all-check cells; ceramic_vase_01
+has no eligible exchange stage. Transfer is partial and asset/stage dependent.
+No candidate cleared. See the
+[result](tools/mmtrain/ENDPOINT_WELDED_POLYHAVEN_RESULT_20261222.md).
+
 **Independent Lucy stage transfer (2026-12-22).** The frozen static rule
 (ico12 + N 0.01) on Stanford Lucy (33,446 faces) with 5 pillows repaired and
 non-reducing parts merged gives 27/40 strict SSE wins, 23/40 at <=95% SSE and

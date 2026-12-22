@@ -1,5 +1,16 @@
 ﻿# ManyMesh Research Status
 
+**Frozen static selector on welded PolyHaven assets (2026-12-22).** After
+exact-position welding, croissant (1,990 faces), sweet_potato (2,042) and
+carved_wooden_elephant (2,752; three pillows) gave 120 eligible cells with the
+frozen ico12 + N(0.01) rule: 86 strict SSE wins, 72 at <=95% SSE, SSIM 75, FLIP
+84, XOR 90, surface distance 56, normal 72 and 14 all-check cells (croissant
+2-4 and sweet_potato 4-8 pass 5/8 all-check views each);
+ceramic_vase_01 (10,296 faces) has no eligible exchange stage (peaks 208-421,
+failed disks 1-5). Transfer remains partial and asset/stage dependent; no
+candidate cleared. See the
+[result](tools/mmtrain/ENDPOINT_WELDED_POLYHAVEN_RESULT_20261222.md).
+
 **Frozen static selector on independent Lucy stages (2026-12-22).** On the
 independent Stanford Lucy model (33,446 faces, closed), the frozen ico12 +
 N(0.01) rule with pillow repair and merge gives 27/40 strict SSE wins, 23/40
