@@ -1,5 +1,13 @@
 ﻿# ManyMesh Research Status
 
+**Normal-penalty weight scan on welded PolyHaven assets (2026-12-22).**
+Scanning lambda_N in {0.01, 0.03, 0.1, 0.3} across 120 welded-asset cells gives
+all-check totals 14, 14, 7, 9 (distance 56/56/40/40, normal 72/72/64/64,
+strict SSE 86/87/87/92). Heavier normal regularization does not raise joint
+passes; the frozen 0.01 is already best or tied. Close the weight-scan
+hypothesis. See the
+[result](tools/mmtrain/ENDPOINT_WELDED_WEIGHTS_RESULT_20261222.md).
+
 **Frozen static selector on welded PolyHaven assets (2026-12-22).** After
 exact-position welding, croissant (1,990 faces), sweet_potato (2,042) and
 carved_wooden_elephant (2,752; three pillows) gave 120 eligible cells with the

@@ -1,4 +1,11 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). A normal-penalty weight scan on the welded
+PolyHaven assets (lambda_N 0.01-0.3) gives all-check totals 14, 14, 7, 9 of
+120 cells; heavier regularization does not raise joint passes, so surface
+failures are not simple under-weighting and the frozen 0.01 remains at or near
+best. No candidate cleared. See the
+[weights result](tools/mmtrain/ENDPOINT_WELDED_WEIGHTS_RESULT_20261222.md).
+
 Updated 2026-12-22 (latest). On three position-welded PolyHaven assets the
 frozen static rule gives 86/120 strict SSE wins and 14/120 all-check cells
 (croissant 2-4 and sweet_potato 4-8: 5/8 all-check views each); ceramic_vase_01

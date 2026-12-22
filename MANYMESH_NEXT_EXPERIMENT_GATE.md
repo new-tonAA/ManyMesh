@@ -1,5 +1,12 @@
 # ManyMesh experiment gates
 
+**Normal-penalty weight scan (2026-12-22).** On the three welded PolyHaven
+assets, lambda_N in {0.01, 0.03, 0.1, 0.3} gives all-check totals 14, 14, 7, 9
+of 120 cells; surface distance passes fall from 56 to 40 and normal from 72 to
+64 at larger weights while strict SSE wins rise slightly. Surface failures are
+not simple under-regularization; the frozen 0.01 is at or near best. See the
+[result](tools/mmtrain/ENDPOINT_WELDED_WEIGHTS_RESULT_20261222.md).
+
 **Welded PolyHaven asset probe (2026-12-22).** On croissant, sweet_potato and
 carved_wooden_elephant (position-welded), the frozen static rule gives 86/120
 strict SSE wins, 72/120 at <=95% SSE and 14/120 all-check cells; ceramic_vase_01
