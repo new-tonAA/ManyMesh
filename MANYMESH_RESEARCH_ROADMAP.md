@@ -1,4 +1,11 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). Split-metric protocol budget-gate evaluation on
+the three welded PolyHaven assets passes 2/15 budgets with the binding sampled
+surface statistic, 6/15 with the continuous diagnostic and 2/15 with both; no
+asset reaches 4/5. The surface metric definitions disagree on several budgets.
+No candidate cleared. See the
+[protocol-gate result](tools/mmtrain/ENDPOINT_WELDED_PROTOCOL_GATE_RESULT_20261222.md).
+
 Updated 2026-12-22 (latest). A normal-penalty weight scan on the welded
 PolyHaven assets (lambda_N 0.01-0.3) gives all-check totals 14, 14, 7, 9 of
 120 cells; heavier regularization does not raise joint passes, so surface

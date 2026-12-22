@@ -1,5 +1,15 @@
 ﻿# ManyMesh Research Status
 
+**Protocol budget-gate split-metric evaluation on welded assets (2026-12-22).**
+Under the original budget-level gate with sampled and continuous surface
+statistics recorded separately across croissant, sweet_potato and
+carved_wooden_elephant (15 budgets): sampled-surface gate passes 2/15,
+continuous-surface 6/15, both 2/15; no asset reaches 4/5 (per asset: 1/5 and
+2/5, 1/5 and 2/5, 0/5 and 2/5). Per-view all checks: 18/120 sampled, 33/120
+continuous, 14/120 both. The two surface definitions disagree on several
+budgets; the candidate remains not cleared. See the
+[result](tools/mmtrain/ENDPOINT_WELDED_PROTOCOL_GATE_RESULT_20261222.md).
+
 **Normal-penalty weight scan on welded PolyHaven assets (2026-12-22).**
 Scanning lambda_N in {0.01, 0.03, 0.1, 0.3} across 120 welded-asset cells gives
 all-check totals 14, 14, 7, 9 (distance 56/56/40/40, normal 72/72/64/64,

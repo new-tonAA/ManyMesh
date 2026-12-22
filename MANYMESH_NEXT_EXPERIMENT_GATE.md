@@ -1,5 +1,13 @@
 # ManyMesh experiment gates
 
+**Protocol budget-gate split-metric evaluation (2026-12-22).** On the three
+welded PolyHaven assets the frozen selector passes the original budget gate on
+2/15 budgets under the binding sampled-surface statistic and 6/15 under the
+continuous-surface diagnostic (2/15 both); no asset reaches 4/5. Per-view all
+checks: 18/120 sampled, 33/120 continuous, 14/120 both. No candidate cleared.
+See the
+[result](tools/mmtrain/ENDPOINT_WELDED_PROTOCOL_GATE_RESULT_20261222.md).
+
 **Normal-penalty weight scan (2026-12-22).** On the three welded PolyHaven
 assets, lambda_N in {0.01, 0.03, 0.1, 0.3} gives all-check totals 14, 14, 7, 9
 of 120 cells; surface distance passes fall from 56 to 40 and normal from 72 to
