@@ -1,5 +1,16 @@
 ﻿# ManyMesh Research Status
 
+**Repo-fixture bracket scan and source-only span rules (2026-12-22).** Across
+five assets (croissant, sweet_potato, crowbar_01, rounded_cube, torus), oracle
+sampled-pass target ceilings are 6, 2, 3, 8 and 3 of 15 targets; the source-only
+max-sampled-normal span rule recovers the oracle count on 4/5 assets
+(rounded_cube 8/8, torus 3/3, crowbar 3/3, sweet_potato 2/2; croissant 4/6). On
+a natural even-level seven-budget ladder rounded_cube passes the sampled gate
+7/7 (continuous 2/7), but croissant 1/7, sweet_potato 2/7, crowbar 2/7 and
+torus 0/7. Exposed-fixture positive result, not a transfer pass; candidate not
+cleared. See the
+[result](tools/mmtrain/ENDPOINT_REPO_BRACKET_FEATURES_RESULT_20261222.md).
+
 **Exchange-lattice theory note (2026-12-22).** States and proves the rim-parity
 lemma (even group savings), the cycle-space characterization of
 boundary-preserving changes (forced components via shared directed/unique

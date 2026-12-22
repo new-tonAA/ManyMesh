@@ -1,4 +1,12 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). A five-asset span-2/4 bracket scan (adding torus
+and rounded_cube) shows oracle sampled-pass ceilings of 6, 2, 3, 8 and 3 of 15
+targets; a source-only max-sampled-normal span rule matches the oracle on 4/5
+assets, and on rounded_cube an even-level seven-budget ladder passes the
+sampled gate 7/7 (continuous 2/7), but the same ladder passes only 1/7, 2/7,
+2/7 and 0/7 on the other assets. No transfer pass; no candidate cleared. See
+the [repo bracket result](tools/mmtrain/ENDPOINT_REPO_BRACKET_FEATURES_RESULT_20261222.md).
+
 Updated 2026-12-22 (latest). An exchange-lattice theory note records the
 rim-parity lemma, the cycle-space characterization of boundary-preserving
 changes, sector-normalized legality and commuting exchange, exact-savings

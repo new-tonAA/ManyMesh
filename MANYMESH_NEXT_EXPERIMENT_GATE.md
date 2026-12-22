@@ -1,5 +1,13 @@
 # ManyMesh experiment gates
 
+**Repo-fixture bracket scan and span rules (2026-12-22).** On rounded_cube the
+even-level seven-budget ladder with the source-only max-sampled-normal span
+rule passes the sampled gate 7/7 (continuous 2/7); the same rule recovers the
+oracle span count on 4/5 assets but the even ladder passes only 1/7, 2/7, 2/7
+and 0/7 on croissant, sweet_potato, crowbar_01 and torus. Exposed-fixture
+result, not transfer. Candidate not cleared. See the
+[result](tools/mmtrain/ENDPOINT_REPO_BRACKET_FEATURES_RESULT_20261222.md).
+
 **Exchange-lattice theory note (2026-12-22).** Rim-parity lemma, cycle-space
 characterization of boundary-preserving changes, sector-normalized legality
 and commuting exchange, exact-savings knapsack, and relation to the seam-lock
