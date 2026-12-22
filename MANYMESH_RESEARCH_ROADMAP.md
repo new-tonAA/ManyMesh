@@ -1,4 +1,10 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). Baseline-anchored directional rebalancing of the
+static knapsack against stock's per-direction rendered SSE degrades outcomes on
+three welded assets (wins 88 -> 74, sampled gate 3 -> 2, continuous gate
+6 -> 2). No candidate cleared. See the
+[anchor result](tools/mmtrain/ENDPOINT_ANCHOR_SELECTION_RESULT_20261222.md).
+
 Updated 2026-12-22 (latest). The additive rendered-error model overestimates
 pooled actual change by 1.30-1.64x but preserves direction rank; a portfolio
 of 20-31 exact-budget candidates re-ranked by exact 12-direction SSE gives no

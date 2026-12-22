@@ -1,5 +1,12 @@
 # ManyMesh experiment gates
 
+**Baseline-anchored directional rebalancing (2026-12-22).** Anchoring the
+knapsack hinge to stock's per-direction rendered SSE on 12 selection
+directions worsens scoring results versus the frozen mean rule on three welded
+assets (wins 88 -> 74, sampled gate 3 -> 2, continuous gate 6 -> 2).
+Candidate not cleared. See the
+[result](tools/mmtrain/ENDPOINT_ANCHOR_SELECTION_RESULT_20261222.md).
+
 **Linear prediction audit and portfolio re-ranking (2026-12-22).** Additive
 deltas overestimate actual rendered SSE change by 1.30-1.64x pooled while
 correlating 0.71-0.97 across directions; exact 12-direction re-ranking over

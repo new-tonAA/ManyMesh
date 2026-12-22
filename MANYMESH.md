@@ -1,5 +1,12 @@
 ﻿# ManyMesh Research Status
 
+**Baseline-anchored directional rebalancing (2026-12-22).** Guiding the static
+knapsack against same-face stock's per-direction rendered SSE on the 12
+selection directions degrades scoring outcomes on three welded assets (15
+budgets): wins 88 -> 74, pooled pass 11 -> 6, image pass 7 -> 5, sampled gate
+3 -> 2, continuous gate 6 -> 2. Close the hypothesis. See the
+[result](tools/mmtrain/ENDPOINT_ANCHOR_SELECTION_RESULT_20261222.md).
+
 **Linear prediction audit and portfolio re-ranking (2026-12-22).** On
 croissant and sweet_potato the additive rendered-SSE deltas preserve direction
 rank (correlation 0.71-0.97) but overestimate pooled change by 1.30-1.64x. A
