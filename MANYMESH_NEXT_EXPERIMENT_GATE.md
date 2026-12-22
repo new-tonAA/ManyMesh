@@ -1,5 +1,13 @@
 # ManyMesh experiment gates
 
+**Sector-normalized exchange eligibility update (2026-12-22).** Using the
+Monkey protocol's sector-normalized rim equality instead of the strict disk
+test rescues 10 of 80 stage slots across 16 welded assets; with 9 rescued
+stages scored, the 19-asset cohort reaches 74/95 eligible budgets and 8
+sampled, 17 continuous, 6 both budget-gate passes of 74 (max 2 per asset;
+none reach 4/5). Candidate not cleared. See the
+[result](tools/mmtrain/ENDPOINT_WELDED_COHORT_V2_RESULT_20261222.md).
+
 **Expanded welded-cohort protocol gate (2026-12-22).** Across 19 welded
 PolyHaven assets, only 65/95 stage slots are exchange-eligible; 520 view cells
 give 317 strict SSE wins but only 6/65 budget passes under the binding sampled

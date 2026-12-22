@@ -1,5 +1,16 @@
 ﻿# ManyMesh Research Status
 
+**Sector-normalized exchange eligibility on welded cohort (2026-12-22).**
+Classifying 80 stage slots of 16 welded assets gives 51 clean, 10 valid only
+under the endpoint protocol's sector-normalized rim equality (rescued), 15
+sector-fail and 4 over the 128-face bound. Re-running the protocol gate with
+sector eligibility adds 9 rescued stages (all chosen meshes pass strict
+audits) and raises the 19-asset cohort to 74/95 eligible budgets, 592 cells,
+361 strict SSE wins (61%), and budget-gate passes 8 sampled, 17 continuous,
+6 both (max 2 per asset, chinese_screen_panels; none reach 4/5). The candidate
+remains not cleared. See the
+[result](tools/mmtrain/ENDPOINT_WELDED_COHORT_V2_RESULT_20261222.md).
+
 **Expanded welded PolyHaven cohort under split-metric gate (2026-12-22).**
 Nineteen welded CC0 assets (65 of 95 stage slots exchange-eligible; 520 view
 cells) under the frozen static selector: 317 strict SSE wins (61%), but the
