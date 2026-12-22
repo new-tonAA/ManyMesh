@@ -1,5 +1,12 @@
 # ManyMesh experiment gates
 
+**Raster resolution sensitivity (2026-12-22).** At 96x96 on croissant and
+sweet_potato, view wins rise (32->36, 28->32 of 40) but sampled gate passes
+stay 1/5 each and continuous passes 1/5 and 2/5 (48x48: 2/5 and 2/5); stages
+trade places. Resolution is not the dominant failure cause. Candidate not
+cleared. See the
+[result](tools/mmtrain/ENDPOINT_WELDED_RESOLUTION_RESULT_20261222.md).
+
 **Source-only span selection on three welded assets (2026-12-22).** Oracle
 sampled-gate ceilings across span-2/4 configs are 6/15, 2/15 and 3/15 targets;
 minimum-continuous-distance span selection recovers 5/6, 2/2 and 2/3 (9/11

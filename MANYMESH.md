@@ -1,5 +1,13 @@
 ﻿# ManyMesh Research Status
 
+**Raster resolution sensitivity on welded assets (2026-12-22).** At 96x96 on
+croissant and sweet_potato (10 budgets), strict wins rise (32->36 and 28->32
+of 40) and the +51.7% pooled regression disappears, but sampled budget-gate
+passes stay 1/5 on both and continuous passes are 1/5 and 2/5 (versus 2/5 and
+2/5 at 48x48); passing stages shift. Low 48x48 resolution is not the dominant
+cause of welded-asset gate failures. Candidate not cleared. See the
+[result](tools/mmtrain/ENDPOINT_WELDED_RESOLUTION_RESULT_20261222.md).
+
 **Source-only span selection on three welded assets (2026-12-22).** Over
 all span-2/4 bracket configs on croissant, sweet_potato and crowbar_01 (15
 target levels each), oracle sampled-gate ceilings are 6, 2 and 3 targets

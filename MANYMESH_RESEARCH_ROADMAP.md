@@ -1,4 +1,10 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). A 96x96 resolution check on croissant and
+sweet_potato raises view wins (32->36 and 28->32 of 40) but leaves sampled
+gate passes at 1/5 each (continuous 1/5 and 2/5 vs 2/5 and 2/5 at 48x48);
+resolution is not the dominant failure cause. No candidate cleared. See the
+[resolution result](tools/mmtrain/ENDPOINT_WELDED_RESOLUTION_RESULT_20261222.md).
+
 Updated 2026-12-22 (latest). Across span-2/4 bracket configs on croissant,
 sweet_potato and crowbar_01, oracle sampled-gate ceilings are 6, 2 and 3 of 15
 targets; a source-only minimum-continuous-distance span rule recovers 5, 2 and
