@@ -1,4 +1,11 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). An exchange-lattice theory note records the
+rim-parity lemma, the cycle-space characterization of boundary-preserving
+changes, sector-normalized legality and commuting exchange, exact-savings
+reachability, and the seam-lock Euler relation with its verification record.
+No candidate cleared. See the
+[theory note](tools/mmtrain/ENDPOINT_EXCHANGE_THEORY_20261222.md).
+
 Updated 2026-12-22 (latest). Eight larger welded PolyHaven models were
 screened with a positive-only exchange-group rule: chinese_cabinet 2-4 passes
 both gates, ceramic_vase_02 2-4 continuous only, WoodenChair_01 fails normals,

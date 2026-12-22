@@ -1,5 +1,11 @@
 # ManyMesh experiment gates
 
+**Exchange-lattice theory note (2026-12-22).** Rim-parity lemma, cycle-space
+characterization of boundary-preserving changes, sector-normalized legality
+and commuting exchange, exact-savings knapsack, and relation to the seam-lock
+Euler identity, with verification record. No method gate is claimed. See the
+[theory note](tools/mmtrain/ENDPOINT_EXCHANGE_THEORY_20261222.md).
+
 **Larger welded assets and positive-only groups (2026-12-22).** On larger
 welded PolyHaven models (8k-59k faces), chinese_cabinet 2-4 passes both gates,
 ceramic_vase_02 2-4 continuous only, WoodenChair_01 (2 stages) fails normals,

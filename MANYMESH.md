@@ -1,5 +1,15 @@
 ﻿# ManyMesh Research Status
 
+**Exchange-lattice theory note (2026-12-22).** States and proves the rim-parity
+lemma (even group savings), the cycle-space characterization of
+boundary-preserving changes (forced components via shared directed/unique
+edges), sector-normalized disk legality and commuting exchange, exact-savings
+reachability as a 0-1 knapsack, and its relation to the seam-lock Euler
+identity, with the computational verification record (9,162 croissant groups
+all even; all selected meshes audited; boulder positive-only reachability;
+sector rescues; naive-merge rim invalidity). No method gate is claimed. See the
+[theory note](tools/mmtrain/ENDPOINT_EXCHANGE_THEORY_20261222.md).
+
 **Larger welded assets and positive-only exchange groups (2026-12-22).** Eight
 new audit-eligible PolyHaven models above 8,000 faces were screened. Under the
 v4 positive-only group rule (use positive raw sector-valid parts when target
