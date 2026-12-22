@@ -1,5 +1,13 @@
 # ManyMesh experiment gates
 
+**Bracketing half-width scan on torus (2026-12-22).** Across five targets and
+Delta in {18, 36, 72} (14 valid configurations), only target 828 with Delta 72
+passes the budget gate under both sampled and continuous surface definitions
+(pooled SSE -35.3%, 8/8 wins); all Delta 18 configurations fail and the other
+13 fail on wins/pooled SSE. Bracket width and target choice strongly affect
+transfer; the pass is a post-hoc configuration, not a rule. See the
+[result](tools/mmtrain/ENDPOINT_BRACKET_WIDTH_RESULT_20261222.md).
+
 **Protocol budget-gate split-metric evaluation (2026-12-22).** On the three
 welded PolyHaven assets the frozen selector passes the original budget gate on
 2/15 budgets under the binding sampled-surface statistic and 6/15 under the

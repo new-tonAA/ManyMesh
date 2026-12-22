@@ -1,5 +1,14 @@
 ﻿# ManyMesh Research Status
 
+**Bracketing half-width scan on torus (2026-12-22).** Scanning five targets
+(1,116-828 faces) x Delta in {18, 36, 72} gives 14 valid configurations of the
+frozen static selector; only target 828 with Delta 72 (fine 900 -> coarse 756,
+59 groups) passes the budget gate under both sampled and continuous surface
+definitions (pooled SSE -35.3%, 8/8 wins). All Delta 18 configurations fail;
+the other 13 fail mostly on wins/pooled SSE. Bracket width and target strongly
+affect transfer; the single pass is post-hoc on an exposed asset, not a rule.
+See the [result](tools/mmtrain/ENDPOINT_BRACKET_WIDTH_RESULT_20261222.md).
+
 **Protocol budget-gate split-metric evaluation on welded assets (2026-12-22).**
 Under the original budget-level gate with sampled and continuous surface
 statistics recorded separately across croissant, sweet_potato and

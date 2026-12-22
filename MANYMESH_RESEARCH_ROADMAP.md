@@ -1,4 +1,11 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). A bracketing half-width scan on torus (5 targets
+x Delta 18/36/72, 14 valid configurations) passes both surface gates only at
+target 828 with Delta 72 (pooled SSE -35.3%, 8/8 wins); Delta 18 always fails.
+Bracket width and target choice strongly affect transfer and a single post-hoc
+pass is not a selection rule. No candidate cleared. See the
+[bracket-width result](tools/mmtrain/ENDPOINT_BRACKET_WIDTH_RESULT_20261222.md).
+
 Updated 2026-12-22 (latest). Split-metric protocol budget-gate evaluation on
 the three welded PolyHaven assets passes 2/15 budgets with the binding sampled
 surface statistic, 6/15 with the continuous diagnostic and 2/15 with both; no
