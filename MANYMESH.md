@@ -1,5 +1,14 @@
 ﻿# ManyMesh Research Status
 
+**Linear prediction audit and portfolio re-ranking (2026-12-22).** On
+croissant and sweet_potato the additive rendered-SSE deltas preserve direction
+rank (correlation 0.71-0.97) but overestimate pooled change by 1.30-1.64x. A
+20-31 candidate exact-budget portfolio re-ranked by exact 12-direction SSE
+gives no material scoring improvement over the frozen mean (10 budgets: wins
+60 vs 57, sampled gate 2 vs 2, continuous gate 4 vs 5; two stages trade
+passes). Linearization error is not the primary blocker. See the
+[result](tools/mmtrain/ENDPOINT_LINEAR_PREDICTION_RERANK_RESULT_20261222.md).
+
 **Larger welded organic assets under protocol gate (2026-12-22).**
 yellow_onion (5,444 faces) has 2/5 eligible stages that fail (pooled SSE
 +42.0%/+15.0%, sampled surface checks fail); long_life_food (4,712) has zero

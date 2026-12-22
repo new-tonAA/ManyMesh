@@ -1,4 +1,11 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). The additive rendered-error model overestimates
+pooled actual change by 1.30-1.64x but preserves direction rank; a portfolio
+of 20-31 exact-budget candidates re-ranked by exact 12-direction SSE gives no
+material gate improvement (sampled 2 vs 2, continuous 4 vs 5 on 10 budgets).
+No candidate cleared. See the
+[prediction/rerank result](tools/mmtrain/ENDPOINT_LINEAR_PREDICTION_RERANK_RESULT_20261222.md).
+
 Updated 2026-12-22 (latest). Two larger closed welded organic assets add no
 transfer: yellow_onion has 2 eligible stages that fail and long_life_food has
 zero eligible stages (invalid snapshots, sector failures). The 21-asset welded

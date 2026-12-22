@@ -1,5 +1,13 @@
 # ManyMesh experiment gates
 
+**Linear prediction audit and portfolio re-ranking (2026-12-22).** Additive
+deltas overestimate actual rendered SSE change by 1.30-1.64x pooled while
+correlating 0.71-0.97 across directions; exact 12-direction re-ranking over
+20-31 candidate subsets per stage does not materially change gate outcomes
+(sampled 2 vs 2, continuous 4 vs 5 on 10 budgets). Candidate not cleared. See
+the
+[result](tools/mmtrain/ENDPOINT_LINEAR_PREDICTION_RERANK_RESULT_20261222.md).
+
 **Larger welded organic assets (2026-12-22).** yellow_onion adds 2 eligible
 budgets both failing; long_life_food has zero eligible stages (invalid
 snapshots and sector failures). Updated 21-asset welded cohort: 76/95 eligible
