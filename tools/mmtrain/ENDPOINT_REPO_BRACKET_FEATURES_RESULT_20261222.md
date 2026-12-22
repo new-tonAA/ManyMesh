@@ -33,7 +33,24 @@ max-sampled-normal span choice passes.
 | rounded_cube | 1,200 / 36 | 28 | 12 / 8 | 8 / 6 | 7 / 4 | **7 / 2** | 8 / 4 |
 | torus | 1,152 / 36 | 28 | 3 / 3 | 3 / 3 | 0 / 1 | 0 / 0 | 3 / 2 |
 
-## rounded_cube passing structure
+## rounded_cube even-level ladder, max-sampled-normal span choices
+
+| Level k | Target faces | Chosen pair (span) | Ops | Pooled SSE | Wins | Image | Sampled D/N | Continuous D/N | Sampled gate | Continuous gate |
+|---:|---:|---|---:|---:|---:|---|---|---|---|---|
+| 2 | 1,128 | 0-4 (4) | 29 | -59.8% | 7/8 | pass | pass / pass | fail / pass | **pass** | fail |
+| 4 | 1,056 | 3-5 (2) | 24 | -7.3% | 6/8 | pass | pass / pass | fail / pass | **pass** | fail |
+| 6 | 984 | 5-7 (2) | 31 | -22.0% | 6/8 | pass | pass / pass | fail / pass | **pass** | fail |
+| 8 | 912 | 7-9 (2) | 27 | -10.8% | 6/8 | pass | pass / pass | fail / pass | **pass** | fail |
+| 10 | 840 | 8-12 (4) | 64 | -44.2% | 8/8 | pass | pass / pass | pass / pass | **pass** | **pass** |
+| 12 | 768 | 10-14 (4) | 65 | -36.6% | 8/8 | pass | pass / pass | fail / pass | **pass** | fail |
+| 14 | 696 | 12-16 (4) | 55 | -22.0% | 8/8 | pass | pass / pass | pass / pass | **pass** | **pass** |
+
+All seven sampled-gate passes hold on pooled SSE, view wins, SSIM, FLIP, XOR,
+and both sampled surface statistics; the continuous-surface distance check
+fails at five of the seven budgets while continuous normal agreement passes in
+all seven. At levels 2 and 14 the alternative span choice (1-3 and 13-15)
+passes the continuous gate but fails the sampled gate, so the span rule
+genuinely selects for the sampled statistic.
 
 Passing target levels: k=14 (696), 12 (768), 10 (840), 9 (876), 8 (912), 6
 (984), 4 (1,056), 2 (1,128). The max-sampled-normal span choices on the even
