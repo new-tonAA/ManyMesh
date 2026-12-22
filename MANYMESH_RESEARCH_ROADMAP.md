@@ -1,4 +1,11 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). On croissant all 28 span-2/4 snapshot pairs of
+the 17-level grid are exchange-eligible; the frozen selector passes the
+sampled budget gate at 6 distinct targets (continuous 14/28) versus 1/5 on the
+fixed Monkey path. The oracle ceiling exceeds 4/5, so stage/bracket selection
+is part of the transfer bottleneck. No candidate cleared. See the
+[ceiling result](tools/mmtrain/ENDPOINT_BRACKET_CEILING_RESULT_20261222.md).
+
 Updated 2026-12-22 (latest). Baseline-anchored directional rebalancing of the
 static knapsack against stock's per-direction rendered SSE degrades outcomes on
 three welded assets (wins 88 -> 74, sampled gate 3 -> 2, continuous gate

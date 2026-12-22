@@ -1,5 +1,15 @@
 ﻿# ManyMesh Research Status
 
+**Oracle stage/bracket ceiling scan on croissant (2026-12-22).** Across all
+28 exchange-eligible snapshot pairs of span 2 or 4 grid steps on croissant
+(17-level grid), the frozen selector passes the sampled budget gate at 6
+distinct targets (1,866/1,804/1,680/1,370/1,308/1,246 faces) and the
+continuous gate in 14/28 configs; the fixed Monkey path passes only 1/5. The
+oracle ceiling exceeds 4/5, so transfer failure is partly stage/bracket
+selection, not mechanism infeasibility; a source-only selection rule remains
+open. Candidate not cleared. See the
+[result](tools/mmtrain/ENDPOINT_BRACKET_CEILING_RESULT_20261222.md).
+
 **Baseline-anchored directional rebalancing (2026-12-22).** Guiding the static
 knapsack against same-face stock's per-direction rendered SSE on the 12
 selection directions degrades scoring outcomes on three welded assets (15

@@ -1,5 +1,13 @@
 # ManyMesh experiment gates
 
+**Oracle stage/bracket ceiling on croissant (2026-12-22).** All 28 span-2/4
+snapshot pairs (17-level grid) are exchange-eligible; the frozen selector
+passes sampled-gate at 6 distinct targets and continuous-gate in 14/28 configs,
+while the fixed Monkey path passes 1/5. The oracle ceiling exceeds 4/5; a
+source-only stage/bracket selection rule is the open task. Candidate not
+cleared. See the
+[result](tools/mmtrain/ENDPOINT_BRACKET_CEILING_RESULT_20261222.md).
+
 **Baseline-anchored directional rebalancing (2026-12-22).** Anchoring the
 knapsack hinge to stock's per-direction rendered SSE on 12 selection
 directions worsens scoring results versus the frozen mean rule on three welded
