@@ -1,4 +1,12 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). Eight larger welded PolyHaven models were
+screened with a positive-only exchange-group rule: chinese_cabinet 2-4 passes
+both gates, ceramic_vase_02 2-4 continuous only, WoodenChair_01 fails normals,
+and the 59,066-face boulder (four stages, 1,457-2,423 groups) passes no gate;
+ceramic_vase_03 and strawberry_chocolate_cake have no eligible stages. No
+candidate cleared. See the
+[larger cohort result](tools/mmtrain/ENDPOINT_LARGER_WELDED_COHORT_RESULT_20261222.md).
+
 Updated 2026-12-22 (latest). A 96x96 resolution check on croissant and
 sweet_potato raises view wins (32->36 and 28->32 of 40) but leaves sampled
 gate passes at 1/5 each (continuous 1/5 and 2/5 vs 2/5 and 2/5 at 48x48);

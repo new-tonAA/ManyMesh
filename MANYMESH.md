@@ -1,5 +1,17 @@
 ﻿# ManyMesh Research Status
 
+**Larger welded assets and positive-only exchange groups (2026-12-22).** Eight
+new audit-eligible PolyHaven models above 8,000 faces were screened. Under the
+v4 positive-only group rule (use positive raw sector-valid parts when target
+saving is reachable; otherwise merge with rim validity), chinese_cabinet 2-4
+passes both gates; ceramic_vase_02 2-4 passes continuous only; WoodenChair_01
+(2 eligible stages) fails normals; namaqualand_boulder_04 (59,066 faces, four
+eligible stages, 1,457-2,423 groups) passes no gate (pooled +1.3/+0.7/+0.1/
+-3.6%, 3-6/8 wins); ceramic_vase_03 and strawberry_chocolate_cake have no
+eligible stages. Even-savings parity verified on 9,162 croissant groups (0
+exceptions). Candidate not cleared. See the
+[result](tools/mmtrain/ENDPOINT_LARGER_WELDED_COHORT_RESULT_20261222.md).
+
 **Raster resolution sensitivity on welded assets (2026-12-22).** At 96x96 on
 croissant and sweet_potato (10 budgets), strict wins rise (32->36 and 28->32
 of 40) and the +51.7% pooled regression disappears, but sampled budget-gate

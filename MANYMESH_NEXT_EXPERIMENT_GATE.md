@@ -1,5 +1,13 @@
 # ManyMesh experiment gates
 
+**Larger welded assets and positive-only groups (2026-12-22).** On larger
+welded PolyHaven models (8k-59k faces), chinese_cabinet 2-4 passes both gates,
+ceramic_vase_02 2-4 continuous only, WoodenChair_01 (2 stages) fails normals,
+namaqualand_boulder_04 (59,066 faces, 4 stages, 1,457-2,423 groups) passes no
+gate; ceramic_vase_03 and strawberry_chocolate_cake have no eligible stages.
+Candidate not cleared. See the
+[result](tools/mmtrain/ENDPOINT_LARGER_WELDED_COHORT_RESULT_20261222.md).
+
 **Raster resolution sensitivity (2026-12-22).** At 96x96 on croissant and
 sweet_potato, view wins rise (32->36, 28->32 of 40) but sampled gate passes
 stay 1/5 each and continuous passes 1/5 and 2/5 (48x48: 2/5 and 2/5); stages
