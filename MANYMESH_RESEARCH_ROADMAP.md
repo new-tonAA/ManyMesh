@@ -1,4 +1,11 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). The frozen static ico12 + N(0.01) rule transfers
+partially to the independent Stanford Lucy model: 7/8 and 6/8 all-check views
+at the two highest-budget stages (31,358 and 29,270 faces, 8/8 and 7/8 strict
+SSE wins under both surface definitions), decaying to 1/0/0 at lower targets;
+27/40 strict SSE wins and 14/40 all-check cells overall. No candidate cleared.
+See the [Lucy result](tools/mmtrain/ENDPOINT_LUCY_RESULT_20261222.md).
+
 Updated 2026-12-22 (latest). Denser 48-direction Fibonacci sampling raises
 surface-constraint passes on the second assets (distance 48 vs 40, normal 40 vs
 24) but leaves overall transfer partial (47/64 strict SSE, 14/64 all-check

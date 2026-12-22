@@ -1,5 +1,14 @@
 # ManyMesh experiment gates
 
+**Independent Lucy stage transfer (2026-12-22).** The frozen static rule
+(ico12 + N 0.01) on Stanford Lucy (33,446 faces) with 5 pillows repaired and
+non-reducing parts merged gives 27/40 strict SSE wins, 23/40 at <=95% SSE and
+14/40 all-check cells across five valid stages; the two highest-budget stages
+(31,358 and 29,270 faces) pass all six checks on 7/8 and 6/8 views under both
+surface definitions, while lower targets fall to 1, 0, 0. Partial transfer;
+no candidate cleared. See the
+[result](tools/mmtrain/ENDPOINT_LUCY_RESULT_20261222.md).
+
 **Dense Fibonacci-direction transfer probe (2026-12-22).** With 48
 Fibonacci-sphere directions (excluding within 2 degrees of scoring diagonals),
 frozen 0.01 normal penalty and Monkey-pattern stages, 64 eligible cells give

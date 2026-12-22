@@ -1,5 +1,16 @@
 ﻿# ManyMesh Research Status
 
+**Frozen static selector on independent Lucy stages (2026-12-22).** On the
+independent Stanford Lucy model (33,446 faces, closed), the frozen ico12 +
+N(0.01) rule with pillow repair and merge gives 27/40 strict SSE wins, 23/40
+at <=95% SSE, and 14/40 all-check cells across five valid stages (indices
+1-3-5-8-10-12). The two highest-budget stages transfer: targets 31,358
+(93.8% of source) and 29,270 (87.5%) faces pass all six checks on 7/8 and 6/8
+views with 8/8 and 7/8 strict SSE wins under both surface definitions; lower
+targets (79.7%, 71.9%, 65.7%) drop to 1, 0, 0 all-check views. Partial
+transfer to a new larger asset; no candidate cleared. See the
+[result](tools/mmtrain/ENDPOINT_LUCY_RESULT_20261222.md).
+
 **Dense Fibonacci-direction transfer probe (2026-12-22).** Replacing 12
 icosahedral directions by 48 Fibonacci-sphere directions (excluding directions
 within 2 degrees of the scoring diagonals), same frozen normal penalty and
