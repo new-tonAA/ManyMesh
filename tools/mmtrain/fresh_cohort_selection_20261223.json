@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "frozen_utc": "2026-12-23T11:24:48.568777+00:00",
+  "protocol": "FRESH_COHORT_PROTOCOL_20261223.md",
+  "catalog_sha256": "a307634a01438a57acd874b76b9c14806de1fa67f04d42dc16504f162913dbb1",
+  "catalog_models": 522,
+  "exposed_count": 146,
+  "fresh_count": 376,
+  "fresh_bounded_count": 96,
+  "selection_rule": "fresh (not exposed), 800<=polycount<=6000, ASCII slug order, first 12",
+  "selected_count": 12,
+  "selected": [
+    "ArmChair_01",
+    "BarberShopChair_01",
+    "GothicCommode_01",
+    "GreenChair_01",
+    "Ottoman_01",
+    "SchoolChair_01",
+    "SchoolDesk_01",
+    "Sofa_01",
+    "adjustable_wrench",
+    "ammo_box",
+    "anthurium_botany_01",
+    "bench_vice_01"
+  ],
+  "candidates": [
+    {
+      "asset": "ArmChair_01",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "catalog_files_hash": "8a04a102d4a1e1a480bc4288384d4a2dfd649608",
+      "polycount": 5626,
+      "category": "Furniture/Seating/Chairs"
+    },
+    {
+      "asset": "BarberShopChair_01",
+      "authors": {
+        "Fernando Quinn": "All"
+      },
+      "catalog_files_hash": "f111fa76f5ccc8748e6f665ad8eca21b8e2a4001",
+      "polycount": 4280,
+      "category": "Furniture/Seating/Chairs"
+    },
+    {
+      "asset": "GothicCommode_01",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "catalog_files_hash": "44af11eb2a3a9261b91143b84907aeede142858e",
+      "polycount": 3897,
+      "category": "Furniture/Storage Furniture/Drawers & Dressers"
+    },
+    {
+      "asset": "GreenChair_01",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "catalog_files_hash": "71a65e8de6b5547fb605a460c87f3d37c5b8fe5b",
+      "polycount": 4213,
+      "category": "Furniture/Seating/Chairs"
+    },
+    {
+      "asset": "Ottoman_01",
+      "authors": {
+        "Caspian Fortune": "All"
+      },
+      "catalog_files_hash": "bc9b99f10b19594d926dbd9ed049cb7c7ccd6e77",
+      "polycount": 4240,
+      "category": "Furniture/Seating/Ottomans & Footstools"
+    },
+    {
+      "asset": "SchoolChair_01",
+      "authors": {
+        "Ethan Place": "All"
+      },
+      "catalog_files_hash": "f78668ddf3cabcf60afe57e8df1e1982a482617c",
+      "polycount": 5072,
+      "category": "Furniture/Seating/Chairs"
+    },
+    {
+      "asset": "SchoolDesk_01",
+      "authors": {
+        "Ethan Place": "All"
+      },
+      "catalog_files_hash": "6de377a9a619e91fff0b2b89a601e99e408b29a0",
+      "polycount": 4162,
+      "category": "Furniture/Tables/Desks"
+    },
+    {
+      "asset": "Sofa_01",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "catalog_files_hash": "06d253c13e53259a35bd5291b921bf959c4a025a",
+      "polycount": 4101,
+      "category": "Furniture/Seating/Sofas & Couches"
+    },
+    {
+      "asset": "adjustable_wrench",
+      "authors": {
+        "Mateusz Sadek": "All"
+      },
+      "catalog_files_hash": "ea0354dc8e0cb024b44e302bc60a9cf31ff69d49",
+      "polycount": 5390,
+      "category": "Tools & Equipment/Hand Tools/Wrenches & Spanners"
+    },
+    {
+      "asset": "ammo_box",
+      "authors": {
+        "DanKit": "All"
+      },
+      "catalog_files_hash": "3579e18e6b57baf5173a0ecc5cfbc0ff1437304c",
+      "polycount": 4382,
+      "category": "Containers & Storage/Boxes & Crates/Military Crates"
+    },
+    {
+      "asset": "anthurium_botany_01",
+      "authors": {
+        "Rob Tuytel": "scanning",
+        "Rico Cilliers": "modeling"
+      },
+      "catalog_files_hash": "9a9818247596717d5d754411c5e63f1d8655f2cc",
+      "polycount": 4134,
+      "category": "Nature/Plants/Tropical Plants"
+    },
+    {
+      "asset": "bench_vice_01",
+      "authors": {
+        "Yann Kervran": "Rigging",
+        "Antanas Kep": "Modeling & Texturing"
+      },
+      "catalog_files_hash": "e1b894759ca8b4ed6359bd7503a34c974494a620",
+      "polycount": 2864,
+      "category": "Tools & Equipment/Workshop Equipment/Vices & Clamps"
+    }
+  ]
+}

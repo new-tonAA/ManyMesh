@@ -1,0 +1,696 @@
+{
+  "protocol": "FRESH_COHORT_PROTOCOL_20261223.md",
+  "selected": [
+    "ArmChair_01",
+    "BarberShopChair_01",
+    "GothicCommode_01",
+    "GreenChair_01",
+    "Ottoman_01",
+    "SchoolChair_01",
+    "SchoolDesk_01",
+    "Sofa_01",
+    "adjustable_wrench",
+    "ammo_box",
+    "anthurium_botany_01",
+    "bench_vice_01"
+  ],
+  "assets": {
+    "ArmChair_01": {
+      "acquisitionStatus": "pass",
+      "extraction": "pass",
+      "eligible": false,
+      "reason": "no receipt (extraction/weld/audit fail)"
+    },
+    "BarberShopChair_01": {
+      "acquisitionStatus": "pass",
+      "extraction": "pass",
+      "eligible": true,
+      "sourceFaces": 4280,
+      "eligibleConfigs": 3,
+      "totalConfigs": 28,
+      "sampledPassConfigs": 0,
+      "continuousPassConfigs": 0,
+      "oracleEvenSampled": 0,
+      "evenLadderSampledPasses": 0,
+      "evenLadderContinuousPasses": 0,
+      "assetPass": false,
+      "budgets": {
+        "2": {
+          "passSampled": false,
+          "passContinuous": false,
+          "note": "no eligible pair"
+        },
+        "4": {
+          "pair": "3-5",
+          "span": 2,
+          "targetFaces": 3752,
+          "pooledSSEChangePercent": -17.114376951712217,
+          "wins": 4,
+          "imageChecks": true,
+          "sampledDistance": false,
+          "sampledNormal": true,
+          "continuousDistance": false,
+          "continuousNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "6": {
+          "passSampled": false,
+          "passContinuous": false,
+          "note": "no eligible pair"
+        },
+        "8": {
+          "passSampled": false,
+          "passContinuous": false,
+          "note": "no eligible pair"
+        },
+        "10": {
+          "passSampled": false,
+          "passContinuous": false,
+          "note": "no eligible pair"
+        },
+        "12": {
+          "passSampled": false,
+          "passContinuous": false,
+          "note": "no eligible pair"
+        },
+        "14": {
+          "passSampled": false,
+          "passContinuous": false,
+          "note": "no eligible pair"
+        }
+      }
+    },
+    "GothicCommode_01": {
+      "acquisitionStatus": "pass",
+      "extraction": "pass",
+      "eligible": true,
+      "sourceFaces": 3897,
+      "eligibleConfigs": 11,
+      "totalConfigs": 28,
+      "sampledPassConfigs": 0,
+      "continuousPassConfigs": 3,
+      "oracleEvenSampled": 0,
+      "evenLadderSampledPasses": 0,
+      "evenLadderContinuousPasses": 1,
+      "assetPass": false,
+      "budgets": {
+        "2": {
+          "pair": "1-3",
+          "span": 2,
+          "targetFaces": 3657,
+          "pooledSSEChangePercent": 107.86614515428076,
+          "wins": 4,
+          "imageChecks": false,
+          "sampledDistance": false,
+          "sampledNormal": true,
+          "continuousDistance": false,
+          "continuousNormal": false,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "4": {
+          "pair": "3-5",
+          "span": 2,
+          "targetFaces": 3405,
+          "pooledSSEChangePercent": 8.054752551083439,
+          "wins": 2,
+          "imageChecks": false,
+          "sampledDistance": true,
+          "sampledNormal": false,
+          "continuousDistance": true,
+          "continuousNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "6": {
+          "pair": "5-7",
+          "span": 2,
+          "targetFaces": 3177,
+          "pooledSSEChangePercent": -3.385257509130213,
+          "wins": 5,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": false,
+          "continuousDistance": true,
+          "continuousNormal": false,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "8": {
+          "pair": "7-9",
+          "span": 2,
+          "targetFaces": 2937,
+          "pooledSSEChangePercent": -8.082649085448068,
+          "wins": 5,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": false,
+          "continuousDistance": true,
+          "continuousNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "10": {
+          "passSampled": false,
+          "passContinuous": false,
+          "note": "no eligible pair"
+        },
+        "12": {
+          "passSampled": false,
+          "passContinuous": false,
+          "note": "no eligible pair"
+        },
+        "14": {
+          "pair": "13-15",
+          "span": 2,
+          "targetFaces": 2217,
+          "pooledSSEChangePercent": -12.023509046201369,
+          "wins": 6,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": false,
+          "continuousDistance": true,
+          "continuousNormal": true,
+          "passSampled": false,
+          "passContinuous": true
+        }
+      }
+    },
+    "GreenChair_01": {
+      "acquisitionStatus": "pass",
+      "extraction": "pass",
+      "eligible": true,
+      "sourceFaces": 4213,
+      "eligibleConfigs": 14,
+      "totalConfigs": 28,
+      "sampledPassConfigs": 3,
+      "continuousPassConfigs": 6,
+      "oracleEvenSampled": 3,
+      "evenLadderSampledPasses": 3,
+      "evenLadderContinuousPasses": 3,
+      "assetPass": false,
+      "budgets": {
+        "2": {
+          "pair": "1-3",
+          "span": 2,
+          "targetFaces": 3953,
+          "pooledSSEChangePercent": -49.13647138503217,
+          "wins": 5,
+          "imageChecks": true,
+          "sampledDistance": false,
+          "sampledNormal": false,
+          "continuousDistance": true,
+          "continuousNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "4": {
+          "pair": "3-5",
+          "span": 2,
+          "targetFaces": 3693,
+          "pooledSSEChangePercent": -22.79642114232726,
+          "wins": 6,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "continuousDistance": true,
+          "continuousNormal": true,
+          "passSampled": true,
+          "passContinuous": true
+        },
+        "6": {
+          "pair": "5-7",
+          "span": 2,
+          "targetFaces": 3433,
+          "pooledSSEChangePercent": -15.98081257903128,
+          "wins": 6,
+          "imageChecks": true,
+          "sampledDistance": false,
+          "sampledNormal": true,
+          "continuousDistance": true,
+          "continuousNormal": false,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "8": {
+          "pair": "7-9",
+          "span": 2,
+          "targetFaces": 3173,
+          "pooledSSEChangePercent": -46.928366187690756,
+          "wins": 8,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": false,
+          "continuousDistance": true,
+          "continuousNormal": true,
+          "passSampled": false,
+          "passContinuous": true
+        },
+        "10": {
+          "pair": "9-11",
+          "span": 2,
+          "targetFaces": 2913,
+          "pooledSSEChangePercent": -11.285205777696731,
+          "wins": 6,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "continuousDistance": true,
+          "continuousNormal": true,
+          "passSampled": true,
+          "passContinuous": true
+        },
+        "12": {
+          "pair": "11-13",
+          "span": 2,
+          "targetFaces": 2653,
+          "pooledSSEChangePercent": -15.780632532491282,
+          "wins": 6,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "continuousDistance": true,
+          "continuousNormal": false,
+          "passSampled": true,
+          "passContinuous": false
+        },
+        "14": {
+          "passSampled": false,
+          "passContinuous": false,
+          "note": "no eligible pair"
+        }
+      }
+    },
+    "Ottoman_01": {
+      "acquisitionStatus": "pass",
+      "extraction": "pass",
+      "eligible": true,
+      "sourceFaces": 4240,
+      "eligibleConfigs": 20,
+      "totalConfigs": 28,
+      "sampledPassConfigs": 1,
+      "continuousPassConfigs": 3,
+      "oracleEvenSampled": 1,
+      "evenLadderSampledPasses": 1,
+      "evenLadderContinuousPasses": 2,
+      "assetPass": false,
+      "budgets": {
+        "2": {
+          "pair": "1-3",
+          "span": 2,
+          "targetFaces": 3976,
+          "pooledSSEChangePercent": -41.59549449189256,
+          "wins": 7,
+          "imageChecks": true,
+          "sampledDistance": false,
+          "sampledNormal": true,
+          "continuousDistance": true,
+          "continuousNormal": true,
+          "passSampled": false,
+          "passContinuous": true
+        },
+        "4": {
+          "pair": "3-5",
+          "span": 2,
+          "targetFaces": 3712,
+          "pooledSSEChangePercent": -78.73998722295936,
+          "wins": 5,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "continuousDistance": false,
+          "continuousNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "6": {
+          "pair": "5-7",
+          "span": 2,
+          "targetFaces": 3448,
+          "pooledSSEChangePercent": -7.021559288541482,
+          "wins": 7,
+          "imageChecks": true,
+          "sampledDistance": false,
+          "sampledNormal": false,
+          "continuousDistance": true,
+          "continuousNormal": false,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "8": {
+          "pair": "7-9",
+          "span": 2,
+          "targetFaces": 3182,
+          "pooledSSEChangePercent": -5.741498047767337,
+          "wins": 7,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "continuousDistance": true,
+          "continuousNormal": true,
+          "passSampled": true,
+          "passContinuous": true
+        },
+        "10": {
+          "pair": "9-11",
+          "span": 2,
+          "targetFaces": 2920,
+          "pooledSSEChangePercent": -3.4025067375339972,
+          "wins": 7,
+          "imageChecks": true,
+          "sampledDistance": false,
+          "sampledNormal": true,
+          "continuousDistance": false,
+          "continuousNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "12": {
+          "pair": "11-13",
+          "span": 2,
+          "targetFaces": 2656,
+          "pooledSSEChangePercent": -3.524141245248998,
+          "wins": 6,
+          "imageChecks": false,
+          "sampledDistance": false,
+          "sampledNormal": true,
+          "continuousDistance": false,
+          "continuousNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "14": {
+          "passSampled": false,
+          "passContinuous": false,
+          "note": "no eligible pair"
+        }
+      }
+    },
+    "SchoolChair_01": {
+      "acquisitionStatus": "pass",
+      "extraction": "pass",
+      "eligible": true,
+      "sourceFaces": 5072,
+      "eligibleConfigs": 9,
+      "totalConfigs": 28,
+      "sampledPassConfigs": 1,
+      "continuousPassConfigs": 1,
+      "oracleEvenSampled": 1,
+      "evenLadderSampledPasses": 1,
+      "evenLadderContinuousPasses": 1,
+      "assetPass": false,
+      "budgets": {
+        "2": {
+          "pair": "1-3",
+          "span": 2,
+          "targetFaces": 4756,
+          "pooledSSEChangePercent": -9.627502446430043,
+          "wins": 8,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": false,
+          "continuousDistance": true,
+          "continuousNormal": false,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "4": {
+          "pair": "3-5",
+          "span": 2,
+          "targetFaces": 4440,
+          "pooledSSEChangePercent": -10.704794114306623,
+          "wins": 6,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "continuousDistance": true,
+          "continuousNormal": false,
+          "passSampled": true,
+          "passContinuous": false
+        },
+        "6": {
+          "passSampled": false,
+          "passContinuous": false,
+          "note": "no eligible pair"
+        },
+        "8": {
+          "pair": "7-9",
+          "span": 2,
+          "targetFaces": 3808,
+          "pooledSSEChangePercent": -8.104885664048552,
+          "wins": 6,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": false,
+          "continuousDistance": true,
+          "continuousNormal": true,
+          "passSampled": false,
+          "passContinuous": true
+        },
+        "10": {
+          "passSampled": false,
+          "passContinuous": false,
+          "note": "no eligible pair"
+        },
+        "12": {
+          "passSampled": false,
+          "passContinuous": false,
+          "note": "no eligible pair"
+        },
+        "14": {
+          "pair": "13-15",
+          "span": 2,
+          "targetFaces": 2858,
+          "pooledSSEChangePercent": -4.090303618961897,
+          "wins": 5,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "continuousDistance": true,
+          "continuousNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        }
+      }
+    },
+    "SchoolDesk_01": {
+      "acquisitionStatus": "pass",
+      "extraction": "pass",
+      "eligible": false,
+      "reason": "no receipt (extraction/weld/audit fail)"
+    },
+    "Sofa_01": {
+      "acquisitionStatus": "pass",
+      "extraction": "pass",
+      "eligible": true,
+      "sourceFaces": 4101,
+      "eligibleConfigs": 21,
+      "totalConfigs": 28,
+      "sampledPassConfigs": 3,
+      "continuousPassConfigs": 7,
+      "oracleEvenSampled": 2,
+      "evenLadderSampledPasses": 2,
+      "evenLadderContinuousPasses": 3,
+      "assetPass": false,
+      "budgets": {
+        "2": {
+          "pair": "0-4",
+          "span": 4,
+          "targetFaces": 3845,
+          "pooledSSEChangePercent": 15.111625534586253,
+          "wins": 6,
+          "imageChecks": true,
+          "sampledDistance": false,
+          "sampledNormal": false,
+          "continuousDistance": false,
+          "continuousNormal": false,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "4": {
+          "passSampled": false,
+          "passContinuous": false,
+          "note": "no eligible pair"
+        },
+        "6": {
+          "pair": "5-7",
+          "span": 2,
+          "targetFaces": 3333,
+          "pooledSSEChangePercent": -7.209410882198867,
+          "wins": 7,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "continuousDistance": true,
+          "continuousNormal": true,
+          "passSampled": true,
+          "passContinuous": true
+        },
+        "8": {
+          "pair": "7-9",
+          "span": 2,
+          "targetFaces": 3077,
+          "pooledSSEChangePercent": -10.78276911267183,
+          "wins": 7,
+          "imageChecks": true,
+          "sampledDistance": false,
+          "sampledNormal": false,
+          "continuousDistance": true,
+          "continuousNormal": false,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "10": {
+          "pair": "8-12",
+          "span": 4,
+          "targetFaces": 2821,
+          "pooledSSEChangePercent": -32.27526515236451,
+          "wins": 8,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "continuousDistance": true,
+          "continuousNormal": true,
+          "passSampled": true,
+          "passContinuous": true
+        },
+        "12": {
+          "pair": "11-13",
+          "span": 2,
+          "targetFaces": 2565,
+          "pooledSSEChangePercent": -5.826715645180144,
+          "wins": 7,
+          "imageChecks": true,
+          "sampledDistance": false,
+          "sampledNormal": true,
+          "continuousDistance": true,
+          "continuousNormal": true,
+          "passSampled": false,
+          "passContinuous": true
+        },
+        "14": {
+          "pair": "13-15",
+          "span": 2,
+          "targetFaces": 2309,
+          "pooledSSEChangePercent": -2.8095269223806696,
+          "wins": 5,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": false,
+          "continuousDistance": true,
+          "continuousNormal": false,
+          "passSampled": false,
+          "passContinuous": false
+        }
+      }
+    },
+    "adjustable_wrench": {
+      "acquisitionStatus": "pass",
+      "extraction": "pass",
+      "eligible": false,
+      "reason": "no receipt (extraction/weld/audit fail)"
+    },
+    "ammo_box": {
+      "acquisitionStatus": "pass",
+      "extraction": "pass",
+      "eligible": true,
+      "sourceFaces": 4382,
+      "eligibleConfigs": 8,
+      "totalConfigs": 28,
+      "sampledPassConfigs": 0,
+      "continuousPassConfigs": 2,
+      "oracleEvenSampled": 0,
+      "evenLadderSampledPasses": 0,
+      "evenLadderContinuousPasses": 0,
+      "assetPass": false,
+      "budgets": {
+        "2": {
+          "passSampled": false,
+          "passContinuous": false,
+          "note": "no eligible pair"
+        },
+        "4": {
+          "passSampled": false,
+          "passContinuous": false,
+          "note": "no eligible pair"
+        },
+        "6": {
+          "passSampled": false,
+          "passContinuous": false,
+          "note": "no eligible pair"
+        },
+        "8": {
+          "pair": "7-9",
+          "span": 2,
+          "targetFaces": 3294,
+          "pooledSSEChangePercent": -13.78138663335416,
+          "wins": 7,
+          "imageChecks": true,
+          "sampledDistance": false,
+          "sampledNormal": false,
+          "continuousDistance": false,
+          "continuousNormal": false,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "10": {
+          "pair": "9-11",
+          "span": 2,
+          "targetFaces": 3022,
+          "pooledSSEChangePercent": 5.9414779302364025,
+          "wins": 2,
+          "imageChecks": false,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "continuousDistance": true,
+          "continuousNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "12": {
+          "passSampled": false,
+          "passContinuous": false,
+          "note": "no eligible pair"
+        },
+        "14": {
+          "pair": "13-15",
+          "span": 2,
+          "targetFaces": 2476,
+          "pooledSSEChangePercent": -0.8747347592912575,
+          "wins": 6,
+          "imageChecks": false,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "continuousDistance": true,
+          "continuousNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        }
+      }
+    },
+    "anthurium_botany_01": {
+      "acquisitionStatus": "pass",
+      "extraction": "pass",
+      "eligible": false,
+      "reason": "no eligible bracket config",
+      "sourceFaces": 67152,
+      "assetPass": false,
+      "eligibleConfigs": 0
+    },
+    "bench_vice_01": {
+      "acquisitionStatus": "pass",
+      "extraction": "fail",
+      "eligible": false,
+      "reason": "no receipt (extraction/weld/audit fail)"
+    }
+  },
+  "weldBound": [],
+  "summary": {
+    "selected": 12,
+    "weldAuditPassing": 8,
+    "assetPasses": 0,
+    "clearanceRequired": 4,
+    "cleared": false
+  }
+}

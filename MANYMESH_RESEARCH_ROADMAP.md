@@ -1,4 +1,12 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-23 (latest). A pre-registered fresh PolyHaven CC0 cohort
+(12 models, 8 weld-audit passing, disjoint by slug from prior pools) gives 0 of
+8 assets passing the frozen sampled-binding gate (max GreenChair_01 3/7;
+even-ladder passes equal the oracle even-level ceiling), below the 4/8
+clearance requirement. The static exchange-knapsack candidate fails its
+pre-registered transfer gate on this cohort; negative result recorded. See the
+[fresh cohort result](tools/mmtrain/FRESH_COHORT_RESULT_20261223.md).
+
 Updated 2026-12-22 (latest). An endpoint exchange-knapsack close-out
 consolidates the day's positive development results, closed hypotheses,
 cohort and oracle-ceiling data, metric-binding disagreement, and the

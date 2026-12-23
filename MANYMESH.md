@@ -1,5 +1,18 @@
 ﻿# ManyMesh Research Status
 
+**Pre-registered fresh CC0 cohort result (2026-12-23).** A protocol frozen
+before acquisition selected 12 fresh PolyHaven CC0 models (metadata-only rule
+from 376 unexposed fresh models). Four failed extraction/weld/audit; eight
+weld-and-audit-passing assets were scored with the frozen selector, even-level
+seven-budget ladder and source-only max-sampled-normal span rule. **Zero of
+eight assets pass** the sampled-binding gate (maximum GreenChair_01 3/7;
+even-ladder passes equal the oracle even-level ceiling on every asset);
+transfer clearance requires at least 4 of 8, so cleared = false. The static
+exchange-knapsack candidate fails its pre-registered transfer gate on this
+cohort; negative result recorded without rule modification. See the
+[result](tools/mmtrain/FRESH_COHORT_RESULT_20261223.md) and
+[protocol](tools/mmtrain/FRESH_COHORT_PROTOCOL_20261223.md).
+
 **Endpoint exchange-knapsack close-out (2026-12-22).** Consolidates the day's
 positive findings (rounded_cube even-ladder 7/7 sampled gate with source-only
 span rule on an exposed fixture; Monkey 5/5 sampled; Lucy top stages 7/8 and

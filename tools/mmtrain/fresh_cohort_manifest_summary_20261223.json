@@ -1,0 +1,261 @@
+{
+  "selection_sha256": "8334da5d35636af887ddca0998a5977cdf04ef0c68e3d6a0646d66f390149d95",
+  "catalog_sha256": "a307634a01438a57acd874b76b9c14806de1fa67f04d42dc16504f162913dbb1",
+  "manifest_sha256": "50949a4c78d56438cfaec0e91ef22bd13aac67ea5fc9642f60b450f5dc67bcfc",
+  "selected": [
+    "ArmChair_01",
+    "BarberShopChair_01",
+    "GothicCommode_01",
+    "GreenChair_01",
+    "Ottoman_01",
+    "SchoolChair_01",
+    "SchoolDesk_01",
+    "Sofa_01",
+    "adjustable_wrench",
+    "ammo_box",
+    "anthurium_botany_01",
+    "bench_vice_01"
+  ],
+  "assets": {
+    "ArmChair_01": {
+      "acquisition_status": "pass",
+      "acquisition_error": null,
+      "source_files": {
+        "gltf": {
+          "sha256": "91e39d5b35f36c8074b7b6432f6fd77f5f1a257c4d6af3924c0b263eb674286b",
+          "bytes": 2643
+        },
+        "bin": {
+          "sha256": "42a4206ea8bb3f7c3c1500ca3e408e084e8687cd3cc9cbf095b3344e215e0db6",
+          "bytes": 154012
+        }
+      },
+      "extraction_status": "pass",
+      "extraction_error": null,
+      "vertices": 3758,
+      "triangles": 5626,
+      "obj_sha256": "b1398d9d39b3f3c8ef5e19670b8a4a0a6368291dcbf9fc6553a38fc2be822dd0",
+      "topology_status": "fail"
+    },
+    "BarberShopChair_01": {
+      "acquisition_status": "pass",
+      "acquisition_error": null,
+      "source_files": {
+        "gltf": {
+          "sha256": "801bed991ab1d3f110ff8e7958fcfe8e60a96582cadb55dbada28e292a111f20",
+          "bytes": 2706
+        },
+        "bin": {
+          "sha256": "39ecebfef975af4e812134b7f056e243f6404ce60c4dc2e9dec30930802ea24b",
+          "bytes": 268464
+        }
+      },
+      "extraction_status": "pass",
+      "extraction_error": null,
+      "vertices": 7587,
+      "triangles": 4280,
+      "obj_sha256": "65564fcddb33b0d2fb6f71b904d3adb12a89ddf8bb2e55aeb3b3e185cdf0cb94",
+      "topology_status": "pass"
+    },
+    "GothicCommode_01": {
+      "acquisition_status": "pass",
+      "acquisition_error": null,
+      "source_files": {
+        "gltf": {
+          "sha256": "290602a9d999ddff0073288758e162fbfbb69834c0cd93e83f6691996e94d775",
+          "bytes": 7054
+        },
+        "bin": {
+          "sha256": "1a1d7b7840d7357a21a4825a10df00b7957355c21babced7864592593bd97293",
+          "bytes": 135224
+        }
+      },
+      "extraction_status": "pass",
+      "extraction_error": null,
+      "vertices": 3495,
+      "triangles": 3897,
+      "obj_sha256": "8147836d5128a188c11354dade3a48440ad662959391267890d7a2626b0b865e",
+      "topology_status": "pass"
+    },
+    "GreenChair_01": {
+      "acquisition_status": "pass",
+      "acquisition_error": null,
+      "source_files": {
+        "gltf": {
+          "sha256": "d1e4946ac99ab9e64c82d802fe5cd49d962750e34b8d284762b3fe2b00ba8a45",
+          "bytes": 2695
+        },
+        "bin": {
+          "sha256": "9070a41bcf38005997fe71a49e50b942b427ec05938413c9dc204df0b781e410",
+          "bytes": 119168
+        }
+      },
+      "extraction_status": "pass",
+      "extraction_error": null,
+      "vertices": 2934,
+      "triangles": 4213,
+      "obj_sha256": "bcecbc820dde2b3911b001bfe6580f9da1fd861be995f6a83f91778e40775b99",
+      "topology_status": "pass"
+    },
+    "Ottoman_01": {
+      "acquisition_status": "pass",
+      "acquisition_error": null,
+      "source_files": {
+        "gltf": {
+          "sha256": "cb515553924d7ca85b94807aba7d7d5110fafa0fedf7132573b105ac8b900584",
+          "bytes": 2656
+        },
+        "bin": {
+          "sha256": "ca62a1ee87a30c69142ff15f1bca216842448f57d5b3d64de1d627014b347117",
+          "bytes": 115200
+        }
+      },
+      "extraction_status": "pass",
+      "extraction_error": null,
+      "vertices": 2805,
+      "triangles": 4240,
+      "obj_sha256": "65195a57f52bda52b9bbc6e2be6a8b29d82b335fab8fb07860dc7e8b2eb4045c",
+      "topology_status": "pass"
+    },
+    "SchoolChair_01": {
+      "acquisition_status": "pass",
+      "acquisition_error": null,
+      "source_files": {
+        "gltf": {
+          "sha256": "1db6aca4bf379c2d568b2068492dcfcda15d764c0c3d98a970055af25b46281e",
+          "bytes": 2695
+        },
+        "bin": {
+          "sha256": "7d64d556ba88d3962778085b9a190f1adb0d84e667bca8ef032c0ae34b31a9fe",
+          "bytes": 134912
+        }
+      },
+      "extraction_status": "pass",
+      "extraction_error": null,
+      "vertices": 3265,
+      "triangles": 5072,
+      "obj_sha256": "7735c66f94d327deebe5006f58d633ee3c008f9b3681613597260267424dea26",
+      "topology_status": "pass"
+    },
+    "SchoolDesk_01": {
+      "acquisition_status": "pass",
+      "acquisition_error": null,
+      "source_files": {
+        "gltf": {
+          "sha256": "9d840b58a9e66ce9dc3d8d5396fb97cf954b12dc27adaf41b8cc78ae1a6404eb",
+          "bytes": 2686
+        },
+        "bin": {
+          "sha256": "80d0ece097fde9b1efe15a9babfb6bb1573d228bab6e02e3806cb5eca39c2c0c",
+          "bytes": 127564
+        }
+      },
+      "extraction_status": "pass",
+      "extraction_error": null,
+      "vertices": 3206,
+      "triangles": 4162,
+      "obj_sha256": "468856ac0310407ae9f7f3ca895fab0934f5b3f7d0014b3fd0d04d76acae1efb",
+      "topology_status": "fail"
+    },
+    "Sofa_01": {
+      "acquisition_status": "pass",
+      "acquisition_error": null,
+      "source_files": {
+        "gltf": {
+          "sha256": "dc9d331a24fc8994606ae5a283826cb28feb3166782f59d006d0f10cc92cc830",
+          "bytes": 2636
+        },
+        "bin": {
+          "sha256": "c8af86de6db09a6d49703e0e51cf8acafa23fb2ee945e66a48225dced3a154e1",
+          "bytes": 111264
+        }
+      },
+      "extraction_status": "pass",
+      "extraction_error": null,
+      "vertices": 2708,
+      "triangles": 4101,
+      "obj_sha256": "173db1e6618c901f8aff0b386bf3342b59f15e219293fd390f83b0332fd48490",
+      "topology_status": "pass"
+    },
+    "adjustable_wrench": {
+      "acquisition_status": "pass",
+      "acquisition_error": null,
+      "source_files": {
+        "gltf": {
+          "sha256": "1fc7df249bd4aa5f8cad48eb0b23381bad305b17a3095d06758d76ac1605fea1",
+          "bytes": 5659
+        },
+        "bin": {
+          "sha256": "6a61050c0eb32f4139c49168fe403f04d255e9ca9255bc293e4cd4f503bd5883",
+          "bytes": 189556
+        }
+      },
+      "extraction_status": "pass",
+      "extraction_error": null,
+      "vertices": 4913,
+      "triangles": 5390,
+      "obj_sha256": "f9c0c03df958d6816cc2dae8af42afab82927a3feda3592c3afe2bb0f6742de3",
+      "topology_status": "fail"
+    },
+    "ammo_box": {
+      "acquisition_status": "pass",
+      "acquisition_error": null,
+      "source_files": {
+        "gltf": {
+          "sha256": "05dd0a1f2a09d170c1274e7d28d001177920d5c325de6c7460f10d4f314b5638",
+          "bytes": 8802
+        },
+        "bin": {
+          "sha256": "7f7211c643fe5fc4e7ec033e644e4fdea18188e15bc55a27972b72e6ff7e1d03",
+          "bytes": 153588
+        }
+      },
+      "extraction_status": "pass",
+      "extraction_error": null,
+      "vertices": 3978,
+      "triangles": 4382,
+      "obj_sha256": "0e7884480190889cec8e4322636056ab75bdc1218efb81c9b3761072eac532ea",
+      "topology_status": "pass"
+    },
+    "anthurium_botany_01": {
+      "acquisition_status": "pass",
+      "acquisition_error": null,
+      "source_files": {
+        "gltf": {
+          "sha256": "6b3f6b8eda6cc0edfefd6a58f6758ef6538c35b2ca2a76189383f23b246dd8c6",
+          "bytes": 10675
+        },
+        "bin": {
+          "sha256": "6a23daf128e297ad99e984bec11bdea3c6eab64e52d07cbdc948ace5a05b2e25",
+          "bytes": 1744256
+        }
+      },
+      "extraction_status": "pass",
+      "extraction_error": null,
+      "vertices": 41917,
+      "triangles": 67152,
+      "obj_sha256": "7a947519bf90cb787a5260a357ac0afcac581597c5b62306fbf09e11f638710a",
+      "topology_status": "pass"
+    },
+    "bench_vice_01": {
+      "acquisition_status": "pass",
+      "acquisition_error": null,
+      "source_files": {
+        "gltf": {
+          "sha256": "52e61b473f1a7840ddbdabf024cca8dd32e07f694bd247e3a74e8ef5d9a101e2",
+          "bytes": 13222
+        },
+        "bin": {
+          "sha256": "47b80c649a7791a7f3ea95d3dca929506a8c2e89506d3982a1a3380dcd3333ee",
+          "bytes": 131404
+        }
+      },
+      "extraction_status": "fail",
+      "extraction_error": "ValueError: Skinned meshes require a skinning-aware extractor",
+      "vertices": null,
+      "triangles": null,
+      "obj_sha256": null,
+      "topology_status": null
+    }
+  }
+}

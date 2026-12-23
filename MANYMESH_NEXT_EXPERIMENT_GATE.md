@@ -1,5 +1,13 @@
 # ManyMesh experiment gates
 
+**Pre-registered fresh CC0 cohort result (2026-12-23).** Twelve fresh
+PolyHaven CC0 models selected by frozen metadata rule; 8 weld-audit passing;
+0/8 pass the asset gate (max GreenChair_01 3/7 sampled and continuous; oracle
+even-level ceiling matched), versus 4/8 required for clearance. Static
+exchange-knapsack candidate fails the pre-registered transfer gate on this
+cohort. See the
+[result](tools/mmtrain/FRESH_COHORT_RESULT_20261223.md).
+
 **Endpoint exchange-knapsack close-out (2026-12-22).** Consolidated status,
 positive development results (rounded_cube 7/7 sampled on the exposed even
 ladder with source-only span rule), closed hypotheses, metric-binding
