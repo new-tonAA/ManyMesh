@@ -1,4 +1,11 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-23 (latest). A stock-verified exchange variant (offline stock
+surface reference, feasible sampled-surface candidates, minimum actual 12-dir
+SSE) on the eight exposed fresh assets raises even-ladder sampled passes from 7
+to 9 (max 3/7 per asset) and does not clear the five-of-seven asset gate.
+Variant closed on this cohort. No candidate cleared. See the
+[stock-verified result](tools/mmtrain/ENDPOINT_FRESH_STOCK_VERIFIED_RESULT_20261223.md).
+
 Updated 2026-12-23 (latest). A pre-registered fresh PolyHaven CC0 cohort
 (12 models, 8 weld-audit passing, disjoint by slug from prior pools) gives 0 of
 8 assets passing the frozen sampled-binding gate (max GreenChair_01 3/7;

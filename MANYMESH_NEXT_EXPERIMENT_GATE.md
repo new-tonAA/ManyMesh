@@ -1,5 +1,12 @@
 # ManyMesh experiment gates
 
+**Stock-verified exchange development test (2026-12-23).** Using stock as an
+offline surface reference raises even-ladder sampled passes from 7 to 9 across
+the eight exposed fresh assets (Ottoman_01 and SchoolChair_01 to 2/7) but
+leaves 0/7 assets passing the five-of-seven threshold. Variant closed on this
+cohort. See the
+[result](tools/mmtrain/ENDPOINT_FRESH_STOCK_VERIFIED_RESULT_20261223.md).
+
 **Pre-registered fresh CC0 cohort result (2026-12-23).** Twelve fresh
 PolyHaven CC0 models selected by frozen metadata rule; 8 weld-audit passing;
 0/8 pass the asset gate (max GreenChair_01 3/7 sampled and continuous; oracle

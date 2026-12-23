@@ -1,0 +1,654 @@
+{
+  "rule": "even-level ladder, stock-verified subset, min actual 12-dir SSE",
+  "assets": {
+    "ArmChair_01": {
+      "scored": false
+    },
+    "BarberShopChair_01": {
+      "scored": true,
+      "sourceFaces": 4280,
+      "eligibleConfigs": 3,
+      "evenSampledPasses": 0,
+      "evenContinuousPasses": 0,
+      "assetPass": false,
+      "budgets": {
+        "2": {
+          "pair": null,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "4": {
+          "pair": "3-5",
+          "span": 2,
+          "targetFaces": 3752,
+          "stockVerifiedFeasible": 0,
+          "chosenWeight": 0.005,
+          "iso12": 983300.0,
+          "pooledSSEChangePercent": -17.114376951712217,
+          "wins": 4,
+          "imageChecks": true,
+          "sampledDistance": false,
+          "sampledNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "6": {
+          "pair": null,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "8": {
+          "pair": null,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "10": {
+          "pair": null,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "12": {
+          "pair": null,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "14": {
+          "pair": null,
+          "passSampled": false,
+          "passContinuous": false
+        }
+      }
+    },
+    "GothicCommode_01": {
+      "scored": true,
+      "sourceFaces": 3897,
+      "eligibleConfigs": 11,
+      "evenSampledPasses": 0,
+      "evenContinuousPasses": 1,
+      "assetPass": false,
+      "budgets": {
+        "2": {
+          "pair": "1-3",
+          "span": 2,
+          "targetFaces": 3657,
+          "stockVerifiedFeasible": 0,
+          "chosenWeight": 0.01,
+          "iso12": 50622.0,
+          "pooledSSEChangePercent": 107.86614515428076,
+          "wins": 4,
+          "imageChecks": false,
+          "sampledDistance": false,
+          "sampledNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "4": {
+          "pair": "3-5",
+          "span": 2,
+          "targetFaces": 3405,
+          "stockVerifiedFeasible": 0,
+          "chosenWeight": 0.01,
+          "iso12": 178894.0,
+          "pooledSSEChangePercent": 8.054752551083439,
+          "wins": 2,
+          "imageChecks": false,
+          "sampledDistance": true,
+          "sampledNormal": false,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "6": {
+          "pair": "4-8",
+          "span": 4,
+          "targetFaces": 3177,
+          "stockVerifiedFeasible": 0,
+          "chosenWeight": 0.005,
+          "iso12": 281646.0,
+          "pooledSSEChangePercent": -31.322948498173957,
+          "wins": 5,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": false,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "8": {
+          "pair": "7-9",
+          "span": 2,
+          "targetFaces": 2937,
+          "stockVerifiedFeasible": 0,
+          "chosenWeight": 0.01,
+          "iso12": 780444.0,
+          "pooledSSEChangePercent": -8.082649085448068,
+          "wins": 5,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": false,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "10": {
+          "pair": null,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "12": {
+          "pair": null,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "14": {
+          "pair": "13-15",
+          "span": 2,
+          "targetFaces": 2217,
+          "stockVerifiedFeasible": 0,
+          "chosenWeight": 0.01,
+          "iso12": 7515546.0,
+          "pooledSSEChangePercent": -12.023509046201369,
+          "wins": 6,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": false,
+          "passSampled": false,
+          "passContinuous": true
+        }
+      }
+    },
+    "GreenChair_01": {
+      "scored": true,
+      "sourceFaces": 4213,
+      "eligibleConfigs": 14,
+      "evenSampledPasses": 3,
+      "evenContinuousPasses": 2,
+      "assetPass": false,
+      "budgets": {
+        "2": {
+          "pair": "1-3",
+          "span": 2,
+          "targetFaces": 3953,
+          "stockVerifiedFeasible": 0,
+          "chosenWeight": 0.01,
+          "iso12": 5034.0,
+          "pooledSSEChangePercent": -49.13647138503217,
+          "wins": 5,
+          "imageChecks": true,
+          "sampledDistance": false,
+          "sampledNormal": false,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "4": {
+          "pair": "2-6",
+          "span": 4,
+          "targetFaces": 3693,
+          "stockVerifiedFeasible": 6,
+          "chosenWeight": 0.0,
+          "iso12": 17538.0,
+          "pooledSSEChangePercent": 57.141425026941675,
+          "wins": 4,
+          "imageChecks": false,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "6": {
+          "pair": "5-7",
+          "span": 2,
+          "targetFaces": 3433,
+          "stockVerifiedFeasible": 0,
+          "chosenWeight": 0.01,
+          "iso12": 519940.0,
+          "pooledSSEChangePercent": -15.98081257903128,
+          "wins": 6,
+          "imageChecks": true,
+          "sampledDistance": false,
+          "sampledNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "8": {
+          "pair": "7-9",
+          "span": 2,
+          "targetFaces": 3173,
+          "stockVerifiedFeasible": 4,
+          "chosenWeight": 0.0,
+          "iso12": 1666014.0,
+          "pooledSSEChangePercent": -46.675572228657146,
+          "wins": 8,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "passSampled": true,
+          "passContinuous": true
+        },
+        "10": {
+          "pair": "9-11",
+          "span": 2,
+          "targetFaces": 2913,
+          "stockVerifiedFeasible": 3,
+          "chosenWeight": 0.0,
+          "iso12": 5201520.0,
+          "pooledSSEChangePercent": -11.154811126927214,
+          "wins": 6,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "passSampled": true,
+          "passContinuous": true
+        },
+        "12": {
+          "pair": "11-13",
+          "span": 2,
+          "targetFaces": 2653,
+          "stockVerifiedFeasible": 1,
+          "chosenWeight": 0.0,
+          "iso12": 10789950.0,
+          "pooledSSEChangePercent": -15.780632532491282,
+          "wins": 6,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "passSampled": true,
+          "passContinuous": false
+        },
+        "14": {
+          "pair": null,
+          "passSampled": false,
+          "passContinuous": false
+        }
+      }
+    },
+    "Ottoman_01": {
+      "scored": true,
+      "sourceFaces": 4240,
+      "eligibleConfigs": 20,
+      "evenSampledPasses": 2,
+      "evenContinuousPasses": 2,
+      "assetPass": false,
+      "budgets": {
+        "2": {
+          "pair": "1-3",
+          "span": 2,
+          "targetFaces": 3976,
+          "stockVerifiedFeasible": 0,
+          "chosenWeight": 0.01,
+          "iso12": 12118.0,
+          "pooledSSEChangePercent": -41.59549449189256,
+          "wins": 7,
+          "imageChecks": true,
+          "sampledDistance": false,
+          "sampledNormal": true,
+          "passSampled": false,
+          "passContinuous": true
+        },
+        "4": {
+          "pair": "3-5",
+          "span": 2,
+          "targetFaces": 3712,
+          "stockVerifiedFeasible": 5,
+          "chosenWeight": 0.005,
+          "iso12": 215844.0,
+          "pooledSSEChangePercent": -79.22748046587056,
+          "wins": 6,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "passSampled": true,
+          "passContinuous": false
+        },
+        "6": {
+          "pair": "4-8",
+          "span": 4,
+          "targetFaces": 3448,
+          "stockVerifiedFeasible": 0,
+          "chosenWeight": 0.01,
+          "iso12": 394416.0,
+          "pooledSSEChangePercent": 1.1131230192167152,
+          "wins": 4,
+          "imageChecks": false,
+          "sampledDistance": false,
+          "sampledNormal": false,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "8": {
+          "pair": "7-9",
+          "span": 2,
+          "targetFaces": 3182,
+          "stockVerifiedFeasible": 1,
+          "chosenWeight": 0.0,
+          "iso12": 1132212.0,
+          "pooledSSEChangePercent": -5.741498047767337,
+          "wins": 7,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "passSampled": true,
+          "passContinuous": true
+        },
+        "10": {
+          "pair": "8-12",
+          "span": 4,
+          "targetFaces": 2920,
+          "stockVerifiedFeasible": 0,
+          "chosenWeight": 0.005,
+          "iso12": 1769958.0,
+          "pooledSSEChangePercent": -3.9831634544492687,
+          "wins": 5,
+          "imageChecks": false,
+          "sampledDistance": false,
+          "sampledNormal": false,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "12": {
+          "pair": "10-14",
+          "span": 4,
+          "targetFaces": 2656,
+          "stockVerifiedFeasible": 1,
+          "chosenWeight": 0.0,
+          "iso12": 3153692.0,
+          "pooledSSEChangePercent": 6.175964795920393,
+          "wins": 2,
+          "imageChecks": false,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "14": {
+          "pair": null,
+          "passSampled": false,
+          "passContinuous": false
+        }
+      }
+    },
+    "SchoolChair_01": {
+      "scored": true,
+      "sourceFaces": 5072,
+      "eligibleConfigs": 9,
+      "evenSampledPasses": 2,
+      "evenContinuousPasses": 0,
+      "assetPass": false,
+      "budgets": {
+        "2": {
+          "pair": "1-3",
+          "span": 2,
+          "targetFaces": 4756,
+          "stockVerifiedFeasible": 2,
+          "chosenWeight": 0.0,
+          "iso12": 7248.0,
+          "pooledSSEChangePercent": -23.99422002322966,
+          "wins": 8,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "passSampled": true,
+          "passContinuous": false
+        },
+        "4": {
+          "pair": "3-5",
+          "span": 2,
+          "targetFaces": 4440,
+          "stockVerifiedFeasible": 5,
+          "chosenWeight": 0.005,
+          "iso12": 234268.0,
+          "pooledSSEChangePercent": -10.874399000542638,
+          "wins": 6,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "passSampled": true,
+          "passContinuous": false
+        },
+        "6": {
+          "pair": null,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "8": {
+          "pair": "7-9",
+          "span": 2,
+          "targetFaces": 3808,
+          "stockVerifiedFeasible": 1,
+          "chosenWeight": 0.3,
+          "iso12": 5049334.0,
+          "pooledSSEChangePercent": -6.456613886710983,
+          "wins": 6,
+          "imageChecks": false,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "10": {
+          "pair": null,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "12": {
+          "pair": null,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "14": {
+          "pair": "13-15",
+          "span": 2,
+          "targetFaces": 2858,
+          "stockVerifiedFeasible": 2,
+          "chosenWeight": 0.03,
+          "iso12": 16607834.0,
+          "pooledSSEChangePercent": -4.237411398233462,
+          "wins": 5,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        }
+      }
+    },
+    "SchoolDesk_01": {
+      "scored": false
+    },
+    "Sofa_01": {
+      "scored": true,
+      "sourceFaces": 4101,
+      "eligibleConfigs": 21,
+      "evenSampledPasses": 2,
+      "evenContinuousPasses": 2,
+      "assetPass": false,
+      "budgets": {
+        "2": {
+          "pair": "0-4",
+          "span": 4,
+          "targetFaces": 3845,
+          "stockVerifiedFeasible": 0,
+          "chosenWeight": 0.01,
+          "iso12": 166186.0,
+          "pooledSSEChangePercent": 15.111625534586253,
+          "wins": 6,
+          "imageChecks": true,
+          "sampledDistance": false,
+          "sampledNormal": false,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "4": {
+          "pair": null,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "6": {
+          "pair": "5-7",
+          "span": 2,
+          "targetFaces": 3333,
+          "stockVerifiedFeasible": 1,
+          "chosenWeight": 0.01,
+          "iso12": 2764274.0,
+          "pooledSSEChangePercent": -7.209410882198867,
+          "wins": 7,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "passSampled": true,
+          "passContinuous": true
+        },
+        "8": {
+          "pair": "6-10",
+          "span": 4,
+          "targetFaces": 3077,
+          "stockVerifiedFeasible": 0,
+          "chosenWeight": 0.005,
+          "iso12": 3996306.0,
+          "pooledSSEChangePercent": -16.220067209168676,
+          "wins": 5,
+          "imageChecks": true,
+          "sampledDistance": false,
+          "sampledNormal": false,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "10": {
+          "pair": "8-12",
+          "span": 4,
+          "targetFaces": 2821,
+          "stockVerifiedFeasible": 4,
+          "chosenWeight": 0.0,
+          "iso12": 7035422.0,
+          "pooledSSEChangePercent": -32.27526515236451,
+          "wins": 8,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "passSampled": true,
+          "passContinuous": true
+        },
+        "12": {
+          "pair": "10-14",
+          "span": 4,
+          "targetFaces": 2565,
+          "stockVerifiedFeasible": 0,
+          "chosenWeight": 0.0,
+          "iso12": 12201588.0,
+          "pooledSSEChangePercent": -6.756460608031318,
+          "wins": 7,
+          "imageChecks": true,
+          "sampledDistance": false,
+          "sampledNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "14": {
+          "pair": "13-15",
+          "span": 2,
+          "targetFaces": 2309,
+          "stockVerifiedFeasible": 1,
+          "chosenWeight": 0.3,
+          "iso12": 17654258.0,
+          "pooledSSEChangePercent": -2.9338304805197453,
+          "wins": 6,
+          "imageChecks": true,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        }
+      }
+    },
+    "adjustable_wrench": {
+      "scored": false
+    },
+    "ammo_box": {
+      "scored": true,
+      "sourceFaces": 4382,
+      "eligibleConfigs": 8,
+      "evenSampledPasses": 0,
+      "evenContinuousPasses": 0,
+      "assetPass": false,
+      "budgets": {
+        "2": {
+          "pair": null,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "4": {
+          "pair": null,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "6": {
+          "pair": null,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "8": {
+          "pair": "7-9",
+          "span": 2,
+          "targetFaces": 3294,
+          "stockVerifiedFeasible": 0,
+          "chosenWeight": 0.01,
+          "iso12": 845980.0,
+          "pooledSSEChangePercent": -13.78138663335416,
+          "wins": 7,
+          "imageChecks": true,
+          "sampledDistance": false,
+          "sampledNormal": false,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "10": {
+          "pair": "9-11",
+          "span": 2,
+          "targetFaces": 3022,
+          "stockVerifiedFeasible": 2,
+          "chosenWeight": 0.01,
+          "iso12": 1072176.0,
+          "pooledSSEChangePercent": 5.9414779302364025,
+          "wins": 2,
+          "imageChecks": false,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "12": {
+          "pair": null,
+          "passSampled": false,
+          "passContinuous": false
+        },
+        "14": {
+          "pair": "13-15",
+          "span": 2,
+          "targetFaces": 2476,
+          "stockVerifiedFeasible": 7,
+          "chosenWeight": 0.0,
+          "iso12": 2138804.0,
+          "pooledSSEChangePercent": -0.6983552837739779,
+          "wins": 5,
+          "imageChecks": false,
+          "sampledDistance": true,
+          "sampledNormal": true,
+          "passSampled": false,
+          "passContinuous": false
+        }
+      }
+    },
+    "anthurium_botany_01": {
+      "scored": true,
+      "sourceFaces": 67152,
+      "eligibleConfigs": 0,
+      "evenSampledPasses": 0,
+      "evenContinuousPasses": 0,
+      "assetPass": false
+    },
+    "bench_vice_01": {
+      "scored": false
+    }
+  },
+  "summary": {
+    "scored_assets": 7,
+    "assetPasses": 0
+  }
+}

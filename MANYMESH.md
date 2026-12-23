@@ -1,5 +1,16 @@
 ﻿# ManyMesh Research Status
 
+**Stock-verified exchange development test (2026-12-23).** On the eight
+weld-audit-passing fresh PolyHaven assets (already exposed), a variant that
+uses the offline same-face meshopt stock as a build-time surface reference and
+keeps only candidates whose sampled surface statistics are no worse than stock
+gives 36 of 86 eligible configurations with a feasible candidate (16 of 36
+chosen configs pass the sampled gate). Even-ladder sampled passes rise from 7
+to 9 across assets (Ottoman_01 and SchoolChair_01 1 -> 2), but no asset reaches
+the five-of-seven threshold; the variant is closed as a rescue of the static
+exchange line on this cohort. See the
+[result](tools/mmtrain/ENDPOINT_FRESH_STOCK_VERIFIED_RESULT_20261223.md).
+
 **Pre-registered fresh CC0 cohort result (2026-12-23).** A protocol frozen
 before acquisition selected 12 fresh PolyHaven CC0 models (metadata-only rule
 from 376 unexposed fresh models). Four failed extraction/weld/audit; eight
