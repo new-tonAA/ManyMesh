@@ -1,5 +1,17 @@
 ﻿# ManyMesh Research Status
 
+**Endpoint exchange-knapsack close-out (2026-12-22).** Consolidates the day's
+positive findings (rounded_cube even-ladder 7/7 sampled gate with source-only
+span rule on an exposed fixture; Monkey 5/5 sampled; Lucy top stages 7/8 and
+6/8 views; max-sampled-normal span rule matching oracle on 4/5 assets; sector
+and positive-only group rules; theory note), negative results and closed
+hypotheses (22-asset welded cohort 76/95 eligible budgets, 8 sampled / 17
+continuous / 6 both passes, max 2 per asset; selector variants and resolution/
+linearization explanations closed; metric disagreement), and the proposed
+pre-registered gate on a fresh licensed cohort that would clear or close the
+candidate. Candidate not cleared. See the
+[close-out](tools/mmtrain/ENDPOINT_CLOSEOUT_20261222.md).
+
 **Repo-fixture bracket scan and source-only span rules (2026-12-22).** Across
 five assets (croissant, sweet_potato, crowbar_01, rounded_cube, torus), oracle
 sampled-pass target ceilings are 6, 2, 3, 8 and 3 of 15 targets; the source-only

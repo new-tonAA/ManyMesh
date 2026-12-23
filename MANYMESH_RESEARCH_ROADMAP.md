@@ -1,4 +1,11 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-22 (latest). An endpoint exchange-knapsack close-out
+consolidates the day's positive development results, closed hypotheses,
+cohort and oracle-ceiling data, metric-binding disagreement, and the
+pre-registered gate on a fresh licensed cohort. Candidate not cleared; goal
+not established. See the
+[close-out](tools/mmtrain/ENDPOINT_CLOSEOUT_20261222.md).
+
 Updated 2026-12-22 (latest). A five-asset span-2/4 bracket scan (adding torus
 and rounded_cube) shows oracle sampled-pass ceilings of 6, 2, 3, 8 and 3 of 15
 targets; a source-only max-sampled-normal span rule matches the oracle on 4/5

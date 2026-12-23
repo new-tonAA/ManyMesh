@@ -1,5 +1,14 @@
 # ManyMesh experiment gates
 
+**Endpoint exchange-knapsack close-out (2026-12-22).** Consolidated status,
+positive development results (rounded_cube 7/7 sampled on the exposed even
+ladder with source-only span rule), closed hypotheses, metric-binding
+disagreement, and the pre-registered gate on a fresh licensed cohort (even
+ladder, max-sampled-normal span rule, sampled binding metric, >=4/5 budgets,
+baselines and complete costs) that would clear or close the candidate.
+Candidate not cleared. See the
+[close-out](tools/mmtrain/ENDPOINT_CLOSEOUT_20261222.md).
+
 **Repo-fixture bracket scan and span rules (2026-12-22).** On rounded_cube the
 even-level seven-budget ladder with the source-only max-sampled-normal span
 rule passes the sampled gate 7/7 (continuous 2/7); the same rule recovers the
