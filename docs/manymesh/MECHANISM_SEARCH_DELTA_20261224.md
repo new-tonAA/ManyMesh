@@ -19,6 +19,20 @@ contracts.
 | *Love Handles: Decimation for Deformation Handles with Compact Support and Low Memory Footprints*, arXiv 2026-08-18 | Decimates deformation-handle sets for reduced-order elastodynamics without altering input geometry. | Different task (simulation ROM); no raster image, geometry-simplification, or cost claim applies. |
 | FEM/spline coarsening hits: *Analysis-aware interface coarsening ... equilibrated flux estimator* (2026-07-13) and *Algebraic coarsening of hierarchical splines with guaranteed error control* (2026-11-11) | A posteriori error estimates and guaranteed-error coarsening in numerical discretizations. | Adjacent guaranteed-error coarsening; neither targets rendered images or legal triangle cluster-DAG cuts. Generic certified coarsening is established, and 2026 Hausdorff-bounded QEM (PQ-Free HD) already occupies the geometric-bound space. |
 
+## Bounded external-index scan (2026-12-24)
+
+DBLP's public API returned a bot-check page instead of JSON, so it was not
+usable in this pass. OpenAlex 2025-2026 queries for `mesh simplification`,
+`level of detail mesh rendering`, and `meshlet` returned mainly QEM variants,
+application-domain simplifiers, and learning-based surveys. The relevant
+graphics hits already in the repository screens are Appearance-Preserving Scene
+Aggregation (TOG 2025), VertexRegen (ICCV 2025), UltraMeshRenderer (TOG 2025),
+ReSTIR LOD (SIGGRAPH 2026), Fast Voxelization/LoD for microgeometry, and
+Alfrink/Rossmann clustered simplification; the remaining hits were QEM
+applications, building/terrain/hex meshes, or adjacent representations. No new
+admissible mechanism was identified; this is a bounded index check, not a
+systematic review.
+
 ## Duplicate preflight of considered directions
 
 ### 1. Locked-fraction-minimizing hierarchy construction

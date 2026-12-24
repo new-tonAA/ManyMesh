@@ -1,10 +1,24 @@
 ﻿# ManyMesh Research Status
 
+**Raster-quad-cost simplification prototype (2026-12-24).** The exact
+Steiner/Crofton expected-quad formula `E[quads] = 1 + A/(2q^2) + P/(2q)`
+(view/roll average) and the isoperimetric bound `E_total >= sqrt(3 sqrt(3) F S)`
+were verified numerically (2D max error `0.0189`; 3D Monte Carlo error `0.0030`
+against SE `0.0041`). On exposed torus 1,152 -> 768, QEM already has
+`edgeGap 1.0844`; RQC (`lambda 0.25`) reached `1.0315` and reduced projected
+quads by `3.30%` vs QEM / `4.65%` vs meshopt, but lost `1.751 dB` PSNR with
+XOR/normal regression. Tangential relaxation reduced quads `3.47%` but lost
+`10.410 dB`; the Dirichlet control shrank the surface (PSNR `10.99 dB`). Closed
+without tuning; formula retained as an analytic note. See the
+[candidate card](tools/mmtrain/RASTER_QUAD_COST_SIMPLIFICATION_CANDIDATE_CARD_20261224.md)
+and [result](tools/mmtrain/RASTER_QUAD_COST_SIMPLIFICATION_RESULT_20261224.md).
+
 **Equal-budget zero-sum cycle exchange preflight (2026-12-24).** On exposed
 torus (`1,152 -> 768` faces), 12 deterministic meshopt v1.3 input permutations
 gave distinct exact-768 meshes (345-415 changed faces), but only 2/12 pairs
-decomposed into valid rim-matching sector groups (10/12 had failed disks and/or
->128-face peaks). Across 11 valid zero-saving groups and 306 zero-sum pairs,
+decomposed without sector-rim failures or >128-face peaks under `valid_group`
+(2 individual groups sector-rescued; 10/12 pairs remained ineligible). Across
+11 valid zero-saving groups and 306 zero-sum pairs,
 all 40 tested smallest swaps were legal; only 2 were continuous-surface
 non-inferior. Static 8-view pooled SSE changes were `+0.033%` and `-0.009%`
 (the latter with per-view regressions up to `+1.43%`); the per-view oracle was

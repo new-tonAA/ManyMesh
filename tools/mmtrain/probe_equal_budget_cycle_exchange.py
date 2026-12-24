@@ -14,12 +14,13 @@ import probe_endpoint_refinement as pe
 import score_endpoint_refinement as score
 from audit_endpoint_surface import Surface, directed
 from probe_endpoint_second_asset import DIAGONALS, camera, read_obj
+from probe_endpoint_fans import valid_group
 from probe_refinement_support import require, sha256
 
 ROOT = HERE.parents[1]
 OUT = ROOT / "out"
 ASSET = ROOT / "assets/models/torus/torus.obj"
-RESULT = OUT / "equal-budget-cycle-exchange-v2-20261224.json"
+RESULT = OUT / "equal-budget-cycle-exchange-v3-20261224.json"
 TARGET = 768
 FACE_SEEDS = tuple(range(1, 9))
 VERTEX_SEEDS = tuple(range(101, 105))
@@ -88,7 +89,8 @@ def main():
         variants=[],
         swaps=[],
         totals=dict(variants=0, distinct=0, eligiblePairs=0, failedPairs=0,
-                    zeroSavingValid=0, zeroSumPairs=0, testedSwaps=0,
+                    strictEligiblePairs=0, sectorRescued=0, zeroSavingValid=0,
+                    zeroSumPairs=0, testedSwaps=0,
                     legalSwaps=0, geometryNonInferior=0, imageImproved=0,
                     jointPass=0),
     )
@@ -117,17 +119,25 @@ def main():
         analysis = pe.analyze(ref_set, alt_set)
         entry.update(analysis)
         entry["edgePeak"] = edge_peak
-        report["totals"]["eligiblePairs"] += int(analysis["eligible"])
-        report["totals"]["failedPairs"] += int(not analysis["eligible"])
-        zero_saving, positive, negative, invalid = [], [], [], 0
+        report["totals"]["strictEligiblePairs"] += int(analysis["eligible"])
+        zero_saving, positive, negative = [], [], []
+        rim_failed = over128 = strict_failed = rescued = 0
         for a, b in parts:
             saving = len(a) - len(b)
             da, db = pe.disk(a), pe.disk(b)
-            valid = (da is not None and db is not None and da == db and
-                     max(len(a), len(b)) <= 128)
-            if not valid:
-                invalid += 1
-            elif saving == 0:
+            strict_ok = bool(da is not None and db is not None and da == db)
+            sector_ok = bool(valid_group(a, b))
+            if not strict_ok:
+                strict_failed += 1
+            if sector_ok and not strict_ok:
+                rescued += 1
+            if not sector_ok:
+                rim_failed += 1
+                continue
+            if max(len(a), len(b)) > 128:
+                over128 += 1
+                continue
+            if saving == 0:
                 zero_saving.append((a, b))
                 report["totals"]["zeroSavingValid"] += 1
             elif saving > 0:
@@ -136,14 +146,22 @@ def main():
                 negative.append((saving, a, b))
         pair_count = sum(1 for sp, _, _ in positive for sn, _, _ in negative if sp + sn == 0)
         entry.update(zeroSaving=len(zero_saving), positiveGroups=len(positive),
-                     negativeGroups=len(negative), invalidGroups=invalid,
+                     negativeGroups=len(negative), strictFailed=strict_failed,
+                     rimFailed=rim_failed, over128Groups=over128,
+                     sectorRescued=rescued, sectorEligible=bool(
+                         rim_failed == 0 and over128 == 0),
                      zeroSumPairs=pair_count)
+        entry["strictEligible"] = bool(analysis["eligible"])
+        entry["eligible"] = entry["sectorEligible"]
+        report["totals"]["eligiblePairs"] += int(entry["sectorEligible"])
+        report["totals"]["failedPairs"] += int(not entry["sectorEligible"])
+        report["totals"]["sectorRescued"] += rescued
         report["totals"]["zeroSumPairs"] += pair_count
         alt_groups.append((entry, zero_saving, positive, negative))
         report["variants"].append(entry)
         print(label, "distinct", distinct, "changed", changed, "groups", analysis["groups"],
-              "failedDisks", analysis["failedDisks"], "zeroSaving", len(zero_saving),
-              "zeroSumPairs", pair_count, flush=True)
+              "rimFailed", rim_failed, "over128", over128, "rescued", rescued,
+              "zeroSaving", len(zero_saving), "zeroSumPairs", pair_count, flush=True)
 
     candidates = []
     for entry, zero_saving, positive, negative in alt_groups:

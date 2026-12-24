@@ -1,7 +1,15 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-24 (raster-quad simplification). The Steiner/Crofton expected
+quad formula and isoperimetric edge bound were verified; on exposed torus
+1,152 -> 768 RQC reduced projected quads 3.30% vs QEM / 4.65% vs meshopt but
+lost 1.75 dB PSNR (tangential control -10.41 dB), failing the frozen gate;
+closed without tuning. See
+[candidate card](tools/mmtrain/RASTER_QUAD_COST_SIMPLIFICATION_CANDIDATE_CARD_20261224.md)
+and [result](tools/mmtrain/RASTER_QUAD_COST_SIMPLIFICATION_RESULT_20261224.md).
 Updated 2026-12-24 (equal-budget cycle exchange). EBCE was screened on exposed
 torus 1,152 to 768 faces: 12 deterministic meshopt v1.3 permutations were
-distinct, but only 2/12 pairs passed rim-matching sector decomposition, only
+distinct, but only 2/12 pairs passed sector-normalized `valid_group` rim
+decomposition (2 groups sector-rescued), only
 2/40 tested legal zero-sum swaps were continuous-surface non-inferior, and the
 per-view oracle was `-0.23%` pooled SSE (4/8 views) with no static non-regressing
 8-view gain. Closed without tuning. See the

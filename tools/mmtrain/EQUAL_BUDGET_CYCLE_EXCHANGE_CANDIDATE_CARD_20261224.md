@@ -2,8 +2,9 @@
 
 Status: **closed at structural preflight on the exposed torus (2026-12-24).**
 See [result](EQUAL_BUDGET_CYCLE_EXCHANGE_RESULT_20261224.md). Only 2 of 12
-equal-budget permutation pairs decomposed without failed disks/over-cap peaks,
-and the per-view oracle gain over two geometry-noninferior swaps was `-0.23%`
+equal-budget permutation pairs decomposed without sector-rim failures/over-cap
+peaks under `valid_group` (2 individual groups sector-rescued), and the
+per-view oracle gain over two geometry-noninferior swaps was `-0.23%`
 pooled SSE with no static non-regressing 8-view gain; do not tune seeds, caps,
 or simplifier choices. This card follows the 2026-12-31 endpoint-exchange
 findings: the

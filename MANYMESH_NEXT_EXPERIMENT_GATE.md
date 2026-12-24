@@ -1,9 +1,20 @@
 # ManyMesh experiment gates
 
+**Raster-quad-cost simplification gate (2026-12-24).** Formula verification
+passed (2D max error `0.0189`, 3D Monte Carlo `0.0030` vs SE `0.0041`), but on
+exposed torus 1,152 -> 768 RQC (`lambda 0.25`) gave only `3.30%` projected-quad
+reduction vs QEM (`4.65%` vs meshopt) with `-1.751 dB` PSNR and XOR/normal
+regressions; tangential relaxation gave `3.47%` quad reduction with `-10.410 dB`
+PSNR. The frozen `>=5%` quad / `-0.25 dB` PSNR gate fails; closed without
+tuning. See the
+[candidate card](tools/mmtrain/RASTER_QUAD_COST_SIMPLIFICATION_CANDIDATE_CARD_20261224.md)
+and [result](tools/mmtrain/RASTER_QUAD_COST_SIMPLIFICATION_RESULT_20261224.md).
+
 **Equal-budget zero-sum cycle exchange gate (2026-12-24).** On exposed torus
 1,152 to 768 faces, 12 deterministic position-only meshopt v1.3 permutations
-were distinct (345-415 changed faces), but only 2/12 pairs passed the sector-
-disk/rim/peak<=128 decomposition; 10/12 had failed disks or over-cap peaks.
+were distinct (345-415 changed faces), but only 2/12 pairs passed the
+sector-normalized `valid_group` rim and peak<=128 decomposition (2 groups
+sector-rescued; 10/12 pairs stayed ineligible).
 The 40 smallest of 11 zero-saving groups and 306 zero-sum pairs were all legal
 at exact 768 faces, but only 2 were continuous-surface non-inferior. Static
 8-view pooled SSE was `+0.033%` / `-0.009%` (the latter regressing 3 views up to
