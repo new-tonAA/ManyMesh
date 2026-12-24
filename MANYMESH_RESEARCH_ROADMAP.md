@@ -1,4 +1,18 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-24 (footprint distance policy). Three assets show far/near
+face ratios 0.50/0.125/0.339; median footprint `A_px/F_min` is asset-dependent
+(1.12/0.113/2.87 px^2), so the policy scales a calibrated reference budget by
+projected area rather than using a universal constant. High-res torus tiny SR
+beats bicubic/FSR1 by up to `+2.18/+3.33 dB` but stays below native at 288
+faces and fails cross-asset on Monkey. See the
+[policy](tools/mmtrain/FOOTPRINT_ADAPTIVE_DISTANCE_SR_POLICY_20261224.md) and
+[rounded_cube result](tools/mmtrain/FOOTPRINT_ADAPTIVE_DISTANCE_SR_ROUNDED_CUBE_RESULT_20261224.md).
+Updated 2026-12-24 (high-res torus tiny SR). At `32x32 -> 64x64` on exposed
+torus, the locally trained 3,060-param 2x network beats bicubic by `+1.99 dB`
+and FSR1 CPU transcription by `+3.21 dB` on source, and by `+2.18` / `+3.33 dB`
+at 288 faces (still `1.36 dB` below native). CPU inference is `8.86 ms` per
+360p frame on 4 threads; training `12.77 s`. See the
+[result](tools/mmtrain/FOOTPRINT_ADAPTIVE_DISTANCE_SR_HIGHRES_RESULT_20261224.md).
 Updated 2026-12-24 (Monkey second-asset footprint/SR). On exposed Monkey
 15,744 faces, footprint scaling is quantitative: projected areas
 27.5/111.4/249.4/443.9 px^2 map to min budgets 492/984/1968/3936 at threshold

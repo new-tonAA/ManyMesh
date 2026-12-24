@@ -1,5 +1,31 @@
 ﻿# ManyMesh Research Status
 
+**Footprint distance LOD + tiny SR policy and third-asset check (2026-12-24).**
+Three exposed assets confirm footprint scaling: median `A_px/F_min` is `1.12`
+px^2 on torus, `0.113` on Monkey (range 0.056-0.127), and `2.87` on
+rounded_cube (range 1.14-6.13). Far/near face ratios are `0.50`, `0.125`, and
+`0.339`; rounded_cube's near end is non-monotone (`150` at scale 0.75 vs `112`
+at 1.0) due to discrete budgets and 1-spp aliasing. The policy should calibrate
+a reference budget `F_ref` per asset and scale with projected area, not assume
+a universal footprint constant. High-res torus tiny SR still leads bicubic/FSR1
+(`+1.99/+3.21 dB` source; `+2.18/+3.33 dB` at 288 faces) but remains `1.36 dB`
+below native and fails cross-asset on Monkey. See the
+[policy](tools/mmtrain/FOOTPRINT_ADAPTIVE_DISTANCE_SR_POLICY_20261224.md),
+[rounded_cube result](tools/mmtrain/FOOTPRINT_ADAPTIVE_DISTANCE_SR_ROUNDED_CUBE_RESULT_20261224.md),
+and [high-res result](tools/mmtrain/FOOTPRINT_ADAPTIVE_DISTANCE_SR_HIGHRES_RESULT_20261224.md).
+
+**Higher-resolution near-field tiny SR on torus (2026-12-24).** On exposed
+torus with smooth CPU rendering (`32x32 -> 64x64`, 16 directions, 12 train / 4
+val), a 3,060-parameter locally trained 2x SR network gains `+1.993 dB` over
+bicubic and `+3.208 dB` over the repository FSR1 CPU transcription on pure
+source (`30.108` vs `28.115` vs `26.899 dB`; SSIM `0.9789`, XOR `0.0134`). At
+288 QEM faces it gains `+2.183` / `+3.326 dB` over bicubic / FSR1
+(`29.705` vs `31.064 dB` native), and at 72 faces `+0.191` / `+0.815 dB`.
+CPU inference is `0.82 ms` for `32->64` and `8.86 ms` for 360p on 4 threads
+(FSR1 CPU transcription `201 ms` at 360p); training `12.77 s`. Still single
+exposed torus, no material/GPU/mobile evidence. See the
+[result](tools/mmtrain/FOOTPRINT_ADAPTIVE_DISTANCE_SR_HIGHRES_RESULT_20261224.md).
+
 **Footprint distance LOD + tiny SR second-asset Monkey check (2026-12-24).**
 On exposed Monkey (15,744 faces, meshopt LockBorder ladder), fixed 32x32 output
 and frame scales `0.25/0.5/0.75/1.0` give projected areas

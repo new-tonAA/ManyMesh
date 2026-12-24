@@ -1,11 +1,14 @@
 # Candidate card: footprint-adaptive distance LOD with tiny learned SR
 
-Status: **two-asset CPU footprint check passes; in-asset tiny SR positive,
-cross-asset SR negative; not cleared.** See
-[torus result](FOOTPRINT_ADAPTIVE_DISTANCE_SR_RESULT_20261224.md) and
-[Monkey result](FOOTPRINT_ADAPTIVE_DISTANCE_SR_MONKEY_RESULT_20261224.md).
-Material/texture rendering, multi-asset SR training, and hardware timing remain
-unverified. This card adds
+Status: **three-asset footprint scaling, high-res tiny SR vs bicubic/FSR1, and
+Monkey cross-asset negative; not cleared.** See the
+[torus result](FOOTPRINT_ADAPTIVE_DISTANCE_SR_RESULT_20261224.md),
+[Monkey result](FOOTPRINT_ADAPTIVE_DISTANCE_SR_MONKEY_RESULT_20261224.md),
+[high-res torus result](FOOTPRINT_ADAPTIVE_DISTANCE_SR_HIGHRES_RESULT_20261224.md),
+[rounded_cube result](FOOTPRINT_ADAPTIVE_DISTANCE_SR_ROUNDED_CUBE_RESULT_20261224.md),
+and [policy summary](FOOTPRINT_ADAPTIVE_DISTANCE_SR_POLICY_20261224.md).
+Material/texture rendering, anti-aliased metrics, multi-asset SR training, and
+hardware timing remain unverified. This card adds
 the two ideas requested by the user: (1) distance/pixel-footprint-based mesh
 reduction, because several distant triangles collapse into one pixel; and (2) a
 small learned super-resolution model for near views that must run on the local

@@ -1,5 +1,25 @@
 # ManyMesh experiment gates
 
+**Footprint distance policy and third-asset gate (2026-12-24).** Across torus,
+Monkey and rounded_cube, far/near face ratios are 0.50/0.125/0.339 at
+subpixel threshold footprints; median `A_px/F_min` varies by asset
+`1.12/0.113/2.87 px^2`, and rounded_cube near budgets are non-monotone because
+of discrete ladders and 1-spp rendering. Use a calibrated reference budget
+scaled by projected area, not a universal `tau`. High-res torus tiny SR
+`+1.99/+3.21 dB` over bicubic/FSR1 on source and `+2.18/+3.33 dB` at 288 faces,
+still `1.36 dB` below native; cross-asset Monkey SR is negative. See the
+[policy](tools/mmtrain/FOOTPRINT_ADAPTIVE_DISTANCE_SR_POLICY_20261224.md) and
+[rounded_cube result](tools/mmtrain/FOOTPRINT_ADAPTIVE_DISTANCE_SR_ROUNDED_CUBE_RESULT_20261224.md).
+
+**Higher-resolution torus tiny SR gate (2026-12-24).** At `32x32 -> 64x64` on
+exposed torus (16 views, 12/4 split), the 3,060-param 2x network beats bicubic
+by `+1.99 dB` and FSR1 CPU transcription by `+3.21 dB` on source; at 288 faces
+`+2.18` / `+3.33 dB` (still `1.36 dB` below native `31.064 dB`), at 72 faces
+`+0.19` / `+0.82 dB`. CPU inference `0.82 ms` (32->64) and `8.86 ms` (360p, 4
+threads); training `12.77 s`. Single exposed fixture and CPU proxy only;
+material/multi-asset/hardware evidence pending. See the
+[result](tools/mmtrain/FOOTPRINT_ADAPTIVE_DISTANCE_SR_HIGHRES_RESULT_20261224.md).
+
 **Footprint distance LOD + tiny SR second-asset gate (2026-12-24).** On
 exposed Monkey (meshopt LockBorder at 7872..492 faces, smooth CPU 32x32
 proxy), frame scales 0.25/0.5/0.75/1.0 give projected area 27.5/111.4/249.4/
