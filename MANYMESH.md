@@ -1,5 +1,28 @@
 ﻿# ManyMesh Research Status
 
+**Footprint-adaptive distance LOD + tiny learned SR prototype (2026-12-24).**
+User-directed CPU prototype on exposed torus: at fixed 48x48 output, frame
+scale 0.25 (55.8 projected px) meets `PSNR >= 30 dB` and relative XOR `<= 5%`
+at 288 QEM faces (mean face footprint 0.19 px^2), while near scale 1.0
+(861.2 px) needs 576 faces (far/near ratio 0.50). A locally trained 3,060
+parameter 2x residual PixelShuffle SR network improves held-out-view bicubic
+upscaling by `+0.40` to `+1.85 dB`; CPU inference is 8.79 ms per
+320x180->640x360 frame on 4 threads (5.56 ms / 14 threads), pure source 2x SR
+`+1.339 dB` (XOR 11.26% -> 3.45%). Prototype gates `footprintOk/srOk/jointOk`
+pass, but there is one exposed fixture, smooth CPU proxy shading, no material,
+second asset, or hardware/mobile evidence. See the
+[candidate card](tools/mmtrain/FOOTPRINT_ADAPTIVE_DISTANCE_SR_CANDIDATE_CARD_20261224.md)
+and [result](tools/mmtrain/FOOTPRINT_ADAPTIVE_DISTANCE_SR_RESULT_20261224.md).
+
+**Surface-constrained exchange repair closure (2026-12-24).** On exposed torus
+stage 0-12 view 0 (936 faces), the archived exchange selection had SSE 133,539
+vs stock 372,514 but continuous distance 0.000856 vs 0.000550 and normal
+0.997257 vs 0.999563. L-BFGS-B on the 31 free added-patch vertices (4
+iterations, 5,265 evaluations, 108 s) reduced the combined objective 7.833 ->
+7.375, but distance worsened to 0.001088 and normal reached only 0.997641;
+image SSE was 130,367 and topology passed. Closed local free-vertex repair at
+this configuration. See the [result](tools/mmtrain/SURFACE_CONSTRAINED_EXCHANGE_REPAIR_RESULT_20261224.md).
+
 **Raster-quad-cost simplification prototype (2026-12-24).** The exact
 Steiner/Crofton expected-quad formula `E[quads] = 1 + A/(2q^2) + P/(2q)`
 (view/roll average) and the isoperimetric bound `E_total >= sqrt(3 sqrt(3) F S)`

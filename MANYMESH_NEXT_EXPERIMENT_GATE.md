@@ -1,5 +1,25 @@
 # ManyMesh experiment gates
 
+**Footprint-adaptive distance LOD + tiny SR gate (2026-12-24).** On exposed
+torus (CPU smooth proxy, fixed 48x48 output), far frame scale 0.25 meets the
+frozen `PSNR >= 30 dB` / relative XOR `<= 5%` floors at 288 QEM faces
+(footprint 0.19 px^2) versus 576 faces at near scale 1.0 (ratio 0.50). A
+locally trained 3,060-parameter 2x residual PixelShuffle network improves
+held-out-view bicubic by `+0.40..+1.85 dB` and runs in 8.79 ms (4 threads) per
+320x180->640x360 frame; pure source 2x SR `+1.339 dB`. `footprintOk/srOk/jointOk`
+pass at this prototype scope; a second asset, material/texture rendering,
+meshopt comparison, and hardware/mobile timing remain required. See the
+[candidate card](tools/mmtrain/FOOTPRINT_ADAPTIVE_DISTANCE_SR_CANDIDATE_CARD_20261224.md)
+and [result](tools/mmtrain/FOOTPRINT_ADAPTIVE_DISTANCE_SR_RESULT_20261224.md).
+
+**Surface-constrained exchange repair closure (2026-12-24).** Torus 0-12 view
+0 (936 faces): 11 exchange groups, 31 free vertices; L-BFGS-B 4 iterations /
+5,265 evaluations / 108 s moved continuous distance `0.000856 -> 0.001088`
+(stock 0.000550) and normal `0.997257 -> 0.997641` (stock 0.999563), while
+image SSE improved `133,539 -> 130,367`. Closed this local free-vertex repair
+configuration; no rim/fine vertex or subset tuning. See the
+[result](tools/mmtrain/SURFACE_CONSTRAINED_EXCHANGE_REPAIR_RESULT_20261224.md).
+
 **Raster-quad-cost simplification gate (2026-12-24).** Formula verification
 passed (2D max error `0.0189`, 3D Monte Carlo `0.0030` vs SE `0.0041`), but on
 exposed torus 1,152 -> 768 RQC (`lambda 0.25`) gave only `3.30%` projected-quad

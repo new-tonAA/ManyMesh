@@ -1,4 +1,14 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-24 (footprint distance LOD + tiny SR). First CPU prototype on
+exposed torus: far frame scale 0.25 meets the frozen image floor at 288 QEM
+faces versus 576 near (ratio 0.50; mean far footprint 0.19 px^2). A locally
+trained 3,060-parameter 2x SR model gains `+0.40..+1.85 dB` over bicubic on
+held-out views and runs in 8.79 ms per 320x180->640x360 frame on 4 CPU threads;
+prototype gates pass, second asset/material/hardware remain pending. The
+SCER local free-vertex repair was closed on torus 0-12 (distance/normal remain
+below stock). See the
+[footprint result](tools/mmtrain/FOOTPRINT_ADAPTIVE_DISTANCE_SR_RESULT_20261224.md)
+and [SCER result](tools/mmtrain/SURFACE_CONSTRAINED_EXCHANGE_REPAIR_RESULT_20261224.md).
 Updated 2026-12-24 (raster-quad simplification). The Steiner/Crofton expected
 quad formula and isoperimetric edge bound were verified; on exposed torus
 1,152 -> 768 RQC reduced projected quads 3.30% vs QEM / 4.65% vs meshopt but
