@@ -1,4 +1,88 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-24 (latest). The RSSC high-resolution torus screen closed its
+quality direction: on an analytic 48×48 torus at exact 3,072 faces, seam
+level `24` gave only `+0.176 dB` over locked seam `48` with normal-consistency
+regression, and seam `12` lost `1.61 dB`; global QEM was `34.13 dB`. Earlier
+the exposed-torus RSSC screen also closed its quality direction with seam
+levels `12/24/48` producing `30.87/29.58/27.90` dB versus global QEM
+`31.92` dB. Do not tune seam levels or strip allocation post hoc. Earlier the area-preserving quadric simplification
+prototype on exposed closed torus (1,152 to 768 faces) matched source surface
+area to `2.20e-10` relative error and improved silhouette XOR, but lost
+`0.140 dB` PSNR, increased MSE by `3.27%`, and regressed surface/normal metrics;
+closed without tuning. Earlier the volume-preserving quadric simplification
+prototype on exposed closed torus (1,152 to 768 faces) preserved signed volume
+to `1.89e-16` relative error and improved PSNR by `0.042 dB`, MSE by `0.96%`,
+and silhouette XOR, but missed the pre-registered quality gate and slightly
+regressed normal consistency/tail distance; closed without tuning. Earlier the osculating-patch simplification prototype
+(per-face quadratic height patches and Gauss-Newton collapse placement) on
+exposed torus (1,152 to 768 faces) passed topology/orientation/fold and time
+checks but lost 7.06 dB PSNR versus QEM, increased image MSE by 407.8%, and
+regressed silhouette/surface metrics; closed without tuning. Earlier the full face-edge-vertex normal-cycle local
+simplification prototype on exposed torus (1,152 to 768 faces) matched the
+target and passed topology/orientation/fold checks, but lost 2.16 dB PSNR
+versus `ProgressiveQEM`, increased image MSE by 64.3%, and regressed
+silhouette/surface metrics in 73.25 s; closed without tuning. Earlier the
+fixed-topology NCAP placement prototype on
+exposed torus (1,152 to 768 faces) lost 5.01 dB PSNR versus `ProgressiveQEM`,
+increased image MSE by 217.1%, and regressed silhouette/surface metrics; its
+hard nearest assignment covered only 728 of 768 target faces at the final
+iteration. Closed without tuning. Earlier the source-aware VSIE local-priority prototype
+on exposed torus (1,152 to 768 faces) lost 19.53 dB PSNR to
+`ProgressiveQEM`, increased MSE about 89.8x, and regressed silhouette/surface
+metrics; closed without tuning. VSIE failed its fixed second-asset replication
+criterion: mean Spearman 0.4387 but it beat both D and N on only 3/5 torus/
+rounded_cube stages (18-group rounded_cube 6-7 was -0.3934). The general
+VSIE metric lead is closed without tuning; the large-stage partial signal is
+diagnostic only. The fixed-topology NCOTP prototype on exposed
+torus lost 20.34 dB PSNR versus QEM and folded 75 faces; its Sinkhorn plan was
+too diffuse relative to the local face scale under the declared fixed
+settings. Closed without post-hoc tuning. The VSIE local-collapse prototype
+on exposed torus had also lost to `ProgressiveQEM` (PSNR -0.99 dB,
+MSE increase 25.5%, worse silhouette/surface, 154 s vs 0.68 s). The VSIE
+metric rank gate remains positive for exchange groups (mean Spearman 0.4255;
+5/5 budgets beat D/XYZ), but its exact-budget selection passed only 1/5 full
+budgets and no method is cleared. See the
+[NCOTP result](tools/mmtrain/NORMAL_CYCLE_OT_PLACEMENT_RESULT_20261224.md)
+and [VSIE result](tools/mmtrain/VIEW_SPHERE_IMAGE_L2_EXCHANGE_RESULT_20261224.md).
+The [NCAP result](tools/mmtrain/NORMAL_CYCLE_ASSIGNMENT_PLACEMENT_RESULT_20261224.md)
+records the fixed-topology placement closure, and the
+[NCLS result](tools/mmtrain/NORMAL_CYCLE_LOCAL_SIMPLIFICATION_RESULT_20261224.md)
+records the normal-cycle local-collapse closure. The
+[OPS result](tools/mmtrain/OSCULATING_PATCH_SIMPLIFICATION_RESULT_20261224.md)
+records the second-order osculating-patch closure, and the
+[VPQS result](tools/mmtrain/VOLUME_PRESERVING_QUADRIC_SIMPLIFICATION_RESULT_20261224.md)
+records the local signed-volume constraint closure. The
+[APQS result](tools/mmtrain/AREA_PRESERVING_QUADRIC_SIMPLIFICATION_RESULT_20261224.md)
+records the local surface-area constraint closure, and the
+[RSSC result](tools/mmtrain/REFINABLE_SEAM_SPLINE_COMPLEX_RESULT_20261224.md)
+records the provisional seam-spline algebraic preflight; the
+[RSSC mesh result](tools/mmtrain/REFINABLE_SEAM_SPLINE_COMPLEX_MESH_RESULT_20261224.md)
+records the two-patch mixed-level seam prototype, and the
+[RSSC interior result](tools/mmtrain/REFINABLE_SEAM_SPLINE_COMPLEX_INTERIOR_MESH_RESULT_20261224.md)
+records the fixed-interior two-patch boundary-strip prototype, and the
+[RSSC real-torus result](tools/mmtrain/REFINABLE_SEAM_SPLINE_COMPLEX_REAL_TORUS_RESULT_20261224.md)
+records the closed quality screen, and the
+[RSSC high-res torus result](tools/mmtrain/REFINABLE_SEAM_SPLINE_COMPLEX_HIGH_RES_TORUS_RESULT_20261224.md)
+records the closed 48-vertex-source-seam screen.
+
+The 32-direction View-Sphere Image-L2 Exchange
+(VSIE) metric passed its rank gate on the frozen Monkey trace (mean Spearman
+0.4255; D 0.2114, XYZ 0.2712; 5/5 budgets beat both) but its exact-budget
+selection/scoring prototype passed only 1/5 full budgets (strong image SSE
+gains, small sampled-surface/normal/silhouette failures). VSIE is retained as
+a metric lead; selection is not advanced. See the
+[VSIE result](tools/mmtrain/VIEW_SPHERE_IMAGE_L2_EXCHANGE_RESULT_20261224.md).
+
+Two additional mechanism candidates were screened on
+reused fixtures and closed at their pre-registered gates: Cut-Factorized
+Quadric LOD verified exact seam Schur elimination (`<= 1.46e-15` relative
+error) but failed the fold/normal/seam-vs-interior quality gate on the Monkey
+cut; Normal-Cycle Varifold Transport reached `0.3421` mean Spearman (gate
+`> 0.35`) and beat `D` on 3/5 budgets (gate `>= 4/5`) on the frozen
+exchange trace. No candidate is open or cleared. See the
+[CF-QL result](tools/mmtrain/CUT_FACTORIZED_QUADRIC_LOD_RESULT_20261224.md)
+and [NCVT result](tools/mmtrain/NORMAL_CYCLE_VARIFOLD_TRANSPORT_RESULT_20261224.md).
+
 Updated 2026-12-23 (latest). A stock-verified exchange variant (offline stock
 surface reference, feasible sampled-surface candidates, minimum actual 12-dir
 SSE) on the eight exposed fresh assets raises even-ladder sampled passes from 7

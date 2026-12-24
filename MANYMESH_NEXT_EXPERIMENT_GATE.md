@@ -1,5 +1,95 @@
 # ManyMesh experiment gates
 
+**Refinable Seam Spline Complex high-resolution torus gate (2026-12-24).**
+Structural seam algebra and two-patch topology passed; on an analytic 48×48
+torus at exact 3,072 faces, seam level `24` gained only `+0.176 dB` and
+regressed normal consistency versus locked seam `48` (`33.75 dB`), while level
+`12` lost `1.61 dB`; global QEM was `34.13 dB`. The RSSC quality direction is
+closed without tuning. See the
+[high-res result](tools/mmtrain/REFINABLE_SEAM_SPLINE_COMPLEX_HIGH_RES_TORUS_RESULT_20261224.md)
+and [real-torus result](tools/mmtrain/REFINABLE_SEAM_SPLINE_COMPLEX_REAL_TORUS_RESULT_20261224.md).
+
+**Area-Preserving Quadric Simplification (2026-12-24).** Exact local
+area-preserving SQP/KKT placement on exposed closed torus 1,152 to 768 faces
+matched source area to `2.20e-10` relative error and improved silhouette XOR,
+but lost `0.140 dB` PSNR, increased MSE by `3.27%`, and regressed surface/normal
+metrics. Closed without post-hoc tuning. See the
+[result](tools/mmtrain/AREA_PRESERVING_QUADRIC_SIMPLIFICATION_RESULT_20261224.md).
+
+**Volume-Preserving Quadric Simplification (2026-12-24).** Exact local
+signed-volume-constrained QEM on exposed closed torus 1,152 to 768 faces
+preserved volume to `1.89e-16` relative error and gave `+0.042 dB` PSNR / `0.96%`
+MSE improvement and better silhouette XOR, but missed the `+0.5 dB` / `10%`
+quality gate and slightly regressed normal consistency and tail distance.
+Closed without post-hoc tuning. See the
+[result](tools/mmtrain/VOLUME_PRESERVING_QUADRIC_SIMPLIFICATION_RESULT_20261224.md).
+
+**Osculating Patch Simplification (2026-12-24).** Second-order quadratic-patch
+residual energy and Gauss-Newton placement on exposed torus 1,152 to 768 faces
+passed exact-budget, topology/orientation/fold, and time gates but lost
+7.06 dB PSNR versus QEM, increased image MSE by 407.8%, and regressed
+silhouette/surface metrics. Closed without post-hoc tuning. See the
+[result](tools/mmtrain/OSCULATING_PATCH_SIMPLIFICATION_RESULT_20261224.md).
+
+**Normal-Cycle Local Simplification (2026-12-24).** Full face-edge-vertex
+normal-cycle atom energy on exposed torus 1,152 to 768 faces passed topology,
+orientation/fold, exact-budget, and 120 s gates but lost 2.16 dB PSNR versus
+QEM, increased image MSE by 64.3%, and regressed silhouette/surface metrics.
+Closed without post-hoc tuning. See the
+[result](tools/mmtrain/NORMAL_CYCLE_LOCAL_SIMPLIFICATION_RESULT_20261224.md).
+
+**Normal-Cycle Assignment Placement (2026-12-24).** Fixed-topology two-
+iteration nearest-assignment plus quadratic placement on exposed torus 1,152
+to 768 faces lost 5.01 dB PSNR versus QEM, increased image MSE by 217.1%,
+and regressed silhouette/surface metrics despite passing topology and fold
+guards. Closed without post-hoc tuning. See the
+[result](tools/mmtrain/NORMAL_CYCLE_ASSIGNMENT_PLACEMENT_RESULT_20261224.md).
+
+**Cut-Factorized Quadric LOD screen (2026-12-24).** On the exposed Monkey
+7,872-face cut, the per-node boundary Schur complement reproduced the direct
+global sparse quadratic solution to `<= 1.46e-15` relative position error,
+but no tested regularization met the frozen fold, normal, and seam-vs-interior
+gate simultaneously. CF-QL fixed-correspondence proxy closed. See the
+[result](tools/mmtrain/CUT_FACTORIZED_QUADRIC_LOD_RESULT_20261224.md).
+
+**View-Sphere Image-L2 Exchange gate (2026-12-24).** The 32-direction
+view-sphere patch-image cost passed the frozen rank gate (mean Spearman
+0.4255; beats D/XYZ on 5/5 budgets) but its exact-budget selection passed only
+1/5 full quality budgets, failing small sampled-surface/normal/silhouette
+checks. Metric later closed by second-asset replication; selection not advanced. See the
+[result](tools/mmtrain/VIEW_SPHERE_IMAGE_L2_EXCHANGE_RESULT_20261224.md).
+
+**VSIE second-asset replication (2026-12-24).** On exposed torus and
+rounded_cube stages, VSIE beat both D and N on 3/5 stages (mean Spearman
+0.4387; rounded_cube 6-7 = -0.3934), failing the fixed 4/5 criterion. General
+VSIE metric lead closed without tuning. See the
+[result](tools/mmtrain/VIEW_SPHERE_IMAGE_L2_EXCHANGE_RESULT_20261224.md).
+
+**VSIE local-priority prototype (2026-12-24).** On exposed torus 1,152 to
+768 faces, VSIE local collapse priority lost to `ProgressiveQEM` on PSNR
+(-0.99 dB), MSE increase (25.5%), silhouette XOR, and surface metrics, and
+ran about 226x slower. Closed without tuning. See the
+[result](tools/mmtrain/VSIE_LOCAL_SIMPLIFICATION_RESULT_20261224.md).
+
+**Source-Aware VSIE local prototype (2026-12-24).** On exposed torus 1,152
+to 768 faces, source-referenced VSIE local priority lost 19.53 dB PSNR versus
+QEM, increased image MSE about 89.8x, and regressed silhouette/surface metrics.
+Closed without tuning. See the
+[result](tools/mmtrain/SOURCE_AWARE_VSIE_LOCAL_RESULT_20261224.md).
+
+**Normal-Cycle OT Placement (2026-12-24).** Fixed-topology three-iteration
+Sinkhorn/centroid placement on exposed torus 1,152 to 768 faces lost 20.34 dB
+PSNR versus QEM, folded 75 faces, and regressed silhouette/surface metrics.
+Closed without post-hoc regularization tuning. See the
+[result](tools/mmtrain/NORMAL_CYCLE_OT_PLACEMENT_RESULT_20261224.md).
+
+**Normal-Cycle Varifold Transport rank gate (2026-12-24).** On the frozen
+Monkey endpoint trace (1,709 exchange groups), face-atom position-normal
+kernel discrepancy had mean Spearman `0.3421` (gate `> 0.35`) and beat
+`D` on 3/5 budgets (gate `>= 4/5`). Closed as a metric candidate without
+post-hoc tuning. See the
+[result](tools/mmtrain/NORMAL_CYCLE_VARIFOLD_TRANSPORT_RESULT_20261224.md).
+
 **Stock-verified exchange development test (2026-12-23).** Using stock as an
 offline surface reference raises even-ladder sampled passes from 7 to 9 across
 the eight exposed fresh assets (Ottoman_01 and SchoolChair_01 to 2/7) but
