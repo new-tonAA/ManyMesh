@@ -1,4 +1,12 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-24 (Monkey second-asset footprint/SR). On exposed Monkey
+15,744 faces, footprint scaling is quantitative: projected areas
+27.5/111.4/249.4/443.9 px^2 map to min budgets 492/984/1968/3936 at threshold
+footprints ~0.1 px^2. In-asset 3,060-parameter 2x SR gains +0.835 dB on source
+and +0.775 dB at 3,936 faces (7.5 s CPU training; 9.71 ms/360p on 4 CPU
+threads), while cross-asset torus->Monkey is negative and 16x16 SR is below
+native. See the
+[Monkey result](tools/mmtrain/FOOTPRINT_ADAPTIVE_DISTANCE_SR_MONKEY_RESULT_20261224.md).
 Updated 2026-12-24 (footprint distance LOD + tiny SR). First CPU prototype on
 exposed torus: far frame scale 0.25 meets the frozen image floor at 288 QEM
 faces versus 576 near (ratio 0.50; mean far footprint 0.19 px^2). A locally

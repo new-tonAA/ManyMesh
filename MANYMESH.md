@@ -1,5 +1,18 @@
 ﻿# ManyMesh Research Status
 
+**Footprint distance LOD + tiny SR second-asset Monkey check (2026-12-24).**
+On exposed Monkey (15,744 faces, meshopt LockBorder ladder), fixed 32x32 output
+and frame scales `0.25/0.5/0.75/1.0` give projected areas
+`27.5/111.4/249.4/443.9 px^2` and minimum budgets `492/984/1968/3936` under
+`PSNR>=30 dB` and relative XOR `<=5%`; mean face footprints at threshold are
+`0.056/0.113/0.127/0.113 px^2`, validating the footprint scaling on a second
+asset. A locally trained 3,060-parameter Monkey 2x SR model gains `+0.835 dB`
+on source and `+0.775 dB` at 3,936 faces (16x16->32x32, 7.5 s CPU training,
+`9.71 ms` per 360p frame on 4 CPU threads), but the torus-trained model
+transfers negatively (`-0.40` to `-0.82 dB`) and low-res SR remains below
+native (`20.14` vs `32.69 dB` at 3,936). See the
+[Monkey result](tools/mmtrain/FOOTPRINT_ADAPTIVE_DISTANCE_SR_MONKEY_RESULT_20261224.md).
+
 **Footprint-adaptive distance LOD + tiny learned SR prototype (2026-12-24).**
 User-directed CPU prototype on exposed torus: at fixed 48x48 output, frame
 scale 0.25 (55.8 projected px) meets `PSNR >= 30 dB` and relative XOR `<= 5%`

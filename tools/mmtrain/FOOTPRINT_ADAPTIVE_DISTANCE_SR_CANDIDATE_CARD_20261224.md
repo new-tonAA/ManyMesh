@@ -1,9 +1,10 @@
 # Candidate card: footprint-adaptive distance LOD with tiny learned SR
 
-Status: **initial CPU prototype passes footprint/SR/joint gates on the exposed
-torus; not cleared.** See
-[result](FOOTPRINT_ADAPTIVE_DISTANCE_SR_RESULT_20261224.md). Second asset,
-material/texture rendering, meshopt comparison, and hardware timing remain
+Status: **two-asset CPU footprint check passes; in-asset tiny SR positive,
+cross-asset SR negative; not cleared.** See
+[torus result](FOOTPRINT_ADAPTIVE_DISTANCE_SR_RESULT_20261224.md) and
+[Monkey result](FOOTPRINT_ADAPTIVE_DISTANCE_SR_MONKEY_RESULT_20261224.md).
+Material/texture rendering, multi-asset SR training, and hardware timing remain
 unverified. This card adds
 the two ideas requested by the user: (1) distance/pixel-footprint-based mesh
 reduction, because several distant triangles collapse into one pixel; and (2) a

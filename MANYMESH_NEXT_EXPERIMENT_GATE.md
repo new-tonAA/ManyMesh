@@ -1,5 +1,16 @@
 # ManyMesh experiment gates
 
+**Footprint distance LOD + tiny SR second-asset gate (2026-12-24).** On
+exposed Monkey (meshopt LockBorder at 7872..492 faces, smooth CPU 32x32
+proxy), frame scales 0.25/0.5/0.75/1.0 give projected area 27.5/111.4/249.4/
+443.9 px^2 and min budgets 492/984/1968/3936 at threshold footprints
+0.056/0.113/0.127/0.113 px^2. Monkey-trained 3,060-param 2x SR: `+0.835 dB`
+source, `+0.775 dB` at 3,936 faces, 7.5 s CPU training, 9.71 ms/360p (4 CPU
+threads); torus-trained cross-asset is `-0.40..-0.82 dB` and 16x16 SR is far
+below native. Footprint gate passes; SR requires multi-asset training and
+higher internal resolution. See the
+[Monkey result](tools/mmtrain/FOOTPRINT_ADAPTIVE_DISTANCE_SR_MONKEY_RESULT_20261224.md).
+
 **Footprint-adaptive distance LOD + tiny SR gate (2026-12-24).** On exposed
 torus (CPU smooth proxy, fixed 48x48 output), far frame scale 0.25 meets the
 frozen `PSNR >= 30 dB` / relative XOR `<= 5%` floors at 288 QEM faces
