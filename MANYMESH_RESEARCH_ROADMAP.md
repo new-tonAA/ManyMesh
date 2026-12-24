@@ -1,4 +1,19 @@
 # ManyMesh: SIGGRAPH Research Roadmap
+Updated 2026-12-24 (equal-budget cycle exchange). EBCE was screened on exposed
+torus 1,152 to 768 faces: 12 deterministic meshopt v1.3 permutations were
+distinct, but only 2/12 pairs passed rim-matching sector decomposition, only
+2/40 tested legal zero-sum swaps were continuous-surface non-inferior, and the
+per-view oracle was `-0.23%` pooled SSE (4/8 views) with no static non-regressing
+8-view gain. Closed without tuning. See the
+[candidate card](tools/mmtrain/EQUAL_BUDGET_CYCLE_EXCHANGE_CANDIDATE_CARD_20261224.md)
+and [result](tools/mmtrain/EQUAL_BUDGET_CYCLE_EXCHANGE_RESULT_20261224.md).
+Updated 2026-12-24 (mechanism search). A bounded 2026 source scan and duplicate
+preflight close seam-lock-minimizing construction, Jacobian/surface-projected
+patch re-placement, certified-Hausdorff, and CVT/anisotropic remeshing as
+standalone mechanisms; no candidate is opened. Remaining admissible targets are
+geometry-feasible exchange patch generation and crack-free cuts without
+source-position locking. See the
+[mechanism search delta](docs/manymesh/MECHANISM_SEARCH_DELTA_20261224.md).
 Updated 2026-12-24 (latest). The RSSC high-resolution torus screen closed its
 quality direction: on an analytic 48×48 torus at exact 3,072 faces, seam
 level `24` gave only `+0.176 dB` over locked seam `48` with normal-consistency

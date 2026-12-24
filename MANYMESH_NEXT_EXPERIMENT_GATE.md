@@ -1,5 +1,28 @@
 # ManyMesh experiment gates
 
+**Equal-budget zero-sum cycle exchange gate (2026-12-24).** On exposed torus
+1,152 to 768 faces, 12 deterministic position-only meshopt v1.3 permutations
+were distinct (345-415 changed faces), but only 2/12 pairs passed the sector-
+disk/rim/peak<=128 decomposition; 10/12 had failed disks or over-cap peaks.
+The 40 smallest of 11 zero-saving groups and 306 zero-sum pairs were all legal
+at exact 768 faces, but only 2 were continuous-surface non-inferior. Static
+8-view pooled SSE was `+0.033%` / `-0.009%` (the latter regressing 3 views up to
+`+1.43%`), and the per-view oracle was only `-0.23%` (4/8 views). Gate
+`passAll=false`; closed without tuning. See the
+[candidate card](tools/mmtrain/EQUAL_BUDGET_CYCLE_EXCHANGE_CANDIDATE_CARD_20261224.md)
+and [result](tools/mmtrain/EQUAL_BUDGET_CYCLE_EXCHANGE_RESULT_20261224.md).
+
+**Mechanism search delta after the 12-24 closures (2026-12-24).** New 2026
+sources (VoroDuce, Intrinsic Meshing, Structural MAT, microgeometry voxel LoD)
+do not reopen a candidate. The duplicate preflight closes the considered
+seam-lock-minimizing construction, Jacobian/surface-projected patch
+re-placement, and CVT/anisotropic remeshing as standalone mechanisms;
+certified Hausdorff bounds remain occupied by PQ-Free HD and Fan et al.
+Remaining admissible targets are geometry-feasible exchange patch generation
+and crack-free cuts without source-position locking. No implementation or
+evaluation was run. See the
+[mechanism search delta](docs/manymesh/MECHANISM_SEARCH_DELTA_20261224.md).
+
 **Refinable Seam Spline Complex high-resolution torus gate (2026-12-24).**
 Structural seam algebra and two-patch topology passed; on an analytic 48×48
 torus at exact 3,072 faces, seam level `24` gained only `+0.176 dB` and

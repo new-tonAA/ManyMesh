@@ -1,5 +1,28 @@
 ﻿# ManyMesh Research Status
 
+**Equal-budget zero-sum cycle exchange preflight (2026-12-24).** On exposed
+torus (`1,152 -> 768` faces), 12 deterministic meshopt v1.3 input permutations
+gave distinct exact-768 meshes (345-415 changed faces), but only 2/12 pairs
+decomposed into valid rim-matching sector groups (10/12 had failed disks and/or
+>128-face peaks). Across 11 valid zero-saving groups and 306 zero-sum pairs,
+all 40 tested smallest swaps were legal; only 2 were continuous-surface
+non-inferior. Static 8-view pooled SSE changes were `+0.033%` and `-0.009%`
+(the latter with per-view regressions up to `+1.43%`); the per-view oracle was
+only `-0.23%` pooled SSE (4/8 views). EBCE fails its structural and image gates
+and is closed without tuning. See the
+[candidate card](tools/mmtrain/EQUAL_BUDGET_CYCLE_EXCHANGE_CANDIDATE_CARD_20261224.md)
+and [result](tools/mmtrain/EQUAL_BUDGET_CYCLE_EXCHANGE_RESULT_20261224.md).
+
+**Mechanism search delta after the 12-24 closures (2026-12-24).** A bounded
+2026 literature scan (VoroDuce volumetric Voronoi collapse, Intrinsic Meshing,
+Structural MAT, microgeometry voxel LoD) and a mechanism-level duplicate
+preflight closed the considered seam-lock-minimizing construction,
+Jacobian/surface-projected patch re-placement, certified-Hausdorff, and
+intrinsic/CVT remeshing directions without opening a candidate. Two open
+problems remain: geometry-feasible exchange patch generation and crack-free
+cuts without source-position locking. No implementation or evaluation was
+run. See the [mechanism search delta](docs/manymesh/MECHANISM_SEARCH_DELTA_20261224.md).
+
 **Refinable Seam Spline Complex high-resolution torus screen (2026-12-24).**
 Algebraic and synthetic two-patch prototypes passed; on an analytic 48×48
 torus (`4,608 -> 3,072` faces), exact-budget seam levels `12/24/48` passed
