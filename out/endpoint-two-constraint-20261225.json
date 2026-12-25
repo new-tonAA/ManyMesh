@@ -1,0 +1,279 @@
+{
+  "epsilonDistance": 0.2,
+  "epsilonNormal": 0.2,
+  "results": {
+    "1": {
+      "targetFaces": 15252,
+      "dMin": 6.58295613128e-07,
+      "nMin": 0.02081389064707025,
+      "dCap": 7.899547357536e-07,
+      "nCap": 0.024976668776484297,
+      "views": [
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        }
+      ]
+    },
+    "3": {
+      "targetFaces": 14268,
+      "dMin": 8.433881908341304e-07,
+      "nMin": 0.014343722828830176,
+      "dCap": 1.0120658290009563e-06,
+      "nCap": 0.017212467394596212,
+      "views": [
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        }
+      ]
+    },
+    "6": {
+      "targetFaces": 12792,
+      "dMin": 2.507408971483098e-06,
+      "nMin": 0.035797629967566504,
+      "dCap": 3.0088907657797175e-06,
+      "nCap": 0.0429571559610798,
+      "views": [
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        }
+      ]
+    },
+    "9": {
+      "targetFaces": 11316,
+      "dMin": 2.832580724275264e-06,
+      "nMin": 0.03165829379432526,
+      "dCap": 3.3990968691303166e-06,
+      "nCap": 0.03798995255319031,
+      "views": [
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        }
+      ]
+    },
+    "13": {
+      "targetFaces": 9348,
+      "dMin": 1.3340809417590071e-05,
+      "nMin": 0.10454915347034523,
+      "dCap": 1.6008971301108086e-05,
+      "nCap": 0.12545898416441426,
+      "views": [
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        },
+        {
+          "solverStatus": 2,
+          "solverMessage": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "optimal": false
+        }
+      ]
+    }
+  },
+  "totals": {
+    "cells": 40,
+    "feasibleOptimal": 0,
+    "strictSSE": 0,
+    "ssim": 0,
+    "flip": 0,
+    "xor": 0,
+    "distance": 0,
+    "normal": 0,
+    "allChecks": 0
+  },
+  "allChecksByBudget": {
+    "1": 0,
+    "3": 0,
+    "6": 0,
+    "9": 0,
+    "13": 0
+  },
+  "candidateCard": "d91a1a040f73175bf57d5488929dccd93cddbbe8942d1e6da7165d3b39e0790f",
+  "script": "af33ad1383636a58ff4d62a0937b7cab0df9ba2736b18b51538eb617bbb55c7d",
+  "inputs": {
+    "exchangeBinary": "e18cd5b2557bb4bbe5f02939f0d9999a905a92446f636c2869ddb5a872fb3bf1",
+    "exchangeReceipt": "fba091857e54217d3a272784339ca070228cc3597ed84d9c3e4ac98f965ec8fc",
+    "geometryReceipt": "b4f17b4599025ed0ad74fe0df203ad9a7eefbbb810afe73c257a62fe1a9a29b9",
+    "surfaceReceipt": "1f9fdcdc321ced65c7b143c2e98cf2d4e2a79e22b13a37252c6783c80e68be47"
+  },
+  "scipy": "1.15.3",
+  "seconds": 7.925301600014791
+}
